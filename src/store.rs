@@ -74,6 +74,15 @@ fn tokens(s: &str) -> Vec<String> {
     out
 }
 impl Store {
+    pub(crate) fn read_snapshot<T>(
+        &self,
+        f: impl FnOnce(&Self) -> Result<T, StoreError>,
+    ) -> Result<T, StoreError> {
+        let tx = self.db.unchecked_transaction()?;
+        let result = f(self)?;
+        tx.commit()?;
+        Ok(result)
+    }
     pub fn open(path: impl AsRef<Path>) -> Result<Self, StoreError> {
         let db = Connection::open(path)?;
         db.execute_batch(
@@ -247,6 +256,23 @@ impl Store {
             .iter()
             .map(|s| serde_json::from_str(s))
             .collect::<Result<Vec<_>, _>>()?)
+    }
+    /// Stable source-local sense order used by the offline dense index.
+    pub fn all_rows(&self) -> Result<Vec<Row>, StoreError> {
+        let mut stmt = self.db.prepare("SELECT source_id,sense_id,word,language,kind,gloss FROM senses ORDER BY source_id,sense_id")?;
+        let rows = stmt
+            .query_map([], |r| {
+                Ok(Row {
+                    source_id: r.get(0)?,
+                    sense_id: r.get(1)?,
+                    word: r.get(2)?,
+                    language: r.get(3)?,
+                    kind: r.get(4)?,
+                    gloss: r.get(5)?,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(rows)
     }
     pub fn sense_manifests(
         &self,

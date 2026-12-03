@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r3（上位ゴール・終了条件への参照追加）。親Epic #1。全子Issueは未完了。モデル・性能は未検証。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r4（実装スライスA/Bの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
