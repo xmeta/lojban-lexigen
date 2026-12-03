@@ -1,5 +1,5 @@
 use lexigen::{
-    eval,
+    eval, model_retrieval,
     morph::Lexicon,
     store::{Proposal, Store},
 };
@@ -45,7 +45,10 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let cases=eval::load(Path::new(&a[1]),Path::new(&a[2]),Path::new(&a[3]))?;
  Ok(json!({"contract":"validated","case_count":cases.len(),"quality_status":"unmeasured"}))
  }
- _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | compose DB GISMU RAFSI QUERY ROOT1 ROOT2 | decompose GISMU RAFSI WORD | approve DB GISMU RAFSI WORD DEFINITION ID ROOT1 ROOT2 --approve | validate-eval MANIFEST CASES CORPUS".into())
+ Some("index-input") if a.len()==2=>Ok(json!(model_retrieval::index_input(&Store::open(&a[1])?)?)),
+ Some("build-index") if a.len()==3=>Ok(json!(model_retrieval::build_index(&Store::open(&a[1])?,Path::new(&a[2]))?)),
+ Some("hybrid") if a.len()==5=>model_retrieval::hybrid(&Store::open(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
+ _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | compose DB GISMU RAFSI QUERY ROOT1 ROOT2 | decompose GISMU RAFSI WORD | approve DB GISMU RAFSI WORD DEFINITION ID ROOT1 ROOT2 --approve | validate-eval MANIFEST CASES CORPUS | index-input DB | build-index DB EMBEDDINGS | hybrid DB QUERY INDEX QUERY_EMBEDDING".into())
  }
 }
 fn main() {

@@ -37,6 +37,37 @@ fn offline_cli_import_lookup_and_fail_closed() {
     let result = run(&["propose", d, "未知概念"]);
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "abstain");
+    // Synthetic vectors exercise the full CLI contract, not model quality.
+    let ep = dir.join("embedding.json");
+    let idx = dir.join("index.json");
+    let mut unit = vec![0.0_f32; 384];
+    unit[0] = 1.0;
+    let artifact = |texts: &[&str]| serde_json::json!({"model":"a8m","model_revision":"c721113d59a1d91b447450324f51c4b3332c924a","model_sha256":"96d8cc6199e96357b21b2fb12f6d7ffd2d4abc7b182fe94b5468fbd6dc819af7","tokenizer_sha256":"8bd47075711f75a143d1b78e01a41cc65c1c591b00d3cfeffc23db07adce1392","input_template":"identity (no prefix)","pooling":"attention-mask mean then L2 normalization","dimensions":384,"max_length":512,"batch_size":1,"intra_op_threads":2,"inter_op_threads":1,"runtime":{"providers":["CPUExecutionProvider"],"onnxruntime":"fixture","numpy":"fixture","tokenizers":"fixture","python":"fixture"},"ordered_text_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(texts).unwrap())),"sample_count":texts.len(),"vectors":vec![unit.clone();texts.len()]});
+    let e = ep.to_str().unwrap();
+    let i = idx.to_str().unwrap();
+    let result = run(&["index-input", d]);
+    assert!(result.status.success());
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&result.stdout).unwrap(),
+        serde_json::json!(["run"])
+    );
+    fs::write(&ep, serde_json::to_vec(&artifact(&["run"])).unwrap()).unwrap();
+    let result = run(&["build-index", d, e]);
+    assert!(result.status.success());
+    fs::write(&idx, result.stdout).unwrap();
+    let result = run(&["hybrid", d, "run", i, e]);
+    assert!(result.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(value["outcome"], "ambiguous");
+    assert_eq!(value["candidates"][0]["row"]["word"], "bajra");
+    assert!(!run(&["hybrid", d, "different query", i, e])
+        .status
+        .success());
+    let data=br#"[{"source_id":"fixture","sense_id":"two","word":"melbi","language":"ja","kind":"gismu","gloss":"beautiful"}]"#;
+    fs::write(&rows, data).unwrap();
+    fs::write(&manifest,serde_json::to_vec(&serde_json::json!({"schema_version":1,"sha256":format!("{:x}",Sha256::digest(data)),"row_count":1,"source_id":"fixture","language":"ja","canonical_url":"https://example.invalid/fixture","revision":"synthetic-2","license_status":"local_use_permitted"})).unwrap()).unwrap();
+    assert!(run(&["import", d, m, r]).status.success());
+    assert!(!run(&["hybrid", d, "run", i, e]).status.success());
     assert!(!run(&[
         "approve",
         d,
