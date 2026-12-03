@@ -51,7 +51,7 @@ def parser_path(path):
         raise ValueError("unexpected parser version")
     return pkg
 
-def audit(language, pkg):
+def audit(language, pkg, node="node"):
     source=norm.SOURCES[language]
     raw=(norm.ROOT/".local-source-audit"/source["filename"]).read_bytes()
     if norm.sha(raw)!=source["sha256"]:raise ValueError("raw hash mismatch")
@@ -70,7 +70,7 @@ def audit(language, pkg):
     for start in range(0,len(rows),256):
         batch=rows[start:start+256]
         inp=[[x["word_type"],x["word"]] for x in batch]
-        p=subprocess.run(["node","-e",NODE,str(pkg)],input=json.dumps(inp).encode(),capture_output=True,timeout=90,check=True)
+        p=subprocess.run([node,"-e",NODE,str(pkg)],input=json.dumps(inp).encode(),capture_output=True,timeout=90,check=True)
         flags=json.loads(p.stdout)
         if len(flags)!=len(batch):raise ValueError("parser response count mismatch")
         for x,status in zip(batch,flags):
@@ -86,7 +86,7 @@ def audit(language, pkg):
     return {"raw_sha256":source["sha256"],"total":len(rows),"counts":[dict(kind=k,status=s,count=v) for (k,s),v in sorted(counts.items())]},audit_rows
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--parser");p.add_argument("--output");p.add_argument("--self-test",action="store_true")
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--parser");p.add_argument("--output");p.add_argument("--node",default="node");p.add_argument("--self-test",action="store_true")
     a=p.parse_args()
     if a.self_test:
         assert classify("spageti","exact_match")=="agreement_retained"
@@ -96,13 +96,17 @@ def main():
         assert classify(".asparagi","exact_match")=="noncanonical_excluded"
         assert classify("bad word","exact_match")=="noncanonical_excluded"
         print("6 synthetic classification tests passed");return
-    pkg=parser_path(a.parser);out=ref.local_path(a.output);out.mkdir()
+    pkg=parser_path(a.parser);out=ref.local_path(a.output)
+    if out.relative_to(ref.ROOT).parts[0].casefold() in {".local-models",".local-source-audit"}:
+        raise ValueError("reserved output directory")
+    version=subprocess.check_output([a.node,"--version"],timeout=10).decode().strip()
+    major=int(version.lstrip("v").split(".")[0]);out.mkdir()
     summaries={}
     for language in norm.SOURCES:
-        summary,rows=audit(language,pkg)
+        summary,rows=audit(language,pkg,a.node)
         payload=norm.json_bytes(rows)
         (out/(language+"-audit.json")).write_bytes(payload)
         summaries[language]=dict(summary,audit_sha256=norm.sha(payload))
         print(json.dumps({language:summaries[language]}),flush=True)
-    (out/"summary.json").write_bytes(norm.json_bytes(dict(scope="exploratory_not_certified",parser_lock_sha256=LOCK_SHA,results=summaries)))
+    (out/"summary.json").write_bytes(norm.json_bytes(dict(scope="exploratory_not_certified",parser_lock_sha256=LOCK_SHA,node_version=version,declared_node_requirement_met=major>=25,results=summaries)))
 if __name__=="__main__":main()

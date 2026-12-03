@@ -21,6 +21,9 @@ jobs:
       - run: python3 tools/audit_dictionary.py --self-test
       - run: python3 tools/derive_audited_snapshot.py --self-test
       - run: python3 tools/dev_draft.py --self-test
+      - run: python3 tools/audit_llg_morphology.py --self-test
+      - run: python3 tools/eval_group_statistics.py --self-test
+      - run: python3 tools/eval_exposure_audit.py --self-test
       - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"
           "$RUNNER_TEMP/bekko-test/bin/python" -m pip install numpy==2.3.5
