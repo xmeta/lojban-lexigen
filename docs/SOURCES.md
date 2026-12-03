@@ -11,7 +11,8 @@
 | CLL-12 | https://vrici.lojban.org/~gleki/cll/xhtml_section_chunks/chapter-lujvo.html | 項構造の設計指針。形態合格から意味同値を導かない。固定版照合は未完 |
 | JV | https://jbovlaste.lojban.org/export/xml.html | 読取専用化、後継Lensisku、public domain表示を確認。en/ja XMLはCAPTCHA画面が返り未取得。XMLとして取り込まない |
 | LS-JA | https://lensisku.lojban.org/api/export/cached/ja/json | 取得成功、1307968 bytes、2493件、2493個の非空かつ一意なdefinition_id、2493個の異なるword。日本語Unicode確認。キャッシュは全定義を含むとは限らない |
-| LS-EN | https://lensisku.lojban.org/api/export/cached/en/json | HTTP 404。英語既存lujvoのカバレッジは未確定 |
+| LS-EN | https://lensisku.lojban.org/api/export/cached/en/json | HTTP 404。liveキャッシュの英語カバレッジは未確定 |
+| LL-EN | [La-Lojban/lojban 固定commitの英語dump](https://github.com/La-Lojban/lojban/blob/de47055c68141c283841b1035cd7425bb32bf6ca/assets/dumps/en.json) | 取得成功、7259156 bytes、17056件、語形・非空definition_idとも一意。READMEではLensisku由来と説明。現行liveキャッシュとは区別 |
 | BEKKO | https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m | モデルカード上MIT、384次元、query/document共通encode、prefix不要、正規化指定。実ファイル/依存/版/推論は未取得・未検証 |
 
 公式一覧の索引: https://lojban.org/publications/wordlists/ 、https://mw.lojban.org/papri/lojban_Wordlists 。
@@ -26,6 +27,7 @@ SHA-256（実取得バイト、改行/文字コード変換前）:
 - CLL 4.12: 2688db0b617d0f89e2562e1e4c5681190b13405fd0e836e8c6fbb64b634893db
 - CLL 4.13: e85451437a43eec8900ecfc116332ab2b50e346e408632423798abc328fc69ba
 - LS-JA: 9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5
+- LL-EN: 861e71f66173b383298f6b1823e3ee1ed76db4b9c3fb97e7177de1fd7b667d35
 
 ## LS-JAの実集計
 | word_type | 件数 |
@@ -43,8 +45,33 @@ SHA-256（実取得バイト、改行/文字コード変換前）:
 
 このキャッシュには同一語形の複数定義が含まれない観測結果だった。独自辞書のスキーマはそれを前提とせず、語義/出典IDを分離。キャッシュ言語・更新日・採録条件・意味の欠落を確認する。既知のキャッシュ設計問題の参考: https://github.com/lojban/lensisku/issues/25 （現行環境で同じバグが残存するとは断定しない）。
 
+## LL-ENの追加実取得（2026-12-04 JST）
+固定commit de47055c68141c283841b1035cd7425bb32bf6ca（commit時刻 2026-03-18T06:26:42Z）。これはソースリポジトリの版であり、辞書のエクスポート日時ではない。GitHub blob SHA 6964a2db679ca439fd7302ac8a772316ef749988。取得先: https://raw.githubusercontent.com/La-Lojban/lojban/de47055c68141c283841b1035cd7425bb32bf6ca/assets/dumps/en.json 。
+
+| word_type | 件数 |
+|---|---:|
+| cmavo | 599 |
+| cmavo-compound | 620 |
+| fu'ivla | 4082 |
+| experimental cmavo | 978 |
+| cmevla | 493 |
+| obsolete fu'ivla | 301 |
+| bu-letteral | 40 |
+| zei-lujvo | 151 |
+| lujvo | 8029 |
+| experimental gismu | 388 |
+| gismu | 1342 |
+| obsolete cmevla | 28 |
+| obsolete cmavo | 2 |
+| obsolete zei-lujvo | 3 |
+| 合計 | 17056 |
+
+JSONの定義ID/語形の一意性と欠落ID 0、定義のU+FFFD 0を実確認。melnau/melna'uはいずれも当該dumpに0件。JA/ENの異なるsnapshotを混同せず、同じIDを持つと仮定せず照合する。検索対象はbrivla種別と実験的/廃止状態を明示し、zei-lujvoは単一語brivlaとして無条件採用しない。
+READMEが同梱辞書の由来を説明し、package.jsonの版2.0.48・license ISCを確認したが、コードのライセンスをデータへ自動適用しない。元データの版・選択条件、データ再配布の適用範囲は未確認。個人識別フィールドを取り込み・公開しない。
+公開参照実装候補: 同じパッケージのREADMEで jvozba（造語と採点候補）、jvokaha（分解）、xulujvo（形態判定）を確認。実際の実行・独立比較・ライセンス適用範囲は未確認。#4で固定版との比較を検討し、参照実装の出力を唯一の正解としない。
+
 ## 回帰ケースと形態
-公式rafsi一覧で mel→melbi、nau→nanmu、nak→nakni、na'u→namcu を確認。gismu側も一致。melnauは構成例、現取得LS-JAに存在しないが他辞書の有無は未確定。melna'uを美男子の意味として自動承認しない。語形が合法かどうかは#4で独立に検証する。
+公式rafsi一覧で mel→melbi、nau→nanmu、nak→nakni、na'u→namcu を確認。gismu側も一致。melnauは構成例、現取得LS-JA/LL-ENに存在しないが他辞書の有無は未確定。melna'uを美男子の意味として自動承認しない。語形が合法かどうかは#4で独立に検証する。
 CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固定し、#4で独立golden・property testを用意する。割当短縮rafsiだけでなく規則的長形式も対象。cmavo派生rafsiはスコープ・位置の規則を明示し、gismuに誤分類しない。
 
 ## 取得・再現契約（#3に渡す）
@@ -56,4 +83,4 @@ CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固�
 - 公開に許可されたmanifestと集計のみGitHubへ。オフラインimportの再現手順とハッシュ固定を#3で実装する。
 
 ## 残作業
-英語lujvo/fu'ivlaの適法な取得経路、Lensiskuの版/キャッシュ生成条件と再配布条件、CLL版/ライセンス、モデルファイル実物、独立参照実装の比較、既存非公開資産の所有者許可と固定APIを確定する。いずれも未完。#2の完了チェックは独立査読と証拠確認後。
+英語lujvo/fu'ivlaの代替dumpは取得済み。元の版・生成条件・再配布条件とliveとの差分、Lensiskuの版/キャッシュ生成条件と再配布条件、CLL版/ライセンス、モデルファイル実物、独立参照実装の比較、既存非公開資産の所有者許可と固定APIを確定する。いずれも未完。#2の完了チェックは独立査読と証拠確認後。
