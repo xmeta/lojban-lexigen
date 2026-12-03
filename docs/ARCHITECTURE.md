@@ -15,13 +15,24 @@
 |---|---|---|
 | core | Rust | スキーマ、検証、制御、形態生成 |
 | store | SQLite/FTS5 | 語義単位の検索、履歴、承認、版管理 |
-| retrieval | 日本語検索 + 多言語埋め込み比較 | 候補取得、スコア、語義ID |
+| retrieval | 完全一致/BM25 + Bekko a25m（第一候補）/a8m等 | 候補取得、融合、スコア、語義ID |
 | inference | llama.cpp/GGUF等 | 制約付き構造化意味提案 |
 | validation | CLL規則、lojban_peg_rs等 | 形態・構文判定、適用範囲明示 |
 | semantics | 項合成 + lojban-verified-logic等 | 項対応、検証可能な部分の明示 |
 | interface | CLI/JSON | 提案・検索・承認・履歴・出力 |
 
 外部依存は#2で確認。最初からサービス分割やGUIを必須としない。LLMなしでも辞書検索・形態生成・検証を実行できる。
+
+## 意味検索サブシステム（#5 #8）
+- EmbeddingProviderをモデル非依存の境界とする。query/documentの入力形式、tokenizer、pooling、正規化、次元、モデルrevision、実行backendを公式仕様に合わせる。a25m/a8mは候補。CPUのOpenVINO/ONNX Runtimeは互換性と実測で決定する。
+- 語義ID単位のgloss・定義・項構造を出典/言語付きで検索文書化。既存brivla用と構成gismu用は検索対象を明示し、語義や辞書層の混同を防ぐ。
+- 初期索引は384次元FP32正規化済みベクトルをSQLite等で永続化し、Rustの正確な全件cosine検索を基準にする。ゼロ/非有限値・次元違いを拒否。索引manifestにはモデル/ファイルhash・入力テンプレート・tokenizer・pooling・正規化・次元・辞書snapshot/文書hashを保存。更新・削除・承認で失効/再計算し、異なる空間のベクトルを混ぜない。
+- 完全一致・語彙検索/BM25・dense検索を独立に実行し、RRF等で候補を融合。順位/由来/スコアを追跡し、同点は安定した語義IDで決定する。日本語tokenizationを評価する。近似索引・外部ベクトルDBは初期必須としない。
+- 類似度は意味同値の証明ではない。反義、項方向、自他、多義、文脈不足を別判定し、既存語採用・候補提示・造語・保留を区別。既存語がないと断定できないときは保留できる。
+- 生成LLMには取得された許可済み語義ID・定義・項を渡し、構成語検索にも再利用する。明確な既存語についてはLLMなしの経路を評価するが、根拠不足の自動確定はしない。
+- モデル/索引が欠落・破損・不一致、推論失敗の場合は語彙検索へ明示的に縮退または保留。準備後の外部通信は禁止。モデル更新は新索引で検証してから切替え、旧索引との混用を避ける。
+
+参考候補: [Bekko a25m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m)、[a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m)、[論文](https://arxiv.org/abs/2607.25180)。仕様・ライセンス・実行可能性は実装時に確認する。
 
 ## データ契約
 語形と語義を分離する。語義ID、正規語形、brivla種別、構成辞書IDとrafsi、言語別gloss/定義、項番号/役割/型/出典参照、例文、辞書層、出典・ライセンス、版、検証状態、履歴を表す。
