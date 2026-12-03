@@ -1,6 +1,7 @@
 use lexigen::{
     eval, model_retrieval,
     morph::Lexicon,
+    semantic, sqlite_vectors,
     store::{Proposal, Store},
 };
 use serde_json::{json, Value};
@@ -69,6 +70,33 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let cases=eval::load(Path::new(&a[1]),Path::new(&a[2]),Path::new(&a[3]))?;
  Ok(json!({"contract":"validated","case_count":cases.len(),"quality_status":"unmeasured"}))
  }
+ Some("analyze") if a.len()>=6=>{
+ let db=Store::open(&a[1])?;
+ let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
+ let decision=if a[5]=="--baseline"{None}else{Some(Path::new(&a[5]))};
+ let request=semantic::prepare(&db,&a[4],&a[6..])?;
+ semantic::analyze(&db,&lex,request,decision)
+ }
+ Some("analyze-index") if a.len()>=8=>{
+ let db=Store::open(&a[1])?;
+ let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
+ let decision=if a[7]=="--baseline"{None}else{Some(Path::new(&a[7]))};
+ let (request,status)=match sqlite_vectors::hybrid(&db,&a[4],Path::new(&a[5]),Path::new(&a[6])){
+  Ok(rank)=>{
+   let existing=rank["candidates"].as_array().ok_or("invalid rank result")?.iter().map(|v|serde_json::from_value::<lexigen::store::Row>(v["row"].clone())).collect::<Result<Vec<_>,_>>()?;
+   let components=rank["components"].as_array().ok_or("invalid component ranks")?.iter().map(|v|serde_json::from_value::<lexigen::store::Row>(v["row"].clone())).collect::<Result<Vec<_>,_>>()?;
+   let request=semantic::prepare_with_ranked(&db,&a[4],&a[8..],Some(semantic::RankedInput{
+    corpus_sha256:rank["metadata"]["corpus_sha256"].as_str().ok_or("missing corpus digest")?,
+    provenance_sha256:rank["metadata"]["provenance_sha256"].as_str().ok_or("missing provenance digest")?,
+    existing:&existing,components:&components}))?;
+   (request,"validated_index")
+  }
+  Err(_)=>(semantic::prepare(&db,&a[4],&a[8..])?,"index_unavailable_invalid_or_stale_lexical_fallback")
+ };
+ let mut result=semantic::analyze(&db,&lex,request,decision)?;
+ result["index_status"]=json!(status);
+ Ok(result)
+ }
  Some("history") if a.len()==3=>Ok(json!({"history":Store::open(&a[1])?.approval_history(&a[2])?})),
  Some("edit-approved") if a.len()==6 && a[5]=="--approve"=>{
  let mut db=Store::open(&a[1])?;
@@ -84,7 +112,8 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  Some("index-input") if a.len()==2=>Ok(json!(model_retrieval::index_input(&Store::open(&a[1])?)?)),
  Some("build-index") if a.len()==3=>Ok(json!(model_retrieval::build_index(&Store::open(&a[1])?,Path::new(&a[2]))?)),
  Some("hybrid") if a.len()==5=>model_retrieval::hybrid(&Store::open(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
- _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | compose[-multi] DB GISMU RAFSI QUERY ROOT... | decompose[-multi] GISMU RAFSI WORD | approve[-multi] DB GISMU RAFSI WORD DEFINITION ID ROOT... --approve | history DB ID | edit-approved DB ID REVISION DEFINITION --approve | revoke-approved DB ID REVISION --revoke | export-approved DB --local-export | validate-eval MANIFEST CASES CORPUS | index-input DB | build-index DB EMBEDDINGS | hybrid DB QUERY INDEX QUERY_EMBEDDING".into())
+ Some("hybrid-sqlite") if a.len()==5=>sqlite_vectors::hybrid(&Store::open(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
+ _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | compose[-multi] DB GISMU RAFSI QUERY ROOT... | decompose[-multi] GISMU RAFSI WORD | approve[-multi] DB GISMU RAFSI WORD DEFINITION ID ROOT... --approve | history DB ID | edit-approved DB ID REVISION DEFINITION --approve | revoke-approved DB ID REVISION --revoke | export-approved DB --local-export | validate-eval MANIFEST CASES CORPUS | analyze DB GISMU RAFSI QUERY --baseline|DECISION_JSON [HINT...] | index-input DB | build-index DB EMBEDDINGS | hybrid DB QUERY INDEX QUERY_EMBEDDING".into())
  }
 }
 fn main() {

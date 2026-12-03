@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r5（実装スライスA〜Cの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r6（実装スライスA〜Dの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -43,6 +43,11 @@
 
 ## 実測成果物と終了条件
 #5/#8で検索モデルmanifest、索引manifest、固定評価データとハッシュ、再現コマンド、raw結果、モデル別失敗/除外理由、採用ADRを保存する。Recall@1/5/20、MRR、誤採用、反義/項方向混同、保留、coverageを層別報告。速度はtokenizer/embedding/検索/融合/end-to-endを区別し、モデル配布容量・索引構築時間・容量・ピークRAM/VRAMも測定する。対象ハード・runtime・thread・batch・系列長を記録し、バッチthroughputから単一クエリ遅延を推定保証しない。追加最適化（SIMD/次元圧縮/ANN）は基準実装の計測で必要性が示された場合に限定する。
+
+## スライスDで観測した進捗・残存条件
+- S2: 15685語義のa8m/a25m SQLite全件索引、増分再推論、stale/破損拒否を実機確認。OpenVINO、正式品質/性能は未達。
+- S5: 固定Qwen3-0.6Bの候補ID制約付き実推論と非LLM fallbackを確認。1.7B/4B比較、項・例文、統合品質評価は未達。
+- 固定240群、専門人間二名、独立形態照合、ライセンス確定、正式計測・通信遮断再現を次のゲートとする。全Issueは未完了。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

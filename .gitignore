@@ -5,3 +5,5 @@
 *.gguf
 *.onnx
 *.safetensors
+__pycache__/
+*.pyc

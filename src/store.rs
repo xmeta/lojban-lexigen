@@ -96,7 +96,13 @@ impl Store {
     }
     pub fn open(path: impl AsRef<Path>) -> Result<Self, StoreError> {
         let mut db = Connection::open(path)?;
-        db.execute_batch(
+        db.execute_batch("PRAGMA foreign_keys=ON;")?;
+        let initial_version: u32 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+        if initial_version > 1 {
+            return Err(invalid("unsupported store schema version"));
+        }
+        if initial_version == 0 {
+            db.execute_batch(
             "PRAGMA foreign_keys=ON;
           CREATE TABLE IF NOT EXISTS senses(
             id INTEGER PRIMARY KEY, source_id TEXT NOT NULL, sense_id TEXT NOT NULL,
@@ -113,12 +119,17 @@ impl Store {
           CREATE TABLE IF NOT EXISTS approval_evidence(
             sense_row INTEGER PRIMARY KEY REFERENCES senses(id), evidence TEXT NOT NULL);",
         )?;
-        if db.query_row("SELECT EXISTS(SELECT 1 FROM senses s WHERE (s.approved=1 AND NOT EXISTS(SELECT 1 FROM approval_evidence a WHERE a.sense_row=s.id)) OR (s.approved=0 AND NOT EXISTS(SELECT 1 FROM snapshot_senses a WHERE a.sense_row=s.id)))", [], |r| r.get::<_,bool>(0))? {
+        }
+        if db.query_row("SELECT EXISTS(SELECT 1 FROM senses s WHERE (s.approved=1 AND s.id NOT IN(SELECT sense_row FROM approval_evidence)) OR (s.approved=0 AND s.id NOT IN(SELECT sense_row FROM snapshot_senses)))", [], |r| r.get::<_,bool>(0))? {
             return Err(invalid("legacy store missing provenance; rebuild from authorized sources"));
         }
         // Additive migration for slice A/B stores. Never fabricate a historical
         // approval event; existing live rows are explicitly baseline revisions.
-        let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let tx = db.transaction_with_behavior(if initial_version == 0 {
+            rusqlite::TransactionBehavior::Immediate
+        } else {
+            rusqlite::TransactionBehavior::Deferred
+        })?;
         let version: u32 = tx.query_row("PRAGMA user_version", [], |r| r.get(0))?;
         if version > 1 {
             return Err(invalid("unsupported store schema version"));
@@ -254,6 +265,19 @@ impl Store {
         Ok(inserted)
     }
     pub fn search(&self, query: &str, limit: usize) -> Result<Vec<Row>, StoreError> {
+        self.search_scoped(query, limit, None)
+    }
+    /// Candidate retrieval constrained to gismu; filtering after LIMIT would
+    /// lose components when lujvo dominate the existing-word search.
+    pub fn search_gismu(&self, query: &str, limit: usize) -> Result<Vec<Row>, StoreError> {
+        self.search_scoped(query, limit, Some("gismu"))
+    }
+    fn search_scoped(
+        &self,
+        query: &str,
+        limit: usize,
+        kind: Option<&str>,
+    ) -> Result<Vec<Row>, StoreError> {
         if !valid(query) || limit == 0 {
             return Ok(Vec::new());
         }
@@ -269,12 +293,17 @@ impl Store {
         }
         let mut stmt = self.db.prepare("SELECT source_id,sense_id,word,language,kind,gloss FROM senses
           LEFT JOIN (SELECT rowid, bm25(search_fts) AS score FROM search_fts WHERE search_fts MATCH ?1 LIMIT -1) f ON f.rowid=senses.id
-          WHERE word=?2 OR gloss=?2 OR f.rowid IS NOT NULL
+          WHERE (word=?2 OR gloss=?2 OR f.rowid IS NOT NULL) AND (?4 IS NULL OR kind=?4)
           ORDER BY CASE WHEN word=?2 THEN 0 WHEN gloss=?2 THEN 1 ELSE 2 END,
           f.score, source_id, sense_id LIMIT ?3")?;
         let results = stmt
             .query_map(
-                params![expression, query, i64::try_from(limit).unwrap_or(i64::MAX)],
+                params![
+                    expression,
+                    query,
+                    i64::try_from(limit).unwrap_or(i64::MAX),
+                    kind
+                ],
                 |r| {
                     Ok(Row {
                         source_id: r.get(0)?,
@@ -289,6 +318,13 @@ impl Store {
             .collect::<Result<Vec<_>, _>>()?;
         Ok(results)
     }
+    pub fn exact_word_exists(&self, word: &str) -> Result<bool, StoreError> {
+        Ok(self.db.query_row(
+            "SELECT EXISTS(SELECT 1 FROM senses WHERE word=?1)",
+            [word],
+            |r| r.get(0),
+        )?)
+    }
     pub fn manifests(&self) -> Result<Vec<Manifest>, StoreError> {
         let mut stmt = self
             .db
@@ -302,6 +338,62 @@ impl Store {
             .collect::<Result<Vec<_>, _>>()?)
     }
     /// Stable source-local sense order used by the offline dense index.
+    pub fn visit_rows(
+        &self,
+        mut visit: impl FnMut(Row) -> Result<(), StoreError>,
+    ) -> Result<(), StoreError> {
+        let mut stmt=self.db.prepare("SELECT source_id,sense_id,word,language,kind,gloss FROM senses ORDER BY source_id,sense_id")?;
+        let mut rows = stmt.query([])?;
+        while let Some(r) = rows.next()? {
+            visit(Row {
+                source_id: r.get(0)?,
+                sense_id: r.get(1)?,
+                word: r.get(2)?,
+                language: r.get(3)?,
+                kind: r.get(4)?,
+                gloss: r.get(5)?,
+            })?;
+        }
+        Ok(())
+    }
+    pub fn row_by_key(&self, source: &str, sense: &str) -> Result<Option<Row>, StoreError> {
+        Ok(self.db.query_row("SELECT source_id,sense_id,word,language,kind,gloss FROM senses WHERE source_id=?1 AND sense_id=?2",params![source,sense],
+            |r|Ok(Row{source_id:r.get(0)?,sense_id:r.get(1)?,word:r.get(2)?,language:r.get(3)?,kind:r.get(4)?,gloss:r.get(5)?})).optional()?)
+    }
+    /// Canonical compact JSON array digest without collecting the corpus.
+    pub fn corpus_sha256(&self) -> Result<String, StoreError> {
+        let mut h = Sha256::new();
+        h.update(b"[");
+        let mut first = true;
+        self.visit_rows(|r| {
+            if !first {
+                h.update(b",");
+            }
+            first = false;
+            h.update(serde_json::to_vec(&r)?);
+            Ok(())
+        })?;
+        h.update(b"]");
+        Ok(format!("{:x}", h.finalize()))
+    }
+    /// Binding to exact source manifests, snapshot membership and live approval
+    /// revisions, in addition to the corpus digest. Strings are raw DB values.
+    pub fn provenance_sha256(&self) -> Result<String, StoreError> {
+        let mut h = Sha256::new();
+        for sql in [
+            "SELECT 'source',sha256,manifest,'','' FROM snapshots ORDER BY sha256",
+            "SELECT 'member',s.source_id,s.sense_id,m.sha256,'' FROM snapshot_senses m JOIN senses s ON s.id=m.sense_row ORDER BY s.source_id,s.sense_id,m.sha256",
+            "SELECT 'approval',s.sense_id,CAST(MAX(h.revision) AS TEXT),e.evidence,'' FROM senses s JOIN approval_evidence e ON e.sense_row=s.id JOIN approval_history h ON h.sense_id=s.sense_id WHERE s.source_id='approved' GROUP BY s.sense_id,e.evidence ORDER BY s.sense_id",
+        ]{
+            let mut stmt=self.db.prepare(sql)?;
+            let mut rows=stmt.query([])?;
+            while let Some(r)=rows.next()?{
+                let fields:[String;5]=[r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?];
+                h.update(serde_json::to_vec(&fields)?);h.update(b"\n");
+            }
+        }
+        Ok(format!("{:x}", h.finalize()))
+    }
     pub fn all_rows(&self) -> Result<Vec<Row>, StoreError> {
         let mut stmt = self.db.prepare("SELECT source_id,sense_id,word,language,kind,gloss FROM senses ORDER BY source_id,sense_id")?;
         let rows = stmt

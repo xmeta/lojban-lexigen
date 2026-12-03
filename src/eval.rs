@@ -86,8 +86,12 @@ pub fn validate(cases: &[Case]) -> Result<(), String> {
             return Err("group crosses split or stratum".into());
         }
         let q = normalized(&c.query);
-        if q.is_empty() || queries.insert(q, c.split).is_some_and(|v| v != c.split) {
-            return Err("empty normalized query or split leakage".into());
+        if q.is_empty()
+            || queries
+                .insert(q, &c.group_id)
+                .is_some_and(|v| v != &c.group_id)
+        {
+            return Err("empty normalized query or cross-group leakage".into());
         }
         if !unique_ids(&c.gold_sense_ids)
             || !unique_ids(&c.hard_negative_sense_ids)
@@ -101,8 +105,11 @@ pub fn validate(cases: &[Case]) -> Result<(), String> {
             return Err("invalid gold or negative sets".into());
         }
         for id in c.gold_sense_ids.iter().chain(&c.hard_negative_sense_ids) {
-            if senses.insert(id, c.split).is_some_and(|v| v != c.split) {
-                return Err("sense crosses split".into());
+            if senses
+                .insert(id, &c.group_id)
+                .is_some_and(|v| v != &c.group_id)
+            {
+                return Err("sense crosses independent groups".into());
             }
         }
     }
@@ -331,6 +338,12 @@ mod tests {
         let mut c = fixture();
         assert!(validate(&c).is_ok());
         c[16].query = c[0].query.to_uppercase();
+        assert!(validate(&c).is_err());
+        let mut c = fixture();
+        c[1].query = c[0].query.clone();
+        assert!(validate(&c).is_err());
+        let mut c = fixture();
+        c[1].gold_sense_ids = c[0].gold_sense_ids.clone();
         assert!(validate(&c).is_err());
         let mut c = fixture();
         c[16].group_id = c[0].group_id.clone();
