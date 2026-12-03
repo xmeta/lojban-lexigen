@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r7（実装スライスA〜Eの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r8（実装スライスA〜Fの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -54,6 +54,11 @@
 - #5/#9: 両Bekkoの502件増分推論、同一宛先の協調排他、検索・候補選択CLI。独立物理offline・正式性能は未達。
 - #6/#7: choice-detail関係仮説・根拠付き項仮説/例文テンプレート、明示候補選択、0.6B実推論。1.7B固定重み取得・timeout、4B未実行。意味/項/構文の正式評価は未達。
 - #8: 16概念の5検索arm探索、96開発草案と露出登録簿、live評価契約。固定test144・専門家gold/独立盲検・正式Paretoは未達。全Issue open。
+
+## スライスFで観測した進捗・残存条件
+- #2/#4: engine要求を満たす固定Node26.14.0でLLG1342/1342、community15004の監査SHAを再現。合成非正規表記/種別負例11/12、構文parserの必要モジュール欠落。正式形態・裁定・許諾は未達。
+- #5/#8: 16探索概念のWilson区間/paired bootstrapと99固有開発入力の露出監査。正式モデル採用、全露出/意味的漏洩、独立固定test、人間評価は未達。
+- #6/#9: 異常時最新baseline、索引不正時非LLM、明示選択拒否の強化、実辞書CLI回帰。1.7B/4B/OpenVINO、正式資源・通信遮断・配布は未達。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

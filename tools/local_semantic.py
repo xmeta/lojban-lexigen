@@ -360,6 +360,13 @@ def run(args):
             except (OSError,ValueError,subprocess.SubprocessError):
                 args.index=None
                 status="embedding_failed_lexical_fallback"
+            if status=="embedding_failed_lexical_fallback":
+                args.query_embedding=None
+                # A failed embedding is a non-LLM fallback, not a new
+                # model request against a silently changed candidate set.
+                if args.select_existing is not None or args.request_sha256 is not None:
+                    raise ValueError("explicit selection requires original retrieval")
+                args.model="none"
             return run_inner(args,{"status":status,"elapsed_s":time.perf_counter()-started})
     return run_inner(args,{"status":"precomputed" if args.query_embedding else "not_requested"})
 
@@ -379,8 +386,25 @@ def run_inner(args,embedding_status):
         raise ValueError("query embedding requires index")
     def invoke(decision):
         p=subprocess.run(base+[decision]+args.hint,capture_output=True,timeout=30,check=True)
-        return json.loads(p.stdout)
-    initial=invoke("--baseline")
+        value=json.loads(p.stdout,object_pairs_hook=unique_object,parse_constant=reject_constant)
+        if not isinstance(value,dict) or not isinstance(value.get("request"),dict) or not isinstance(value.get("result"),dict) or not isinstance(value.get("request_sha256"),str):
+            raise ValueError("invalid analyzer response")
+        return value
+    def fresh_baseline():
+        nonlocal base,embedding_status
+        try:
+            value=invoke("--baseline")
+            if base[1]=="analyze-index" and value.get("index_status")!="validated_index":
+                raise ValueError("index retrieval not validated")
+            return value
+        except (ValueError,OSError,subprocess.SubprocessError):
+            if base[1]!="analyze-index" or args.select_existing is not None or args.request_sha256 is not None:
+                raise
+            base=base[:-2]
+            base[1]="analyze"
+            embedding_status={**embedding_status,"status":"index_or_embedding_failed_lexical_fallback"}
+            return invoke("--baseline")
+    initial=fresh_baseline()
     initial["runner"]={"status":"not_requested"}
     admission=None
     if args.select_existing is not None:
@@ -395,20 +419,33 @@ def run_inner(args,embedding_status):
         with tempfile.TemporaryDirectory(prefix="select-",dir=local_path(".local-models")) as name:
             decision=Path(name)/"decision.json"
             decision.write_text(json.dumps({"request_sha256":args.request_sha256,"selection":selection}),encoding="utf8")
-            initial=invoke(str(decision))
+            resolved=invoke(str(decision))
+            if (resolved["request_sha256"]!=args.request_sha256
+                    or resolved["result"].get("model_status")!="untrusted_decision_validated"
+                    or resolved["result"].get("outcome")!="existing_candidate"
+                    or [x.get("candidate_id") for x in resolved["result"].get("selected_existing",[]) if isinstance(x,dict)]!=[args.select_existing]):
+                raise ValueError("explicit candidate selection rejected or stale")
+            initial=resolved
         initial["runner"]={"status":"explicit_candidate_selection_not_approval"}
     elif args.request_sha256 is not None:
         raise ValueError("request digest requires explicit candidate selection")
-    elif args.model!="none" and model_path(args.model).is_dir():
+    elif args.model!="none" and embedding_status["status"]=="index_or_embedding_failed_lexical_fallback":
+        initial["runner"]={"status":"retrieval_failed_non_llm_fallback"}
+    elif args.model!="none" and not model_path(args.model).is_dir():
+        initial=fresh_baseline()
+        initial["runner"]={"status":"model_unavailable_or_failed"}
+        initial["result"]["model_status"]="model_unavailable_or_failed"
+    elif args.model!="none":
         try:
             import psutil
             admission=memory_admission(args.model,psutil.virtual_memory().available)
         except ImportError:
             admission={"admitted":False,"scope":"memory_observation_unavailable"}
     if admission is not None and not admission["admitted"]:
+        initial=fresh_baseline()
         initial["runner"]={"status":"insufficient_memory_or_unmeasured","admission":admission}
         initial["result"]["model_status"]="insufficient_memory_or_unmeasured"
-    elif args.model!="none":
+    elif admission is not None and admission["admitted"]:
         MODEL_DIR.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="semantic-",dir=MODEL_DIR) as name:
             req=Path(name)/"request.json"; result=Path(name)/"response.json"; decision=Path(name)/"decision.json"
@@ -419,25 +456,34 @@ def run_inner(args,embedding_status):
                                      "--request",str(req),"--output",str(result),"--format",args.format],
                                      capture_output=True,timeout=args.timeout)
                 if proc.returncode!=0 or not result.is_file():
-                    initial=invoke("--baseline")
-                    initial["runner"]={"status":"model_unavailable_or_failed","elapsed_s":time.perf_counter()-t}
-                    initial["result"]["model_status"]="model_unavailable_or_failed"
-                else:
-                    response=json.loads(result.read_bytes())
-                    initial["runner"]=response["metrics"]
-                    if response["decision"] is not None:
-                        decision.write_text(json.dumps(response["decision"],ensure_ascii=False),encoding="utf-8")
-                        resolved=invoke(str(decision))
-                        resolved["runner"]=response["metrics"]
-                        initial=resolved
-                    else:
-                        initial=invoke("--baseline")
-                        initial["runner"]=response["metrics"]
-                        initial["result"]["model_status"]="invalid_model_output"
+                    raise OSError("worker failed or response missing")
+                response=json.loads(result.read_bytes(),object_pairs_hook=unique_object,parse_constant=reject_constant)
+                if not isinstance(response,dict) or set(response)!={"decision","metrics"} or not isinstance(response["metrics"],dict):
+                    raise ValueError("invalid worker envelope")
+                envelope=response["decision"]
+                if (not isinstance(envelope,dict) or set(envelope)!={"request_sha256","selection"}
+                        or envelope["request_sha256"]!=initial["request_sha256"]
+                        or not isinstance(envelope["selection"],dict)
+                        or set(envelope["selection"])!=set(SCHEMA)):
+                    raise ValueError("invalid worker decision")
+                with decision.open("x",encoding="utf-8") as f:
+                    json.dump(envelope,f,ensure_ascii=False,allow_nan=False)
+                resolved=invoke(str(decision))
+                # Rust can return exit 0 with a baseline instead of accepting
+                # the decision. Only its explicit validated status qualifies.
+                if (resolved["request_sha256"]!=initial["request_sha256"]
+                        or resolved["result"].get("model_status")!="untrusted_decision_validated"):
+                    raise ValueError("rejected or stale worker decision")
+                resolved["runner"]=response["metrics"]
+                initial=resolved
             except subprocess.TimeoutExpired:
-                initial=invoke("--baseline")
+                initial=fresh_baseline()
                 initial["runner"]={"status":"model_timeout","elapsed_s":time.perf_counter()-t}
                 initial["result"]["model_status"]="model_timeout"
+            except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError):
+                initial=fresh_baseline()
+                initial["runner"]={"status":"model_unavailable_or_invalid_output","elapsed_s":time.perf_counter()-t}
+                initial["result"]["model_status"]="invalid_model_output"
     initial["embedding_runner"]=embedding_status
     if admission is not None:
         initial["memory_admission"]=admission
@@ -450,6 +496,101 @@ def run_inner(args,embedding_status):
 def self_test():
     import unittest
     class Tests(unittest.TestCase):
+        def test_worker_fallback(self):
+            from unittest.mock import patch
+            from types import SimpleNamespace
+            import contextlib,io
+            for mode in ("malformed","missing_key","bad_schema","missing_file","timeout","failure","missing_decision",
+                         "invalid_decision","missing_invalid_or_stale_decision","morphology_rejected","changed_digest"):
+                with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                    root=Path(tmp); db=root/"db";db.touch()
+                    args=SimpleNamespace(db=str(db),release=False,query="synthetic",index=None,
+                        query_embedding=None,hint=[],select_existing=None,request_sha256=None,
+                        model="0.6b",format="choice-detail",timeout=1,output=None)
+                    calls=[]
+                    def process(cmd,**kwargs):
+                        if "--baseline" in cmd:
+                            calls.append("baseline")
+                            return SimpleNamespace(stdout=json.dumps({"request":{},"request_sha256":str(len(calls)),"result":{"model_status":"baseline"}}).encode())
+                        if "infer-worker" in cmd:
+                            if mode=="timeout":raise subprocess.TimeoutExpired(cmd,1)
+                            if mode=="failure":return SimpleNamespace(returncode=1)
+                            path=Path(cmd[cmd.index("--output")+1])
+                            if mode!="missing_file":
+                                data={"malformed":"{","missing_key":"{}","bad_schema":'{"decision":{"request_sha256":"1","selection":{}},"metrics":{}}',
+                                      "missing_decision":'{"decision":null,"metrics":{}}'}.get(mode)
+                                if data is None:
+                                    data=json.dumps({"decision":{"request_sha256":"1","selection":{
+                                        "decision":"abstain","existing_ids":[],"component_ids":[],
+                                        "relation":"","definition":"","places":[],"examples":[],"uncertainty":"synthetic"}},"metrics":{}})
+                                path.write_text(data,encoding="utf8")
+                            return SimpleNamespace(returncode=0)
+                        if mode in ("invalid_decision","missing_invalid_or_stale_decision","morphology_rejected","changed_digest"):
+                            return SimpleNamespace(stdout=json.dumps({"request":{},"request_sha256":"changed" if mode=="changed_digest" else "1",
+                                "result":{"model_status":"untrusted_decision_validated" if mode=="changed_digest" else mode}}).encode())
+                        self.fail("unexpected decision invocation")
+                    with patch(__name__+".local_path",side_effect=lambda p:Path(p)),patch(__name__+".MODEL_DIR",root),patch(__name__+".model_path",return_value=root),patch(__name__+".memory_admission",return_value={"admitted":True}),patch(__name__+".subprocess.run",side_effect=process),contextlib.redirect_stdout(io.StringIO()) as out:
+                        run_inner(args,{"status":"not_requested"})
+                    self.assertEqual(calls,["baseline","baseline"])
+                    self.assertEqual(json.loads(out.getvalue())["request_sha256"],"2")
+        def test_explicit_stale_refused(self):
+            from unittest.mock import patch
+            from types import SimpleNamespace
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp); db=root/"db";db.touch()
+                args=SimpleNamespace(db=str(db),release=False,query="synthetic",index=None,
+                    query_embedding=None,hint=[],select_existing="s0",request_sha256="old",
+                    model="none",format="choice-detail",timeout=1,output=None)
+                response=SimpleNamespace(stdout=b'{"request":{"existing":[{"id":"s0"}]},"request_sha256":"new","result":{}}')
+                with patch(__name__+".local_path",side_effect=lambda p:Path(p)),patch(__name__+".subprocess.run",return_value=response) as process:
+                    with self.assertRaises(ValueError):run_inner(args,{"status":"not_requested"})
+                    self.assertEqual(process.call_count,1)
+        def test_explicit_rust_rejection(self):
+            from unittest.mock import patch
+            from types import SimpleNamespace
+            import contextlib,io
+            for status,digest,selected in (
+                ("invalid_decision","current",[]),
+                ("missing_invalid_or_stale_decision","current",[]),
+                ("untrusted_decision_validated","changed",[{"candidate_id":"s0"}]),
+                ("untrusted_decision_validated","current",[{"candidate_id":"s1"}]),
+                ("untrusted_decision_validated","current",[{"candidate_id":"s0"}])):
+                with self.subTest(status=status,digest=digest,selected=selected), tempfile.TemporaryDirectory() as tmp:
+                    root=Path(tmp); db=root/"db";db.touch()
+                    args=SimpleNamespace(db=str(db),release=False,query="synthetic",index=None,
+                        query_embedding=None,hint=[],select_existing="s0",request_sha256="current",
+                        model="none",format="choice-detail",timeout=1,output=None)
+                    first={"request":{"existing":[{"id":"s0"}]},"request_sha256":"current","result":{}}
+                    second={"request":first["request"],"request_sha256":digest,"result":{
+                        "model_status":status,"outcome":"existing_candidate","selected_existing":selected}}
+                    responses=[SimpleNamespace(stdout=json.dumps(v).encode()) for v in (first,second)]
+                    with patch(__name__+".local_path",side_effect=lambda p:root/".local-models" if str(p)==".local-models" else Path(p)),patch(__name__+".subprocess.run",side_effect=responses) as process,contextlib.redirect_stdout(io.StringIO()) as out:
+                        if status=="untrusted_decision_validated" and digest=="current" and selected==[{"candidate_id":"s0"}]:
+                            run_inner(args,{"status":"not_requested"})
+                            self.assertEqual(json.loads(out.getvalue())["runner"]["status"],"explicit_candidate_selection_not_approval")
+                        else:
+                            with self.assertRaises(ValueError):run_inner(args,{"status":"not_requested"})
+                            self.assertEqual(out.getvalue(),"")
+                        self.assertEqual(process.call_count,2)
+        def test_exit_zero_index_fallback(self):
+            from unittest.mock import patch
+            from types import SimpleNamespace
+            import contextlib,io
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp); db=root/"db";db.touch()
+                args=SimpleNamespace(db=str(db),release=False,query="synthetic",index="missing",query_embedding="fixture",hint=[],select_existing=None,request_sha256=None,model="0.6b",format="choice-detail",timeout=1,output=None)
+                first={"request":{},"request_sha256":"index-fallback","result":{},"index_status":"index_unavailable_invalid_or_stale_lexical_fallback"}
+                second={"request":{},"request_sha256":"fresh","result":{}}
+                responses=[SimpleNamespace(stdout=json.dumps(v).encode()) for v in (first,second)]
+                with patch(__name__+".local_path",side_effect=lambda p:Path(p)),patch(__name__+".subprocess.run",side_effect=responses) as process,contextlib.redirect_stdout(io.StringIO()) as out:
+                    run_inner(args,{"status":"precomputed"})
+                    self.assertEqual(process.call_count,2)
+                    self.assertEqual(json.loads(out.getvalue())["runner"]["status"],"retrieval_failed_non_llm_fallback")
+                    self.assertEqual(json.loads(out.getvalue())["request_sha256"],"fresh")
+                args.select_existing="s0";args.request_sha256="index-fallback";args.model="none"
+                with patch(__name__+".local_path",side_effect=lambda p:Path(p)),patch(__name__+".subprocess.run",return_value=responses[0]) as process:
+                    with self.assertRaises(ValueError):run_inner(args,{"status":"precomputed"})
+                    self.assertEqual(process.call_count,1)
         def test_model_catalog(self):
             for key,(repo,revision,_) in MODELS.items():
                 self.assertTrue(repo.startswith("Qwen/Qwen3-"))
