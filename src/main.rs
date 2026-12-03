@@ -70,6 +70,11 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let cases=eval::load(Path::new(&a[1]),Path::new(&a[2]),Path::new(&a[3]))?;
  Ok(json!({"contract":"validated","case_count":cases.len(),"quality_status":"unmeasured"}))
  }
+ Some("validate-eval-db") if a.len()==5=>{
+ let db=Store::open(&a[1])?;
+ let count=eval::validate_live(&db,Path::new(&a[2]),Path::new(&a[3]),Path::new(&a[4]))?;
+ Ok(json!({"contract":"live_corpus_validated","case_count":count,"human_gate":false,"gates_pass":false}))
+ }
  Some("analyze") if a.len()>=6=>{
  let db=Store::open(&a[1])?;
  let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
