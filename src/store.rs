@@ -37,12 +37,23 @@ pub struct Proposal {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ApprovalEvidence {
-    pub candidate: crate::morph::Candidate,
+    pub candidate: crate::morph::MultiCandidate,
     pub gismu_sha256: String,
     pub rafsi_sha256: String,
     pub morphology_scope: String,
     pub semantic_status: String,
     pub place_status: String,
+}
+/// Local history, not a human semantic certification. Revision 1 can be an
+/// imported baseline from the previous schema; timestamps are not inferred.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ApprovalRevision {
+    pub sense_id: String,
+    pub revision: u64,
+    pub action: String,
+    pub word: String,
+    pub definition: String,
+    pub evidence: ApprovalEvidence,
 }
 pub struct Store {
     db: Connection,
@@ -84,7 +95,7 @@ impl Store {
         Ok(result)
     }
     pub fn open(path: impl AsRef<Path>) -> Result<Self, StoreError> {
-        let db = Connection::open(path)?;
+        let mut db = Connection::open(path)?;
         db.execute_batch(
             "PRAGMA foreign_keys=ON;
           CREATE TABLE IF NOT EXISTS senses(
@@ -105,6 +116,39 @@ impl Store {
         if db.query_row("SELECT EXISTS(SELECT 1 FROM senses s WHERE (s.approved=1 AND NOT EXISTS(SELECT 1 FROM approval_evidence a WHERE a.sense_row=s.id)) OR (s.approved=0 AND NOT EXISTS(SELECT 1 FROM snapshot_senses a WHERE a.sense_row=s.id)))", [], |r| r.get::<_,bool>(0))? {
             return Err(invalid("legacy store missing provenance; rebuild from authorized sources"));
         }
+        // Additive migration for slice A/B stores. Never fabricate a historical
+        // approval event; existing live rows are explicitly baseline revisions.
+        let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let version: u32 = tx.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+        if version > 1 {
+            return Err(invalid("unsupported store schema version"));
+        }
+        if version == 0 {
+            tx.execute_batch(
+                "CREATE TABLE IF NOT EXISTS approval_history(
+            sense_id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>0),
+            action TEXT NOT NULL CHECK(action IN ('approved','legacy_baseline','edited','revoked')),
+            word TEXT NOT NULL, definition TEXT NOT NULL, evidence TEXT NOT NULL,
+            PRIMARY KEY(sense_id,revision));
+            INSERT INTO approval_history
+            SELECT s.sense_id,1,'legacy_baseline',s.word,s.gloss,e.evidence
+            FROM senses s JOIN approval_evidence e ON s.id=e.sense_row
+            WHERE s.source_id='approved' AND s.approved=1
+            AND NOT EXISTS(SELECT 1 FROM approval_history h WHERE h.sense_id=s.sense_id);
+            PRAGMA user_version=1;",
+            )?;
+        }
+        if tx.query_row("SELECT EXISTS(
+          SELECT 1 FROM senses s JOIN approval_evidence e ON e.sense_row=s.id
+          WHERE s.approved=1 AND NOT EXISTS(
+            SELECT 1 FROM approval_history h WHERE h.sense_id=s.sense_id
+            AND h.revision=(SELECT MAX(revision) FROM approval_history WHERE sense_id=s.sense_id)
+            AND h.action!='revoked' AND h.word=s.word AND h.definition=s.gloss AND h.evidence=e.evidence)
+          UNION ALL
+          SELECT 1 FROM approval_history h WHERE h.revision=(SELECT MAX(revision) FROM approval_history WHERE sense_id=h.sense_id)
+          AND h.action!='revoked' AND NOT EXISTS(SELECT 1 FROM senses s WHERE s.source_id='approved' AND s.approved=1 AND s.sense_id=h.sense_id)
+          )",[],|r|r.get::<_,bool>(0))? {return Err(invalid("approval history inconsistent"));}
+        tx.commit()?;
         Ok(Self { db })
     }
     pub fn import(
@@ -295,6 +339,128 @@ impl Store {
         let json=self.db.query_row("SELECT a.evidence FROM approval_evidence a JOIN senses s ON s.id=a.sense_row WHERE s.source_id='approved' AND s.sense_id=?1", [sense_id], |r|r.get::<_,String>(0)).optional()?;
         Ok(json.map(|s| serde_json::from_str(&s)).transpose()?)
     }
+    pub fn approval_history(&self, sense_id: &str) -> Result<Vec<ApprovalRevision>, StoreError> {
+        let mut stmt = self.db.prepare("SELECT revision,action,word,definition,evidence FROM approval_history WHERE sense_id=?1 ORDER BY revision")?;
+        let rows = stmt
+            .query_map([sense_id], |r| {
+                Ok((
+                    r.get::<_, u64>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, String>(2)?,
+                    r.get::<_, String>(3)?,
+                    r.get::<_, String>(4)?,
+                ))
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        rows.into_iter()
+            .map(|(revision, action, word, definition, evidence)| {
+                Ok(ApprovalRevision {
+                    sense_id: sense_id.into(),
+                    revision,
+                    action,
+                    word,
+                    definition,
+                    evidence: serde_json::from_str(&evidence)?,
+                })
+            })
+            .collect()
+    }
+    /// Editing changes only the local gloss; the morphology proof is retained.
+    /// Expected revision prevents lost updates and accidental replay.
+    pub fn edit_approved(
+        &mut self,
+        sense_id: &str,
+        expected: u64,
+        definition: &str,
+    ) -> Result<u64, StoreError> {
+        if !valid(definition) {
+            return Err(invalid("invalid definition"));
+        }
+        self.change_approved(sense_id, expected, Some(definition))
+    }
+    pub fn revoke_approved(&mut self, sense_id: &str, expected: u64) -> Result<u64, StoreError> {
+        self.change_approved(sense_id, expected, None)
+    }
+    fn change_approved(
+        &mut self,
+        sense_id: &str,
+        expected: u64,
+        definition: Option<&str>,
+    ) -> Result<u64, StoreError> {
+        let tx = self
+            .db
+            .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let (id,word,old,evidence,revision):(i64,String,String,String,u64)=tx.query_row(
+            "SELECT s.id,s.word,s.gloss,e.evidence,(SELECT MAX(revision) FROM approval_history h WHERE h.sense_id=s.sense_id)
+             FROM senses s JOIN approval_evidence e ON e.sense_row=s.id WHERE s.source_id='approved' AND s.approved=1 AND s.sense_id=?1",
+            [sense_id], |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
+        if revision != expected {
+            return Err(invalid("approval revision mismatch"));
+        }
+        if definition == Some(old.as_str()) {
+            return Ok(revision);
+        }
+        let next = revision
+            .checked_add(1)
+            .ok_or_else(|| invalid("revision overflow"))?;
+        // The evidence remains morphology-only, and neither edit nor revoke
+        // can modify an imported row or create a new approved word.
+        let action = if definition.is_some() {
+            "edited"
+        } else {
+            "revoked"
+        };
+        tx.execute(
+            "INSERT INTO approval_history VALUES(?1,?2,?3,?4,?5,?6)",
+            params![
+                sense_id,
+                next,
+                action,
+                word,
+                definition.unwrap_or(&old),
+                evidence
+            ],
+        )?;
+        tx.execute("DELETE FROM search_fts WHERE rowid=?1", [id])?;
+        if let Some(new) = definition {
+            tx.execute("UPDATE senses SET gloss=?1 WHERE id=?2", params![new, id])?;
+            tx.execute(
+                "INSERT INTO search_fts(rowid,tokens) VALUES(?1,?2)",
+                params![id, tokens(&format!("{word} {new}")).join(" ")],
+            )?;
+        } else {
+            tx.execute("DELETE FROM approval_evidence WHERE sense_row=?1", [id])?;
+            tx.execute("DELETE FROM senses WHERE id=?1", [id])?;
+        }
+        tx.commit()?;
+        Ok(next)
+    }
+    /// Explicit local export, restricted to the latest approved rows.
+    pub fn export_approved(&self) -> Result<Vec<ApprovalRevision>, StoreError> {
+        self.read_snapshot(|s| {
+            let mut out = Vec::new();
+            for row in s
+                .all_rows()?
+                .into_iter()
+                .filter(|r| r.source_id == "approved")
+            {
+                let h = s.approval_history(&row.sense_id)?;
+                let last = h
+                    .into_iter()
+                    .last()
+                    .ok_or_else(|| invalid("approval history missing"))?;
+                if last.action == "revoked"
+                    || last.word != row.word
+                    || last.definition != row.gloss
+                    || s.approval_evidence(&row.sense_id)?.as_ref() != Some(&last.evidence)
+                {
+                    return Err(invalid("approval history inconsistent"));
+                }
+                out.push(last);
+            }
+            Ok(out)
+        })
+    }
     // Caller must explicitly approve a dictionary-validated morphological candidate.
     pub fn approve_validated(
         &mut self,
@@ -302,8 +468,22 @@ impl Store {
         lexicon: &crate::morph::Lexicon,
         components: [&str; 2],
     ) -> Result<(), StoreError> {
-        let candidates = lexicon.decompose(&proposal.word);
-        if candidates.len() != 1 || candidates[0].components != components {
+        self.approve_multi_validated(proposal, lexicon, &components)
+    }
+    pub fn approve_multi_validated(
+        &mut self,
+        proposal: &Proposal,
+        lexicon: &crate::morph::Lexicon,
+        components: &[&str],
+    ) -> Result<(), StoreError> {
+        let candidates = lexicon.decompose_multi(&proposal.word)?;
+        if candidates.len() != 1
+            || !candidates[0]
+                .components
+                .iter()
+                .map(String::as_str)
+                .eq(components.iter().copied())
+        {
             return Err(invalid("proposal morphology or components mismatch"));
         }
         let (g, r) = lexicon.source_hashes();
@@ -311,7 +491,7 @@ impl Store {
             candidate: candidates[0].clone(),
             gismu_sha256: g.into(),
             rafsi_sha256: r.into(),
-            morphology_scope: crate::morph::MORPHOLOGY_SCOPE.into(),
+            morphology_scope: crate::morph::MULTI_MORPHOLOGY_SCOPE.into(),
             semantic_status: "unknown".into(),
             place_status: "unknown".into(),
         };
@@ -334,7 +514,9 @@ impl Store {
         {
             return Err(invalid("invalid proposal"));
         }
-        let tx = self.db.transaction()?;
+        let tx = self
+            .db
+            .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let existing=tx.query_row("SELECT s.word,s.gloss,a.evidence FROM senses s JOIN approval_evidence a ON s.id=a.sense_row WHERE s.source_id='approved' AND s.sense_id=?1", [&proposal.sense_id], |r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?,r.get::<_,String>(2)?))).optional()?;
         if let Some((word, gloss, json)) = existing {
             if word == proposal.word
@@ -344,6 +526,13 @@ impl Store {
                 return Ok(());
             }
             return Err(invalid("proposal collision"));
+        }
+        if tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM approval_history WHERE sense_id=?1)",
+            [&proposal.sense_id],
+            |r| r.get::<_, bool>(0),
+        )? {
+            return Err(invalid("retired approval ID cannot be reused"));
         }
         if tx.query_row(
             "SELECT EXISTS(SELECT 1 FROM senses WHERE word=?1 OR (source_id=?2 AND sense_id=?3))",
@@ -358,6 +547,15 @@ impl Store {
         tx.execute(
             "INSERT INTO approval_evidence VALUES(?1,?2)",
             params![id, serde_json::to_string(evidence)?],
+        )?;
+        tx.execute(
+            "INSERT INTO approval_history VALUES(?1,1,'approved',?2,?3,?4)",
+            params![
+                proposal.sense_id,
+                proposal.word,
+                proposal.definition,
+                serde_json::to_string(evidence)?
+            ],
         )?;
         tx.execute(
             "INSERT INTO search_fts(rowid,tokens) VALUES(?1,?2)",
@@ -492,10 +690,95 @@ mod tests {
             (&*evidence.gismu_sha256, &*evidence.rafsi_sha256),
             lexicon.source_hashes()
         );
-        assert_eq!(evidence.morphology_scope, crate::morph::MORPHOLOGY_SCOPE);
+        assert_eq!(
+            evidence.morphology_scope,
+            crate::morph::MULTI_MORPHOLOGY_SCOPE
+        );
         assert_eq!(evidence.semantic_status, "unknown");
         assert!(store.search("OR \"* weird", 10).unwrap().is_empty());
         drop(store);
+        let mut store = Store::open(&db_path).unwrap();
+        assert_eq!(store.approval_history("1").unwrap()[0].action, "approved");
+        assert_eq!(store.export_approved().unwrap().len(), 1);
+        assert!(store.edit_approved("1", 0, "changed").is_err());
+        assert!(store.edit_approved("unknown", 1, "changed").is_err());
+        assert!(store.edit_approved("1", 1, " ").is_err());
+        assert_eq!(store.edit_approved("1", 1, "changed").unwrap(), 2);
+        assert!(store.search("男子", 10).unwrap().is_empty());
+        assert_eq!(store.search("changed", 10).unwrap()[0].word, "melnau");
+        assert_eq!(store.approval_evidence("1").unwrap().unwrap(), evidence);
+        assert_eq!(store.edit_approved("1", 2, "changed").unwrap(), 2);
+        assert!(store.revoke_approved("1", 1).is_err());
+        assert_eq!(store.revoke_approved("1", 2).unwrap(), 3);
+        assert!(store.search("melnau", 10).unwrap().is_empty());
+        assert!(store.export_approved().unwrap().is_empty());
+        assert!(store
+            .approve_validated(&p, &lexicon, ["melbi", "nanmu"])
+            .is_err());
+        drop(store);
+        let store = Store::open(&db_path).unwrap();
+        let h = store.approval_history("1").unwrap();
+        assert_eq!(
+            h.iter().map(|r| r.action.as_str()).collect::<Vec<_>>(),
+            vec!["approved", "edited", "revoked"]
+        );
+        assert_eq!(h[0].definition, "美男子");
+        assert_eq!(h[2].definition, "changed");
+        assert!(store.search("changed", 10).unwrap().is_empty());
+        drop(store);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+    #[test]
+    fn migrate_legacy_approval_without_fabricating_event() {
+        let dir = std::env::temp_dir().join(format!(
+            "lexigen-history-migrate-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join("db.sqlite");
+        let mut store = Store::open(&path).unwrap();
+        let lex = crate::morph::Lexicon::synthetic_fixture();
+        let p = Proposal {
+            word: "melnau".into(),
+            definition: "fixture".into(),
+            source_id: "approved".into(),
+            sense_id: "old".into(),
+        };
+        store
+            .approve_validated(&p, &lex, ["melbi", "nanmu"])
+            .unwrap();
+        let mut e = store.approval_evidence("old").unwrap().unwrap();
+        e.morphology_scope = "cll-4.11-4.12/two-gismu/v1".into();
+        store
+            .db
+            .execute(
+                "UPDATE approval_evidence SET evidence=?1",
+                [serde_json::to_string(&e).unwrap()],
+            )
+            .unwrap();
+        store
+            .db
+            .execute_batch("DROP TABLE approval_history; PRAGMA user_version=0;")
+            .unwrap();
+        drop(store);
+        let store = Store::open(&path).unwrap();
+        let h = store.approval_history("old").unwrap();
+        assert_eq!(h.len(), 1);
+        assert_eq!(h[0].action, "legacy_baseline");
+        assert_eq!(h[0].evidence, e);
+        drop(store);
+        let store = Store::open(&path).unwrap();
+        assert_eq!(store.approval_history("old").unwrap().len(), 1);
+        store
+            .db
+            .execute("DELETE FROM approval_history", [])
+            .unwrap();
+        drop(store);
+        assert!(Store::open(&path).is_err());
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

@@ -1,4 +1,4 @@
-# v0.1 実装スライス A（#3 #4 #5 #8 #9）
+# v0.1 実装実績 A〜C（#2 #3 #4 #5 #8 #9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
 
 ## 再現
@@ -12,7 +12,7 @@ python tools/normalize_llg.py --self-test
 python tools/normalize_llg.py --confirm-local-use --output .local-llg-normalized
 cargo run --locked --offline -- import .local-llg-normalized/store.sqlite .local-llg-normalized/manifest.json .local-llg-normalized/rows.json
 ```
-ローカル利用許諾を確認した場合のみ実行。出力先は未作成の `.local-*` 直下ディレクトリに限定。公式固定1994年draftを変換した観測は、1437行中1342件、除外95（ヘッダ1・5文字以外94）、固定幅不正0。正規化SHA-256 `8ed9bb118efc9a632acfa9428614f57e1e53f17818b325ccf16638559f4eadb9`。audit.jsonに原ファイル・ライセンス根拠hashと変換損失を保存。最新性・再配布は未確認。項はテキストのみ。日本語/英語コミュニティ辞書の許諾・変換は未完。
+ローカル利用許諾を確認した場合のみ実行。出力先は未作成の `.local-*` 直下ディレクトリに限定。公式固定1994年draftを変換した観測は、1437行中1342件、除外95（ヘッダ1・5文字以外94）、固定幅不正0。正規化SHA-256 `8ed9bb118efc9a632acfa9428614f57e1e53f17818b325ccf16638559f4eadb9`。audit.jsonに原ファイル・ライセンス根拠hashと変換損失を保存。最新性・再配布は未確認。項はテキストのみ。日本語/英語コミュニティ辞書のローカル変換と利用制約は [スライスC](SLICE_C.md) を参照。
 ```
 cargo run --locked --offline -- import local.sqlite manifest.json rows.json
 cargo run --locked --offline -- propose local.sqlite "走る"
@@ -22,16 +22,16 @@ cargo run --locked --offline -- approve local.sqlite gismu.txt rafsi.txt melnau 
 cargo run --locked --offline -- lookup local.sqlite melnau
 ```
 承認は個人辞書への採用であり、意味や項の専門家検証ではない。検索候補がある場合は保守的に造語を止める。語義一致の自動確定は行わない。
-同一rows SHAに異なるmanifestを指定すると拒否。語義とsnapshotの対応、承認時の構成gismu・rafsi・採点・辞書SHA・検証範囲を原子的に保存し、lookupで根拠を再取得する。完全に同一の承認は冪等、衝突は拒否。旧試作DBに来歴がない場合は拒否し、許諾済み原データから再構築する（移行機能は未実装）。
+同一rows SHAに異なるmanifestを指定すると拒否。語義とsnapshotの対応、承認時の構成gismu・rafsi・採点・辞書SHA・検証範囲を原子的に保存し、lookupで根拠を再取得する。同一スコープ・内容・根拠の承認は冪等、衝突は拒否。旧試作DBに来歴がない場合は拒否し、許諾済み原データから再構築する。来歴付きA/B DBには履歴テーブルを追加移行する（過去の承認イベントは捏造せずbaselineとして記録）。
 
 ## ロードマップ実績
 - M0 #2: 出典調査文書は main に存在。データの利用・再配布条件、固定版、参照実装適合性は未完。
-- M1 #3 / M2a #5: 語義ID、固定manifest・SHA、snapshot membership、SQLiteトランザクション、FTS5文字トークン基準線。LLG-G 1342件の実取込と検索を確認。コミュニティ辞書の正規化・許諾確定、全フィールド・移行は未完。
-- M2 #4: 公式ファイルの固定ハッシュ、二つのgismuを対象に選択・連結・採点・逆分解。多成分、cmavo由来、参照実装との全範囲比較は未完。形態の完全性は主張しない。
+- M1 #3 / M2a #5: [スライスC](SLICE_C.md)で公式1342・日本語1548・英語12795件のローカル取込を確認。語義ID、固定manifest・SHA、snapshot membership、SQLite/FTS5、承認履歴の追加移行。全フィールド・配布許諾確定は未完。
+- M2 #4: 固定公式ファイルによる2〜6成分gismuの生成・連結・採点・逆分解、探索上限とCLL掲載例。cmavo由来、独立参照実装との全範囲比較は未完。形態の完全性は主張しない。
 - M2b #5: [Bekko参照実装・実測](BEKKO_REFERENCE.md)にて両固定ONNXモデルによる全1342語義のCPUエンコードと、索引identity/key照合、正確な内積・RRF、CLI統合を実行。JSON索引sidecar、変更時全再構築。OpenVINO、増分更新、正式品質比較・採用ADRは未完。
 - M3 #6/#7: 実LLM・項合成・例文検証は未実装。unknown を明示する。
 - #8: 評価データ契約検証の基盤。実240群の専門家評価・固定・漏洩の意味的監査・事前登録・実測は未完。
-- M4 #9: オフラインCLIと明示承認・再検索の一部。編集/履歴/エクスポート、全機能統合、リリースは未完。
+- M4 #9: オフラインCLI、明示承認・再検索、定義編集・取消・版履歴・現行承認語のローカルexportを実装。未承認候補の保存・全機能統合・リリースは未完。
 - #1: 品質ゲートは未測定、未達を合格扱いしない。
 
 ## 非公開資産
