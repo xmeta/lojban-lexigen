@@ -21,17 +21,16 @@ pub struct Allowed {
     pub id: String,
     pub row: Row,
 }
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct Request {
-    pub schema_version: u32,
-    pub query: String,
-    pub hints: Vec<String>,
-    pub corpus_sha256: String,
-    pub provenance_sha256: String,
-    pub retrieval: String,
-    pub existing: Vec<Allowed>,
-    pub roots: Vec<Allowed>,
+    schema_version: u32,
+    query: String,
+    hints: Vec<String>,
+    corpus_sha256: String,
+    provenance_sha256: String,
+    retrieval: String,
+    existing: Vec<Allowed>,
+    roots: Vec<Allowed>,
 }
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -257,6 +256,36 @@ fn read_decision(path: &Path) -> Result<Decision, StoreError> {
     }
     Ok(serde_json::from_slice(&bytes)?)
 }
+fn validate_request(db: &Store, req: &Request) -> Result<(), StoreError> {
+    if req.schema_version != 1
+        || !matches!(req.retrieval.as_str(), "lexical" | "hybrid")
+        || !valid_text(&req.query, MAX_TEXT, false)
+        || req.hints.len() > 6
+        || req.hints.iter().any(|h| !valid_text(h, MAX_TEXT, false))
+        || req.existing.len() > MAX_EXISTING
+        || req.roots.len() > MAX_ROOTS
+    {
+        return Err("invalid semantic request".into());
+    }
+    if req.corpus_sha256 != db.corpus_sha256()?
+        || req.provenance_sha256 != db.provenance_sha256()?
+    {
+        return Err("stale semantic request".into());
+    }
+    for (prefix, entries) in [("s", &req.existing), ("g", &req.roots)] {
+        let mut seen = BTreeSet::new();
+        for (i, a) in entries.iter().enumerate() {
+            if a.id != format!("{prefix}{i}")
+                || !seen.insert((&a.row.source_id, &a.row.sense_id))
+                || (prefix == "g" && a.row.kind != "gismu")
+                || db.row_by_key(&a.row.source_id, &a.row.sense_id)?.as_ref() != Some(&a.row)
+            {
+                return Err("invalid or fabricated request candidate".into());
+            }
+        }
+    }
+    Ok(())
+}
 pub fn analyze(
     db: &Store,
     lex: &Lexicon,
@@ -264,11 +293,7 @@ pub fn analyze(
     decision_path: Option<&Path>,
 ) -> Result<Value, StoreError> {
     db.read_snapshot(|db| {
-        if req.corpus_sha256 != db.corpus_sha256()?
-            || req.provenance_sha256 != db.provenance_sha256()?
-        {
-            return Err("stale semantic request".into());
-        }
+        validate_request(db, &req)?;
         let request_sha256 = hash(&req)?;
         let result = match decision_path {
             None => baseline(db, &req, "not_requested")?,
@@ -388,6 +413,21 @@ mod tests {
     }
     fn selection() -> Selection {
         serde_json::from_value(json!({"decision":"compose","existing_ids":[],"component_ids":["g0","g1"],"relation":"modifier","definition":"fixture","places":[{"index":1,"role":"entity","component_id":"g1","component_place":1}],"examples":[],"uncertainty":"unknown"})).unwrap()
+    }
+    #[test]
+    fn rejects_forged_request_with_real_digests() {
+        let db = Store::open(":memory:").unwrap();
+        let request = prepare(&db, "fixture", &[]).unwrap();
+        assert!(validate_request(&db, &request).is_ok());
+        let mut forged = request.clone();
+        forged.existing.push(allowed("s0", "melbi"));
+        assert!(validate_request(&db, &forged).is_err());
+        let mut forged = request.clone();
+        forged.roots.push(allowed("g0", "nanmu"));
+        assert!(validate_request(&db, &forged).is_err());
+        let mut forged = request;
+        forged.query.clear();
+        assert!(validate_request(&db, &forged).is_err());
     }
     #[test]
     fn strict_selection() {

@@ -43,5 +43,8 @@ python tools/local_semantic.py prepare --model 0.6b
 ```
 query-ja.json は探索用UTF-8 JSON文字列配列。既存bekko_reference.pyでquery artifactを生成し、local_semantic.py run --model 0.6b --format choice --release --db ... --index ... --query-embedding ... --query ... --output ... 。--model none で非LLM経路。hintは任意。詳細 --help。出力は .local-* の未存在パス。許諾のない原本、DB、重み、個別候補/ユーザー入力をコミットしない。
 
+## 独立査読修正
+初回査読のP1二件を修正: Requestを公開構築/deserialize不可としanalyze時にschema/query/hints/候補ID/上限/種別/実DB行を再照合、偽行回帰。索引再構築は既存宛先のschemaと固定モデル来歴を確認し、別DB・同一ファイルalias・宛先変更を拒否。新規はatomic no-clobber hardlink。vector破損のみなら再構築可、metadata/schema破損で認識不能な場合は別パスに再構築（元ファイルを保持）。同時に同一宛先を変更する運用は未対応。Rust14単体+1 CLI、Python3+6、fmt/clippy成功。
+
 ## 独立形態/評価の残件
-xmeta/lojban_peg_rs 固定commit e231dc1f394eaa3a4014c81175c149b4d945a355、Cargo.toml MIT表記、v1.1.0、lojban-parse --stdin lujvo/gismu/brivla/lojban_text（OK/FAIL/LIMIT）、LojbanParser::parse。独立API候補、LICENSEファイル確認できず・非公開ソースの利用許諾未確定、未取得/未実行。別候補 npm lojban@2.0.48 metadata ISC / dist.integrity sha512-NxH1Vl6xI6pBi1BNQ7KdygWQE58HqJcKC77+lbQfj+zNugHl9qPeJ+6wc5KzhNSfoY5EBEoNps1cvrcqe0eLCw==、peggy/ramda依存。独立実行・過剰除外監査・配布条件未完。OpenVINO未導入。240群の実データ、事前登録、二名の適格人間盲検評価、全受入、クリーン隔離実証、リリース未完。AI査読を意味評価に代用しない。
+xmeta/lojban_peg_rs 固定commit e231dc1f394eaa3a4014c81175c149b4d945a355、Cargo.toml MIT表記、v1.1.0、lojban-parse --stdin lujvo/gismu/brivla/lojban_text（OK/FAIL/LIMIT）、LojbanParser::parse。独立API候補、LICENSEファイル確認できず・非公開ソースの利用許諾未確定、未取得/未実行。別候補 npm lojban@2.0.48 metadata ISC / dist.integrity sha512-NxH1Vl6xI6pBi1BNQ7KdygWQE58HqJcKC77+lbQfj+zNugHl9qPeJ+6wc5KzhNSfoY5EBEoNps1cvrcqe0eLCw==、peggy/ramda依存。--ignore-scriptsでローカル取得、lock SHA 2f9ec75c83c28787e75fcd7db2ab63329052fa58d2a77c22ec8c47402c475766。LICENSE同梱なし・Node>=25要求に対し実機24.19.0（unsupported）。探索的xulujvo実行で2/3/4/5/6成分の合成root prefix 5群の生成候補6/12/36/108/216件、計378/378受理。全形態・独立gold・過剰除外監査ではなく、互換性/配布条件未確定。再現 tools/check_external_morphology.py。パッケージ/lockは非公開のまま。OpenVINO未導入。240群の実データ、事前登録、二名の適格人間盲検評価、全受入、クリーン隔離実証、リリース未完。AI査読を意味評価に代用しない。

@@ -143,6 +143,42 @@ class Encoder:
         pooling=time.perf_counter()-t
         check_vector(blob)
         return blob,(tokenize,inference,pooling)
+def destination_identity(db_path,index_path):
+    if not index_path.exists():return None
+    if not index_path.is_file() or os.path.samefile(db_path,index_path):
+        raise ValueError("index aliases source or is not a file")
+    # A damaged vector can be rebuilt; an unrecognizable DB cannot be
+    # overwritten. Use a new path if metadata/schema itself is destroyed.
+    before=index_path.stat()
+    conn=open_read(index_path)
+    try:
+        objects=conn.execute("SELECT type,name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall()
+        if objects!=[("table","metadata"),("table","vectors")]:
+            raise ValueError("destination is not an owned vector index")
+        for table,columns in [("metadata",["id","value"]),("vectors",["source_id","sense_id","row_sha256","gloss_sha256","vector_sha256","vector"])]:
+            if [r[1] for r in conn.execute("PRAGMA table_info("+table+")")]!=columns:
+                raise ValueError("destination has unrelated schema")
+        m=metadata(conn);p=m["profile"]
+        if not isinstance(p,dict) or p.get("model") not in ref.MODELS:
+            raise ValueError("unknown index profile")
+        rev,digest,_=ref.MODELS[p["model"]]
+        if p.get("model_revision")!=rev or p.get("model_sha256")!=digest or p.get("tokenizer_sha256")!=ref.TOKENIZER[0]:
+            raise ValueError("unrecognized index provenance")
+    finally:
+        conn.close()
+    after=index_path.stat()
+    identity=lambda st:(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)
+    if identity(before)!=identity(after):raise ValueError("destination changed during inspection")
+    return identity(after)
+def publish(temp,db_path,index_path,expected):
+    if expected is None:
+        # Atomic no-clobber creation on the same volume; fails if a file
+        # appeared since the initial destination check.
+        os.link(temp,index_path)
+    else:
+        if destination_identity(db_path,index_path)!=expected:
+            raise ValueError("destination changed during construction")
+        os.replace(temp,index_path)
 def build(db_path,index_path,model,rebuild=False):
     import psutil
     db_path=ref.local_path(db_path);index_path=ref.local_path(index_path)
@@ -151,10 +187,11 @@ def build(db_path,index_path,model,rebuild=False):
     start=time.perf_counter()
     prof=profile(model)
     index_path.parent.mkdir(parents=True,exist_ok=True)
+    expected=destination_identity(db_path,index_path)
     old=None
     # Never overwrite a non-index path accidentally. Rebuild only uses the
     # explicit .vectors.sqlite name and a fresh temporary database.
-    if index_path.exists() and not rebuild:
+    if expected is not None and not rebuild:
         old=open_read(index_path)
         try:
             old_meta=validate_old(old)
@@ -212,7 +249,7 @@ def build(db_path,index_path,model,rebuild=False):
         # Source read transaction is held until the complete validated
         # sidecar is ready. Subsequent source changes invalidate at read.
         src.close();src=None
-        os.replace(temp,index_path)
+        publish(temp,db_path,index_path,expected)
         timings=sorted(sample_times)
         quantile=lambda p:timings[math.ceil(p*len(timings))-1] if timings else None
         result={"metadata":m,"reused":reused,"encoded":encoded,"load_s":load_s,
@@ -246,6 +283,26 @@ def self_test():
             db.execute("UPDATE vectors SET vector=?",(struct.pack("<384f",0,1,*([0]*382)),))
             with self.assertRaises(ValueError):validate_old(db)
             db.close()
+        def test_rebuild_destination_guard(self):
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);source=root/"source.sqlite";target=root/"other.vectors.sqlite"
+                source.write_bytes(b"source sentinel")
+                conn=sqlite3.connect(target);conn.execute("CREATE TABLE unrelated(value TEXT)");conn.commit();conn.close()
+                original=target.read_bytes()
+                with self.assertRaises(ValueError):destination_identity(source,target)
+                self.assertEqual(target.read_bytes(),original)
+                target.unlink();os.link(source,target)
+                with self.assertRaises(ValueError):destination_identity(source,target)
+                self.assertEqual(source.read_bytes(),b"source sentinel")
+                target.unlink();conn=sqlite3.connect(target);conn.executescript(SCHEMA)
+                rev,digest,_=ref.MODELS["a8m"]
+                m=dict(schema_version=1,profile=dict(model="a8m",model_revision=rev,model_sha256=digest,tokenizer_sha256=ref.TOKENIZER[0]),row_count=1,corpus_sha256="a"*64,provenance_sha256="b"*64,index_sha256="c"*64)
+                conn.execute("INSERT INTO metadata VALUES(1,?)",(canonical(m).decode(),));conn.commit();conn.close()
+                self.assertIsNotNone(destination_identity(source,target)) # damaged payload remains rebuildable
+                fresh=root/"new.vectors.sqlite";temp=root/"temp.sqlite";temp.write_bytes(b"new")
+                fresh.write_bytes(b"unrelated")
+                with self.assertRaises(FileExistsError):publish(temp,source,fresh,None)
+                self.assertEqual(fresh.read_bytes(),b"unrelated")
     return 0 if unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests)).wasSuccessful() else 1
 def main():
     p=argparse.ArgumentParser(description=__doc__)
