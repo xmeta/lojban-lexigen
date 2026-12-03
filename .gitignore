@@ -1,0 +1,7 @@
+/target/
+/.local*/
+*.sqlite*
+*.db*
+*.gguf
+*.onnx
+*.safetensors
