@@ -182,7 +182,7 @@ pub struct Score {
     pub place: Metric,
     pub morphology: Metric,
     pub human_gate: bool,
-    pub numeric_thresholds_pass: bool,
+    pub provisional_self_reported_thresholds_pass: bool,
     pub gates_pass: bool,
 }
 fn boolean(v: Option<bool>) -> Option<f64> {
@@ -281,7 +281,7 @@ pub fn score(cases: &[Case], split: Split, observations: &[Observation]) -> Resu
     }
     out.human_gate &=
         out.appropriate.missing == 0 && out.meaning.missing == 0 && out.place.missing == 0;
-    out.numeric_thresholds_pass = out.missing_observations == 0
+    out.provisional_self_reported_thresholds_pass = out.missing_observations == 0
         && out.human_gate
         && out.recall_at_5.value().is_some_and(|v| v >= 0.95)
         && out.false_adoption.value().is_some_and(|v| v <= 0.05)
@@ -401,7 +401,7 @@ mod tests {
             })
             .collect();
         let s = score(&cases, Split::Test, &obs).unwrap();
-        assert!(s.numeric_thresholds_pass);
+        assert!(s.provisional_self_reported_thresholds_pass);
         assert!(!s.human_gate && !s.gates_pass);
         obs[0].reviewer_ids.pop();
         assert!(!score(&cases, Split::Test, &obs).unwrap().gates_pass);

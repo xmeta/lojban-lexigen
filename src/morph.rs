@@ -1,5 +1,5 @@
 //! Bounded two-gismu CLL 4.11/4.12 baseline; not a general brivla parser.
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -69,7 +69,7 @@ fn join(a: &str, b: &str) -> Option<(String, i64)> {
         - word.bytes().filter(|x| v(*x)).count() as i64;
     Some((word, score))
 }
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Candidate {
     pub word: String,
     pub components: [String; 2],
@@ -79,7 +79,10 @@ pub struct Candidate {
 pub struct Lexicon {
     roots: BTreeMap<String, BTreeSet<String>>,
     reverse: BTreeMap<String, BTreeSet<String>>,
+    gismu_sha256: String,
+    rafsi_sha256: String,
 }
+pub const MORPHOLOGY_SCOPE: &str = "cll-4.11-4.12/two-gismu/v1";
 fn read_fixed(p: &Path, hash: &str) -> Result<String, String> {
     let bytes = std::fs::read(p).map_err(|e| e.to_string())?;
     if format!("{:x}", Sha256::digest(&bytes)) != hash {
@@ -125,7 +128,19 @@ impl Lexicon {
                 reverse.entry(f.clone()).or_default().insert(w.clone());
             }
         }
-        Ok(Self { roots, reverse })
+        Ok(Self {
+            roots,
+            reverse,
+            gismu_sha256: format!("{:x}", Sha256::digest(g.as_bytes())),
+            rafsi_sha256: format!("{:x}", Sha256::digest(r.as_bytes())),
+        })
+    }
+    pub fn source_hashes(&self) -> (&str, &str) {
+        (&self.gismu_sha256, &self.rafsi_sha256)
+    }
+    #[cfg(test)]
+    pub(crate) fn synthetic_fixture() -> Self {
+        Self::parse("melbi\nnanmu\nnamcu", "mel melbi\nnau nanmu\nna'u namcu").unwrap()
     }
     pub fn generate(&self, a: &str, b: &str) -> Result<Vec<Candidate>, String> {
         let aa = self.roots.get(a).ok_or("unknown first gismu")?;
@@ -198,6 +213,9 @@ mod tests {
         assert!(l.decompose("melyynau").is_empty());
         assert!(l.generate("fake", "nanmu").is_err());
         assert_eq!(join("zbas", "sarji").unwrap().0, "zbasysarji");
+        // CLL tosmabru boundary: s+m and b+r are legal initial pairs.
+        // This is a rule-level test, not a claim that these are assigned rafsi.
+        assert_eq!(join("tos", "mabru").unwrap().0, "tosymabru");
         for candidate in l.generate("melbi", "nanmu").unwrap() {
             assert_eq!(l.decompose(&candidate.word), vec![candidate]);
         }

@@ -15,7 +15,9 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  Some("lookup"|"propose") if a.len()==3=>{
  let db=Store::open(&a[1])?;let hits=db.search(&a[2],20)?;
  let outcome=if hits.is_empty(){"abstain"}else{"ambiguous"};
- Ok(json!({"outcome":outcome,"query":a[2],"candidates":hits,"sources":db.manifests()?,"retrieval":"lexical_only","semantic_status":"unknown","place_status":"unknown","reason":"retrieval is not semantic equivalence; snapshot absence is not language absence"}))
+ let mut provenance=Vec::new();
+ for row in &hits {provenance.push(json!({"source_id":row.source_id,"sense_id":row.sense_id,"manifests":db.sense_manifests(&row.source_id,&row.sense_id)?,"approval":if row.source_id=="approved"{db.approval_evidence(&row.sense_id)?}else{None}}));}
+ Ok(json!({"outcome":outcome,"query":a[2],"candidates":hits,"provenance":provenance,"sources":db.manifests()?,"retrieval":"lexical_only","semantic_status":"unknown","place_status":"unknown","reason":"retrieval is not semantic equivalence; snapshot absence is not language absence"}))
  }
  Some("compose") if a.len()==7=>{
  let db=Store::open(&a[1])?;
@@ -37,7 +39,7 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
  let p=Proposal{word:a[4].clone(),definition:a[5].clone(),source_id:"approved".into(),sense_id:a[6].clone()};
  db.approve_validated(&p,&lex,[&a[7],&a[8]])?;
- Ok(json!({"approval_status":"approved_local_only","semantic_status":"unknown","place_status":"unknown","word":p.word,"sense_id":p.sense_id}))
+ Ok(json!({"approval_status":"approved_local_only","semantic_status":"unknown","place_status":"unknown","word":p.word,"sense_id":p.sense_id,"evidence":db.approval_evidence(&p.sense_id)?}))
  }
  Some("validate-eval") if a.len()==4=>{
  let cases=eval::load(Path::new(&a[1]),Path::new(&a[2]),Path::new(&a[3]))?;
