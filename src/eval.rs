@@ -145,6 +145,76 @@ pub fn load(manifest: &Path, cases: &Path, corpus: &Path) -> Result<Vec<Case>, S
     validate(&cases)?;
     Ok(cases)
 }
+/// Live evaluation intake: labels use canonical JSON [source_id,sense_id]
+/// strings so two sources cannot silently alias. Do not use approved words
+/// as fixed-corpus gold or negatives. This validates structure, not meaning.
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LiveEvalManifest {
+    pub schema_version: u32,
+    pub cases_sha256: String,
+    pub corpus_sha256: String,
+    pub provenance_sha256: String,
+    pub exposures_sha256: String,
+    pub case_count: usize,
+}
+pub fn validate_live(
+    db: &crate::store::Store,
+    manifest: &Path,
+    cases: &Path,
+    exposures: &Path,
+) -> Result<usize, crate::store::StoreError> {
+    let m: LiveEvalManifest = serde_json::from_slice(&std::fs::read(manifest)?)?;
+    let bytes = std::fs::read(cases)?;
+    let exposed_bytes = std::fs::read(exposures)?;
+    let exposed: Vec<String> = serde_json::from_slice(&exposed_bytes)?;
+    let exposed = exposed
+        .iter()
+        .map(|q| normalized(q))
+        .collect::<BTreeSet<_>>();
+    if exposed.is_empty() || exposed.contains("") || m.exposures_sha256 != hash(&exposed_bytes) {
+        return Err("invalid development exposure registry".into());
+    }
+    let cases: Vec<Case> = serde_json::from_slice(&bytes)?;
+    validate(&cases)?;
+    db.read_snapshot(|db| {
+        let digest = db.corpus_sha256()?;
+        if m.schema_version != 2
+            || m.cases_sha256 != hash(&bytes)
+            || m.corpus_sha256 != digest
+            || m.provenance_sha256 != db.provenance_sha256()?
+            || m.case_count != cases.len()
+            || cases.iter().any(|c| c.corpus_snapshot_id != digest)
+        {
+            return Err("live evaluation manifest mismatch".into());
+        }
+        db.visit_rows(|r| {
+            if r.source_id == "approved" {
+                Err("approved overlay not allowed in fixed evaluation corpus".into())
+            } else {
+                Ok(())
+            }
+        })?;
+        for c in &cases {
+            if c.language != "ja" {
+                return Err("v0.1 evaluation input must be Japanese".into());
+            }
+            if c.split == Split::Test && exposed.contains(&normalized(&c.query)) {
+                return Err("test query overlaps development exposure registry".into());
+            }
+            for id in c.gold_sense_ids.iter().chain(&c.hard_negative_sense_ids) {
+                let key: [String; 2] = serde_json::from_str(id)?;
+                if serde_json::to_string(&key)? != *id
+                    || key[0] == "approved"
+                    || db.row_by_key(&key[0], &key[1])?.is_none()
+                {
+                    return Err("noncanonical or absent evaluation sense key".into());
+                }
+            }
+        }
+        Ok(cases.len())
+    })
+}
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Observation {
@@ -352,6 +422,83 @@ mod tests {
         c[0].hard_negative_sense_ids = c[0].gold_sense_ids.clone();
         assert!(validate(&c).is_err());
         assert!(validate(&fixture()[1..]).is_err());
+    }
+    #[test]
+    fn live_binding_rejects_absent_and_noncanonical_keys() {
+        use crate::store::{Row, Store};
+        let dir = std::env::temp_dir().join(format!(
+            "lexigen-live-eval-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir(&dir).unwrap();
+        let mut db = Store::open(dir.join("db.sqlite")).unwrap();
+        let mut cases = fixture();
+        let mut rows = Vec::new();
+        for c in &mut cases {
+            for id in c
+                .gold_sense_ids
+                .iter_mut()
+                .chain(&mut c.hard_negative_sense_ids)
+            {
+                rows.push(Row {
+                    source_id: "fixture".into(),
+                    sense_id: id.clone(),
+                    word: "melbi".into(),
+                    language: "ja".into(),
+                    kind: "gismu".into(),
+                    gloss: format!("synthetic {id}"),
+                });
+                *id = serde_json::to_string(&["fixture", id.as_str()]).unwrap();
+            }
+        }
+        let data = serde_json::to_vec(&rows).unwrap();
+        let rp = dir.join("rows.json");
+        let sp = dir.join("source.json");
+        std::fs::write(&rp, &data).unwrap();
+        std::fs::write(&sp,serde_json::to_vec(&serde_json::json!({"schema_version":1,"sha256":hash(&data),"row_count":rows.len(),"source_id":"fixture","language":"ja","canonical_url":"https://example.invalid/fixture","revision":"fixture","license_status":"local_use_permitted"})).unwrap()).unwrap();
+        db.import(&sp, &rp).unwrap();
+        let corpus = db.corpus_sha256().unwrap();
+        for c in &mut cases {
+            c.corpus_snapshot_id = corpus.clone();
+        }
+        let (mp, cp, ep) = (
+            dir.join("manifest.json"),
+            dir.join("cases.json"),
+            dir.join("exposures.json"),
+        );
+        let exposures = serde_json::to_vec(&["synthetic query 1 16"]).unwrap();
+        std::fs::write(&ep, &exposures).unwrap();
+        let check = |cases: &[Case]| {
+            let b = serde_json::to_vec(cases).unwrap();
+            std::fs::write(&cp, &b).unwrap();
+            std::fs::write(
+                &mp,
+                serde_json::to_vec(&LiveEvalManifest {
+                    schema_version: 2,
+                    cases_sha256: hash(&b),
+                    corpus_sha256: corpus.clone(),
+                    provenance_sha256: db.provenance_sha256().unwrap(),
+                    exposures_sha256: hash(&exposures),
+                    case_count: cases.len(),
+                })
+                .unwrap(),
+            )
+            .unwrap();
+            validate_live(&db, &mp, &cp, &ep)
+        };
+        assert!(check(&cases).is_err());
+        cases[16].query = "unexposed test query".into();
+        assert_eq!(check(&cases).unwrap(), 240);
+        cases[0].gold_sense_ids[0] = "[\"fixture\",\"absent\"]".into();
+        assert!(check(&cases).is_err());
+        cases[0].gold_sense_ids[0] = "[ \"fixture\", \"gold-1-0\"]".into();
+        assert!(check(&cases).is_err());
+        drop(db);
+        std::fs::remove_dir_all(dir).unwrap();
     }
     #[test]
     fn missing_and_zero_denominator() {

@@ -230,7 +230,7 @@ fn validate_selection<'a>(
 }
 fn source(db: &Store, a: &Allowed) -> Result<Value, StoreError> {
     Ok(
-        json!({"candidate_id":a.id,"row":a.row,"manifests":db.sense_manifests(&a.row.source_id,&a.row.sense_id)?,
+        json!({"candidate_id":a.id,"row":a.row,"definition_evidence":crate::semantic_detail::evidence(&a.row),"manifests":db.sense_manifests(&a.row.source_id,&a.row.sense_id)?,
       "approval":if a.row.source_id=="approved"{db.approval_evidence(&a.row.sense_id)?}else{None}}),
     )
 }
@@ -375,10 +375,27 @@ fn resolve(
         }
     };
     let (g, r) = lex.source_hashes();
+    let mut details = Vec::new();
+    if matches!(s.decision.as_str(), "existing" | "ambiguous") {
+        for id in &s.existing_ids {
+            let a = req
+                .existing
+                .iter()
+                .find(|a| &a.id == id)
+                .ok_or("missing selected sense")?;
+            details.push(crate::semantic_detail::draft(&a.row, &a.row.word, false));
+        }
+    } else if s.decision == "compose" {
+        if let Some(head) = roots.last() {
+            for c in &new {
+                details.push(crate::semantic_detail::draft(&head.row, &c.word, true));
+            }
+        }
+    }
     Ok(
         json!({"outcome":outcome,"model_status":"untrusted_decision_validated","existing_candidates":existing,
       "selected_existing":selected,"new_candidates":new,"component_evidence":root_evidence,
-      "proposed_relation":s.relation,"proposed_definition":s.definition,"proposed_places":s.places,"proposed_examples":s.examples,"uncertainty":s.uncertainty,
+      "model_requested_decision":s.decision,"proposed_relation":s.relation,"proposed_definition":s.definition,"proposed_places":s.places,"proposed_examples":s.examples,"uncertainty":s.uncertainty,"grounded_detail_drafts":details,
       "gismu_sha256":g,"rafsi_sha256":r,"morphology_scope":MULTI_MORPHOLOGY_SCOPE,
       "semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":reason}),
     )
@@ -428,6 +445,114 @@ mod tests {
         let mut forged = request;
         forged.query.clear();
         assert!(validate_request(&db, &forged).is_err());
+    }
+    #[test]
+    fn integrated_selection_detail_and_explicit_approval() {
+        let dir = std::env::temp_dir().join(format!(
+            "lexigen-semantic-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir(&dir).unwrap();
+        let mut db = Store::open(dir.join("store.sqlite")).unwrap();
+        let lex = Lexicon::synthetic_fixture();
+        let mut rows = vec![allowed("m", "melbi").row, allowed("n", "nanmu").row];
+        rows[0].gloss = "x1 beautiful to x2".into();
+        rows[1].gloss = "x1 man".into();
+        let bytes = serde_json::to_vec(&rows).unwrap();
+        let manifest = json!({"schema_version":1,"sha256":format!("{:x}",Sha256::digest(&bytes)),"row_count":2,"source_id":"fixture","language":"ja","canonical_url":"https://example.invalid/fixture","revision":"1","license_status":"local_use_permitted"});
+        let (mp, rp, dp) = (
+            dir.join("manifest.json"),
+            dir.join("rows.json"),
+            dir.join("decision.json"),
+        );
+        std::fs::write(&mp, serde_json::to_vec(&manifest).unwrap()).unwrap();
+        std::fs::write(&rp, bytes).unwrap();
+        db.import(&mp, &rp).unwrap();
+        let request = prepare(&db, "beautiful", &[]).unwrap();
+        let chosen = request
+            .existing
+            .iter()
+            .find(|a| a.row.word == "melbi")
+            .unwrap()
+            .id
+            .clone();
+        let existing = json!({"decision":"existing","existing_ids":[chosen],"component_ids":[],"relation":"","definition":"","places":[],"examples":[],"uncertainty":"unknown"});
+        std::fs::write(
+            &dp,
+            serde_json::to_vec(
+                &json!({"request_sha256":hash(&request).unwrap(),"selection":existing}),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        let output = analyze(&db, &lex, request, Some(&dp)).unwrap();
+        assert_eq!(output["result"]["outcome"], "existing_candidate");
+        assert_eq!(
+            output["result"]["grounded_detail_drafts"][0]["place_hypotheses"]
+                .as_array()
+                .unwrap()
+                .len(),
+            2
+        );
+        let request = prepare(
+            &db,
+            "unmatched synthetic concept",
+            &["beautiful".into(), "man".into()],
+        )
+        .unwrap();
+        let roots = ["melbi", "nanmu"].map(|w| {
+            request
+                .roots
+                .iter()
+                .find(|a| a.row.word == w)
+                .unwrap()
+                .id
+                .clone()
+        });
+        let compose = json!({"decision":"compose","existing_ids":[],"component_ids":roots,"relation":"modifier_of_head","definition":"synthetic meaning","places":[],"examples":[],"uncertainty":"unknown"});
+        std::fs::write(
+            &dp,
+            serde_json::to_vec(
+                &json!({"request_sha256":hash(&request).unwrap(),"selection":compose}),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        let output = analyze(&db, &lex, request.clone(), Some(&dp)).unwrap();
+        let result = &output["result"];
+        assert_eq!(result["outcome"], "proposed");
+        let word = result["new_candidates"][0]["word"].as_str().unwrap();
+        assert_eq!(
+            result["grounded_detail_drafts"][0]["basis"],
+            "last_component_head_hypothesis"
+        );
+        assert_eq!(
+            result["grounded_detail_drafts"][0]["place_hypotheses"][0]["sense_id"],
+            "n"
+        );
+        assert_eq!(result["semantic_status"], "unknown");
+        assert!(db.export_approved().unwrap().is_empty());
+        assert_eq!(lex.decompose_multi(word).unwrap().len(), 1);
+        let p = crate::store::Proposal {
+            word: word.into(),
+            definition: "explicit user definition".into(),
+            source_id: "approved".into(),
+            sense_id: "test".into(),
+        };
+        db.approve_multi_validated(&p, &lex, &["melbi", "nanmu"])
+            .unwrap();
+        assert!(analyze(&db, &lex, request, Some(&dp)).is_err());
+        assert_eq!(db.search(word, 20).unwrap()[0].source_id, "approved");
+        assert_eq!(db.edit_approved("test", 1, "edited").unwrap(), 2);
+        assert_eq!(db.revoke_approved("test", 2).unwrap(), 3);
+        assert!(!db.exact_word_exists(word).unwrap());
+        assert_eq!(db.approval_history("test").unwrap().len(), 3);
+        drop(db);
+        std::fs::remove_dir_all(dir).unwrap();
     }
     #[test]
     fn strict_selection() {

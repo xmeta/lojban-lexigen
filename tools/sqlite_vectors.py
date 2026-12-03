@@ -2,6 +2,7 @@
 Only explicit model preparation in bekko_reference.py uses networking.
 """
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -9,6 +10,8 @@ import os
 from pathlib import Path
 import sqlite3
 import struct
+import stat
+import subprocess
 import sys
 import tempfile
 import time
@@ -145,7 +148,7 @@ class Encoder:
         return blob,(tokenize,inference,pooling)
 def destination_identity(db_path,index_path):
     if not index_path.exists():return None
-    if not index_path.is_file() or os.path.samefile(db_path,index_path):
+    if not index_path.is_file() or index_path.stat().st_nlink != 1 or os.path.samefile(db_path,index_path):
         raise ValueError("index aliases source or is not a file")
     # A damaged vector can be rebuilt; an unrecognizable DB cannot be
     # overwritten. Use a new path if metadata/schema itself is destroyed.
@@ -179,14 +182,71 @@ def publish(temp,db_path,index_path,expected):
         if destination_identity(db_path,index_path)!=expected:
             raise ValueError("destination changed during construction")
         os.replace(temp,index_path)
+
+def check_lock_file(path,fd):
+    opened=os.fstat(fd)
+    named=path.lstat()
+    if (not stat.S_ISREG(opened.st_mode) or not stat.S_ISREG(named.st_mode)
+            or opened.st_nlink!=1 or named.st_nlink!=1
+            or not os.path.samestat(opened,named)
+            or getattr(named,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0)):
+        raise ValueError("unsafe destination lock file")
+
+@contextmanager
+def destination_lock(index_path):
+    # Stable sidecar inode, never unlink on release: unlinking a locked file
+    # permits a different process to lock a newly created inode at that name.
+    # Windows uses a byte-range lock (locking past EOF is supported); POSIX
+    # uses flock. Both are released by the kernel on process termination.
+    path=index_path.with_name(index_path.name+".lock")
+    if path.is_symlink():
+        raise ValueError("unsafe destination lock file")
+    if path.exists():
+        before=path.lstat()
+        if (not stat.S_ISREG(before.st_mode) or before.st_nlink!=1
+                or getattr(before,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0)):
+            raise ValueError("unsafe destination lock file")
+    flags=os.O_RDWR|os.O_CREAT|getattr(os,"O_NOFOLLOW",0)|getattr(os,"O_BINARY",0)
+    fd=os.open(path,flags,0o600)
+    locked=False
+    try:
+        check_lock_file(path,fd)
+        if os.name=="nt":
+            import msvcrt
+            os.lseek(fd,0,os.SEEK_SET)
+            msvcrt.locking(fd,msvcrt.LK_NBLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        locked=True
+        check_lock_file(path,fd)
+        # No data is written to the lock. Reject pre-existing unrelated files.
+        if os.fstat(fd).st_size!=0:
+            raise ValueError("nonempty destination lock file")
+        yield lambda:check_lock_file(path,fd)
+    finally:
+        try:
+            if locked:
+                if os.name=="nt":
+                    os.lseek(fd,0,os.SEEK_SET)
+                    msvcrt.locking(fd,msvcrt.LK_UNLCK,1)
+                else:
+                    fcntl.flock(fd,fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+
 def build(db_path,index_path,model,rebuild=False):
-    import psutil
     db_path=ref.local_path(db_path);index_path=ref.local_path(index_path)
     if not db_path.is_file() or db_path==index_path or not index_path.name.endswith(".vectors.sqlite"):
         raise ValueError("invalid source or index destination")
+    index_path.parent.mkdir(parents=True,exist_ok=True)
+    with destination_lock(index_path) as check_lock:
+        return build_locked(db_path,index_path,model,rebuild,check_lock)
+
+def build_locked(db_path,index_path,model,rebuild,check_lock):
+    import psutil
     start=time.perf_counter()
     prof=profile(model)
-    index_path.parent.mkdir(parents=True,exist_ok=True)
     expected=destination_identity(db_path,index_path)
     old=None
     # Never overwrite a non-index path accidentally. Rebuild only uses the
@@ -249,6 +309,7 @@ def build(db_path,index_path,model,rebuild=False):
         # Source read transaction is held until the complete validated
         # sidecar is ready. Subsequent source changes invalidate at read.
         src.close();src=None
+        check_lock()
         publish(temp,db_path,index_path,expected)
         timings=sorted(sample_times)
         quantile=lambda p:timings[math.ceil(p*len(timings))-1] if timings else None
@@ -266,6 +327,62 @@ def build(db_path,index_path,model,rebuild=False):
         temp.unlink(missing_ok=True)
 def self_test():
     class Tests(unittest.TestCase):
+        def test_cross_process_lock(self):
+            with tempfile.TemporaryDirectory() as tmp:
+                target=Path(tmp)/"test.vectors.sqlite"
+                target.write_bytes(b"sentinel")
+                script=("import sys; from pathlib import Path; "
+                        "sys.path.insert(0,sys.argv[1]); "
+                        "from sqlite_vectors import destination_lock; "
+                        "with_lock=destination_lock(Path(sys.argv[2])); "
+                        "with_lock.__enter__(); print('ready',flush=True); "
+                        "sys.stdin.read()")
+                cmd=[sys.executable,"-B","-c",script,str(Path(__file__).resolve().parent),str(target)]
+                with destination_lock(target):
+                    result=subprocess.run(cmd,input="",capture_output=True,text=True,timeout=10)
+                    self.assertNotEqual(result.returncode,0)
+                    self.assertNotIn("ready",result.stdout)
+                child=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                try:
+                    # A bounded readiness check, without sleep-based assumptions.
+                    import queue
+                    import threading
+                    ready=queue.Queue()
+                    threading.Thread(target=lambda:ready.put(child.stdout.readline()),daemon=True).start()
+                    self.assertEqual(ready.get(timeout=10).strip(),"ready")
+                    with self.assertRaises(OSError):
+                        with destination_lock(target):pass
+                    child.kill()
+                    child.wait(timeout=10)
+                    with destination_lock(target):pass
+                    self.assertEqual(target.read_bytes(),b"sentinel")
+                finally:
+                    if child.poll() is None:child.kill()
+                    child.communicate(timeout=10)
+        def test_unsafe_lock_alias(self):
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);target=root/"test.vectors.sqlite"
+                source=root/"source.sqlite";source.write_bytes(b"sentinel")
+                lock=target.with_name(target.name+".lock")
+                os.link(source,lock)
+                with self.assertRaises(ValueError):
+                    with destination_lock(target):pass
+                self.assertEqual(source.read_bytes(),b"sentinel")
+                lock.unlink();lock.write_bytes(b"unrelated")
+                with self.assertRaises(ValueError):
+                    with destination_lock(target):pass
+                self.assertEqual(lock.read_bytes(),b"unrelated")
+                lock.unlink();lock.mkdir()
+                with self.assertRaises(ValueError):
+                    with destination_lock(target):pass
+                lock.rmdir()
+                try:
+                    lock.symlink_to(source)
+                except OSError:
+                    return # Windows may forbid symlink creation.
+                with self.assertRaises(ValueError):
+                    with destination_lock(target):pass
+                self.assertEqual(source.read_bytes(),b"sentinel")
         def test_vector(self):
             v=struct.pack("<384f",1,*([0]*383))
             self.assertEqual(check_vector(v)[0],1)
