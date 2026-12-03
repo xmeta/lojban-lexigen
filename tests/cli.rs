@@ -63,11 +63,51 @@ fn offline_cli_import_lookup_and_fail_closed() {
     assert!(!run(&["hybrid", d, "different query", i, e])
         .status
         .success());
+    let sql_idx = dir.join("index.vectors.sqlite");
+    let si = sql_idx.to_str().unwrap();
+    let store = lexigen::store::Store::open(d).unwrap();
+    let row = store.all_rows().unwrap().remove(0);
+    let hash = |b: &[u8]| format!("{:x}", Sha256::digest(b));
+    let blob: Vec<u8> = unit.iter().flat_map(|x| x.to_le_bytes()).collect();
+    let rh = hash(&serde_json::to_vec(&row).unwrap());
+    let gh = hash(row.gloss.as_bytes());
+    let vh = hash(&blob);
+    let mut frame = serde_json::to_vec(&[&row.source_id, &row.sense_id, &rh, &gh, &vh]).unwrap();
+    frame.push(b'\n');
+    let mut profile = artifact(&["run"]);
+    for key in ["ordered_text_sha256", "sample_count", "vectors"] {
+        profile.as_object_mut().unwrap().remove(key);
+    }
+    let metadata = serde_json::json!({"schema_version":1,"profile":profile,"row_count":1,"corpus_sha256":store.corpus_sha256().unwrap(),"provenance_sha256":store.provenance_sha256().unwrap(),"index_sha256":hash(&frame)});
+    drop(store);
+    let conn = rusqlite::Connection::open(si).unwrap();
+    conn.execute_batch("CREATE TABLE metadata(id INTEGER PRIMARY KEY,value TEXT); CREATE TABLE vectors(source_id TEXT,sense_id TEXT,row_sha256 TEXT,gloss_sha256 TEXT,vector_sha256 TEXT,vector BLOB,PRIMARY KEY(source_id,sense_id)); PRAGMA user_version=1;").unwrap();
+    conn.execute("INSERT INTO metadata VALUES(1,?)", [metadata.to_string()])
+        .unwrap();
+    conn.execute(
+        "INSERT INTO vectors VALUES(?,?,?,?,?,?)",
+        rusqlite::params![row.source_id, row.sense_id, rh, gh, vh, blob],
+    )
+    .unwrap();
+    let result = run(&["hybrid-sqlite", d, "run", si, e]);
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let result: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(result["candidates"][0]["row"]["word"], "bajra");
+    conn.execute("UPDATE vectors SET vector=zeroblob(1536)", [])
+        .unwrap();
+    assert!(!run(&["hybrid-sqlite", d, "run", si, e]).status.success());
+    conn.execute("UPDATE vectors SET vector=?", [blob]).unwrap();
+    drop(conn);
     let data=br#"[{"source_id":"fixture","sense_id":"two","word":"melbi","language":"ja","kind":"gismu","gloss":"beautiful"}]"#;
     fs::write(&rows, data).unwrap();
     fs::write(&manifest,serde_json::to_vec(&serde_json::json!({"schema_version":1,"sha256":format!("{:x}",Sha256::digest(data)),"row_count":1,"source_id":"fixture","language":"ja","canonical_url":"https://example.invalid/fixture","revision":"synthetic-2","license_status":"local_use_permitted"})).unwrap()).unwrap();
     assert!(run(&["import", d, m, r]).status.success());
     assert!(!run(&["hybrid", d, "run", i, e]).status.success());
+    assert!(!run(&["hybrid-sqlite", d, "run", si, e]).status.success());
     assert!(!run(&[
         "approve",
         d,

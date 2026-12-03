@@ -111,6 +111,22 @@ fn check_vectors(e: &Embeddings, texts: &[String]) -> Result<(), StoreError> {
     }
     Ok(())
 }
+/// Reuse the pinned reference-profile checks for a bounded single-query artifact.
+pub(crate) fn read_query_embedding(
+    path: &Path,
+    query: &str,
+) -> Result<(Value, Vec<f32>), StoreError> {
+    let e: Embeddings = read(path)?;
+    check_vectors(&e, &[query.into()])?;
+    let v = &e.vectors[0];
+    if v.len() != DIM
+        || v.iter().any(|x| !x.is_finite())
+        || (v.iter().map(|x| f64::from(*x).powi(2)).sum::<f64>() - 1.).abs() > 1e-4
+    {
+        return Err("invalid query vector".into());
+    }
+    Ok((serde_json::to_value(&e.profile)?, v.clone()))
+}
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Bundle {
