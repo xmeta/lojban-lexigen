@@ -87,7 +87,7 @@ def json_bytes(value):
 
 def checked_output(name):
     # A new direct child of the project only. Existing outputs are never replaced.
-    if not re.fullmatch(r"\.local-[A-Za-z0-9_-]+", name):
+    if name.lower() in {".local-source-audit", ".local-models"} or not re.fullmatch(r"\.local-[A-Za-z0-9_-]+", name):
         raise ValueError("output must be a direct .local- directory name")
     target = ROOT / name
     if target.exists() or target.is_symlink():
@@ -159,7 +159,7 @@ class Tests(unittest.TestCase):
     def test_permissions_and_output(self):
         with self.assertRaises(ValueError):
             convert(".local-unused-fixture",False)
-        for bad in ("../.local-escape","tools",".local-../x",".local-source-audit"):
+        for bad in ("../.local-escape","tools",".local-../x",".local-source-audit",".local-models",".local-SOURCE-AUDIT"):
             with self.assertRaises(ValueError):
                 checked_output(bad)
     def test_non_ascii(self):
