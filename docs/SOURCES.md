@@ -1,0 +1,59 @@
+# 出典・取得監査（#2、2026-12-04 JST）
+状態: 調査中。取得成功は全語彙の正確性・網羅性・再配布許可を保証しない。原データはコミットしない。
+
+## 採用候補と実取得結果
+| ID | 出典 / 取得先 | 状態 / 用途 |
+|---|---|---|
+| LLG-G | https://www.lojban.org/publications/wordlists/gismu.txt | 取得成功、368403 bytes、ASCII、1342個の5文字語形候補（重複0）。混在する短いcmavo行とヘッダを別処理する |
+| LLG-R | https://www.lojban.org/publications/wordlists/rafsi.txt | 取得成功、30883 bytes、ASCII、1545行/rafsiキー重複0。cmavo由来も含む |
+| LLG-PD | https://www.lojban.org/publications/wordlists/public_domain.txt | 取得成功、1023 bytes。LLGのpublic domain宣言と由来・連絡先記載の要請 |
+| CLL | https://lojban.github.io/cll/4/11/ , /4/12/ , /4/13/ | 3節を取得。生成・採点・例の規範候補。本文の転載はせず、固定版の特定は残作業 |
+| CLL-12 | https://vrici.lojban.org/~gleki/cll/xhtml_section_chunks/chapter-lujvo.html | 項構造の設計指針。形態合格から意味同値を導かない。固定版照合は未完 |
+| JV | https://jbovlaste.lojban.org/export/xml.html | 読取専用化、後継Lensisku、public domain表示を確認。en/ja XMLはCAPTCHA画面が返り未取得。XMLとして取り込まない |
+| LS-JA | https://lensisku.lojban.org/api/export/cached/ja/json | 取得成功、1307968 bytes、2493件、2493個の非空かつ一意なdefinition_id、2493個の異なるword。日本語Unicode確認。キャッシュは全定義を含むとは限らない |
+| LS-EN | https://lensisku.lojban.org/api/export/cached/en/json | HTTP 404。英語既存lujvoのカバレッジは未確定 |
+| BEKKO | https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m | モデルカード上MIT、384次元、query/document共通encode、prefix不要、正規化指定。実ファイル/依存/版/推論は未取得・未検証 |
+
+公式一覧の索引: https://lojban.org/publications/wordlists/ 、https://mw.lojban.org/papri/lojban_Wordlists 。
+LLGの宣言が掲示されている公式一覧を基礎辞書候補とする。配布時は宣言の適用範囲を確認し、出典・由来・LLGへの参照を保持する。Lensisku側のpublic domain投稿条件は公開ページで確認したが、キャッシュの全フィールド・付帯データの再配布は未承認。ユーザー識別情報を含むため取り込みは語彙の許可フィールドに限定し、原JSONやユーザー情報を公開しない。CLL規則は参照のみ、本文/例の再配布は別途確認。コード/モデル/依存は別ライセンスとして確認する。
+
+## 取得バイトの固定
+SHA-256（実取得バイト、改行/文字コード変換前）:
+- LLG-G: f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7
+- LLG-R: 31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24
+- LLG-PD: 9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55
+- CLL 4.11: 2434373dffa8efa3699067bc01204a331f1513e6de622fc42c8acceaa37a9325
+- CLL 4.12: 2688db0b617d0f89e2562e1e4c5681190b13405fd0e836e8c6fbb64b634893db
+- CLL 4.13: e85451437a43eec8900ecfc116332ab2b50e346e408632423798abc328fc69ba
+- LS-JA: 9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5
+
+## LS-JAの実集計
+| word_type | 件数 |
+|---|---:|
+| gismu | 1338 |
+| cmavo | 598 |
+| cmavo-compound | 274 |
+| lujvo | 182 |
+| experimental cmavo | 39 |
+| fu'ivla | 31 |
+| experimental gismu | 18 |
+| bu-letteral | 6 |
+| obsolete fu'ivla | 4 |
+| cmevla | 3 |
+
+このキャッシュには同一語形の複数定義が含まれない観測結果だった。独自辞書のスキーマはそれを前提とせず、語義/出典IDを分離。キャッシュ言語・更新日・採録条件・意味の欠落を確認する。既知のキャッシュ設計問題の参考: https://github.com/lojban/lensisku/issues/25 （現行環境で同じバグが残存するとは断定しない）。
+
+## 回帰ケースと形態
+公式rafsi一覧で mel→melbi、nau→nanmu、nak→nakni、na'u→namcu を確認。gismu側も一致。melnauは構成例、現取得LS-JAに存在しないが他辞書の有無は未確定。melna'uを美男子の意味として自動承認しない。語形が合法かどうかは#4で独立に検証する。
+CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固定し、#4で独立golden・property testを用意する。割当短縮rafsiだけでなく規則的長形式も対象。cmavo派生rafsiはスコープ・位置の規則を明示し、gismuに誤分類しない。
+
+## 取得・再現契約（#3に渡す）
+各source manifestに source_id, canonical_url, retrieved_at_utc, revision/版（不明ならnull）, media_type, raw_bytes, sha256, license_status/evidence, expected_language, schema_version, import_policy, observed_counts を保持する。
+- 取得時にHTTP結果/redirectとサイズ上限を確認。成功レスポンスでもHTMLログイン/CAPTCHAをデータとみなさない。XML/JSONのトップレベルと必須フィールド、Unicode、件数、ID、既知語を確認。エラーは隔離し、前の正常snapshotを維持する。
+- SHA-256は元バイトの同一性を示すだけで信頼性や最新版を保証しない。ハッシュが変化したら別snapshotとして差分審査し、無断で置換しない。
+- LLGの固定幅の仕様を確認し、ヘッダ、cmavo、短縮rafsi、訳・項・注記を別に扱う。1342は候補行数で正式語数ではない。raw行への参照と拒否理由を保存。ASCII厳格デコード。
+- LensiskuはUTF-8 JSONとして処理し、word, word_type, definition_id, definition, notes, score, selmaho等の必要性を個別審査。ユーザー名/実名は索引・export・ログから除く。cmavo等はbrivla検索対象にしない。実験的/廃止語は明示。
+- 公開に許可されたmanifestと集計のみGitHubへ。オフラインimportの再現手順とハッシュ固定を#3で実装する。
+
+## 残作業
+英語lujvo/fu'ivlaの適法な取得経路、Lensiskuの版/キャッシュ生成条件と再配布条件、CLL版/ライセンス、モデルファイル実物、独立参照実装の比較、既存非公開資産の所有者許可と固定APIを確定する。いずれも未完。#2の完了チェックは独立査読と証拠確認後。
