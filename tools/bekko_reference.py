@@ -154,7 +154,7 @@ def embed(model, input_path, output_path):
         json.dump(result,f,allow_nan=False,ensure_ascii=False)
     print(json.dumps({**{k:v for k,v in result.items() if k not in ("vectors","sample_timings")},"output_bytes":out.stat().st_size},ensure_ascii=False),flush=True)
 
-def embed_measured(model, input_path, output_path):
+def embed_measured(model, input_path, output_path, *, require_fp32=False):
     import numpy as np
     import onnxruntime as ort
     import tokenizers
@@ -197,6 +197,8 @@ def embed_measured(model, input_path, output_path):
     candidates = [o for o in outputs if len(o.shape)==3 and o.shape[-1]==DIM]
     if len(candidates)!=1:
         raise ValueError("expected unique 384-dimensional token output")
+    if require_fp32 and (candidates[0].type!="tensor(float)" or session.get_providers()!=["CPUExecutionProvider"]):
+        raise ValueError("strict FP32 CPU output required")
     timings["load_s"]=time.perf_counter()-t
     vectors=[]
     records=[]
@@ -218,6 +220,8 @@ def embed_measured(model, input_path, output_path):
         t=time.perf_counter()
         hidden=session.run([candidates[0].name],feed)[0]
         inference_time=time.perf_counter()-t
+        if require_fp32 and (hidden.dtype!=np.float32 or not np.isfinite(hidden).all()):
+            raise ValueError("nonfinite or non-FP32 ORT output")
         timings["inference_s"]+=inference_time
         t=time.perf_counter()
         vectors.extend(pool(hidden,mask).tolist())

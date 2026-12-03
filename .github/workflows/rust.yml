@@ -24,7 +24,13 @@ jobs:
       - run: python3 tools/audit_llg_morphology.py --self-test
       - run: python3 tools/eval_group_statistics.py --self-test
       - run: python3 tools/eval_exposure_audit.py --self-test
+      - run: python3 tools/dev_curation_intake.py --self-test
+      - run: python3 tools/curation_workflow.py --self-test
+      - run: python3 tools/morphology_curation.py --self-test
+      - run: python3 tools/llm_resource_preflight.py --self-test
+      - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
       - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"
           "$RUNNER_TEMP/bekko-test/bin/python" -m pip install numpy==2.3.5
           "$RUNNER_TEMP/bekko-test/bin/python" tools/bekko_reference.py self-test
+          "$RUNNER_TEMP/bekko-test/bin/python" tools/openvino_reference.py self-test

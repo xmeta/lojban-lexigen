@@ -34,6 +34,14 @@ fn offline_cli_import_lookup_and_fail_closed() {
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "ambiguous");
     assert_eq!(value["candidates"][0]["word"], "bajra");
+    let result = run(&["context-candidates", d, "run", "run"]);
+    assert!(result.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(value["outcome"], "ambiguous");
+    assert_eq!(value["candidates"][0]["context_rank"], 1);
+    assert_eq!(value["semantic_status"], "unknown");
+    assert_eq!(value["selected_existing"], serde_json::json!([]));
+    assert!(!run(&["context-candidates", d, "run", ""]).status.success());
     let result = run(&["propose", d, "未知概念"]);
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "abstain");
