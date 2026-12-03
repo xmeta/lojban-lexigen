@@ -1,4 +1,4 @@
-//! Bounded two-gismu CLL 4.11/4.12 baseline; not a general brivla parser.
+//! Bounded gismu-only CLL 4.11/4.12 baseline; not a general brivla parser.
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -41,33 +41,108 @@ fn form(s: &str) -> Option<i64> {
         _ => None,
     }
 }
+#[cfg(test)]
 fn join(a: &str, b: &str) -> Option<(String, i64)> {
-    let (fa, fb) = (form(a)?, form(b)?);
-    if ![2, 4, 5, 6, 7, 8].contains(&fa) || ![1, 3, 6, 7, 8].contains(&fb) {
+    join_multi(&[a, b])
+}
+pub const MAX_COMPONENTS: usize = 6;
+pub const MAX_SEARCH_STATES: usize = 100_000;
+pub const MULTI_MORPHOLOGY_SCOPE: &str = "cll-4.11-4.12/gismu-only/2-6/v1";
+const MAX_WORD_BYTES: usize = 5 * MAX_COMPONENTS;
+fn position_ok(f: i64, last: bool) -> bool {
+    if last {
+        matches!(f, 1 | 3 | 6 | 7 | 8)
+    } else {
+        matches!(f, 2 | 4 | 5 | 6 | 7 | 8)
+    }
+}
+fn join_multi(rafsi: &[&str]) -> Option<(String, i64)> {
+    if !(2..=MAX_COMPONENTS).contains(&rafsi.len()) {
         return None;
     }
-    let (x, y) = (*a.as_bytes().last()?, b.as_bytes()[0]);
-    let h = if [6, 8].contains(&fa) && fb != 7 {
-        if y == b'r' {
-            "n"
-        } else {
-            "r"
-        }
-    } else if [2, 4].contains(&fa)
-        || (c(x) && c(y) && !pair(x, y))
-        || (fa == 5 && fb == 1 && initial(x, y) && initial(b.as_bytes()[2], b.as_bytes()[3]))
+    let forms = rafsi.iter().map(|r| form(r)).collect::<Option<Vec<_>>>()?;
+    let n = forms.len();
+    if forms
+        .iter()
+        .enumerate()
+        .any(|(i, f)| !position_ok(*f, i + 1 == n))
     {
-        "y"
-    } else {
-        ""
-    };
-    let word = format!("{a}{h}{b}");
+        return None;
+    }
+    let mut hyphens = vec![""; n - 1];
+    // CLL 4.11 steps 4a-c. Only the initial CVV needs r/n.
+    for i in (0..n - 1).rev() {
+        let x = *rafsi[i].as_bytes().last()?;
+        let y = rafsi[i + 1].as_bytes()[0];
+        hyphens[i] = if i == 0 && matches!(forms[0], 6 | 8) && (n > 2 || forms[1] != 7) {
+            if y == b'r' {
+                "n"
+            } else {
+                "r"
+            }
+        } else if matches!(forms[i], 2 | 4) || (c(x) && c(y) && !pair(x, y)) {
+            "y"
+        } else {
+            ""
+        };
+    }
+    // CLL step 5: examine initial CVC run up to a y boundary,
+    // or a final CVCCV whose internal cluster is a legal initial.
+    // The first y itself is a boundary, not a C/C joint.
+    if forms[0] == 5 {
+        let mut all_initial = true;
+        for i in 0..n - 1 {
+            if forms[i] != 5 {
+                break;
+            }
+            if hyphens[i] == "y" {
+                if i > 0 && all_initial {
+                    hyphens[0] = "y";
+                }
+                break;
+            }
+            let x = *rafsi[i].as_bytes().last()?;
+            let y = rafsi[i + 1].as_bytes()[0];
+            all_initial &= initial(x, y);
+            if !all_initial {
+                break;
+            }
+            if i + 2 == n && forms[i + 1] == 1 {
+                let b = rafsi[i + 1].as_bytes();
+                if initial(b[2], b[3]) {
+                    hyphens[0] = "y";
+                }
+                break;
+            }
+        }
+    }
+    let mut word = String::new();
+    for (i, r) in rafsi.iter().enumerate() {
+        word.push_str(r);
+        if i + 1 < n {
+            word.push_str(hyphens[i]);
+        }
+    }
+    let h = hyphens.iter().filter(|h| !h.is_empty()).count() as i64;
     let score = 1000 * word.len() as i64
         - 500 * word.bytes().filter(|x| *x == b'\'').count() as i64
-        + 100 * h.len() as i64
-        - 10 * (fa + fb)
+        + 100 * h
+        - 10 * forms.iter().sum::<i64>()
         - word.bytes().filter(|x| v(*x)).count() as i64;
     Some((word, score))
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MultiCandidate {
+    pub word: String,
+    pub components: Vec<String>,
+    pub rafsi: Vec<String>,
+    pub score: i64,
+}
+fn consume(budget: &mut usize) -> Result<(), String> {
+    *budget = budget
+        .checked_sub(1)
+        .ok_or("morphology search limit exceeded")?;
+    Ok(())
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Candidate {
@@ -138,69 +213,247 @@ impl Lexicon {
     pub fn source_hashes(&self) -> (&str, &str) {
         (&self.gismu_sha256, &self.rafsi_sha256)
     }
+    pub fn generate_multi(&self, components: &[&str]) -> Result<Vec<MultiCandidate>, String> {
+        if !(2..=MAX_COMPONENTS).contains(&components.len()) {
+            return Err("unsupported component count".into());
+        }
+        let choices = components
+            .iter()
+            .enumerate()
+            .map(|(i, root)| {
+                let forms = self.roots.get(*root).ok_or("unknown gismu")?;
+                Ok(forms
+                    .iter()
+                    .filter_map(|r| {
+                        form(r)
+                            .filter(|f| position_ok(*f, i + 1 == components.len()))
+                            .map(|_| r.as_str())
+                    })
+                    .collect::<Vec<_>>())
+            })
+            .collect::<Result<Vec<_>, String>>()?;
+        let mut budget = MAX_SEARCH_STATES;
+        let mut out = Vec::new();
+        self.generate_walk(&choices, components, &mut Vec::new(), &mut budget, &mut out)?;
+        out.sort_by(|a, b| a.score.cmp(&b.score).then(a.word.cmp(&b.word)));
+        out.dedup_by(|a, b| a.word == b.word);
+        Ok(out)
+    }
+    fn generate_walk<'a>(
+        &self,
+        choices: &[Vec<&'a str>],
+        components: &[&str],
+        rafsi: &mut Vec<&'a str>,
+        budget: &mut usize,
+        out: &mut Vec<MultiCandidate>,
+    ) -> Result<(), String> {
+        consume(budget)?;
+        if rafsi.len() == choices.len() {
+            if let Some((word, score)) = join_multi(rafsi) {
+                let ds = self.decompose_bounded(&word, budget)?;
+                if ds.len() == 1
+                    && ds[0]
+                        .components
+                        .iter()
+                        .map(String::as_str)
+                        .eq(components.iter().copied())
+                {
+                    out.push(MultiCandidate {
+                        word,
+                        score,
+                        components: components.iter().map(|s| s.to_string()).collect(),
+                        rafsi: rafsi.iter().map(|s| s.to_string()).collect(),
+                    });
+                }
+            }
+            return Ok(());
+        }
+        for r in &choices[rafsi.len()] {
+            rafsi.push(r);
+            self.generate_walk(choices, components, rafsi, budget, out)?;
+            rafsi.pop();
+        }
+        Ok(())
+    }
+    pub fn decompose_multi(&self, word: &str) -> Result<Vec<MultiCandidate>, String> {
+        let mut budget = MAX_SEARCH_STATES;
+        self.decompose_bounded(word, &mut budget)
+    }
+    fn decompose_bounded(
+        &self,
+        word: &str,
+        budget: &mut usize,
+    ) -> Result<Vec<MultiCandidate>, String> {
+        if !word.is_ascii() || word.len() > MAX_WORD_BYTES || word.len() < 6 {
+            return Ok(Vec::new());
+        }
+        let mut out = Vec::new();
+        self.decompose_walk(word, 0, &mut Vec::new(), &mut Vec::new(), budget, &mut out)?;
+        out.sort_by(|a, b| a.components.cmp(&b.components).then(a.rafsi.cmp(&b.rafsi)));
+        out.dedup();
+        Ok(out)
+    }
+    fn decompose_walk<'a>(
+        &self,
+        word: &'a str,
+        pos: usize,
+        rafsi: &mut Vec<&'a str>,
+        roots: &mut Vec<String>,
+        budget: &mut usize,
+        out: &mut Vec<MultiCandidate>,
+    ) -> Result<(), String> {
+        consume(budget)?;
+        if pos == word.len() {
+            if let Some((canonical, score)) = join_multi(rafsi) {
+                if canonical == word {
+                    out.push(MultiCandidate {
+                        word: canonical,
+                        score,
+                        components: roots.clone(),
+                        rafsi: rafsi.iter().map(|r| r.to_string()).collect(),
+                    });
+                }
+            }
+            return Ok(());
+        }
+        if rafsi.len() == MAX_COMPONENTS {
+            return Ok(());
+        }
+        for len in 3..=5 {
+            let end = pos + len;
+            if end > word.len() {
+                continue;
+            }
+            let r = &word[pos..end];
+            let Some(f) = form(r) else {
+                continue;
+            };
+            if !position_ok(f, end == word.len()) {
+                continue;
+            }
+            let Some(matches) = self.reverse.get(r) else {
+                continue;
+            };
+            for root in matches {
+                consume(budget)?;
+                rafsi.push(r);
+                roots.push(root.clone());
+                self.decompose_walk(word, end, rafsi, roots, budget, out)?;
+                if end < word.len()
+                    && matches!(word.as_bytes()[end], b'y' | b'r' | b'n')
+                    && end + 1 < word.len()
+                {
+                    self.decompose_walk(word, end + 1, rafsi, roots, budget, out)?;
+                }
+                roots.pop();
+                rafsi.pop();
+            }
+        }
+        Ok(())
+    }
     #[cfg(test)]
     pub(crate) fn synthetic_fixture() -> Self {
         Self::parse("melbi\nnanmu\nnamcu", "mel melbi\nnau nanmu\nna'u namcu").unwrap()
     }
     pub fn generate(&self, a: &str, b: &str) -> Result<Vec<Candidate>, String> {
-        let aa = self.roots.get(a).ok_or("unknown first gismu")?;
-        let bb = self.roots.get(b).ok_or("unknown last gismu")?;
-        let mut out = Vec::new();
-        for x in aa {
-            for y in bb {
-                if let Some((word, score)) = join(x, y) {
-                    let ds = self.decompose(&word);
-                    if ds.len() == 1 && ds[0].components == [a, b] {
-                        out.push(Candidate {
-                            word,
-                            components: [a.into(), b.into()],
-                            rafsi: [x.clone(), y.clone()],
-                            score,
-                        });
-                    }
-                }
-            }
-        }
-        out.sort_by(|a, b| a.score.cmp(&b.score).then(a.word.cmp(&b.word)));
-        out.dedup_by(|a, b| a.word == b.word);
-        Ok(out)
+        Ok(self
+            .generate_multi(&[a, b])?
+            .into_iter()
+            .filter_map(two_candidate)
+            .collect())
     }
     pub fn decompose(&self, word: &str) -> Vec<Candidate> {
-        let mut out = Vec::new();
-        if !word.is_ascii() || word.len() > 11 {
-            return out;
+        let Ok(ds) = self.decompose_multi(word) else {
+            return Vec::new();
+        };
+        if ds.iter().any(|d| d.components.len() != 2) {
+            return Vec::new();
         }
-        for i in 3..=4 {
-            for h in 0..=1 {
-                if i + h >= word.len() {
-                    continue;
-                }
-                let (a, b) = (&word[..i], &word[i + h..]);
-                if let (Some(aa), Some(bb), Some((canonical, score))) =
-                    (self.reverse.get(a), self.reverse.get(b), join(a, b))
-                {
-                    if canonical != word {
-                        continue;
-                    }
-                    for x in aa {
-                        for y in bb {
-                            out.push(Candidate {
-                                word: word.into(),
-                                components: [x.clone(), y.clone()],
-                                rafsi: [a.into(), b.into()],
-                                score,
-                            });
-                        }
-                    }
-                }
-            }
-        }
-        out
+        ds.into_iter().filter_map(two_candidate).collect()
     }
+}
+fn two_candidate(c: MultiCandidate) -> Option<Candidate> {
+    Some(Candidate {
+        word: c.word,
+        score: c.score,
+        components: c.components.try_into().ok()?,
+        rafsi: c.rafsi.try_into().ok()?,
+    })
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn cll_golden_multi() {
+        // CLL 4.12 examples 12.1-12.4 and 4.13 three-component examples.
+        for (rafsi, expected, score) in [
+            (vec!["zba", "sai"], "zbasai", 5847),
+            (vec!["nun", "nau"], "nunynau", 6967),
+            (vec!["sai", "zba", "ta'u"], "sairzbata'u", 10385),
+            (vec!["zba", "zbas", "sarji"], "zbazbasysarji", 12976),
+            (vec!["loj", "ban", "gri"], "lojbangri", 8827),
+            (vec!["loj", "bau", "gri"], "lojbaugri", 8796),
+        ] {
+            assert_eq!(join_multi(&rafsi), Some((expected.into(), score)));
+        }
+        let l = Lexicon::parse(
+            "logji\nbangu\ngirzu",
+            "loj logji\nban bangu\nbau bangu\ngri girzu",
+        )
+        .unwrap();
+        let generated = l.generate_multi(&["logji", "bangu", "girzu"]).unwrap();
+        let expected = [
+            "lojbangri",
+            "lojbaugri",
+            "lojbangygri",
+            "logjybangri",
+            "logjybaugri",
+            "logjybangygri",
+            "lojbangirzu",
+            "lojbaugirzu",
+            "lojbangygirzu",
+            "logjybangirzu",
+            "logjybaugirzu",
+            "logjybangygirzu",
+        ];
+        assert_eq!(generated.len(), expected.len());
+        for w in expected {
+            assert!(generated.iter().any(|c| c.word == w), "{w}");
+        }
+        for candidate in generated {
+            assert_eq!(l.decompose_multi(&candidate.word).unwrap(), vec![candidate]);
+        }
+    }
+    #[test]
+    fn multi_boundaries_and_roundtrip() {
+        assert_eq!(join_multi(&["sai", "rai", "zba"]).unwrap().0, "sainraizba");
+        assert_eq!(join_multi(&["zba", "sai", "zba"]).unwrap().0, "zbasaizba");
+        assert_eq!(join_multi(&["tos", "mab", "ru'a"]).unwrap().0, "tosmabru'a");
+        assert_eq!(
+            join_multi(&["tos", "mab", "bradi"]).unwrap().0,
+            "tosymabybradi"
+        );
+        assert!(join_multi(&["melbi", "nau", "gri"]).is_none());
+        let l = Lexicon::synthetic_fixture();
+        assert!(l.generate_multi(&["melbi"]).is_err());
+        assert!(l.generate_multi(&["melbi"; MAX_COMPONENTS + 1]).is_err());
+        assert!(l.generate_multi(&["melbi", "fake"]).is_err());
+        for w in ["", "melyynau", "melnauy", "mélna'u", "melrnanmu"] {
+            assert!(l.decompose_multi(w).unwrap().is_empty(), "{w}");
+        }
+        assert!(l.decompose_bounded("melnau", &mut 0).is_err());
+        for a in ["melbi", "nanmu", "namcu"] {
+            for b in ["melbi", "nanmu", "namcu"] {
+                for c in ["melbi", "nanmu", "namcu"] {
+                    let candidates = l.generate_multi(&[a, b, c]).unwrap();
+                    assert!(!candidates.is_empty());
+                    for candidate in candidates {
+                        assert_eq!(l.decompose_multi(&candidate.word).unwrap(), vec![candidate]);
+                    }
+                }
+            }
+        }
+    }
     #[test]
     fn golden_and_negative() {
         let l = Lexicon::parse(
