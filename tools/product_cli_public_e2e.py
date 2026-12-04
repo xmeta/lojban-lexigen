@@ -16,6 +16,8 @@ import sqlite_vectors as sv
 import product_workflow_checkpoints as cp
 import product_native_user_lifecycle as lifecycle
 import product_user_query as uq
+import product_user_query_adoption as uqad
+import product_user_query_lifecycle as uql
 
 
 def require(ok,label):
@@ -286,6 +288,64 @@ def run(binary,folder,harness):
         require(call("decompose-multi",g,rf,candidate["word"])["candidates"],"user_inverse_decomposition")
     bad=copy.deepcopy(sel);bad["request_sha256"]="0"*64
     rejected(lambda:uq.resolved_value(call(*args_user,save(folder/"user-stale.json",bad),*spec["hints"]),spec,ub,sel,morph))
+    # Connect the exact user-query compose response to a separately scoped
+    # adoption packet, then actual CLI edit/revoke of exclusive copies.
+    # The initial morphology still uses the test-only Rust bridge.
+    from unittest.mock import patch
+    bp=sha(db.read_bytes())
+    p={k:sha(k.encode()) for k in uqad.PINS}
+    braw=raw(ub);rraw=raw(ur);draw=uq.u.canonical(sel)
+    accepted=dict(scope=uq.SCOPE,explicit_selection=True,fallback=False,approval=False,
+        inputs=dict(request=spec,db_sha256=bp,gismu_sha256=morph[0],rafsi_sha256=morph[1],build=dict(elf_sha256="a"*64)),
+        result=ur,baseline_sha256=sha(braw))
+    pkt=uqad.make_packet(1,p,{"public_fixture":"a"*64},accepted,braw,rraw,draw)
+    rejected(lambda:uqad.make_packet(1,p,{},dict(accepted,fallback=True),braw,rraw,draw))
+    candidate=next(v for v in pkt["candidates"] if v["word"]=="melnau")
+    pp=sha(uq.u.canonical(pkt))
+    ap=dict(scope=uqad.SCOPE,packet_sha256=pp,base_db_sha256=bp,candidate=candidate,
+        definition="zzuseroldfixture",sense_id="public-user-query",confirm_local_adoption=True)
+    uqad.validate_approval(ap,pkt,pp)
+    rejected(lambda:uqad.validate_approval(dict(ap,scope=uqad.x.SCOPE),pkt,pp))
+    rejected(lambda:uqad.validate_approval(dict(ap,packet_sha256="0"*64),pkt,pp))
+    db1=folder/"user-adopted.sqlite";cp.copy_checkpoint(db,db1,bp)
+    args=["approve-multi",db1,g,rf,candidate["word"],ap["definition"],ap["sense_id"],*candidate["components"]]
+    require(call(*args,"--approve",production=True,ok=False)["error"]=="dictionary hash mismatch","user_production_pin")
+    call(*args,ok=False)
+    require(sha(db1.read_bytes())==bp,"user_no_approval_mutation")
+    with patch.dict(uq.raw.old.PINS,{uq.G:morph[0],uq.R:morph[1]}):
+        fresh=call("analyze",db1,g,rf,spec["query"],"--baseline",*spec["hints"])
+        resolved=call("analyze",db1,g,rf,spec["query"],folder/"user-compose.json",*spec["hints"])
+        uqad.check_cli("baseline",raw(fresh),pkt,ap)
+        uqad.check_cli("replay",raw(resolved),pkt,ap)
+        uqad.check_cli("decompose",raw(call("decompose-multi",g,rf,candidate["word"])),pkt,ap)
+        approved=call(*args,"--approve")
+        uqad.check_cli("approve",raw(approved),pkt,ap)
+        z=uqad.state(db,db1,ap)
+        uri="file:"+db1.as_posix()+"?mode=ro&immutable=1"
+        for stage,value in (("lookup",call("lookup",uri,candidate["word"])),("history",call("history",uri,ap["sense_id"])),("export",call("export-approved",uri,"--local-export"))):
+            uqad.check_cli(stage,raw(value),pkt,ap,z)
+        rejected(lambda:uqad.collision(db1,ap))
+        current=z["revision"];prefix=[current];ident=z["row_id"]
+        prior=db1
+        for step,op in ((1,"edit"),(2,"revoke")):
+            pin=sha(prior.read_bytes())
+            lp={k:sha(k.encode()) for k in uql.pin_fields(step)}
+            life=dict(scope=uql.SCOPE,attempt=1,step=step,pins=lp,base_db_sha256=pin,
+                operation=op,new_definition="zzusernewfixture" if op=="edit" else None,current=current,history_prefix=prefix,row_id=ident)
+            lpp=sha(uq.u.canonical(life));approval=uql.approval_fields(life,lpp)
+            uql.validate_approval(approval,life,lpp)
+            rejected(lambda:uql.validate_approval(dict(approval,scope=uql.legacy.SCOPE),life,lpp))
+            if step==2:rejected(lambda:uql.validate_approval(prior_approval,life,lpp))
+            target=folder/("user-lifecycle-"+str(step)+".sqlite");cp.copy_checkpoint(prior,target,pin)
+            mutation=call("edit-approved",target,current["sense_id"],str(current["revision"]),life["new_definition"],"--approve") if op=="edit" else call("revoke-approved",target,current["sense_id"],str(current["revision"]),"--revoke")
+            z=uql.state(prior,target,life)
+            uri="file:"+target.as_posix()+"?mode=ro&immutable=1"
+            for stage,value in zip(uql.STAGES,(mutation,call("lookup",uri,current["word"]),call("history",uri,current["sense_id"]),call("export-approved",uri,"--local-export"))):
+                uql.check_cli(stage,raw(value),life,z)
+            require(sha(prior.read_bytes())==pin,"user_prior_snapshot_changed")
+            prior_approval=approval;current=uql.next_revision(life);prefix=z["history"];prior=target
+        require([z["action"] for z in prefix]==["approved","edited","revoked"] and sha(db.read_bytes())==bp,"user_complete_lifecycle")
+
     spec=user_spec("beautiful",index=si,embedding=qe)
     ub=uq.baseline_value(baseline,spec)
     ids=[next(v["id"] for v in ub["request"]["existing"] if v["row"]["sense_id"]=="m")]

@@ -96,7 +96,11 @@ fn execute(args: &[String]) -> Result<Value, Error> {
             )
         }
         Some("decompose-multi") if args.len() == 4 => {
-            Ok(json!({"candidates":lex.decompose_multi(&args[3])?}))
+            let choices = lex.decompose_multi(&args[3])?;
+            Ok(
+                json!({"candidates":choices,"scope":morph::MULTI_MORPHOLOGY_SCOPE,
+                "status":if choices.len()==1 {"unique_in_supported_scope"} else {"unknown_or_ambiguous"}}),
+            )
         }
         Some("approve-multi")
             if (10..=14).contains(&args.len()) && args.last().is_some_and(|x| x == "--approve") =>
@@ -114,7 +118,7 @@ fn execute(args: &[String]) -> Result<Value, Error> {
                 .collect::<Vec<_>>();
             db.approve_multi_validated(&p, &lex, &roots)?;
             Ok(
-                json!({"approval_status":"approved_local_only","semantic_status":"unknown",
+                json!({"approval_status":"approved_local_only","semantic_status":"unknown","place_status":"unknown",
                       "word":p.word,"sense_id":p.sense_id,"evidence":db.approval_evidence(&p.sense_id)?}),
             )
         }
