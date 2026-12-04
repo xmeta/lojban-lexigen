@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r9（実装スライスA〜Gの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r10（実装スライスA〜Hの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -67,6 +67,14 @@
 - 文脈再順位付けCLI、実辞書6例、111開発露出、159形態裁定packetを検証。品質改善・形態適法性・許諾を断定しない。
 - WSL Linux network namespace内の裁定CLI限定再現を確認。全Rust/モデル/Windows通信隔離は未完了。1.7B/4Bの資源preflightは不許可、低資源推論未実証。
 - [スライスG](SLICE_G.md)の検証と残件を参照。正式受入基準は変更せず、全Issue openを維持。
+
+## スライスHで観測した進捗・残存条件
+
+- dev96群の実辞書read-only検索runner、裁定改訂の外部SHAアンカーと履歴、公開事前登録commitmentの構造/変更検査。96群1884候補、全ambiguous、正式gold0、文脈未裁定、正式指標欠測。test144未生成/未閲覧、freeze禁止。
+- 159形態裁定提出・裁定経路、独立Rust構文参照6文、項marker根拠。専門家/許諾/独立build未確認。
+- G ELFで通信隔離実辞書backup E2E21チェック、fixture登録/編集/取消/再検索、既存embedding検索。全機能/LLMのformal offline未達。開発露出117（追加合成6）。
+- lexical cold独立起動8/20後資源条件で停止、集計欠測。GのORT/OV実測維持、正式品質・性能Pareto選定未達。1.7B/4B新規推論なし。
+- [スライスH](SLICE_H.md) の詳細と残件。正式受入基準不変更、全Issue open。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

@@ -208,8 +208,9 @@ fn validate_selection<'a>(
         _ => return Err("decision/ID cardinality mismatch"),
     }
     let mut seen = BTreeSet::new();
-    for place in &selection.places {
+    for (i, place) in selection.places.iter().enumerate() {
         if !(1..=5).contains(&place.index)
+            || usize::from(place.index) != i + 1
             || !seen.insert(place.index)
             || !(1..=5).contains(&place.component_place)
             || !valid_text(&place.role, MAX_TEXT, false)
@@ -320,7 +321,7 @@ fn resolve(
     selected: &[&Allowed],
     roots: &[&Allowed],
 ) -> Result<Value, StoreError> {
-    let selected = selected
+    let selected_evidence = selected
         .iter()
         .map(|a| source(db, a))
         .collect::<Result<Vec<_>, _>>()?;
@@ -375,6 +376,27 @@ fn resolve(
         }
     };
     let (g, r) = lex.source_hashes();
+    let place_evidence = s
+        .places
+        .iter()
+        .map(|p| {
+            let a = selected
+                .iter()
+                .chain(roots.iter())
+                .find(|a| a.id == p.component_id)
+                .expect("selection validated");
+            let evidence = crate::semantic_detail::evidence(&a.row);
+            let mentioned = evidence["marker_mentions"].as_array().is_some_and(|items| {
+                items
+                    .iter()
+                    .any(|m| m["index"].as_u64() == Some(u64::from(p.component_place)))
+            });
+            json!({"index":p.index,"component_id":p.component_id,
+            "source_id":a.row.source_id,"sense_id":a.row.sense_id,
+            "component_place":p.component_place,"marker_mentioned":mentioned,
+            "definition_evidence":evidence,"status":"unverified_role_mapping"})
+        })
+        .collect::<Vec<_>>();
     let mut details = Vec::new();
     if matches!(s.decision.as_str(), "existing" | "ambiguous") {
         for id in &s.existing_ids {
@@ -394,8 +416,8 @@ fn resolve(
     }
     Ok(
         json!({"outcome":outcome,"model_status":"untrusted_decision_validated","existing_candidates":existing,
-      "selected_existing":selected,"new_candidates":new,"component_evidence":root_evidence,
-      "model_requested_decision":s.decision,"proposed_relation":s.relation,"proposed_definition":s.definition,"proposed_places":s.places,"proposed_examples":s.examples,"uncertainty":s.uncertainty,"grounded_detail_drafts":details,
+      "selected_existing":selected_evidence,"new_candidates":new,"component_evidence":root_evidence,
+      "model_requested_decision":s.decision,"proposed_relation":s.relation,"proposed_definition":s.definition,"proposed_places":s.places,"proposed_place_evidence":place_evidence,"proposed_examples":s.examples,"uncertainty":s.uncertainty,"grounded_detail_drafts":details,
       "gismu_sha256":g,"rafsi_sha256":r,"morphology_scope":MULTI_MORPHOLOGY_SCOPE,
       "semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":reason}),
     )
@@ -563,6 +585,9 @@ mod tests {
         assert!(validate_selection(&r, &s).is_err());
         s = selection();
         s.places[0].component_id = "s0".into();
+        assert!(validate_selection(&r, &s).is_err());
+        s = selection();
+        s.places[0].index = 2;
         assert!(validate_selection(&r, &s).is_err());
         s = selection();
         s.existing_ids.push("s0".into());
