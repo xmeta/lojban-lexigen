@@ -44,7 +44,7 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスX [SLICE_X](SLICE_X.md): Wの成功原本と外部承認を結合した候補DB登録入口。元DB非破壊、独立した新DB差分・FTS・CLI履歴/再検索の照合。新規DBはdigestで同定する未公開候補であり、正式配布・利用者本人性・意味評価を認定しない。実X未達、外部承認未取得。公開test-only形態経路は本番形態pinを変更しない。
 
-スライスY [SLICE_Y](SLICE_Y.md): 製品CLIのDB open modeを分離し、明示import以外のmissing-path作成を防止。公開CLI回帰とreadonly schema0非変更を追加。コード上のfail-closed境界であり、実辞書・実Q/X・権利・実性能・正式品質・全機能offline・配布受入を証明しない。
+スライスY [SLICE_Y](SLICE_Y.md): 製品CLIのDB open modeを分離し、明示import以外のmissing-path作成を防止。公開CLI回帰とreadonly schema0非変更、portable relative immutable file URIのlookup/history/export出力一致・DB byte preservationを追加。production absolute file: URI（POSIX DB pathから構築）はpublic Linux CLI E2Eで検証し、Python親側readonly checkはPath.as_uri()を使用。URI入力を保証するのはW/Xのlookup/history/exportのみ。context-candidatesとdev-retrieveはfilesystem-path precheckを維持。Windows UNC pathは未検証・未主張。src/main.rs/store.rs変更により歴史的J/Q source pinとは別revisionとなる。旧pinは保持し、新Q/R buildとfresh downstream pinsが必要（資源制限により未実施）。実辞書・実Q/X・権利・実性能・正式品質・全機能offline・配布受入を証明しない。
 
 | ゲート | 必要証拠・状態 |
 |---|---|
