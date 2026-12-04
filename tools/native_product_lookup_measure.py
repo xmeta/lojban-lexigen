@@ -70,6 +70,8 @@ def verify_historical_reference():
     # Keep the old J oracle immutable without requiring its source files to
     # remain duplicated at the now-updated repository root.
     j=build.historical_j_pins()
+    require(cold.PINS.get(".local-slice-j/source-sha256.txt")==build.J_SHA,
+            "historical_j_manifest_pin")
     for path,expected in cold.PINS.items():
         if path==".local-slice-j/source-sha256.txt":
             continue  # already checked with the historical J manifest above
@@ -471,7 +473,7 @@ class Tests(unittest.TestCase):
             prior_raw=json.dumps({"completed":4,"complete_cold_smoke":False,
                                   "latency_s":None,"trial_hashes":trial_hashes}).encode()
             (prior_dir/"evidence.json").write_bytes(prior_raw)
-            pins={".local-slice-j/source-sha256.txt":"c"*64,
+            pins={".local-slice-j/source-sha256.txt":build.J_SHA,
                   "other.txt":hash_bytes(other.read_bytes()),
                   "prior/evidence.json":hash_bytes(prior_raw)}
             with patch.multiple(sys.modules[__name__],ROOT=root):
@@ -482,6 +484,11 @@ class Tests(unittest.TestCase):
                         other.write_bytes(b"tampered")
                         with self.assertRaisesRegex(ValueError,"historical_reference_pin"):
                             verify_historical_reference()
+                        other.write_bytes(b"pinned public input")
+                        bad_pins=dict(pins);bad_pins[".local-slice-j/source-sha256.txt"]="c"*64
+                        with patch.object(cold,"PINS",bad_pins):
+                            with self.assertRaisesRegex(ValueError,"historical_j_manifest_pin"):
+                                verify_historical_reference()
 
 
     def test_full_replay(self):
