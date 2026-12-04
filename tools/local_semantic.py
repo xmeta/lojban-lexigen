@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,7 @@ SCHEMA = {
     "examples": [],
     "uncertainty": "explanation",
 }
+MAX_JSON_BYTES = 8 * 1024 * 1024
 def local_path(value):
     p=Path(value)
     p=(ROOT/p).resolve() if not p.is_absolute() else p.resolve()
@@ -160,6 +162,41 @@ def unique_object(pairs):
 def reject_constant(_):
     raise ValueError("invalid JSON constant")
 
+def read_local_json(path):
+    # Bound allocation before JSON parsing and reject special files. O_NONBLOCK
+    # avoids waiting on a FIFO substituted between the initial stat and open.
+    path = local_path(path)
+    before = path.stat()
+    if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_JSON_BYTES:
+        raise ValueError("invalid JSON input file")
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as f:
+        opened = os.fstat(f.fileno())
+        if not stat.S_ISREG(opened.st_mode) or opened.st_size > MAX_JSON_BYTES:
+            raise ValueError("invalid JSON input file")
+        raw = f.read(MAX_JSON_BYTES + 1)
+    if len(raw) > MAX_JSON_BYTES:
+        raise ValueError("JSON input too large")
+    return json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
+
+def analyzer_path(args):
+    supplied = getattr(args, "native_elf", None)
+    digest = getattr(args, "native_elf_sha256", None)
+    if supplied is None and digest is None:
+        return ROOT/"target"/("release" if args.release else "debug")/("lexigen.exe" if os.name=="nt" else "lexigen")
+    if (sys.platform != "linux" or args.release or supplied is None or
+            not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None):
+        raise ValueError("native ELF requires explicit local path and SHA-256 on Linux")
+    p = local_path(supplied)
+    st = p.stat()
+    if not stat.S_ISREG(st.st_mode):
+        raise ValueError("native ELF is not a regular file")
+    with p.open("rb") as f:
+        if f.read(4) != b"\x7fELF":
+            raise ValueError("not a native ELF")
+    verify(p, st.st_size, "sha:" + digest)
+    return p
+
 def decision_schema(request):
     def ids(items):
         values=[x["id"] for x in items]
@@ -262,6 +299,9 @@ def choice_constraint(tokenizer,request,prefix_len,detail=False):
     return allowed,decode
 
 def infer(key, request_file, output_file, format_mode):
+    request=read_local_json(request_file)
+    if not isinstance(request,dict) or not isinstance(request.get("request"),dict) or not isinstance(request.get("request_sha256"),str):
+        raise ValueError("invalid request envelope")
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ["TRANSFORMERS_OFFLINE"]="1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
@@ -275,10 +315,6 @@ def infer(key, request_file, output_file, format_mode):
     started=time.perf_counter()
     manifest=verified_files(key)
     p=model_path(key)
-    raw=local_path(request_file).read_bytes()
-    if len(raw)>8*1024*1024:
-        raise ValueError("request too large")
-    request=json.loads(raw)
     torch.set_num_threads(4)
     torch.manual_seed(20261204)
     # CPU-only reference avoids consuming VRAM occupied by other processes.
@@ -374,7 +410,7 @@ def run_inner(args,embedding_status):
     db=local_path(args.db)
     if not db.is_file():
         raise ValueError("dictionary not found")
-    executable=ROOT/"target"/("release" if args.release else "debug")/("lexigen.exe" if os.name=="nt" else "lexigen")
+    executable=analyzer_path(args)
     base=[str(executable),"analyze",str(db),
           str(local_path(".local-source-audit/gismu.txt")),str(local_path(".local-source-audit/rafsi.txt")),args.query]
     if args.index:
@@ -457,7 +493,7 @@ def run_inner(args,embedding_status):
                                      capture_output=True,timeout=args.timeout)
                 if proc.returncode!=0 or not result.is_file():
                     raise OSError("worker failed or response missing")
-                response=json.loads(result.read_bytes(),object_pairs_hook=unique_object,parse_constant=reject_constant)
+                response=read_local_json(result)
                 if not isinstance(response,dict) or set(response)!={"decision","metrics"} or not isinstance(response["metrics"],dict):
                     raise ValueError("invalid worker envelope")
                 envelope=response["decision"]
@@ -500,7 +536,7 @@ def self_test():
             from unittest.mock import patch
             from types import SimpleNamespace
             import contextlib,io
-            for mode in ("malformed","missing_key","bad_schema","missing_file","timeout","failure","missing_decision",
+            for mode in ("malformed","missing_key","bad_schema","missing_file","timeout","failure","missing_decision","oversized","duplicate",
                          "invalid_decision","missing_invalid_or_stale_decision","morphology_rejected","changed_digest"):
                 with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
                     root=Path(tmp); db=root/"db";db.touch()
@@ -518,7 +554,9 @@ def self_test():
                             path=Path(cmd[cmd.index("--output")+1])
                             if mode!="missing_file":
                                 data={"malformed":"{","missing_key":"{}","bad_schema":'{"decision":{"request_sha256":"1","selection":{}},"metrics":{}}',
-                                      "missing_decision":'{"decision":null,"metrics":{}}'}.get(mode)
+                                      "missing_decision":'{"decision":null,"metrics":{}}',
+                                      "oversized":" "*(MAX_JSON_BYTES+1) if mode=="oversized" else None,
+                                      "duplicate":'{"decision":null,"decision":null,"metrics":{}}'}.get(mode)
                                 if data is None:
                                     data=json.dumps({"decision":{"request_sha256":"1","selection":{
                                         "decision":"abstain","existing_ids":[],"component_ids":[],
@@ -612,6 +650,17 @@ def self_test():
             self.assertNotIn(req["query"],messages[0]["content"])
         def test_duplicate(self):
             with self.assertRaises(ValueError):json.loads('{"a":1,"a":2}',object_pairs_hook=unique_object)
+        def test_bounded_json(self):
+            from unittest.mock import patch
+            with tempfile.TemporaryDirectory() as d, patch(__name__+".local_path",side_effect=lambda p:Path(p)):
+                p=Path(d)/"request.json"
+                p.write_bytes(b'{"x":1}')
+                self.assertEqual(read_local_json(p),{"x":1})
+                with self.assertRaises(ValueError):read_local_json(Path(d))
+                p.write_bytes(b'{"x":1,"x":2}')
+                with self.assertRaises(ValueError):read_local_json(p)
+                with p.open("wb") as f:f.truncate(MAX_JSON_BYTES+1)
+                with self.assertRaises(ValueError):read_local_json(p)
         def test_schema_ids(self):
             s=decision_schema({"existing":[{"id":"s0"}],"roots":[{"id":"g2"}]})
             self.assertEqual(s["properties"]["existing_ids"]["items"]["enum"],["s0"])
@@ -652,6 +701,7 @@ def main():
     r.add_argument("--select-existing");r.add_argument("--request-sha256")
     r.add_argument("--format",choices=["free","schema","choice","choice-detail"],default="choice-detail")
     r.add_argument("--release",action="store_true");r.add_argument("--timeout",type=int,default=180)
+    r.add_argument("--native-elf");r.add_argument("--native-elf-sha256")
     w=sub.add_parser("infer-worker");w.add_argument("--model",choices=MODELS,required=True)
     w.add_argument("--request",required=True);w.add_argument("--output",required=True)
     w.add_argument("--format",choices=["free","schema","choice","choice-detail"],default="choice")
