@@ -45,3 +45,8 @@ Windows self-test 5/5、shell構文・公開E2EのPython構文検査成功。公
 `tools/product_user_adoption_public_e2e.py` は公開CIの本番Rust CLIでimport、承認flagなし・本番形態pin拒否、readonly lookup/history/exportを呼び、既存の別test-only Rustハーネスの合成形態辞書による逆分解・登録と明示的に区別する。合成形態SHAの置換はテスト専用Python process内のみ。登録した日本語定義の実SQLite差分・FTS改変拒否をXのvalidatorで検査する。固定J/R ELFや実辞書の成功、実際の利用者承認、実推論、正式評価の証拠ではない。追加CIの実結果はPR/mainで確認する。
 
 現在は空きRAM1,406,349,312 Bの拒否を継承し、独立資源回復未確認。実Q build/lookup/U21操作、35 wheel真正監査・権利・導入/ABI、V新規実推論・W実再生、Xの真正承認登録、159形態裁定・独立専門家・固定test144・配布受入は未達。1.7B timeout240秒、4B未取得、gold0/freeze false、正式閾値・全Issue OPEN不変。実機再probe・私有資産読取・WSL再起動・原本上書き・タグ/バイナリ公開なし。
+
+
+## W source-pin update after Y
+
+X's `W_FIXED` now binds `product_native_decision_replay.py` SHA-256 `9f46aa319fe45c6d704b0931a5eeeaeb155cb7336b14d4167244afab47f258ce`, which includes the exact Y source-delta validator and new V pin. This updates code/pin compatibility only; no user adoption, real Q replay, dedicated DB registration, or publish operation was performed.
