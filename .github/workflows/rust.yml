@@ -41,6 +41,7 @@ jobs:
       - run: python3 -m py_compile tools/offline_slice_i.py
       - run: bash -n tools/offline_slice_i_build.sh
       - run: bash -n tools/offline_slice_i_run.sh
+      - run: bash -n tools/offline_slice_i_public_regression.sh
       - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
       - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"

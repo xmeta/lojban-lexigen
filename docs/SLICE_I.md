@@ -23,6 +23,9 @@
 - 露出v5: 18原本、592出現、460固有、旧117包含。audit SHA256 f8dc33c38f3b880fafd1602e16a3e929a83795958c640a43e22c603f661170d1、registry SHA256 3160b5118c4680c9797365a3f7682756400bda428c6fafe1e6530117c1ab7b68。意味的漏洩は未確認。
 - 独立参照probe: 固定合成形態5正/1負、構文5正/2負の入力準備とself-test 2/2。実行直前CPU86.8%（上限50%）、空きRAM6208339968 bytesで不許可、parser未起動。測定null、意味/項unknown。停止証跡SHA256 836d97288e6882b90db66bdade0c572bc38c7752cfacb133307d77be97a33684。準備した7文も保守的に露出v6に登録、19原本、599出現、467固有（正規化466）、v5包含。v6 audit SHA256 9dd558a46d010fc52f0f6b7d93ecbfea5db5ddb62952c3111ef0d47f8a2abb81、registry SHA256 2779a40491bce12b77afef578878ec12f8bc4ad9c25371ed979aad52cff56791。正式freeze不可。
 - Windowsローカル合成試験: validator11/11、公開改訂CLI1/1、群統計6/6、dev runner4/4、curation4/4。E2E実行後にpercentile区間の妥当な非包含を受理する修正を入れ、validator11/11・改訂1/1・群統計6/6を再実行成功。E2E SHAは当時の証跡であり、この変更後の全面再実行を表さない。
+- PR #22 独立査読 P1（review 6183401019）対応: 既存・新語・合計それぞれのeligible/observed/missing項数は対応query数の1〜5倍、成功query数は成功項数以下、失敗項数は失敗query数の5倍以下。queryの順序・役割・省略等により全項成功でもquery失敗はあり得る。部分項判定は欠測のまま、完了rubricのみ観測扱い。項と候補の区間には群bootstrapを要求し、相関のある単位へのWilson適用を拒否。元P1の既存・新語それぞれの負例を実CLIでも拒否し、正常JSONに戻して再受理。修正後validator14/14、公開改訂1/1、群統計6/6、dev4/4、curation4/4。
+- 修正済みPython評価経路を新規WSL通信隔離領域で再実行: 29/29合成回帰成功、loのみ、IPv4経路0、親子namespace相違、評価契約・5ソースのSHA前後一致。validator SHA256 1955d1e1a90761b56d9abfcdfbe34d16dd69dac67b64359964188ce2cdf6e739、ログ SHA256 b37ee98c74ffc0028e75dd194108747d8d7186acd5dab37d8c7d12ca85f67be0。Rust15ソース・新ELF・E2E40証跡・dev r3・露出v6の既存SHAも再照合一致。Rust変更なしのため再ビルドや実辞書E2E全面再実行とは区別する。
+- 追加の独立参照v2は同一入力・既存v1停止証跡と露出v6固定SHA・新規出力限定。初回資源確認CPU39.9%、空きRAM3772755968 B、起動直前CPU51.1%（上限50%）、空きRAM3960750080 B、空きdisk16653787136 B、GPU使用3977/8192 MiB。parser未起動、欠測維持。停止証跡SHA256 14b3b1fa7fbbe7f7f210e59781750bf859804fcd25a8f631c35d6109d2925a26、旧証跡/露出不変、追加露出0、参照self-test3/3。意味/項はunknown、正式ゲートfalse。
 
 ## 再現方法
 実データは公開しない。既存ローカル原本と各スライスの固定digestが必要。
@@ -30,6 +33,7 @@
 2. ホストCPU/RAM/disk、GPU状態と競合を確認後、WSLで bash tools/offline_slice_i_build.sh。新規target-v4を要求。旧測定は保持。
 3. bash tools/offline_slice_i_run.sh <ELF SHA256> e2e-i-v1 （新規folder名）。native ELF/namespace/源SHAを確認する。出力はローカルのみ。
 4. python -B -S tools/public_evaluation_result.py --self-test、python -B -S tools/public_evaluation_workflow.py --self-test、python -B -S tools/grouped_metric_reference.py --self-test。公開集計CLIは --help を参照。合成fixtureのみ。
+5. WSLで bash tools/offline_slice_i_public_regression.sh public-regression-v1（既に存在する場合は未使用の番号を指定）。通信隔離内の修正済み公開評価経路を再現。独立参照v2は python -B tools/slice_i_reference.py --attempt v2（既存出力の上書き不可、資源条件を満たす場合のみparser起動）。
 
 ## 独立保管者・専門家に必要な次の入力
 開発担当に個票を送らない。独立保管者が同じsnapshotとprovenance、評価契約SHA、armの全config/モデル/索引/選定規則、seed、dev96とtest144の独立群・各6層16/24、露出監査を確定し、17フィールドの私有評価レコードを管理する。語義IDと根拠、gold集合、hard negative、反義/項方向、意味関係、項・例文、適切保留、欠測を二名以上の資格確認済み独立盲検評価者が判定し、別裁定者が不一致を記録する。許諾権者の確認と専門家能力・独立性・盲検性の証拠を保管する。

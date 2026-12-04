@@ -129,6 +129,32 @@ THRESHOLDS={"recall_at_5":(.95,">="),"false_adoption":(.05,"<="),
             "morphology":(0,"<="),"unknown_rafsi":(0,"<=")}
 RETRIEVAL={k for k in METRICS if k.startswith(("recall_","hit_")) or k=="mrr"}
 MAX_COUNT=10**7
+MAX_PLACE_ITEMS=5
+
+def place_consistency(query,items):
+    """Conservative rubric: each observed query has 1..5 fully judged items.
+
+    A query succeeds only if all its items succeed and the query-level
+    ordering/role/omission/addition checks succeed. A query may fail despite
+    every item succeeding. Partial item adjudication is not representable:
+    count only complete query rubrics as observed; otherwise retain missing.
+    These are necessary aggregate constraints, not proof of actual allocation.
+    """
+    q=query["eligible"]; n=items["eligible"]
+    if not q<=n<=MAX_PLACE_ITEMS*q:
+        raise ValueError("place eligible item count outside 1..5 per query")
+    oq=q-query["missing"]; oi=n-items["missing"]
+    if not oq<=oi<=MAX_PLACE_ITEMS*oq:
+        raise ValueError("place observed item count outside 1..5 per observed query")
+    # The unobserved queries also need a feasible allocation of rubric items.
+    if not query["missing"]<=items["missing"]<=MAX_PLACE_ITEMS*query["missing"]:
+        raise ValueError("place missing item count outside 1..5 per missing query")
+    sq=query["numerator"]; si=items["numerator"]
+    fq=oq-sq; fi=oi-si
+    if sq>si or fi>MAX_PLACE_ITEMS*fq:
+        raise ValueError("place query and item success counts inconsistent")
+    if items["interval"] is not None and items["interval"]["method"]!="group_bootstrap":
+        raise ValueError("place items require group bootstrap")
 
 def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
     if result.get("schema_version")==1:
@@ -160,12 +186,12 @@ def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
         pre.integer(e["answerable_queries"],q if int(stratum)<=5 else 0)
         count(e["place_evaluation_queries"],e["answerable_queries"])
         count(e["place_item_units"],MAX_COUNT)
-        if (e["place_item_units"]==0)!=(e["place_evaluation_queries"]==0) or e["place_item_units"]<e["place_evaluation_queries"]:
+        if not e["place_evaluation_queries"]<=e["place_item_units"]<=MAX_PLACE_ITEMS*e["place_evaluation_queries"]:
             raise ValueError("invalid place rubric counts")
         for prefix in ("existing","novel"):
             pq=count(e[prefix+"_place_queries"],e["place_evaluation_queries"])
             pi=count(e[prefix+"_place_item_units"],e["place_item_units"])
-            if pi<pq or bool(pi)!=bool(pq):
+            if not pq<=pi<=MAX_PLACE_ITEMS*pq:
                 raise ValueError("invalid split place rubric")
         if e["existing_place_queries"]+e["novel_place_queries"]!=e["place_evaluation_queries"] or e["existing_place_item_units"]+e["novel_place_item_units"]!=e["place_item_units"]:
             raise ValueError("place split does not reconcile")
@@ -214,13 +240,12 @@ def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
                 elif name=="place":
                     expected=e["place_evaluation_queries"]; observed_cap=answered
                 elif name=="place_items":
-                    expected=e["place_item_units"]; observed_cap=expected
-                    if not answered:observed_cap=0
+                    expected=e["place_item_units"]; observed_cap=min(expected,MAX_PLACE_ITEMS*answered)
                 elif name in ("existing_place","novel_place","existing_place_items","novel_place_items"):
                     prefix=name.split("_")[0]
                     cap=existing if prefix=="existing" else novel
                     expected=e[prefix+"_place_item_units" if name.endswith("_items") else prefix+"_place_queries"]
-                    observed_cap=(expected if cap else 0) if name.endswith("_items") else cap
+                    observed_cap=min(expected,MAX_PLACE_ITEMS*cap) if name.endswith("_items") else cap
                 elif name in ("appropriate_abstention","appropriate_paraphrase"):
                     expected=q if stratum=="6" else 0; observed_cap=c
                 else:
@@ -234,11 +259,17 @@ def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
                     raise ValueError("existing adoption without gold must be false")
                 if q>24 and m["interval"] is not None and m["interval"]["method"]!="group_bootstrap":
                     raise ValueError("multiple queries require group bootstrap")
+                # Candidate counts can contain multiple correlated observations
+                # per group even when there is exactly one query per group.
+                if name in {"meaning","morphology","unknown_rafsi"} and m["interval"] is not None and m["interval"]["method"]!="group_bootstrap":
+                    raise ValueError("candidate metrics require group bootstrap")
                 for i,k in enumerate(("eligible","missing","numerator")):sums[name][i]+=m[k]
             for total,suffix in (("place","_place"),("place_items","_place_items")):
                 for field in ("eligible","missing","numerator"):
                     if s["metrics"][total][field]!=sum(s["metrics"][prefix+suffix][field] for prefix in ("existing","novel")):
                         raise ValueError("place metric split does not reconcile")
+            for prefix in ("","existing_","novel_"):
+                place_consistency(s["metrics"][prefix+"place"],s["metrics"][prefix+"place_items"])
             place_by_stratum[stratum]={k:{f:s["metrics"][k][f] for f in ("eligible","missing","numerator","value")}
                                        for k in ("existing_place","novel_place","existing_place_items","novel_place_items")}
             for prefix in ("recall","hit"):
@@ -465,6 +496,31 @@ class Tests(unittest.TestCase):
             result.write_bytes(canonical(r))
             self.assertEqual(subprocess.run(cmd,capture_output=True,timeout=20).returncode,1)
             r["paired_comparisons"][0]["seed"]-=1
+            # Reproduce the independent P1 counterexample through the real CLI
+            # without modifying the externally pinned eligibility declaration.
+            for stratum,prefix in (("1","existing_"),("5","novel_")):
+                import copy
+                bad_result=copy.deepcopy(r)
+                s=bad_result["arms"]["L"]["strata"][stratum]
+                s.update(completed_groups=1,completed_queries=1,missing_queries=29,
+                         answered=1,abstained=0,coverage=1/30)
+                if prefix=="existing_":
+                    s["existing_adoptions"]=1
+                    s["metrics"]["false_adoption"].update(eligible=1,missing=1)
+                else:
+                    s.update(novel_answers=1,novel_candidates=1)
+                    for k in ("meaning","morphology","unknown_rafsi"):
+                        s["metrics"][k].update(eligible=1,missing=1)
+                for pfx in ("",prefix):
+                    s["metrics"][pfx+"place_items"].update(missing=0,numerator=40,value=1,
+                        interval=dict(method="group_bootstrap",level=.95,lower=1,upper=1,
+                                      replicates=10000,seed=m["seed"]))
+                result.write_bytes(canonical(bad_result))
+                p2=subprocess.run(cmd,capture_output=True,timeout=20)
+                self.assertEqual(p2.returncode,1)
+                self.assertFalse(json.loads(p2.stdout)["structure_valid"])
+            result.write_bytes(canonical(r))
+            self.assertEqual(subprocess.run(cmd,capture_output=True,timeout=20).returncode,0)
             r["query"]="synthetic prohibited field"
             result.write_bytes(canonical(r))
             self.assertEqual(subprocess.run(cmd,capture_output=True,timeout=20).returncode,1)
@@ -499,6 +555,75 @@ class Tests(unittest.TestCase):
         r,m,h,a,eh=self.fixture_v2()
         r["eligibility"]["1"]["existing_place_queries"]=19
         with self.assertRaises(ValueError):validate(r,m,h,a,sha(canonical(r["eligibility"])))
+
+    def test_place_item_p1(self):
+        for stratum,prefix in (("1","existing_"),("5","novel_")):
+            r,m,h,a,eh=self.fixture_v2()
+            s=r["arms"]["L"]["strata"][stratum]
+            s.update(completed_groups=24,completed_queries=30,missing_queries=0,
+                     answered=1,abstained=29,coverage=1/30)
+            if prefix=="existing_":
+                s["existing_adoptions"]=1
+                s["metrics"]["false_adoption"].update(eligible=1,missing=1)
+            else:
+                s.update(novel_answers=1,novel_candidates=1)
+                for k in ("meaning","morphology","unknown_rafsi"):
+                    s["metrics"][k].update(eligible=1,missing=1)
+            for p in ("",prefix):
+                s["metrics"][p+"place"].update(missing=19,numerator=1)
+                s["metrics"][p+"place_items"].update(missing=38,numerator=2)
+            self.assertFalse(validate(r,m,h,a,eh)["gate_pass"])
+            for missing,success in ((0,40),(34,6),(40,0),(38,0),(38,1)):
+                for p in ("",prefix):
+                    s["metrics"][p+"place_items"].update(missing=missing,numerator=success,
+                        value=1 if missing==0 else None,
+                        interval=dict(method="group_bootstrap",level=.95,lower=1,upper=1,
+                                      replicates=10000,seed=m["seed"]) if missing==0 else None)
+                with self.assertRaises(ValueError):validate(r,m,h,a,eh)
+
+    def test_place_item_bounds(self):
+        def metric_fixture(n,missing,success):
+            return dict(eligible=n,missing=missing,numerator=success,interval=None)
+        for q,i in ((metric_fixture(1,0,1),metric_fixture(5,0,5)),
+                    (metric_fixture(2,0,1),metric_fixture(4,0,3)),
+                    (metric_fixture(2,1,0),metric_fixture(4,2,1))):
+            place_consistency(q,i)
+        for q,i in ((metric_fixture(1,0,1),metric_fixture(6,0,6)),
+                    (metric_fixture(2,1,1),metric_fixture(4,0,4)),
+                    (metric_fixture(2,0,2),metric_fixture(4,0,1)),
+                    (metric_fixture(2,1,1),metric_fixture(4,4,0))):
+            with self.assertRaises(ValueError):place_consistency(q,i)
+        # Query-level ordering/addition can fail even with all items valid.
+        place_consistency(metric_fixture(2,0,0),metric_fixture(4,0,4))
+        q=metric_fixture(2,0,2);i=metric_fixture(4,0,4)
+        i["interval"]={"method":"wilson"}
+        with self.assertRaises(ValueError):place_consistency(q,i)
+        r,m,h,a,eh=self.fixture_v2()
+        r["eligibility"]["1"].update(place_item_units=101,existing_place_item_units=101)
+        with self.assertRaises(ValueError):validate(r,m,h,a,sha(canonical(r["eligibility"])))
+
+    def test_correlated_candidates_no_wilson(self):
+        r,m,h,a,eh=self.fixture_v2()
+        e=r["eligibility"]["5"]
+        e.update(queries=24,answerable_queries=24)
+        for arm in r["arms"].values():
+            s=arm["strata"]["5"]
+            s.update(missing_queries=24)
+            s["metrics"]["appropriate"].update(eligible=24,missing=24)
+        s=r["arms"]["L"]["strata"]["5"]
+        s.update(completed_groups=24,completed_queries=24,missing_queries=0,
+                 answered=1,abstained=23,novel_answers=1,novel_candidates=2,coverage=1/24)
+        for k in ("meaning","morphology","unknown_rafsi"):
+            s["metrics"][k].update(eligible=2,missing=2)
+        eh=sha(canonical(r["eligibility"]))
+        self.assertFalse(validate(r,m,h,a,eh)["gate_pass"])
+        for k in ("meaning","morphology","unknown_rafsi"):
+            x=s["metrics"][k]
+            x.update(missing=0,numerator=0,value=0,
+                interval=dict(method="wilson",level=.95,lower=0,upper=1.959963984540054**2/(2+1.959963984540054**2),replicates=None,seed=None))
+            with self.assertRaises(ValueError):validate(r,m,h,a,eh)
+            x["interval"]=dict(method="group_bootstrap",level=.95,lower=0,upper=0,replicates=10000,seed=m["seed"])
+            self.assertFalse(validate(r,m,h,a,eh)["gate_pass"])
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
