@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-05。計画改訂 r24（実装スライスA〜Vの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-05。計画改訂 r25（実装スライスA〜Wの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)・[スライスW](SLICE_W.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -158,6 +158,12 @@
 - UはPR #34・独立再査読6193893224、PR/main CI各110/110、Issue #1〜#9同期9/9（全OPEN）。公開合成の本番CLI33回、別test-only Rust29回、ハーネス15/15。本番形態辞書成功や実Q全21操作ではない。
 - Vの別schemaで固定J baseline→実worker request/response file→Rust replayの生原本・各実プロセス両streamを保存する入口と外部5 SHAの親再検証を追加。OS隔離・固定pin・資源gate・外部権利が前提。失敗時非採用、上書き/再実行なし。旧T/Uの欠測は変更しない。技術的worker_response_chain_verifiedとfull_model_result_acceptanceを区別、後者はfalse。生tokenなし。真正実行は未達。
 - 独立資源回復を未確認。実Q build/21操作/正式性能、真正wheel監査・権利・導入/ABI・実推論、独立専門家・正式評価・配布は未達。正式閾値、gold0、freeze false、全Issue OPENを維持。
+
+## スライスWの実装・残存条件
+
+- VはPR #35、独立再査読6194492465、PR/main CI各114/114、Issue #1〜#9同期9/9（全OPEN）。初回指摘6194404988と修正履歴を保持。
+- Wは真正R build/lookup、U全21操作、V原本、S/O/v5/rightsを外部8 SHAで結合する新規Q決定再生入口。既露出lexical要求1件、原本決定bytes不変、同一固定DB・形態辞書、J/Q baselineとreplay全値比較。新規推論・承認・DB書込は行わない。公開合成回帰と本番CLIの合成DB readonly URI試験を分離。実R固定ELFによる再生は未達。
+- 独立資源回復と真正権利の確認を待つ。実監査・導入/ABI・V実推論・W実再生・正式品質/性能/配布を合成成功から推定しない。正式閾値不変、gold0、freeze false、全Issue OPEN。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

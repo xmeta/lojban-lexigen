@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜V（#2〜#9）
+# v0.1 実装実績 A〜W（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスW](SLICE_W.md): R build/lookup・U全21操作・V実worker原本とS/O/v5/rightsを外部8 SHAで結合し、既露出1要求の決定を同一固定DBでQ CLIへ再生する入口。全値parity・原本・資源・隔離・非採用状態を検証。公開合成回帰と実CI CLI readonly URI回帰を区別。実Q/V/W・正式品質/性能/配布未達、実資源再probeなし。
 
 [スライスV](SLICE_V.md): 新規native推論の実worker入出力原本・Rust baseline/replay・内外のbounded stream捕捉・外部5 SHAによる親再検証。技術的原本連鎖と正式モデル受入を分離、旧U欠測不変。公開合成回帰のみで、実J/Q・実監査/導入/ABI・新規実推論・権利/正式評価未達。資源再probeなし。
 

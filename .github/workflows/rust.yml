@@ -117,6 +117,9 @@ jobs:
       - run: python3 -B -S tools/native_worker_raw.py --linux-capture-test
       - run: python3 -B -S tools/native_runtime_raw_inference.py --self-test
       - run: bash -n tools/native_runtime_raw_inference.sh
+      - run: python3 -B -S tools/product_native_decision_replay.py --self-test
+      - run: python3 -B -S tools/product_native_decision_replay.py --public-cli-test target/debug/lexigen
+      - run: bash -n tools/product_native_decision_replay.sh
       - run: bash -n tools/product_workflow_checkpointed.sh
       - run: bash -n tools/native_runtime_audit_v4.sh
       - run: bash -n tools/native_runtime_audit_resume.sh
