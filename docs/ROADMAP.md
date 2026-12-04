@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r13（実装スライスA〜Kの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r14（実装スライスA〜Lの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -96,6 +96,12 @@
 - 開発r4+露出v6 commitment v3を実DB照合、旧v2を保持。正式gold0、freeze不可。
 - Python意味CLIのbounded JSON・固定native ELF経路、Jソース15/15一致、実辞書通信隔離7チェック。新規モデル推論・全機能offline・正式資源比較は未達。
 - 独立参照はCPU50%制約で起動前拒否、欠測維持。[スライスK](SLICE_K.md)参照。上位受入不変、全Issue open。
+
+## スライスLで観測した進捗・残存条件
+
+- 管理者観測からschema2公開結果・改訂への合成接続、適切回答の必要条件を群・層・全体に適用。相関・裁定・独立保管の真正性は未認証。正式gold0、freeze不可。
+- 変更Python意味workerの要求SHA・候補事前検証。J Rust source/ELF同一、実辞書通信隔離で保存要求4件144候補、改変要求の起動前拒否。新規推論・Rust再実行なし。
+- [独立管理者引渡し](CUSTODIAN_HANDOFF.md) の必要提出物・事前登録・公開範囲。正式人間裁定・許諾・固定test・性能・全機能offline・release未達。上位受入不変、全Issue open。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

@@ -92,6 +92,7 @@ def group_check(e,a,s):
     for prefix in ("","existing_","novel_"):
         p.place_consistency(a["metrics"][prefix+"place"],dict(a["metrics"][prefix+"place_items"],interval=None))
     p.retrieval_consistency(a["metrics"])
+    p.appropriate_consistency(a["metrics"],a,q)
 
 def build(manifest_raw,registered_arms,eligibility,arms,*,contract_sha256,manifest_sha256,
           development_sha256,exposure_sha256,eligibility_sha256,group_eligibility_sha256,

@@ -184,6 +184,32 @@ def place_consistency(query,items):
     if items["interval"] is not None and items["interval"]["method"]!="group_bootstrap":
         raise ValueError("place items require group bootstrap")
 
+def appropriate_consistency(metrics,counts,queries):
+    """Necessary marginal bounds under the K observation contract.
+
+    A successful appropriate answer needs either a known correct adoption
+    or one fully valid novel candidate. Distinct successful novel queries
+    require distinct candidates. Each candidate axis bounds the intersection
+    from above, not below; no matching across axes is inferred.
+    A rubric-eligible success also needs an observed valid place judgment.
+    Non-rubric queries can account for the remaining successes. Marginals
+    cannot certify the actual allocation, selected candidate, or judgment.
+    """
+    a=metrics["appropriate"]["numerator"]
+    f=metrics["false_adoption"]
+    correct=f["eligible"]-f["missing"]-f["numerator"]
+    meaning=metrics["meaning"]["numerator"]
+    valid=[]
+    for k in ("morphology","unknown_rafsi"):
+        m=metrics[k];valid.append(m["eligible"]-m["missing"]-m["numerator"])
+    novel=min(counts["novel_answers"],meaning,*valid)
+    if a>correct+novel:
+        raise ValueError("appropriate successes exceed supported adoption/candidate upper bound")
+    place=metrics["place"]
+    if a>min(queries,metrics["appropriate"]["eligible"])-place["eligible"]+place["numerator"]:
+        raise ValueError("appropriate successes exceed rubric-compatible upper bound")
+
+
 def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
     if result.get("schema_version")==1:
         raise ValueError("legacy schema cannot represent formal denominators")
@@ -301,6 +327,10 @@ def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
             place_by_stratum[stratum]={k:{f:s["metrics"][k][f] for f in ("eligible","missing","numerator","value")}
                                        for k in ("existing_place","novel_place","existing_place_items","novel_place_items")}
             retrieval_consistency(s["metrics"])
+            appropriate_consistency(s["metrics"],s,q)
+        pooled={k:dict(zip(("eligible","missing","numerator"),v)) for k,v in sums.items()}
+        appropriate_consistency(pooled,dict(novel_answers=sum(s["novel_answers"] for s in a["strata"].values())),
+                                sum(e["queries"] for e in result["eligibility"].values()))
         overlay_n=sum(e["overlay_fixture_queries"] for e in result["eligibility"].values())
         overlay=a["overlay_fixture"]
         pre.exact(overlay,{"fixture_sha256","eligible","missing","exact_matches","value"})
@@ -361,6 +391,7 @@ def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
     return dict(structure_valid=True,schema_version=2,test_groups=144,total_queries=total_queries,
                 eligibility_anchor_matched=True,eligibility_independent_custody_verified=False,
                 meaning_place_aggregation_certified=False,
+                appropriate_answer_joint_evidence_verified=False,
                 arm_count=len(registered_arms),aggregates=aggregates,gate_pass=False,freeze_allowed=False,
                 expert_verified=False,evidence_verified=False,interval_resampling_verified=False,
                 paired_resampling_verified=False,public_release_authorized=False,private_test_accessed=False)
