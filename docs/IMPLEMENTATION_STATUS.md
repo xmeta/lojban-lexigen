@@ -83,4 +83,4 @@ cargo run --locked --offline -- lookup local.sqlite melnau
 
 [スライスYのpin移行制約](SLICE_Y.md): src/main.rs/store.rsは歴史的J/Q固定source setの一部。既存J/Q/R/V/W/X pinは歴史的証拠として保持し、新source revisionに流用しない。新Q build/R lookupとfresh downstream pinsが必要だが、資源条件未達のため未実施。
 
-Y follow-up: immutable file URI regression uses a portable relative URI and explicit subprocess working directory; lookup/history/export JSON parity and DB byte preservation are checked. Public Linux CLI E2E covers the production absolute file: URI built from the POSIX DB path; Python parent-side read-only check uses Path.as_uri(). Direct Windows UNC paths remain unverified and are not claimed.
+Y follow-up: immutable file URI regression uses a portable relative URI and explicit subprocess working directory; lookup/history/export JSON parity and DB byte preservation are checked. Public Linux CLI E2E covers the production absolute file: URI built from the POSIX DB path; Python parent-side read-only check uses Path.as_uri(). URI input is guaranteed for W/X lookup/history/export only; context-candidates and dev-retrieve retain filesystem-path prechecks. Direct Windows UNC paths remain unverified and are not claimed.

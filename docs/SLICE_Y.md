@@ -7,7 +7,7 @@ Prevent a misspelled or missing dictionary path from being silently turned into 
 ## Contract
 
 - import is the only product CLI operation that intentionally uses Store::open and may create/initialize a database.
-- Read-only database commands (lookup, propose, lookup-resident, context-candidates, compose, compose-multi, analyze, analyze-index, dev-retrieve, validate-eval-db, history, export-approved, index-input, build-index, hybrid, hybrid-sqlite) open an existing current-format store through the appropriate read-only Store method with SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_URI. Missing or uninitialized stores fail without creation or migration. Immutable file: URIs used by W/X remain supported.
+- Read-only database commands (lookup, propose, lookup-resident, context-candidates, compose, compose-multi, analyze, analyze-index, dev-retrieve, validate-eval-db, history, export-approved, index-input, build-index, hybrid, hybrid-sqlite) open an existing current-format store through the appropriate read-only Store method. Missing or uninitialized stores fail without creation or migration. The Store read-only connections include SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_URI. The W/X URI contract is specifically lookup, history, and export-approved; context-candidates and dev-retrieve retain Path.is_file prechecks and require ordinary filesystem paths, so URI input is not claimed for those commands.
 - Mutating commands (approve, approve-multi, edit-approved, revoke-approved) use Store::open_existing: READ_WRITE/URI flags without SQLITE_OPEN_CREATE. Existing schema migrations remain shared with Store::open; a missing path is never created by a mutation command.
 - Morphology-only commands do not open a dictionary.
 
