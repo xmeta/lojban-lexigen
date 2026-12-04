@@ -26,7 +26,7 @@ r=s.r
 cold=s.cold
 require=s.require
 FLAGS=dict(s.FLAGS,formal_release_gate=False)
-S_PINS={"product_workflow_replay.py":"8e1725eb6795060540bb20bb45159cbf516313205f931330a55ac516215c0d93",
+S_PINS={"product_workflow_replay.py":"8b3cfdd28985c5b4cb92d675160348c80d87f90a5f300e462aca6d1f1e529dde",
         "product_workflow_replay.sh":"1da58c46d55fb3779797aad7ee76c9501813a77c690eac6df8c3768eff5f870f"}
 STREAM_CAP=65536
 SCOPE="T retained parent framing and all S workflow child artifacts; exposed regression only"

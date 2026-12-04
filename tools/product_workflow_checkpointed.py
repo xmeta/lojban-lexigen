@@ -26,7 +26,7 @@ CHILD=CORE/"child"
 CHECK=OUT/"checkpoints"
 FLAGS=dict(t.FLAGS,formal_stage_performance_gate=False)
 SCOPE="U Q exposed workflow, four actual SQLite state checks; diagnostic stage times only"
-FIXED_T={"product_workflow_admission.py":"94ab8bf183a226c446df1af4f7d4c9656bca7fcbe1a69144b2ed0941df0af46a",
+FIXED_T={"product_workflow_admission.py":"84b18805a16e925fe714a3fff06040639db5f04af55259be34a89a86fb16c1c1",
          "product_workflow_admission.sh":"8fb215f2d4bfa05f3cf43931849189e612466b09e5277eae499a677e734b2b27"}
 
 
