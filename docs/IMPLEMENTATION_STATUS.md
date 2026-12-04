@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜U（#2〜#9）
+# v0.1 実装実績 A〜V（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスV](SLICE_V.md): 新規native推論の実worker入出力原本・Rust baseline/replay・内外のbounded stream捕捉・外部5 SHAによる親再検証。技術的原本連鎖と正式モデル受入を分離、旧U欠測不変。公開合成回帰のみで、実J/Q・実監査/導入/ABI・新規実推論・権利/正式評価未達。資源再probeなし。
 
 [スライスU](SLICE_U.md): 実Rust CLIとtest-only形態依存経路を分離した公開fixture、実Qの21操作を4 DB checkpoint/FTS/形態proofと結合する新規入口・限定段階時間、T推論外部5 SHAとouter raw再検証。初回CI失敗を保持。本番形態辞書pin不変。ローカル実Q/実推論/正式評価未達、inner worker raw欠測を保持。旧原本維持、資源再probeなし。
 
