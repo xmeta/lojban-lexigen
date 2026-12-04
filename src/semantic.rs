@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
+use std::io::Read;
 use std::path::Path;
 
 const MAX_TEXT: usize = 4096;
@@ -248,10 +249,17 @@ fn baseline(db: &Store, req: &Request, why: &str) -> Result<Value, StoreError> {
     )
 }
 fn read_decision(path: &Path) -> Result<Decision, StoreError> {
-    if std::fs::metadata(path)?.len() > MAX_DECISION {
+    let initial = std::fs::metadata(path)?;
+    if !initial.is_file() || initial.len() > MAX_DECISION {
         return Err("decision exceeds size limit".into());
     }
-    let bytes = std::fs::read(path)?;
+    let file = std::fs::File::open(path)?;
+    let metadata = file.metadata()?;
+    if !metadata.is_file() || metadata.len() > MAX_DECISION {
+        return Err("decision exceeds size limit".into());
+    }
+    let mut bytes = Vec::new();
+    file.take(MAX_DECISION + 1).read_to_end(&mut bytes)?;
     if bytes.len() as u64 > MAX_DECISION {
         return Err("decision exceeds size limit".into());
     }
@@ -594,5 +602,16 @@ mod tests {
         assert!(validate_selection(&r, &s).is_err());
         let mut raw=serde_json::to_value(json!({"decision":"abstain","existing_ids":[],"component_ids":[],"relation":"","definition":"","places":[],"examples":[],"uncertainty":"unknown","rafsi":"fake"})).unwrap();
         assert!(serde_json::from_value::<Selection>(raw.take()).is_err());
+    }
+    #[test]
+    fn decision_file_rejects_directory_and_oversize() {
+        let dir =
+            std::env::temp_dir().join(format!("lexigen-bounded-decision-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        assert!(read_decision(&dir).is_err());
+        let path = dir.join("oversize.json");
+        std::fs::write(&path, vec![b' '; MAX_DECISION as usize + 1]).unwrap();
+        assert!(read_decision(&path).is_err());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }

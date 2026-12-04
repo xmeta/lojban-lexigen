@@ -29,11 +29,19 @@ jobs:
       - run: python3 tools/morphology_curation.py --self-test
       - run: python3 tools/llm_resource_preflight.py --self-test
       - run: python3 tools/preregistration_preflight.py --self-test
+      - run: python3 tools/public_evaluation_result.py --self-test
+      - run: python3 tools/public_evaluation_workflow.py --self-test
+      - run: python3 tools/grouped_metric_reference.py --self-test
+      - run: python3 tools/slice_i_reference.py --self-test
       - run: python3 tools/dev_evaluation.py --self-test
       - run: python3 tools/morphology_review_import.py --self-test
       - run: python3 tools/syntax_reference.py --self-test
       - run: python3 tools/lexical_latency.py --self-test
       - run: python3 -m py_compile tools/offline_rust_namespace_smoke.py tools/offline_e2e.py
+      - run: python3 -m py_compile tools/offline_slice_i.py
+      - run: bash -n tools/offline_slice_i_build.sh
+      - run: bash -n tools/offline_slice_i_run.sh
+      - run: bash -n tools/offline_slice_i_public_regression.sh
       - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
       - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"

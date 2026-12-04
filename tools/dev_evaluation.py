@@ -40,6 +40,8 @@ def check_history(state, prior_raw, expected_sha, reason):
         old = prior
     for k in ("intake_sha256", "corpus_sha256", "provenance_sha256"):
         cw.require(old[k] == state[k], "changed development identity")
+    old_actors,new_actors=old.get("reviewers",{}),state.get("reviewers",{})
+    cw.require(all(new_actors.get(k)==v for k,v in old_actors.items()), "reviewer declaration removed or changed")
     cw.require(set(old["exposure_registry"]) <= set(state["exposure_registry"]), "exposure history lost")
     def entries(s):
         return {(cid,r["reviewer_id"]):r for cid,rs in s["records_by_case"].items() for r in rs}
@@ -51,6 +53,27 @@ def check_history(state, prior_raw, expected_sha, reason):
     changes+=sum(new_decisions[k]!=v for k,v in old_decisions.items())
     cw.require(not changes or cw.string(reason), "explicit supersession reason required")
     return expected_sha,revision,changes
+
+
+def verify_ancestry(prior_raw, expected_sha, ancestors):
+    """Verify all supplied parents, newest first, to the original curation state.
+
+    The head digest must be independently retained; this is not authentication
+    of the custodian or proof that a newer revision has not been withheld.
+    """
+    cw.require(intake.digest(prior_raw)==expected_sha,"previous state anchor mismatch")
+    current=intake.load_json(prior_raw)
+    chain=[expected_sha]
+    for raw in ancestors:
+        cw.require(current.get("schema")=="dev-evaluation-revision-v1","extra ancestor")
+        parent_sha=current["previous_sha256"]
+        cw.require(parent_sha not in chain,"cyclic history")
+        _,revision,changes=check_history(current["curation"],raw,parent_sha,current.get("reason"))
+        cw.require(revision==current["revision"] and changes==current["superseded_records"],"history revision or change count mismatch")
+        chain.append(parent_sha)
+        current=intake.load_json(raw)
+    cw.require(current.get("schema")=="dev-curation-workflow-v1","incomplete history")
+    return chain
 
 
 def retrieval_input(packet, state):
@@ -133,6 +156,10 @@ def summarize(packet,state,result):
             ids=[sv.canonical(k).decode() for k in o[arm]]
             cw.require(len(ids)<=20 and len(ids)==len(set(ids)) and all(isinstance(k,list) and len(k)==2 and all(cw.string(x) for x in k) for k in o[arm]),"invalid ranked keys")
         cw.require((not o["lexical"])==(o["outcome"]=="abstain"),"inconsistent retrieval outcome")
+        cw.require(o["lexical_s"] is not None,"missing lexical timing")
+        cw.require((o["contextual"] is None)==(o["contextual_s"] is None),"context timing mismatch")
+        if o["contextual"] is not None:
+            cw.require({tuple(k) for k in o["contextual"]}=={tuple(k) for k in o["lexical"]},"context must rerank the same candidates")
         times.append(o["lexical_s"])
         if o["contextual_s"] is not None:contexts.append(o["contextual_s"])
         for t in (o["lexical_s"],o["contextual_s"]):
@@ -158,6 +185,7 @@ def main():
     for n in ("intake","draft","pilot","exposures","db","exe","output"):p.add_argument("--"+n)
     p.add_argument("--submission",action="append",default=[]);p.add_argument("--adjudication")
     p.add_argument("--previous");p.add_argument("--previous-sha256");p.add_argument("--reason")
+    p.add_argument("--ancestor",action="append",default=[],help="local ancestor states, newest first through initial curation")
     p.add_argument("--self-test",action="store_true")
     a=p.parse_args()
     if a.self_test:return 0 if unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests)).wasSuccessful() else 1
@@ -168,10 +196,14 @@ def main():
                and intake.digest(pilot)=="d3b4e98a862a7ccba670b84c5cc47f02bb46ad80a9053a542ac6e628db77fb41",
                "only pinned exposed development sources accepted")
     expected=ex.canonical(intake.create_packet(draft,pilot))
+    previous_raw=read(a.previous)
+    chain=verify_ancestry(previous_raw,a.previous_sha256,[read(x) for x in a.ancestor])
+    prior_record=intake.load_json(previous_raw)
+    prior_curation=prior_record["curation"] if prior_record["schema"]=="dev-evaluation-revision-v1" else prior_record
     dbpath=ex.local_path(a.db);db=sv.open_read(dbpath)
-    try:state=cw.run(raw,expected,read(a.exposures),db,[read(x) for x in a.submission],read(a.adjudication) if a.adjudication else None)
+    try:state=cw.run(raw,expected,read(a.exposures),db,[read(x) for x in a.submission],read(a.adjudication) if a.adjudication else None,anchored_previous=prior_curation)
     finally:db.close()
-    prev,revision,changes=check_history(state,read(a.previous) if a.previous else None,a.previous_sha256,a.reason)
+    prev,revision,changes=check_history(state,previous_raw,a.previous_sha256,a.reason)
     packet=intake.load_json(raw);inputs=retrieval_input(packet,state)
     out.parent.mkdir(parents=True,exist_ok=True)
     # Executable is caller-selected local build; do not access referenced evidence.
@@ -181,7 +213,11 @@ def main():
         start=time.perf_counter()
         proc=subprocess.run([str(exe),"dev-retrieve",str(dbpath),str(path)],capture_output=True,check=True,timeout=300)
         elapsed=time.perf_counter()-start
-    result=intake.load_json(proc.stdout);summary=summarize(packet,state,result)
+    result=intake.load_json(proc.stdout)
+    expected_context={c["case_id"]:c["context"] is not None for c in inputs["cases"]}
+    cw.require(all(o["case_id"] in expected_context and (o["contextual"] is not None)==expected_context[o["case_id"]]
+                   for o in result["observations"]),"context observation does not match input")
+    summary=summarize(packet,state,result)
     # Bind returned keys against the same read-only snapshot, even for an
     # externally selected executable. No source or query strings in stdout.
     db=sv.open_read(dbpath)
@@ -192,7 +228,7 @@ def main():
             for arm in ("lexical","contextual"):
                 cw.require(all(tuple(k) in keys for k in (o[arm] or [])),"returned sense absent")
     finally:db.close()
-    evidence=dict(schema="dev-evaluation-revision-v1",revision=revision,previous_sha256=prev,
+    evidence=dict(schema="dev-evaluation-revision-v1",revision=revision,previous_sha256=prev,verified_ancestor_sha256=chain,
                   superseded_records=changes,reason=a.reason,curation=state,
                   input_sha256=intake.digest(ex.canonical(inputs)),executable_sha256=intake.digest(exe.read_bytes()),
                   elapsed_s=elapsed,retrieval=result,summary=summary,freeze_allowed=False)
@@ -208,6 +244,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(check_history(s,b,intake.digest(b),None),(intake.digest(b),1,0))
         with self.assertRaises(ValueError):check_history(s,b,"bad",None)
         with self.assertRaises(ValueError):check_history({**s,"exposure_registry":[]},b,intake.digest(b),None)
+        v=ex.canonical(dict(schema="dev-evaluation-revision-v1",revision=1,previous_sha256=intake.digest(b),superseded_records=0,reason=None,curation=s))
+        self.assertEqual(verify_ancestry(v,intake.digest(v),[b]),[intake.digest(v),intake.digest(b)])
+        with self.assertRaises(ValueError):verify_ancestry(v,intake.digest(v),[])
+        with self.assertRaises(ValueError):verify_ancestry(v,intake.digest(v),[b+b" "])
+        actors={**s,"reviewers":{"r":{"id":"r"}}}
+        with self.assertRaises(ValueError):check_history(s,ex.canonical(actors),intake.digest(ex.canonical(actors)),"reason")
     def test_metrics_missing(self):
         p={"cases":[{"case_id":"c","primary_stratum":1}]}
         s={"corpus_sha256":"c","provenance_sha256":"p"}

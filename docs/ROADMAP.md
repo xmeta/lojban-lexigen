@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r10（実装スライスA〜Hの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r11（実装スライスA〜Iの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -75,6 +75,13 @@
 - G ELFで通信隔離実辞書backup E2E21チェック、fixture登録/編集/取消/再検索、既存embedding検索。全機能/LLMのformal offline未達。開発露出117（追加合成6）。
 - lexical cold独立起動8/20後資源条件で停止、集計欠測。GのORT/OV実測維持、正式品質・性能Pareto選定未達。1.7B/4B新規推論なし。
 - [スライスH](SLICE_H.md) の詳細と残件。正式受入基準不変更、全Issue open。
+
+## スライスIで観測した進捗・残存条件
+
+- 公開集計schema 2、分母/欠測/eligibility外部commitment、改訂祖先連鎖、群bootstrap参照、開発裁定履歴を強化。正式gold0、固定test144未生成/未閲覧、freeze不可。
+- 最新RustソースからWSL native通信隔離build、fmt/Clippy、Rust20/20・CLI1/1、実辞書E2E40チェック成功。2〜6成分合成候補342件、各先頭逆分解一致5/5。意味・項はunknown。
+- dev96群1884候補、全ambiguous。露出v5 460固有、参照準備を含むv6 467固有。独立参照実行はCPU制限で停止。人間裁定、許諾、正式品質・資源・全機能offline・Pareto選定は未達。
+- [スライスI](SLICE_I.md) の再現と残件を参照。上位受入基準不変、全Issue open。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。
