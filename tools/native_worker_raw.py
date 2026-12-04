@@ -32,6 +32,9 @@ ROOT=old.ROOT
 require=old.require
 CAP=8*1024**2
 STAGES={"dependencies":10,"loader":10,"baseline":30,"worker":180,"replay":30}
+# Current-Q installer reuses the same bounded native capture, without
+# worker-only file limits or changing the five worker evidence stages.
+INSTALL_STAGES={"install-bootstrap":90,"install-pip":300,"install-pip_check":60,"install-abi":90}
 ANALYSIS_DEADLINE=235
 SCOPE="native-worker-raw-v1"
 FILES={"request.json","response.json","decision.json","evidence.json"}|{f"{k}-{s}.bin" for k in STAGES for s in ("stdout","stderr")}
@@ -112,7 +115,9 @@ def _capture(folder,stage,cmd,env,cwd,seconds,limit=CAP,native=False):
     refuse success. Windows is used only for small direct synthetic children.
     No unbounded communicate()/capture_output buffer. No shell or caller stdin.
     """
-    require((stage in STAGES or stage=="outer" and not native) and 0<limit<=CAP and 0<seconds<=(980 if stage=="outer" else STAGES[stage]),"capture_contract")
+    maximum=STAGES.get(stage,INSTALL_STAGES.get(stage,980 if stage=="outer" and not native else 0))
+    require((stage in STAGES or stage in INSTALL_STAGES and native or stage=="outer" and not native)
+        and 0<limit<=CAP and 0<seconds<=maximum,"capture_contract")
     paths={k:folder/f"{stage}-{k}.bin" for k in ("stdout","stderr")}
     require(all(not p.exists() and not p.is_symlink() for p in paths.values()),"stream_already_exists")
     overflow=threading.Event(); errors=[]; threads=[]; p=None; timed=False; failed=False
@@ -181,7 +186,7 @@ def relative(path):
 
 def python_rel(path):
     v=relative(path)
-    require(re.fullmatch(r"\.local-slice-o/runtime-install-v[1-9][0-9]{0,2}/venv/bin/python",v) is not None,"installed_python_path")
+    require(re.fullmatch(r"\.local-slice-o/(?:runtime-install|current-q-install)-v[1-9][0-9]{0,2}/venv/bin/python",v) is not None,"installed_python_path")
     return v
 
 
@@ -587,7 +592,7 @@ class Tests(unittest.TestCase):
 
 
     @staticmethod
-    def public_fixture(folder):
+    def public_fixture(folder,python_path=".local-slice-o/runtime-install-v1/venv/bin/python"):
         """Create only a public synthetic saved chain; no operational inputs."""
         from unittest.mock import patch
         q="synthetic";req=dict(schema_version=1,query=q,hints=[],corpus_sha256="a"*64,provenance_sha256="b"*64,retrieval="lexical",existing=[],roots=[])
@@ -608,7 +613,7 @@ class Tests(unittest.TestCase):
             morphology_scope=MORPH_SCOPE,proposed_place_evidence=[],grounded_detail_drafts=[]))
         root=folder.parent.parent;out=folder/"worker-raw";out.mkdir(parents=True)
         for name in DIRS:(out/name).mkdir()
-        py=".local-slice-o/runtime-install-v1/venv/bin/python"
+        py=python_rel(python_path)
         data={"baseline-stdout.bin":wire(b),"worker-stdout.bin":b"", "replay-stdout.bin":wire(r),"dependencies-stdout.bin":b"[]\n","loader-stdout.bin":b"synthetic loader\n",
             "request.json":wire(dict(b,runner={"status":"not_requested"})),"response.json":wire(v),"decision.json":wire(v["decision"])}
         data.update({k+"-stderr.bin":b"" for k in STAGES});data["worker-stderr.bin"]=b"synthetic diagnostic"

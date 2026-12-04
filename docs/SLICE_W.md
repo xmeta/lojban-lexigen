@@ -34,3 +34,8 @@ python -B -S tools/product_native_decision_replay.py --run --attempt N --r-build
 ## Slice Y source delta compatibility
 
 W now accepts exactly three changed shared source files (`src/main.rs`, `src/store.rs`, `tests/cli.rs`), exactly one added test file (`tests/resident_lookup.rs`), and 12 unchanged shared files. Any missing/extra source change is rejected. `V_FIXED` binds `native_worker_raw.py` SHA-256 `4ab768a91acbf074a92b74a3ca77a1350fc06b759651c0f28f4126e3ca599d16`; updated W script SHA-256: `9f46aa319fe45c6d704b0931a5eeeaeb155cb7336b14d4167244afab47f258ce`. No W replay was executed.
+
+
+## Current-Q導入接続の固定SHA
+
+WのV_FIXEDを raw worker `d6065e540f68e1fcf9e8b4437c9ca63335d1d52970757674e4fd0f8d4afa1933` とV `94344cdd22670e8bd9e16d850f18aa9368dee70b937d390fa2936edc84151770` に更新。Vは新current-Q導入証拠と現Q16/歴史Jのsource mapを結合する。Wの外部8 SHA、実Q R/U、固定J→Q差分、読み取り専用再生・非採用条件は変更しない。W実再生は未実施。

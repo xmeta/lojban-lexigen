@@ -30,3 +30,8 @@ PR #35 初回HEAD `3b5d0b94b2a967a2d62ce7707562aff5a7eee96e` のCI 47395722664�
 ## Slice Y source-pin compatibility
 
 V now validates the historical J manifest SHA against `offline_qwen_native.PINS`, checks the exact 15-file source census under `.local-slice-j/build-source`, and verifies all other old fixed inputs/ELF without requiring current root files to match J. The old `offline_qwen_native.verify_pins()` and J source/ELF remain unchanged; V no longer calls the old root-equality verifier. Updated `native_worker_raw.py` SHA-256: `4ab768a91acbf074a92b74a3ca77a1350fc06b759651c0f28f4126e3ca599d16`. This is code/pin compatibility only; no V worker or real inference was executed.
+
+
+## Current-Q installからのV受入
+
+V scopeを `admitted-native-worker-raw-v2-current-q`、出力を `.local-slice-v/runtime-infer-current-q-vN` とし、旧O verifierへの依存を新current-Q専用 `verify_install(attempt,p)` へ変更。外部4 SHAの名前は維持するが新しい2導入receiptを必須とし、旧receiptを同等と扱わない。現Q16と旧J15/ELF、旧監査・権利・導入コードは別々に拘束する。Vはadapter Python `74215f59242deecf5410dd588091fd2772ecb05c246d02aebf40f67e2eaac1d8` とshell `54a630646399fea03349ba8ad4c3bb13addb0b1461b48f3cacb1fea9a9fa625a` を固定し、新専用venv/child SHAを用いる。J worker rawの5段階・選択/再生・未認証権利・full_model_result_acceptance=falseは維持。V raw captureの固定stageを導入4段階へ拡張（worker用制限とは別）。実際の推論は未実施。
