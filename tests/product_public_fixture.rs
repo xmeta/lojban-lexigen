@@ -97,8 +97,10 @@ fn execute(args: &[String]) -> Result<Value, Error> {
         }
         Some("decompose-multi") if args.len() == 4 => {
             let choices = lex.decompose_multi(&args[3])?;
-            Ok(json!({"candidates":choices,"scope":morph::MULTI_MORPHOLOGY_SCOPE,
-                "status":if choices.len()==1 {"unique_in_supported_scope"} else {"unknown_or_ambiguous"}}))
+            Ok(
+                json!({"candidates":choices,"scope":morph::MULTI_MORPHOLOGY_SCOPE,
+                "status":if choices.len()==1 {"unique_in_supported_scope"} else {"unknown_or_ambiguous"}}),
+            )
         }
         Some("approve-multi")
             if (10..=14).contains(&args.len()) && args.last().is_some_and(|x| x == "--approve") =>
