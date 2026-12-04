@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜P（#2〜#9）
+# v0.1 実装実績 A〜Q（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスQ](SLICE_Q.md): 製品Rust resident lookupと単発共通検索・要求別transaction、完全35component合成監査成功receipt回帰、公開主/補助/改訂束の厳密整合検証と合成pipeline。固定J再現と新Q buildを分離。実Q ELF/正式性能/実監査/実導入/正式評価は未達。
 
 [スライスP](SLICE_P.md): 35実wheelの閉包/RECORD/通知/SBOM監査入口と厳密receipt、実host資源拒否の保存・検証、実35件の未判定権利worksheet、固定Rust lookup同一候補を条件とするresident SQLite診断、独立管理者補助評価6系統の数値adapter。実監査/導入/ABI/新規推論/正式warm/正式goldは未達。
 

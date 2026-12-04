@@ -28,6 +28,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスP [SLICE_P](SLICE_P.md): 実35 wheelの閉包/RECORD/通知/SBOM監査入口を追加。host CPU90.5%、RAM1,929,834,496 Bで起動前拒否（実閉包/RECORD/通知未実施）、保存拒否receipt検証済み。35件の実固定source/metadata/取得証拠を結合した未判定権利worksheetはローカルのみ生成。外部receipt真正性/許諾を自己宣言しない。次の新規監査/真正な許諾後のみ導入、旧拒否を上書きしない。
 
+スライスQ [SLICE_Q](SLICE_Q.md): 完全35合成component成功receiptで既存実validatorの成功・拒否経路を回帰検査。実監査の代替ではない。Rust製品residentは新sourceで、J固定runnerのsource/ELF pinは変更しない。新checkoutの旧pin拒否を回避せず、旧snapshotと新隔離buildを分離する。実Q ELF、計測、実wheel監査、権利receipt、導入/ABIは未達。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |

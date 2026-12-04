@@ -85,6 +85,61 @@ fn tokens(s: &str) -> Vec<String> {
     out
 }
 impl Store {
+    /// Product lookup only: open an existing current-format dictionary without
+    /// creating or migrating it. Approved local overlays remain visible.
+    pub fn open_lookup_readonly(path: impl AsRef<Path>) -> Result<Self, StoreError> {
+        let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+        db.execute_batch(
+            "PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA foreign_keys=ON;",
+        )?;
+        let store = Self { db };
+        store.read_snapshot(|s| s.validate_lookup_store())?;
+        Ok(store)
+    }
+    fn validate_provenance(db: &Connection) -> Result<(), StoreError> {
+        if db.query_row("SELECT EXISTS(SELECT 1 FROM senses s WHERE (s.approved=1 AND s.id NOT IN(SELECT sense_row FROM approval_evidence)) OR (s.approved=0 AND s.id NOT IN(SELECT sense_row FROM snapshot_senses)))", [], |r| r.get::<_,bool>(0))? {
+            return Err(invalid("legacy store missing provenance; rebuild from authorized sources"));
+        }
+        Ok(())
+    }
+    fn validate_approval_history(db: &Connection) -> Result<(), StoreError> {
+        if db.query_row("SELECT EXISTS(
+          SELECT 1 FROM senses s JOIN approval_evidence e ON e.sense_row=s.id
+          WHERE s.approved=1 AND NOT EXISTS(
+            SELECT 1 FROM approval_history h WHERE h.sense_id=s.sense_id
+            AND h.revision=(SELECT MAX(revision) FROM approval_history WHERE sense_id=s.sense_id)
+            AND h.action!='revoked' AND h.word=s.word AND h.definition=s.gloss AND h.evidence=e.evidence)
+          UNION ALL
+          SELECT 1 FROM approval_history h WHERE h.revision=(SELECT MAX(revision) FROM approval_history WHERE sense_id=h.sense_id)
+          AND h.action!='revoked' AND NOT EXISTS(SELECT 1 FROM senses s WHERE s.source_id='approved' AND s.approved=1 AND s.sense_id=h.sense_id)
+          )",[],|r|r.get::<_,bool>(0))? {return Err(invalid("approval history inconsistent"));}
+        Ok(())
+    }
+    fn validate_lookup_store(&self) -> Result<(), StoreError> {
+        if self
+            .db
+            .query_row("PRAGMA user_version", [], |r| r.get::<_, u32>(0))?
+            != 1
+        {
+            return Err(invalid("lookup requires an existing version 1 store"));
+        }
+        Self::validate_provenance(&self.db)?;
+        Self::validate_approval_history(&self.db)
+    }
+    /// Shared single-request snapshot: candidates and all provenance are from
+    /// the same committed state. No result or transaction spans requests.
+    pub fn lookup(&self, query: &str) -> Result<serde_json::Value, StoreError> {
+        self.read_snapshot(|s| {
+            s.validate_lookup_store()?;
+            let hits = s.search(query, 20)?;
+            let outcome = if hits.is_empty() { "abstain" } else { "ambiguous" };
+            let mut provenance = Vec::new();
+            for row in &hits {
+                provenance.push(serde_json::json!({"source_id":row.source_id,"sense_id":row.sense_id,"manifests":s.sense_manifests(&row.source_id,&row.sense_id)?,"approval":if row.source_id=="approved"{s.approval_evidence(&row.sense_id)?}else{None}}));
+            }
+            Ok(serde_json::json!({"outcome":outcome,"query":query,"candidates":hits,"provenance":provenance,"sources":s.manifests()?,"retrieval":"lexical_only","semantic_status":"unknown","place_status":"unknown","reason":"retrieval is not semantic equivalence; snapshot absence is not language absence"}))
+        })
+    }
     /// Evaluation reads must not initialize or migrate the dictionary.
     pub fn open_evaluation_readonly(path: impl AsRef<Path>) -> Result<Self, StoreError> {
         let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
@@ -132,9 +187,7 @@ impl Store {
             sense_row INTEGER PRIMARY KEY REFERENCES senses(id), evidence TEXT NOT NULL);",
         )?;
         }
-        if db.query_row("SELECT EXISTS(SELECT 1 FROM senses s WHERE (s.approved=1 AND s.id NOT IN(SELECT sense_row FROM approval_evidence)) OR (s.approved=0 AND s.id NOT IN(SELECT sense_row FROM snapshot_senses)))", [], |r| r.get::<_,bool>(0))? {
-            return Err(invalid("legacy store missing provenance; rebuild from authorized sources"));
-        }
+        Self::validate_provenance(&db)?;
         // Additive migration for slice A/B stores. Never fabricate a historical
         // approval event; existing live rows are explicitly baseline revisions.
         let tx = db.transaction_with_behavior(if initial_version == 0 {
@@ -161,16 +214,7 @@ impl Store {
             PRAGMA user_version=1;",
             )?;
         }
-        if tx.query_row("SELECT EXISTS(
-          SELECT 1 FROM senses s JOIN approval_evidence e ON e.sense_row=s.id
-          WHERE s.approved=1 AND NOT EXISTS(
-            SELECT 1 FROM approval_history h WHERE h.sense_id=s.sense_id
-            AND h.revision=(SELECT MAX(revision) FROM approval_history WHERE sense_id=s.sense_id)
-            AND h.action!='revoked' AND h.word=s.word AND h.definition=s.gloss AND h.evidence=e.evidence)
-          UNION ALL
-          SELECT 1 FROM approval_history h WHERE h.revision=(SELECT MAX(revision) FROM approval_history WHERE sense_id=h.sense_id)
-          AND h.action!='revoked' AND NOT EXISTS(SELECT 1 FROM senses s WHERE s.source_id='approved' AND s.approved=1 AND s.sense_id=h.sense_id)
-          )",[],|r|r.get::<_,bool>(0))? {return Err(invalid("approval history inconsistent"));}
+        Self::validate_approval_history(&tx)?;
         tx.commit()?;
         Ok(Self { db })
     }

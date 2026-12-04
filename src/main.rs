@@ -5,8 +5,137 @@ use lexigen::{
     store::{Proposal, Store},
 };
 use serde_json::{json, Value};
-use std::{error::Error, path::Path};
+use std::{
+    error::Error,
+    io::{self, BufRead, Write},
+    path::Path,
+};
 type ErrBox = Box<dyn Error + Send + Sync>;
+
+// JSONL v1: one UTF-8 object {"id":u64,"query":string} per LF-terminated
+// frame; one compact response, with the same ID, flushed before reading the
+// next request. Invalid complete frames get id:null and may be followed by a
+// valid request. An oversized or unterminated frame ends the session after an
+// error, without draining unlimited input. EOF between frames is clean.
+const MAX_FRAME: usize = 8192;
+const MAX_QUERY: usize = 1024;
+const MAX_RESPONSE: usize = 4 * 1024 * 1024;
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LookupRequest {
+    id: u64,
+    query: String,
+}
+
+enum Frame {
+    Eof,
+    Complete(Vec<u8>),
+    Fatal(&'static str),
+}
+
+fn read_frame(input: &mut impl BufRead) -> io::Result<Frame> {
+    let mut frame = Vec::new();
+    loop {
+        let bytes = input.fill_buf()?;
+        if bytes.is_empty() {
+            return Ok(if frame.is_empty() {
+                Frame::Eof
+            } else {
+                Frame::Fatal("unterminated_frame")
+            });
+        }
+        let end = bytes.iter().position(|b| *b == b'\n');
+        let len = end.unwrap_or(bytes.len());
+        if len > MAX_FRAME - frame.len() {
+            return Ok(Frame::Fatal("frame_too_large"));
+        }
+        frame.extend_from_slice(&bytes[..len]);
+        input.consume(len + if end.is_some() { 1 } else { 0 });
+        if end.is_some() {
+            return Ok(Frame::Complete(frame));
+        }
+    }
+}
+
+fn request_error(id: Option<u64>, code: &str) -> Value {
+    json!({"id":id,"error":{"code":code}})
+}
+
+// Limit serialized bytes before writing anything to stdout. This is a wire
+// limit, not a cap on SQLite's working set or the already-built lookup value.
+struct BoundedResponse(Vec<u8>);
+impl Write for BoundedResponse {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if bytes.len() > MAX_RESPONSE - self.0.len() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "response exceeds limit",
+            ));
+        }
+        self.0.extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+fn send_response(output: &mut impl Write, response: &Value, id: Option<u64>) -> Result<(), ErrBox> {
+    let mut bytes = BoundedResponse(Vec::new());
+    if serde_json::to_writer(&mut bytes, response).is_err() {
+        bytes.0.clear();
+        serde_json::to_writer(&mut bytes, &request_error(id, "response_too_large"))?;
+    }
+    output.write_all(&bytes.0)?;
+    output.write_all(b"\n")?;
+    output.flush()?;
+    Ok(())
+}
+
+fn resident_lookup(
+    db: &Store,
+    mut input: impl BufRead,
+    mut output: impl Write,
+) -> Result<(), ErrBox> {
+    loop {
+        let frame = match read_frame(&mut input)? {
+            Frame::Eof => return Ok(()),
+            Frame::Fatal(code) => {
+                send_response(&mut output, &request_error(None, code), None)?;
+                return Err(code.into());
+            }
+            Frame::Complete(bytes) => bytes,
+        };
+        // Serde structs can also accept positional arrays; JSONL v1 requires
+        // an object. Deserialize the original bytes to reject duplicate keys.
+        if frame.iter().find(|b| !b.is_ascii_whitespace()) != Some(&b'{') {
+            send_response(&mut output, &request_error(None, "invalid_request"), None)?;
+            continue;
+        }
+        let request: LookupRequest = match serde_json::from_slice(&frame) {
+            Ok(request) => request,
+            Err(_) => {
+                send_response(&mut output, &request_error(None, "invalid_request"), None)?;
+                continue;
+            }
+        };
+        let id = Some(request.id);
+        let response = if request.query.len() > MAX_QUERY
+            || request.query.trim().is_empty()
+            || request.query.contains('\0')
+        {
+            request_error(id, "invalid_query")
+        } else {
+            match db.lookup(&request.query) {
+                Ok(result) => json!({"id":request.id,"result":result}),
+                Err(_) => request_error(id, "lookup_failed"),
+            }
+        };
+        send_response(&mut output, &response, id)?;
+    }
+}
+
 fn execute(a: &[String]) -> Result<Value, ErrBox> {
     match a.first().map(String::as_str){
  Some("import") if a.len()==4=>{
@@ -14,11 +143,7 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  Ok(json!({"imported":count,"sources":db.manifests()?}))
  }
  Some("lookup"|"propose") if a.len()==3=>{
- let db=Store::open(&a[1])?;let hits=db.search(&a[2],20)?;
- let outcome=if hits.is_empty(){"abstain"}else{"ambiguous"};
- let mut provenance=Vec::new();
- for row in &hits {provenance.push(json!({"source_id":row.source_id,"sense_id":row.sense_id,"manifests":db.sense_manifests(&row.source_id,&row.sense_id)?,"approval":if row.source_id=="approved"{db.approval_evidence(&row.sense_id)?}else{None}}));}
- Ok(json!({"outcome":outcome,"query":a[2],"candidates":hits,"provenance":provenance,"sources":db.manifests()?,"retrieval":"lexical_only","semantic_status":"unknown","place_status":"unknown","reason":"retrieval is not semantic equivalence; snapshot absence is not language absence"}))
+ Store::open(&a[1])?.lookup(&a[2])
  }
  Some("context-candidates") if a.len()==4=>{
  if !Path::new(&a[1]).is_file(){return Err("dictionary not found".into())}
@@ -126,11 +251,20 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  Some("build-index") if a.len()==3=>Ok(json!(model_retrieval::build_index(&Store::open(&a[1])?,Path::new(&a[2]))?)),
  Some("hybrid") if a.len()==5=>model_retrieval::hybrid(&Store::open(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
  Some("hybrid-sqlite") if a.len()==5=>sqlite_vectors::hybrid(&Store::open(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
- _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | context-candidates DB QUERY CONTEXT | compose[-multi] DB GISMU RAFSI QUERY ROOT... | decompose[-multi] GISMU RAFSI WORD | approve[-multi] DB GISMU RAFSI WORD DEFINITION ID ROOT... --approve | history DB ID | edit-approved DB ID REVISION DEFINITION --approve | revoke-approved DB ID REVISION --revoke | export-approved DB --local-export | validate-eval MANIFEST CASES CORPUS | validate-eval-db DB MANIFEST CASES EXPOSURES | analyze DB GISMU RAFSI QUERY --baseline|DECISION_JSON [HINT...] | analyze-index DB GISMU RAFSI QUERY INDEX QUERY_EMBEDDING --baseline|DECISION_JSON [HINT...] | index-input DB | build-index DB EMBEDDINGS | hybrid/hybrid-sqlite DB QUERY INDEX QUERY_EMBEDDING".into())
+ _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | lookup-resident DB (JSONL stdin/stdout) | context-candidates DB QUERY CONTEXT | compose[-multi] DB GISMU RAFSI QUERY ROOT... | decompose[-multi] GISMU RAFSI WORD | approve[-multi] DB GISMU RAFSI WORD DEFINITION ID ROOT... --approve | history DB ID | edit-approved DB ID REVISION DEFINITION --approve | revoke-approved DB ID REVISION --revoke | export-approved DB --local-export | validate-eval MANIFEST CASES CORPUS | validate-eval-db DB MANIFEST CASES EXPOSURES | analyze DB GISMU RAFSI QUERY --baseline|DECISION_JSON [HINT...] | analyze-index DB GISMU RAFSI QUERY INDEX QUERY_EMBEDDING --baseline|DECISION_JSON [HINT...] | index-input DB | build-index DB EMBEDDINGS | hybrid/hybrid-sqlite DB QUERY INDEX QUERY_EMBEDDING".into())
  }
 }
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.len() == 2 && args[0] == "lookup-resident" {
+        let result = Store::open_lookup_readonly(&args[1])
+            .and_then(|db| resident_lookup(&db, io::stdin().lock(), io::stdout().lock()));
+        if let Err(e) = result {
+            eprintln!("{}", json!({"error":e.to_string()}));
+            std::process::exit(1);
+        }
+        return;
+    }
     match execute(&args) {
         Ok(v) => println!("{}", serde_json::to_string_pretty(&v).expect("JSON")),
         Err(e) => {
