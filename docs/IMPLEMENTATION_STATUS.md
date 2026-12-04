@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜F（#2〜#9）
+# v0.1 実装実績 A〜G（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスG](SLICE_G.md): 固定Bekko両モデルのORT/OV実測、96群の人間裁定入出力（提出0）、語義ID文脈再順位付け実辞書6例、111開発露出、159形態裁定packet、WSL Linux network namespace内の限定裁定CLI再現、LLM資源preflight。正式評価・許諾・完全offline・リリース未達。
 
 [スライスF](SLICE_F.md): 対応Node runtimeの固定実行、LLG全1342語の独立比較と表面負例、既存pilotのWilson/paired bootstrap、99固有開発入力の露出監査、意味CLIの異常時最新baseline/明示選択拒否、最新releaseビルド。正式形態・構文/意味評価・許諾・固定test・リリース未達。
 

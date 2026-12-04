@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r8（実装スライスA〜Fの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r9（実装スライスA〜Gの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -59,6 +59,14 @@
 - #2/#4: engine要求を満たす固定Node26.14.0でLLG1342/1342、community15004の監査SHAを再現。合成非正規表記/種別負例11/12、構文parserの必要モジュール欠落。正式形態・裁定・許諾は未達。
 - #5/#8: 16探索概念のWilson区間/paired bootstrapと99固有開発入力の露出監査。正式モデル採用、全露出/意味的漏洩、独立固定test、人間評価は未達。
 - #6/#9: 異常時最新baseline、索引不正時非LLM、明示選択拒否の強化、実辞書CLI回帰。1.7B/4B/OpenVINO、正式資源・通信遮断・配布は未達。
+
+## スライスGで観測した進捗・残存条件
+
+- Bekko a8m/a25mのORT/OpenVINO同一入力FP32比較を資源条件確認後に実測。限定サンプルで数値一致、正式cold/warm性能評価・全索引比較・品質制約付き選定は未完了。
+- 開発96群の人間裁定入出力、語義ID・根拠・重複・露出検査、独立提出と暫定裁定の構造を実装。人間提出0件、全96群未裁定。固定test144・freeze未実施。
+- 文脈再順位付けCLI、実辞書6例、111開発露出、159形態裁定packetを検証。品質改善・形態適法性・許諾を断定しない。
+- WSL Linux network namespace内の裁定CLI限定再現を確認。全Rust/モデル/Windows通信隔離は未完了。1.7B/4Bの資源preflightは不許可、低資源推論未実証。
+- [スライスG](SLICE_G.md)の検証と残件を参照。正式受入基準は変更せず、全Issue openを維持。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

@@ -1,3 +1,4 @@
+pub mod context_search;
 pub mod eval;
 pub mod model_retrieval;
 pub mod morph;
