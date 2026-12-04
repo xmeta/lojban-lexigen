@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜M（#2〜#9）
+# v0.1 実装実績 A〜N（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスN](SLICE_N.md): native lexical cold計測入口の厳密な実結果・receipt・資源判定、v1実測4/20と修正版v3起動前拒否、保存済み同一入力のORT/OpenVINO比較の集計再検証、Linux Qwen wheelhouse準備判定。正式cold/warm・新規実推論・品質Pareto・許諾・全機能offline未達。
 
 [スライスM](SLICE_M.md): native推論の資源・成功判定契約、厳密JSON/metrics、実CLI通信隔離拒否9件と保存済みmetrics負例6件、保存済みモデル決定の実辞書CLI再生・stale拒否・承認fixture CRUD21チェック。依存crate46/48の固定checksum・ライセンス宣言実物監査。[リリース準備](RELEASE_READINESS.md)。新規モデル推論・正式品質・全機能offline・許諾は未達。
 

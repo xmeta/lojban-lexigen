@@ -16,6 +16,12 @@ LLG public_domain宣言は固定SHA一致。Qwen 0.6B/1.7B LICENSE固定git blob
 
 次の技術作業は、許諾を確認したLinux x86_64 Python3.12用の依存wheelと全transitive lock/hashの固定、専用native venvの非破壊準備、offline pip `--no-index --require-hashes`、実import/ABI互換性、native入口の検証済みvenv対応。Windows runtimeをWSLにコピーして互換とみなさない。現在lock/wheelhouse/venvは未完成。無制限ダウンロード、システムPythonの強制変更はしない。現native入口は/usr/bin/python3固定なのでvenv対応を実装/査読してから利用する。
 
+スライスN: `tools/native_runtime_wheelhouse.py/.sh` はQwen3-0.6B CPU FP32用のLinux x86_64 CPython3.12に絞った読み取り専用準備判定。固定 .local-runtime/wheelhouse.lock.json の外部SHA、24必須package名（候補集合、完全依存閉包ではない）、torch CPU版・許容wheel tag、exact file census・size/SHA・regular single-linkを検査する。synthetic fake wheel identityはwheelの実行可能性・METADATA・ABIの証明ではない。完全依存閉包/資源付きinstall・venv・実importが未実装のためinstall_admittedは常にfalse。モデル取得/インストールなし。
+
+WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはroot/lock/wheelhouse未配置でexit2。loのみ、外部IPv4/IPv6非loopback経路0。証拠 `.local-slice-n/wheelhouse-readiness-v1/evidence.json` SHA `56ddb3704cc3573528ff512fbd786b6824361e54582142b5ef531e8e0a10c9dc`、runner `33d1c946c07596260568e2c3a443f5f2fcc3ff2653e62f832cafcb51cb642d3e`、shell `f8e775ab6f48811c5af565d794703e58fa9b1f176059fa9096f9ad3752e65c95`。実モデル起動に必要な完全lock/依存wheelと権利証拠、閉包検証、隔離install/pip check/CPU ABI、固定venvをnative意味CLIに接続する作業は未達。準備判定を実install成功と扱わない。
+
+本ツールの実行対象はLinuxのみ。Windows Pythonで直接self-testするとstat/fstat identity差のため担当者の3/5、独立査読者の4/5となった。identity検査を緩和せず、専用bashからWSLで実行する。先の担当者による隔離5/5とreadiness実証は保存済みだが、その後の追加WSL確認はサービスWSAETIMEDOUTで起動できなかったため欠測。CIはLinux。実資産を検証する場合は独立に固定したlock SHAを `--lock-sha256` で渡す。既存readiness出力先は上書きしない。
+
 ## リリース受入の分離
 
 | ゲート | 必要証拠・状態 |
