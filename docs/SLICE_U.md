@@ -1,0 +1,21 @@
+# スライスU：実CLIと状態遷移の受入
+
+基盤main `37756e471004f8eb190fedd96c10def3b5bafedf`、tree `fc12dce21a730cd45bd99c52e5a772cd40de0a68`。T PR #33正式APPROVED 6193363468、PR/main CI各105/105、Issue #1〜#9後処理9/9、全OPEN。固定J/Q・既存成功/拒否原本を変更しない。前回host RAM1,406,349,312 B拒否。独立回復未確認、再probe/実build/WSL/実監査/実推論なし。
+
+## 公開実CLI回帰
+
+`python3 -B -S tools/product_cli_public_e2e.py --binary target/debug/lexigen` を必須CIの既存locked offline cargo test直後に実行する。バイナリ欠測や不成功をskipしない。三語義の合成辞書、公開gismu/rafsi小fixture、合成FP32ベクトル（実モデル出力ではない）、許可IDを用いる合成決定のみ。日本語検索、同一語形別語義・文脈only負例、単発とresident全結果一致、JSON/dense/SQLite hybrid、valid/missing/invalid/stale決定と索引fallback、既存語優先、2〜6成分compose/decompose、根拠付き未検証項構造/例文、明示承認・衝突/不正成分/古いrevision・編集/取消/履歴/完全一致・FTS更新を実CLIで検査する。各4 DB checkpoint、出典・形態proof、改変拒否を結合。合成入力での実Rust動作と実辞書・実モデル・正式品質/性能は別物。CIはOS隔離・正式warm実証ではない。ローカルでは実バイナリ未起動、純Python fixture self-testのみ成功。CIの成否は実runで確認する。
+
+## 実Q 21操作の状態遷移
+
+独立資源回復後のみ、R build→R lookup成功SHAを外部保持し `python -B tools/product_workflow_checkpointed.py --run --r-evidence-sha256 R_SHA`。新規 `.local-slice-u/product-workflow-v1`、専用bash `unshare -Urn`、Sの21操作/固定原本/既存公開露出範囲・T親raw受入を再利用する。旧T領域やrunnerを変更しない。3つの追加checkpointは各最大512 MiB、コピー前にファイル容量+1 GiBの余剰diskを要求、WAL/journal/shmが存在すれば拒否する。閉じたDBのbyte一致と21 stepのDB hash連鎖で、18非変更操作・3変更操作を4独立状態に結合。全imported senses/snapshots/snapshot_senses/FTS rows、live approved ID/語義/証拠/履歴prefix、live/stale/revoked FTS MATCH、取消後の非存在、証拠不変をread-only検査。承認proof・compose/decompose・再検索provenance・固定rafsi/gismu hashを結合。ASCIIの既露出合成承認fixtureに限定、一般Unicode tokenizerや独立形態・意味・構文の正しさを証明しない。
+
+CLI別wall time 21件、コピー別wall time 3件を別記録する。合成fixture、既露出単発・保存決定再生の診断であり、正式warm・全test性能、ピークRAM/VRAM、実index build/update計測の代替ではない。親WSL raw上限は収集後の制限。資源gate拒否時は私有postpins未検証を明示してfail closed、追加の重い読取をしない。失敗/部分出力を上書きしない。成功の外部SHAとR SHAを `verify_completed` に渡す（資源成立後）。実Qは未実施。
+
+## 推論受入と欠測
+
+`native_runtime_inference_acceptance.verify_completed_inference(attempt, expected_sha256, p)` は、真正に独立保持したT成功receipt SHAとTの4 pins（S/O/v5/rights）を全て要求。外部権利真正性は別確認。T外側生stdout/stderr、サイズ/hash、S/O/v5/v2/rights/ABI/モデル/DB、admission/namespace/子receiptと固定sourceを再検証する。O旧直接推論receiptのみ、部分/追加/改変出力は拒否。旧 `offline_qwen_native` はinner local_semantic request/result rawとstderrを保持しない。再構築したnative wrapper JSONのhashは生worker rawの証明ではない。raw_worker_result_verified=false / full_model_result_acceptance=falseを維持する。次は固定旧入口を壊さず、真正実推論時にinner request/result rawを隔離保存できる入口が必要。実audit/真正外部権利/実install/ABI/推論未達。35 wheel/241117600 B、744/43/35、全権利未判定、宣言両空欄5・License-File宣言なし4（違反断定なし）、0.6B RAM6120513720 Bを保持。
+
+## ローカル検証と未達
+
+公開軽量試験 checkpoint 3/3、checkpointed 3/3（T既存合成CLI応答を用いる全21操作と親replay、再hash中間DB改変拒否）、推論受入2/2、CLI純Python fixture 1/1、専用shell構文1/1。実機・新規モデル・独立評価なし。真正な専門家2名以上・別裁定、159形態、独立参照、固定test144、全arm正式評価・実性能・ライセンス/NOTICE/SBOM・release未達。旧gold0/freeze false/全正式gate false、正式閾値不変。私有資産を公開せず、タグ/バイナリ公開/ADR採用/Issue closeなし。
