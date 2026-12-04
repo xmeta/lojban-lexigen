@@ -1,0 +1,28 @@
+# スライスS — 製品横断再生・監査済み導入・公開評価履歴
+
+状態: 部分実装。今回の独立host資源観測 CPU11.7%、空きRAM1,406,349,312 B、空きdisk37,973,934,080 B、GPU3111/8192 MiB・7%。R build admissionはfalse（3 GiB未満）。実build、lookup、監査、導入、推論は開始せず、連続再試行なし。既に稼働中のWSL/他プロセスは停止・再起動しない。Pの旧拒否証拠を保持する。
+
+## 製品横断再生
+
+`product_workflow_replay.py` / `.sh` は、新Q製品ELFのR成功lookup証拠を独立固定SHAで要求し、Rのbuild・個別raw・候補/DB・資源・namespace receiptを再照合した後に、既露出M決定と合成承認fixtureだけを新規backupで実行する入口。保存a8m一致/a25m stale拒否、異常ID、形態合成/逆分解、明示承認・完全一致lookup・編集・取消・履歴・retired ID拒否・exportのCLI応答を個別に保存して親で再生検証する。Mの旧実ELFによる成功21件は保持し、Qで再実行したとは主張しない。新規出力 `.local-slice-s/product-workflow-replay-v1` のみ。ユーザー本人の意味承認ではない。正式testや新規推論は含まない。
+
+## 監査済み導入の入口
+
+`native_runtime_admitted_install.py` / `.sh` は旧導入コードを保持しつつ、正式候補の導入経路に固定audit-v5成功outcome外部SHA・外部権利receipt SHAを必須化する。既存resumeのv2 validator（744辺/43 active/35到達）をhost/child/postで再利用し、固定35 wheel/241117600 Bのlock・供給metadata・取得・権利source URLと結合する。構造検証だけで権利の真正性を認定しない。外部権利担当が実際に許可した文書と独立固定SHAがない場合は実行しない。旧直接installerは歴史的互換性のため残り、新wrapperを経ない旧成功はこの監査済み経路の成功とみなさない。child前提検証前のWSL資源gate、shell親namespace結合、既存installerのclosure/RECORD/ABI/venvのgateを保持。実監査・実導入・実ABI・推論は未実施。
+
+## 公開評価履歴の受入
+
+`public_evaluation_history.verify` は公開許諾済みbytesだけを受け取り、最新から順に全revisionと対応する主schema2集計を実際に再検証する。従来の最新結果＋祖先hash照合だけでは検出できなかった過去validationの偽装を拒否。外部保持のregistry raw SHA、overlay fixture SHA、manifest/development/exposure/eligibility/contract/head result/auxiliary/revision SHAを要求。現行の評価契約をローカルで照合し、Qの補助schema検証と結合する。履歴32件・総32 MiB・各2 MiB上限、超過時は拒否（評価閾値の変更ではない）。過去補助版の再計算は対象外。CLIは公開合成self-testのみ。合成4/4、旧validation改変と再hash、祖先欠落、外部anchor不一致、私有フィールド混入を拒否。独立管理者の本人性、専門能力、権利、私有個票・resamplingの真正性は検証しない。gold0、freeze_allowed=false、全正式ゲートfalse。
+
+## 今回の試験と限界
+
+Windows Python `-B -S` 公開self-testは評価履歴4/4、監査済み導入4/4、製品横断再生5/5（prime再実行0.079秒、0.013秒、0.227秒、全exit0）。導入の結合試験は合成audit/権利oracleであり、実v2監査・権利認証・ABI実行の証明ではない。製品試験は個別receipt・異常応答・exact lookup・Windows/Linux path正規化・実合成SQLite履歴の検証であり、21操作全体の合成E2Eや実Q製品実行ではない。中間DBのSHAは実行時観測で、親側の全中間DB再構成は未実施。実行時の出力制限はpipeに限定し、DB書込をfile size上限で妨げない。最終DBは親もimmutable readonlyで件数・quick_check・承認履歴/生応答一致・承認残存なしを確認する。今回新しい資産やモデルを実行しない。
+
+## 将来の明示実行順
+
+1. 独立した資源回復機会でRの事前gateを確認し、専用buildを一回実行。新ELF成功receiptを外部固定する。
+2. Rの限定lookup測定を同じ固定build SHAで実行し、成功証拠を独立固定する。次に `python -B tools/product_workflow_replay.py --run --r-evidence-sha256 R_SUCCESS_SHA` を新規領域で実行する。実資源拒否直後の再試行は禁止。
+3. 別の資源回復機会に `python -B tools/native_runtime_audit_resume.py --host` を一回実行。v2成功証拠・実通知を外部担当へ渡し、真正な権利判断を得る。外部固定監査成功SHAと外部認証済み権利SHA、未使用attempt番号が揃った場合にのみ `python -B tools/native_runtime_admitted_install.py --run --attempt N --audit-outcome-sha256 AUDIT_SHA --rights-sha256 RIGHTS_SHA` を実行する。失敗出力を保存。導入後も推論は別gate（空きRAM6,120,513,720 B）・権利・新規出力が必要。
+4. 独立管理者はCUSTODIAN_HANDOFFの私有評価を開発環境外で行い、公開許諾済みmanifest/registry/全revision・対応する公開結果/最新補助結果と独立保持のanchorを提出する。専門家2名以上・別裁定者・形態159件・独立参照・真正な権利判断は外部実施。正式品質/性能/配布は未達。
+
+旧原本、固定J source15/ELF、Q source16、R runnerを変更しない。未許諾資産、私有SBOM、実辞書、索引、モデル、個票を公開しない。全Issue OPEN維持。

@@ -43,6 +43,12 @@ python tools/public_evaluation_workflow.py --manifest preregistration-manifest.j
 
 Qでは `public_auxiliary_bundle.validate` に許諾済み公開raw bytesと登録arm、最新からの公開改訂祖先、独立保持の期待SHA（manifest/development/exposure/eligibility/main/auxiliary/revision/contract）を渡す。主schema2/補助schema1の結合、共通eligible、欠測と比率・census・主指標との必要条件、祖先SHAと最新改訂検証を確認する。私有anchor・個票は渡さない。元の旧改訂結果の再検証、私有観測からの独立再計算、真正性や正式gate認定は別作業。CLIは公開数値合成試験のみ。実test144やgoldの作成を要求しない。
 
-## 5. 未決
+## 5. 公開全履歴の提出（S）
+
+開発側へ渡すのは公開許諾済みの manifest raw、登録arm raw、最新補助 raw、最新から順の各 `(revision raw, 対応する主schema2 result raw)` の組だけ。各改訂のresult原本を保持する。事前固定のmanifest/development/exposure/eligibility/contract/overlay fixture SHA、公開後に独立台帳へ固定したregistry raw・最新revision/result/auxiliary SHAを別経路で受け取る。信頼済み管理者コードで `public_evaluation_history.verify(manifest_raw, registry_raw, auxiliary_raw, history, anchors=anchors)` を呼ぶ。anchorsの厳密キーは `manifest_sha256`, `registry_sha256`, `development_sha256`, `exposure_sha256`, `eligibility_sha256`, `contract_sha256`, `overlay_fixture_sha256`, `head_revision_sha256`, `head_auxiliary_sha256`, `head_result_sha256`。成功は公開集計再検証と外部anchor一致のみ。過去補助原本の再検証・独立再標本化・真正性・許諾を代用しない。履歴32件、総32 MiB、各2 MiBの上限で拒否する場合は私有データを抜き出さず管理者と仕様変更を査読する。私有入力受付CLIなし。
+
+提出前に独立管理者は実際の本人性・所属/能力・権限・独立性を開発者以外の経路で確認し、専門家2名以上の盲検個別提出と別裁定者による裁定の対応を私有台帳に記録する。形態159件は個別2判定と別裁定を要する。権利担当は各資産の出典、固定hash、実行許可と再配布許可、通知・帰属、判断根拠、判断主体の権限を私有保存する。開発側への提供は許諾済み公開集計と独立保持hashに限定。外部主体の真正性はこのAPIで認証しない。自己生成receiptでの承認は禁止。
+
+## 6. 未決
 
 独立管理者、人間専門家2名以上、別裁定者、許諾権者の実提出なし。正式gold0、実test未生成・未閲覧。開発r4は96群1884候補全ambiguous。受入閾値はPROJECT_GOAL/EVALUATION_PROTOCOLのまま。正式品質制約付きPareto・全機能offline・リリース未達。公開結果に含められない失敗例は私有保管、開発側には許諾済み集計のみ。開発側の追加技術作業は独立参照、実推論隔離、補助指標と資源計測、実用機能の検証を継続する。
