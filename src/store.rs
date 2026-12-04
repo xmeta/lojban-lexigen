@@ -85,6 +85,18 @@ fn tokens(s: &str) -> Vec<String> {
     out
 }
 impl Store {
+    /// Evaluation reads must not initialize or migrate the dictionary.
+    pub fn open_evaluation_readonly(path: impl AsRef<Path>) -> Result<Self, StoreError> {
+        let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+        db.execute_batch("PRAGMA query_only=ON; PRAGMA trusted_schema=OFF;")?;
+        if db.query_row("PRAGMA user_version", [], |r| r.get::<_, u32>(0))? != 1 {
+            return Err(invalid("evaluation requires an existing version 1 store"));
+        }
+        if db.query_row("SELECT EXISTS(SELECT 1 FROM senses s WHERE s.approved!=0 OR s.source_id='approved' OR s.id NOT IN(SELECT sense_row FROM snapshot_senses))", [], |r|r.get::<_,bool>(0))? {
+            return Err(invalid("evaluation corpus has overlay or missing provenance"));
+        }
+        Ok(Self { db })
+    }
     pub(crate) fn read_snapshot<T>(
         &self,
         f: impl FnOnce(&Self) -> Result<T, StoreError>,

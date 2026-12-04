@@ -24,6 +24,10 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  if !Path::new(&a[1]).is_file(){return Err("dictionary not found".into())}
  lexigen::context_search::compare(&Store::open(&a[1])?,&a[2],&a[3])
  }
+ Some("dev-retrieve") if a.len()==3=>{
+ if !Path::new(&a[1]).is_file(){return Err("dictionary not found".into())}
+ lexigen::dev_retrieval::run(&Store::open_evaluation_readonly(&a[1])?,Path::new(&a[2]))
+ }
  Some("compose") if a.len()==7=>{
  let db=Store::open(&a[1])?;
  let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;

@@ -42,6 +42,36 @@ fn offline_cli_import_lookup_and_fail_closed() {
     assert_eq!(value["semantic_status"], "unknown");
     assert_eq!(value["selected_existing"], serde_json::json!([]));
     assert!(!run(&["context-candidates", d, "run", ""]).status.success());
+    let fixture_db = lexigen::store::Store::open_evaluation_readonly(d).unwrap();
+    let groups = (1..=6)
+        .flat_map(|s| {
+            (0..16).map(move |n| {
+                serde_json::json!({
+        "case_id":format!("c{s}-{n}"),"group_id":format!("g{s}-{n}"),"primary_stratum":s,
+        "split":"dev","query":"run","context":"run"})
+            })
+        })
+        .collect::<Vec<_>>();
+    let mut batch = serde_json::json!({"scope":"exposed_development_retrieval_v1",
+        "corpus_sha256":fixture_db.corpus_sha256().unwrap(),"provenance_sha256":fixture_db.provenance_sha256().unwrap(),"cases":groups});
+    drop(fixture_db);
+    let batch_path = dir.join("dev.json");
+    fs::write(&batch_path, serde_json::to_vec(&batch).unwrap()).unwrap();
+    let b = batch_path.to_str().unwrap();
+    let before = fs::read(&db).unwrap();
+    let result = run(&["dev-retrieve", d, b]);
+    assert!(result.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(value["observations"].as_array().unwrap().len(), 96);
+    assert_eq!(
+        value["observations"][0]["contextual"][0],
+        serde_json::json!(["fixture", "one"])
+    );
+    assert_eq!(value["human_gate"], false);
+    assert_eq!(fs::read(&db).unwrap(), before);
+    batch["cases"][0]["split"] = serde_json::json!("test");
+    fs::write(&batch_path, serde_json::to_vec(&batch).unwrap()).unwrap();
+    assert!(!run(&["dev-retrieve", d, b]).status.success());
     let result = run(&["propose", d, "未知概念"]);
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "abstain");

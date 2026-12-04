@@ -52,6 +52,14 @@ fn rank<'a>(query: &str, rows: &'a [Row], context: &'a [Row]) -> Vec<Entry<'a>> 
     entries
 }
 
+/// Return only sense identities in the same order as the interactive CLI.
+pub fn ranked_keys(query: &str, rows: &[Row], context: &[Row]) -> Vec<[String; 2]> {
+    rank(query, rows, context)
+        .into_iter()
+        .map(|e| [e.row.source_id.clone(), e.row.sense_id.clone()])
+        .collect()
+}
+
 pub fn compare(db: &Store, query: &str, context: &str) -> Result<Value, StoreError> {
     if !valid(query) || !valid(context) {
         return Err("invalid query or explicit context".into());
