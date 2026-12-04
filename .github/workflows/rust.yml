@@ -66,6 +66,21 @@ jobs:
       - run: python3 tools/native_runtime_wheelhouse.py --self-test
       - run: bash -n tools/native_lexical_cold.sh
       - run: bash -n tools/native_runtime_wheelhouse.sh
+      - run: python3 -B -S tools/native_runtime_venv.py --self-test
+      - run: python3 -B -S tools/native_runtime_venv_v2.py --self-test
+      - run: python3 -B -S tools/native_runtime_venv_v3.py --self-test
+      - run: python3 -B -S tools/native_runtime_closure.py --self-test
+      - run: python3 -B -S tools/native_runtime_supply.py --self-test
+      - run: python3 -B -S tools/native_runtime_contract_ci.py
+      - run: python3 -B -S tools/native_runtime_closure_v3_ci.py
+      - run: python3 -B -S tools/native_runtime_install.py --self-test
+      - run: bash -n tools/native_runtime_venv.sh
+      - run: bash -n tools/native_runtime_venv_v2.sh
+      - run: bash -n tools/native_runtime_venv_v3.sh
+      - run: bash -n tools/native_runtime_acquire.sh
+      - run: bash -n tools/native_runtime_install.sh
+      - run: python3 -B -S tools/native_lexical_cold_v4.py --self-test
+      - run: bash -n tools/native_lexical_cold_v4.sh
       - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
       - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"

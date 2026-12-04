@@ -24,6 +24,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 ## リリース受入の分離
 
+スライスOの観測と現行入口は [SLICE_O](SLICE_O.md) を参照。上記N時点の欠測を更新する: 実wheel35/35・241,117,600 B、全SHA/census一致、lock SHA `22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab`、pip-only隔離venvの実証と実辞書CLI5経路の歴史的子receipt監査。実閉包v2はsetuptoolsのnested vendorで拒否、v3限定修正後の実行はWSL RAM2,931,359,744 Bで拒否。実閉包・実license/NOTICE inventory、外部権利receipt、隔離third-party install/pip check/実ABI、新規モデル推論は未達。次の導入は固定lockと外部権利receiptの両SHA、資源、未使用出力先を条件とする。実wheel/lock/venv/モデル/辞書はローカルのみ。配布権や全機能offlineを自動認定しない。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |

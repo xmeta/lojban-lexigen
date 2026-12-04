@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r16（実装スライスA〜Nの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r17（実装スライスA〜Oの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -115,6 +115,12 @@
 - native lexical cold v1 4/20、CPU70%停止。v2未実行、独立事前査読P1（不正候補/計測値の受理）をv3で修正、厳密JSON/DB行/固定stdout・receipt検査、全20有効試行のみ集計。v3はCPU74.9%、RAM2,788,286,464 Bで起動前拒否、0/20、集計null、原本保持。修正版実計測完遂・warm resident未達。
 - 保存済みGの同一3入力×warm3、a8m/a25m ORT/OV、索引2件を固定照合。OV rawからwarm各9件の集計再計算、ORTは保存集計のみ。新規embedding/実推論なし。異なるcold/embedding/CLI測定を合算しない。正式gold0、Pareto未確定。
 - Linux Qwen依存のwheelhouse固定契約・準備判定。実wheelhouse/lock・完全依存閉包・venv/ABI・実推論は未達。正式test144、専門家、形態/構文、許諾、全機能offline/release未達。全Issue open、閾値不変。
+
+## スライスOで観測した進捗・残存条件
+
+- 固定Linux pip-only venvと隔離実辞書CLI5経路。v2子成功/host errno拒否を保持し、v3でLinux errno明示・厳密receipt監査。新規LLM/embeddingなし。
+- 公開metadata graph35、実wheel35/35・241,117,600 B・固定lock、実v2閉包拒否のsetuptools vendor原因とv3限定修正。v3実閉包はWSL RAM2,931,359,744 Bで拒否。実license/NOTICE inventory、外部権利receipt、導入/ABI、native推論未達。次は資源が満たされる別の機会に新規出力で実閉包・通知監査、外部権利確認後のみ隔離導入、6,120,513,720 B以上のhost/WSL RAMで固定0.6B native推論。連続再試行なし。
+- 正式cold20/warm全test3反復・品質Pareto・正式240群と専門家・独立形態/構文・許諾・全機能offline/release未達。gold0、freeze/正式gate false、全Issue open、閾値不変。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。
