@@ -15,7 +15,7 @@ Prevent a misspelled or missing dictionary path from being silently turned into 
 
 - The CLI integration matrix invokes every database-consuming non-import command with a distinct missing path and asserts nonzero exit plus no created file.
 - A pre-existing schema-version-0 SQLite file is byte-for-byte unchanged after read-only lookup rejects it.
-- A portable relative immutable file URI test sets the subprocess working directory to the temporary store directory, compares lookup/history/export output with the plain-path result, and asserts DB bytes remain unchanged. The production absolute Path.as_uri() route is exercised separately by the public Linux CLI E2E; direct Windows UNC database paths are not claimed or accepted as tested.
+- A portable relative immutable file URI test sets the subprocess working directory to the temporary store directory, compares lookup/history/export output with the plain-path result, and asserts DB bytes remain unchanged. The public Linux CLI E2E exercises the production absolute file: URI built from the POSIX database path. The Python parent-side read-only check separately uses Path.as_uri(). Direct Windows UNC database paths are unverified and are not claimed.
 - The existing explicit import integration test continues to create and populate a new store.
 
 ## Evidence boundary
