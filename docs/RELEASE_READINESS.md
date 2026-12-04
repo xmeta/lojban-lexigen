@@ -1,0 +1,30 @@
+# v0.1 リリース準備・未決条件
+
+正式リリースの承認文書ではない。コード/モデル/辞書/第三者依存の権利は別に確認する。未許諾資産をバンドルしない。
+
+## 実依存監査
+
+`tools/release_dependency_inventory.py` はCargo.lockとJのregistry cacheを固定し、crate圧縮アーカイブを展開せずにchecksum・Cargo.toml宣言・通知ファイル候補を調べる。lock SHA `07be4169a10fbdd164830f199e17913786130b7800a7626ca08e9b5bc6c42dde`。全registry48項目中46 SHA一致・46ライセンス宣言・45通知ファイル候補。欠測はbumpalo 3.20.4、zerocopy-derive 0.8.66。r-efi 6.0.0は宣言あり、root通知候補なし。全lockの監査であって実ELFにリンクした依存だけのSBOMではない。ライセンス式の解釈・選択、同梱通知、第三者著作物の範囲を別途確認する。
+
+v1 SHA `3d6c18c768600eef2d779881443996562dc9004b4813a44b9cf460b5c24d23b8`、v2で旧原本固定・crate前後checksum・LLG/Qwen宣言照合を追加。v2 SHA `6f02cb2497b1220e331c9ee1bd4a91192c6b6f48ef34eeee5268dcf5407fa90e`、runner `a9e36242431d25eca323978eccecedecc8dc0da3b9c3a785de8ad1b120c3ad0a`。local-only、self-test1/1。アーカイブ・辞書・モデル本体を公開しない。
+
+LLG public_domain宣言は固定SHA一致。Qwen 0.6B/1.7B LICENSE固定git blob一致（両SHA256 `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e`）。4B未取得。Bekko a8m/a25mのローカルruntimeディレクトリにはLICENSE/READMEなし、モデルカードの宣言と実際の再配布条件の結合が必要。コミュニティ辞書の取得条件・帰属・個人情報除外、参照実装・CLLの版/範囲、各権利者の確認は継続。main Lツリーにproject LICENSEなし、Cargo publish=false。所有者によるコードライセンス決定なしに配布しない。許諾を推定して付与しない。
+
+## オフライン実行候補の準備
+
+既存J Rust buildとM replayはローカル限定証拠。再現手順はSLICE_J/L/Mを参照。新しいRust sourceは新規専用bashで通信隔離下のlocked offline jobs1 build、fmt/clippy/testを要する。モデル実行はMの固定0.6B CPU FP32入口、資源条件・固定source/ELF/model pin、未使用出力先が必要。現状のWSL標準Python3.12.3には必要依存なし。
+
+次の技術作業は、許諾を確認したLinux x86_64 Python3.12用の依存wheelと全transitive lock/hashの固定、専用native venvの非破壊準備、offline pip `--no-index --require-hashes`、実import/ABI互換性、native入口の検証済みvenv対応。Windows runtimeをWSLにコピーして互換とみなさない。現在lock/wheelhouse/venvは未完成。無制限ダウンロード、システムPythonの強制変更はしない。現native入口は/usr/bin/python3固定なのでvenv対応を実装/査読してから利用する。
+
+## リリース受入の分離
+
+| ゲート | 必要証拠・状態 |
+|---|---|
+| コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |
+| モデル・辞書 | 出典/版/全hash、許諾・帰属、オフライン準備/導入、来歴保持。未確定 |
+| 全機能offline | ローカル検索/新語/承認CRUD/評価/実推論の同一固定構成、OS隔離、外部LLM API0、実timeout/失敗。限定証拠のみ |
+| 正式品質 | CUSTODIAN_HANDOFFに従う独立test144・dev96、専門家2名以上＋別裁定、全arm固定、正式全指標閾値。gold0、freeze/gate false |
+| 正式性能 | cold20/warm全test 3反復、段階時間/RAM/VRAM/容量/build/update、品質適合構成のParetoと事前登録選定。欠測維持 |
+| 配布 | 受入済み構成・再現手順・署名/ハッシュ・通知・データ非公開境界・利用者向け説明・独立査読。未達 |
+
+固定test・人間裁定・許諾の真正な提出は外部当事者が実施する。全項目を満たすまではリリースタグ/バイナリ公開・Issue closeを行わない。合成fixture、限定実辞書再生、過去推論、CI成功を正式品質測定へ算入しない。

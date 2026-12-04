@@ -4,6 +4,7 @@ No private dictionary/request data is sent to a model service.
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -162,6 +163,37 @@ def unique_object(pairs):
 def reject_constant(_):
     raise ValueError("invalid JSON constant")
 
+def finite_float(value):
+    number=float(value)
+    if not math.isfinite(number):
+        raise ValueError("nonfinite JSON number")
+    return number
+
+def bounded_int(value):
+    if len(value.lstrip("-"))>128:
+        raise ValueError("oversized JSON integer")
+    return int(value)
+
+def strict_json(raw):
+    try:
+        if len(raw)>MAX_JSON_BYTES:raise ValueError("JSON input too large")
+        value=json.loads(raw,object_pairs_hook=unique_object,parse_constant=reject_constant,parse_float=finite_float,parse_int=bounded_int)
+        def check_depth(node,depth):
+            if depth>64:raise ValueError("excessive JSON nesting")
+            if isinstance(node,str):
+                node.encode("utf-8")
+            elif isinstance(node,dict):
+                for key,child in node.items():
+                    key.encode("utf-8")
+                    check_depth(child,depth+1)
+            elif isinstance(node,list):
+                for child in node:
+                    check_depth(child,depth+1)
+        check_depth(value,0)
+        return value
+    except RecursionError as exc:
+        raise ValueError("excessive JSON nesting") from exc
+
 def read_local_json(path):
     # Bound allocation before JSON parsing and reject special files. O_NONBLOCK
     # avoids waiting on a FIFO substituted between the initial stat and open.
@@ -177,7 +209,7 @@ def read_local_json(path):
         raw = f.read(MAX_JSON_BYTES + 1)
     if len(raw) > MAX_JSON_BYTES:
         raise ValueError("JSON input too large")
-    return json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
+    return strict_json(raw)
 
 def validate_worker_request(envelope):
     """Validate and re-hash Rust Request v1 before importing model runtimes.
@@ -350,13 +382,13 @@ def infer(key, request_file, output_file, format_mode):
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ["TRANSFORMERS_OFFLINE"]="1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
+    import psutil
+    if not memory_admission(key,psutil.virtual_memory().available)["admitted"]:
+        raise ValueError("insufficient available memory for FP32 model")
     import torch
     import transformers
     import importlib.metadata
-    import psutil
     from bekko_reference import RssSampler
-    if not memory_admission(key,psutil.virtual_memory().available)["admitted"]:
-        raise ValueError("insufficient available memory for FP32 model")
     started=time.perf_counter()
     manifest=verified_files(key)
     p=model_path(key)
@@ -412,7 +444,7 @@ def infer(key, request_file, output_file, format_mode):
              "rss_sampled_peak_bytes":max(rss.samples),"rss_sample_count":len(rss.samples),
              "vram_used_by_this_backend_bytes":0,"status":"unvalidated_model_output"}
     try:
-        selection=decode_choice(tokens.tolist()) if decode_choice is not None else json.loads(response,object_pairs_hook=unique_object,parse_constant=reject_constant)
+        selection=decode_choice(tokens.tolist()) if decode_choice is not None else strict_json(response)
         if not isinstance(selection,dict):
             raise ValueError("invalid decision")
         envelope={"request_sha256":request["request_sha256"],"selection":selection}
@@ -422,6 +454,46 @@ def infer(key, request_file, output_file, format_mode):
         result={"decision":None,"metrics":metrics}
     with output.open("x",encoding="utf-8") as f:
         json.dump(result,f,ensure_ascii=False,allow_nan=False)
+
+def validate_worker_metrics(metrics,key,format_mode):
+    """Check the worker's recorded execution contract, not its scientific quality."""
+    fields={"model","revision","artifact_manifest","runtime","device","dtype","threads","seed",
+            "max_new_tokens","format","format_enforcer_version","input_tokens","output_tokens",
+            "load_s","tokenize_s","generation_s","total_s","rss_sampled_peak_bytes",
+            "rss_sample_count","vram_used_by_this_backend_bytes","status"}
+    if not isinstance(metrics,dict) or set(metrics)!=fields:
+        raise ValueError("invalid worker metrics fields")
+    m=metrics
+    repo,revision,_=MODELS[key]
+    maximum={"free":256,"schema":256,"choice":8,"choice-detail":9}[format_mode]
+    if (m["model"]!=repo or m["revision"]!=revision or m["status"]!="unvalidated_model_output"
+            or m["device"]!="cpu" or m["dtype"]!="float32" or m["format"]!=format_mode
+            or m["format_enforcer_version"]!=("0.11.3" if format_mode=="schema" else None)):
+        raise ValueError("invalid worker configuration")
+    for field,expected in (("threads",4),("seed",20261204),("max_new_tokens",maximum),("vram_used_by_this_backend_bytes",0)):
+        if type(m[field]) is not int or m[field]!=expected:
+            raise ValueError("invalid worker configuration")
+    if not isinstance(m["runtime"],dict) or set(m["runtime"])!={"torch","transformers"} or not all(isinstance(v,str) and 0<len(v)<=128 for v in m["runtime"].values()):
+        raise ValueError("invalid runtime version")
+    for field,maximum_value in (("input_tokens",4096),("output_tokens",maximum),("rss_sampled_peak_bytes",2**64-1),("rss_sample_count",2**32-1)):
+        if type(m[field]) is not int or not 0<m[field]<=maximum_value:
+            raise ValueError("invalid worker count")
+    for field in ("load_s","tokenize_s","generation_s","total_s"):
+        v=m[field]
+        if type(v) not in (int,float) or not 0<=v<=86400 or not math.isfinite(v):
+            raise ValueError("invalid worker timing")
+    if m["total_s"]+1e-6<sum(m[k] for k in ("load_s","tokenize_s","generation_s")):
+        raise ValueError("inconsistent worker timings")
+    manifest=m["artifact_manifest"]
+    if not isinstance(manifest,dict) or set(manifest)!=set(files(key)):
+        raise ValueError("invalid worker artifact manifest")
+    for name,(size,identity) in files(key).items():
+        item=manifest[name]
+        if (not isinstance(item,dict) or set(item)!={"bytes","sha256"} or type(item["bytes"]) is not int or item["bytes"]!=size
+                or not isinstance(item["sha256"],str) or re.fullmatch(r"[0-9a-f]{64}",item["sha256"]) is None
+                or (identity.startswith("sha:") and item["sha256"]!=identity[4:])):
+            raise ValueError("invalid worker artifact identity")
+    return m
 
 def run(args):
     if args.embedding_model and (not args.index or args.query_embedding):
@@ -467,7 +539,7 @@ def run_inner(args,embedding_status):
         raise ValueError("query embedding requires index")
     def invoke(decision):
         p=subprocess.run(base+[decision]+args.hint,capture_output=True,timeout=30,check=True)
-        value=json.loads(p.stdout,object_pairs_hook=unique_object,parse_constant=reject_constant)
+        value=strict_json(p.stdout)
         if not isinstance(value,dict) or not isinstance(value.get("request"),dict) or not isinstance(value.get("result"),dict) or not isinstance(value.get("request_sha256"),str):
             raise ValueError("invalid analyzer response")
         return value
@@ -547,6 +619,7 @@ def run_inner(args,embedding_status):
                         or not isinstance(envelope["selection"],dict)
                         or set(envelope["selection"])!=set(SCHEMA)):
                     raise ValueError("invalid worker decision")
+                validate_worker_metrics(response["metrics"],args.model,args.format)
                 with decision.open("x",encoding="utf-8") as f:
                     json.dump(envelope,f,ensure_ascii=False,allow_nan=False)
                 resolved=invoke(str(decision))
@@ -576,12 +649,20 @@ def run_inner(args,embedding_status):
 
 def self_test():
     import unittest
+    def fixture_metrics():
+        return dict(model=MODELS["0.6b"][0],revision=MODELS["0.6b"][1],
+                    artifact_manifest={name:dict(bytes=size,sha256=identity[4:] if identity.startswith("sha:") else "a"*64) for name,(size,identity) in files("0.6b").items()},
+                    runtime=dict(torch="fixture",transformers="fixture"),device="cpu",dtype="float32",
+                    threads=4,seed=20261204,max_new_tokens=9,format="choice-detail",format_enforcer_version=None,
+                    input_tokens=10,output_tokens=2,load_s=1.0,tokenize_s=.1,generation_s=.2,total_s=1.4,
+                    rss_sampled_peak_bytes=12345,rss_sample_count=2,vram_used_by_this_backend_bytes=0,
+                    status="unvalidated_model_output")
     class Tests(unittest.TestCase):
         def test_worker_fallback(self):
             from unittest.mock import patch
             from types import SimpleNamespace
             import contextlib,io
-            for mode in ("malformed","missing_key","bad_schema","missing_file","timeout","failure","missing_decision","oversized","duplicate",
+            for mode in ("malformed","missing_key","bad_schema","missing_file","timeout","failure","missing_decision","oversized","duplicate","overflow","deep_nesting","surrogate","missing_metrics","wrong_metrics",
                          "invalid_decision","missing_invalid_or_stale_decision","morphology_rejected","changed_digest"):
                 with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
                     root=Path(tmp); db=root/"db";db.touch()
@@ -606,6 +687,14 @@ def self_test():
                                     data=json.dumps({"decision":{"request_sha256":"1","selection":{
                                         "decision":"abstain","existing_ids":[],"component_ids":[],
                                         "relation":"","definition":"","places":[],"examples":[],"uncertainty":"synthetic"}},"metrics":{}})
+                                if mode=="overflow":data=data.replace('"metrics": {}','"metrics": {"total_s": 1e10000}')
+                                if mode=="deep_nesting":data=data.replace('"metrics": {}','"metrics": {"nested": '+"["*2000+"0"+"]"*2000+"}")
+                                if mode=="surrogate":data=data.replace('"metrics": {}','"metrics": {"bad": "\\ud800"}')
+                                if mode in ("invalid_decision","missing_invalid_or_stale_decision","morphology_rejected","changed_digest","wrong_metrics"):
+                                    parsed=json.loads(data)
+                                    parsed["metrics"]=fixture_metrics()
+                                    if mode=="wrong_metrics":parsed["metrics"]["model"]="wrong"
+                                    data=json.dumps(parsed)
                                 path.write_text(data,encoding="utf8")
                             return SimpleNamespace(returncode=0)
                         if mode in ("invalid_decision","missing_invalid_or_stale_decision","morphology_rejected","changed_digest"):
@@ -616,6 +705,24 @@ def self_test():
                         run_inner(args,{"status":"not_requested"})
                     self.assertEqual(calls,["baseline","baseline"])
                     self.assertEqual(json.loads(out.getvalue())["request_sha256"],"2")
+        def test_strict_numeric_json(self):
+            self.assertEqual(strict_json(b'{"n":1.25e2}'),{"n":125.0})
+            for raw in (b'{"n":1e10000}',b'{"n":-1e10000}',b'{"n":NaN}',b'{"n":Infinity}',b'['*2000+b'0'+b']'*2000):
+                with self.assertRaises(ValueError):strict_json(raw)
+            for raw in (b'{"n":'+b'9'*129+b'}',b'{"s":"\\ud800"}',b'{"\\udfff":1}',b' '* (MAX_JSON_BYTES+1)):
+                with self.assertRaises(ValueError):strict_json(raw)
+        def test_worker_metrics(self):
+            import copy
+            self.assertEqual(validate_worker_metrics(fixture_metrics(),"0.6b","choice-detail"),fixture_metrics())
+            for field,value in (("status","invalid_json"),("threads",True),("input_tokens",4097),("output_tokens",10),
+                                ("total_s",.1),("generation_s",-1),("load_s",10**120),("rss_sample_count",0),
+                                ("vram_used_by_this_backend_bytes",False),("runtime",{}),("artifact_manifest",{})):
+                with self.subTest(field=field):
+                    m=dict(fixture_metrics(),**{field:value})
+                    with self.assertRaises(ValueError):validate_worker_metrics(m,"0.6b","choice-detail")
+            m=copy.deepcopy(fixture_metrics())
+            m["artifact_manifest"]["model.safetensors"]["sha256"]="b"*64
+            with self.assertRaises(ValueError):validate_worker_metrics(m,"0.6b","choice-detail")
         def test_explicit_stale_refused(self):
             from unittest.mock import patch
             from types import SimpleNamespace
