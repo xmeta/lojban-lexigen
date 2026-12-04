@@ -90,9 +90,9 @@ def status(v,expected):
     ls.validate_worker_request(v)
 
 
-def run(binary,folder):
+def run(binary,folder,harness):
     db=folder/"dict.sqlite";g=folder/"gismu.txt";rf=folder/"rafsi.txt"
-    g.write_bytes(b"melbi\nnanmu\nnamcu\n");rf.write_bytes(b"mel melbi\nnau nanmu\nna'u namcu\n")
+    g.write_bytes(b"melbi\nnanmu\nnamcu");rf.write_bytes(b"mel melbi\nnau nanmu\nna'u namcu")
     rows=[dict(source_id="fixture",sense_id=k,word=w,language="ja",kind="gismu",gloss=d)
           for k,w,d in (("m","melbi","x1 美しい beautiful to x2 shared"),("m2","melbi","x1 きれい pretty shared"),("n","nanmu","x1 男性 man contextonly"))]
     rp=save(folder/"rows.json",rows)
@@ -101,8 +101,21 @@ def run(binary,folder):
                   license_status="local_use_permitted")
     mp=save(folder/"manifest.json",manifest)
     calls=0
-    def call(*args,ok=True):
-        nonlocal calls
+    fixture_calls=0
+    def call(*args,ok=True,production=False):
+        nonlocal calls,fixture_calls
+        if not production and args[0] in ("analyze","analyze-index","compose-multi","decompose-multi","approve-multi"):
+            fixture_calls+=1
+            env=dict(os.environ,LEXIGEN_PUBLIC_FIXTURE_ARGS=raw(list(map(str,args))).decode())
+            p=subprocess.run([str(harness),"--exact","public_fixture_bridge","--nocapture"],cwd=folder,
+                             env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=10)
+            require(p.returncode==0 and not p.stderr and len(p.stdout)<=2**20,"fixture_harness_exit")
+            prefix=b"PUBLIC_FIXTURE_RESPONSE "
+            lines=[line[len(prefix):] for line in p.stdout.splitlines() if line.startswith(prefix)]
+            require(len(lines)==1,"fixture_harness_response")
+            result=ls.strict_json(lines[0])
+            require(set(result)=={"ok","value"} and result["ok"] is ok,"fixture_harness_status:"+args[0])
+            return result["value"]
         calls+=1
         p=subprocess.run([str(binary),*map(str,args)],cwd=folder,stdin=subprocess.DEVNULL,
                          capture_output=True,timeout=10)
@@ -156,6 +169,14 @@ def run(binary,folder):
     require({x["row"]["sense_id"] for x in hard["candidates"]}=={"m","m2"} and
             all(x["context_rank"] is None for x in hard["candidates"]),"context_only_negative")
     reject("context-candidates",db,"shared","")
+    # Actual product must reject non-pinned public synthetic G/R files.
+    # The test-only Rust fixture below never substitutes the production pin.
+    for cmd in (["analyze",db,g,rf,"beautiful","--baseline"],
+                ["compose-multi",db,g,rf,"zzsyntheticunmatched","melbi","nanmu"],
+                ["decompose-multi",g,rf,"melnau"],
+                ["approve-multi",db,g,rf,"melnau","synthetic","pin-reject","melbi","nanmu","--approve"]):
+        require(call(*cmd,ok=False,production=True)["error"]=="dictionary hash mismatch","production_pin_rejection")
+    require(state(db)==base,"pin_rejection_mutation")
     args=["analyze",db,g,rf,"beautiful"]
     fresh=call(*args,"--baseline");status(fresh,"not_requested")
     missing=call(*args,folder/"missing.json");status(missing,"missing_invalid_or_stale_decision")
@@ -199,6 +220,8 @@ def run(binary,folder):
     require(hybrid["outcome"]=="ambiguous" and any(x["row"]["word"]=="melbi" for x in hybrid["candidates"]),"hybrid")
     reject("hybrid",db,"different query",idx,qe)
     si=fixture_index(db,folder/"index.vectors.sqlite",artifact(texts))
+    require(call("analyze-index",db,g,rf,"beautiful",si,qe,"--baseline",ok=False,production=True)["error"]==
+            "dictionary hash mismatch","production_index_pin_rejection")
     ranked=call("hybrid-sqlite",db,"beautiful",si,qe)
     require(ranked["retrieval"]=="sqlite_fp32_rrf" and ranked["outcome"]=="ambiguous" and
             {x["row"]["sense_id"] for x in ranked["candidates"]}=={"m","m2","n"},"sqlite_hybrid")
@@ -288,7 +311,8 @@ def run(binary,folder):
                      [approved_hit,edited_hit],
                      (sha(g.read_bytes()),sha(rf.read_bytes())))
     require(state(reference)==base,"reference_changed")
-    print(json.dumps(dict(scope="public synthetic input; actual CI CLI",cli_calls=calls,
+    print(json.dumps(dict(scope="public synthetic input; actual CI CLI plus separately labelled test-only Rust fixture",cli_calls=calls,
+        fixture_harness_calls=fixture_calls,production_morphology_success=False,
         formal_quality_gate=False,formal_performance_gate=False,model_inference=False)))
 
 
@@ -296,6 +320,7 @@ def main():
     p=argparse.ArgumentParser(allow_abbrev=False)
     g=p.add_mutually_exclusive_group(required=True)
     g.add_argument("--binary",type=Path);g.add_argument("--self-test",action="store_true")
+    p.add_argument("--fixture-harness",type=Path)
     a=p.parse_args()
     if a.self_test:
         v=artifact(["one","two"])
@@ -305,8 +330,11 @@ def main():
         return
     binary=a.binary.resolve(strict=True)
     require(binary.is_file(),"explicit_binary_required")
+    require(a.fixture_harness is not None,"explicit_fixture_harness_required")
+    harness=a.fixture_harness.resolve(strict=True)
+    require(harness.is_file() and harness!=binary,"separate_fixture_harness_required")
     with tempfile.TemporaryDirectory(prefix="lexigen-public-e2e-") as tmp:
-        run(binary,Path(tmp).resolve())
+        run(binary,Path(tmp).resolve(),harness)
 
 
 if __name__=="__main__":

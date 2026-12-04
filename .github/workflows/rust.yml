@@ -14,7 +14,14 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked --offline
-      - run: python3 -B -S tools/product_cli_public_e2e.py --binary target/debug/lexigen
+      - run: |
+          shopt -s nullglob
+          harnesses=()
+          for p in target/debug/deps/product_public_fixture-*; do
+            if [[ -f "$p" && -x "$p" ]]; then harnesses+=("$p"); fi
+          done
+          [[ ${#harnesses[@]} == 1 ]]
+          python3 -B -S tools/product_cli_public_e2e.py --binary target/debug/lexigen --fixture-harness "${harnesses[0]}"
       - run: python3 tools/normalize_llg.py --self-test
       - run: python3 tools/normalize_community.py --self-test
       - run: python3 tools/sqlite_vectors.py --self-test

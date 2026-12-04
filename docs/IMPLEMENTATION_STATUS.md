@@ -1,7 +1,7 @@
 # v0.1 実装実績 A〜U（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
 
-[スライスU](SLICE_U.md): 実Rust CLI用公開fixture、実Qの21操作を4 DB checkpoint/FTS/形態proofと結合する新規入口・限定段階時間、T推論外部5 SHAとouter raw再検証。ローカル実Q/実推論/正式評価未達、inner worker raw欠測を保持。旧原本維持、資源再probeなし。
+[スライスU](SLICE_U.md): 実Rust CLIとtest-only形態依存経路を分離した公開fixture、実Qの21操作を4 DB checkpoint/FTS/形態proofと結合する新規入口・限定段階時間、T推論外部5 SHAとouter raw再検証。初回CI失敗を保持。本番形態辞書pin不変。ローカル実Q/実推論/正式評価未達、inner worker raw欠測を保持。旧原本維持、資源再probeなし。
 
 [スライスT](SLICE_T.md): 21操作の公開合成回帰と親生出力/全成果/辞書/FTS受入、4外部SHAによる監査済み推論入口、主/補助全改訂公開原本の再検証。実Q・実監査・権利・導入/ABI・推論・独立評価・正式配布は未達。旧原本保持、資源再probeなし。
 
