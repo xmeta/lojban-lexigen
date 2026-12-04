@@ -223,3 +223,8 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 - inspect は排他的 review ディレクトリへ packet を出すだけ。利用者本人が独立に確認・作成した canonical approval JSON（scope、attempt、step、packet_sha256、prior_evidence_sha256、base_db_sha256、operation、current、history_prefix、new_definition、confirm_local_lifecycle=true）を別経路で取得し、step1 は `approval-vN.json`、step2 は `approval-revoke-vN.json` として `.local-slice-user-lifecycle/` に配置する。プログラムは真正な本人性を認証せず、承認を代行しない。
 - `--apply` は同一step/外部SHAに加え `--packet-sha256` と `--approval-sha256` を要求し、操作の再指定を拒否する。元DBと受入済み先行候補を変更せず、新規の排他的コピーだけを操作する。承認直前再照合、履歴prefix、対象行・形態証拠、全非対象行・FTS・schema、完全lookup/history/export、親子rawおよびDB hash chainを検証し、不一致・取消済み起点・旧承認・欠落・timeoutは受入しない。Unicode/FTS正規化の差異も安全側に拒否し得る。
 - 公開CIは合成DB/模擬上流・資源・captureの自己試験に加え、テスト専用形態fixtureの初回登録から実Rust CLIの編集・取消・lookup/history/exportの出力と実SQLite checkpointを独立validatorで照合する。本番辞書pin成功、真正X承認、実機性能・権利・評価・配布の証明ではない。独立資源回復・真正利用者承認・全外部証拠が揃うまで実行不可。正式各gate=falseを維持。
+
+
+### 利用者入力の非LLM分析入口
+
+[PRODUCT_USER_QUERY](PRODUCT_USER_QUERY.md) は固定W/X実験と分離した任意入力の現行Q読み取り専用分析・明示候補選択入口。R build外部SHA、利用者request/baseline/selection SHAと原本を結合し、lexical/hybridと非採用fallback、既存語優先、候補ID制約、意味・項構造・構文unknownを維持する。一般化された採用・編集・取消への接続、実Q/モデル/資源/権利/独立品質/配布は未達。公開fixtureはtest-only形態を使用し、実製品・正式評価を代替しない。

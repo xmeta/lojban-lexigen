@@ -15,6 +15,7 @@ import local_semantic as ls
 import sqlite_vectors as sv
 import product_workflow_checkpoints as cp
 import product_native_user_lifecycle as lifecycle
+import product_user_query as uq
 
 
 def require(ok,label):
@@ -246,6 +247,53 @@ def run(binary,folder,harness):
     require(fallback["index_status"]=="index_unavailable_invalid_or_stale_lexical_fallback" and
             fallback["request_sha256"]==fresh["request_sha256"],"index_fallback")
     require(state(db)==base,"index_mutation")
+
+    # User-directed entry uses fresh current-Q request IDs and independently
+    # supplied selection, not the fixed previously exposed W query. These
+    # analyzer calls use the test-only morphology bridge; production hash
+    # refusal above is still mandatory.
+    def user_spec(query,hints=None,index=None,embedding=None):
+        return uq.request(dict(query=query,hints=hints or [],retrieval="hybrid" if index else "lexical",
+            index_sha256=sha(index.read_bytes()) if index else None,
+            embedding_sha256=sha(embedding.read_bytes()) if embedding else None))
+    def user_selection(b,spec,mode,ids,relation="",definition=""):
+        return dict(scope=uq.SCOPE,request_sha256="a"*64,baseline_evidence_sha256="b"*64,
+            baseline_request_sha256=b["request_sha256"],mode=mode,ids=ids,relation=relation,definition=definition)
+    def rejected(fn):
+        try:fn()
+        except ValueError:return
+        raise ValueError("user_query_negative_accepted")
+    morph=(sha(g.read_bytes()),sha(rf.read_bytes()))
+    spec=user_spec("美しい",["男性"])
+    user_args=["analyze",db,g,rf,spec["query"]]
+    ub=uq.baseline_value(call(*user_args,"--baseline",*spec["hints"]),spec)
+    ident=next(v["id"] for v in ub["request"]["existing"] if v["row"]["sense_id"]=="m")
+    sd=user_selection(ub,spec,"existing",[ident])
+    sel=uq.selection(sd,ub,"a"*64,"b"*64)
+    ur=call(*user_args,save(folder/"user-existing.json",sel),*spec["hints"])
+    uq.resolved_value(ur,spec,ub,sel,morph)
+    rejected(lambda:uq.selection(dict(sd,baseline_evidence_sha256="0"*64),ub,"a"*64,"b"*64))
+    rejected(lambda:uq.resolved_value(dict(ur,result=dict(ur["result"],approval_status="approved_local_only")),spec,ub,sel,morph))
+    rejected(lambda:uq.selection(user_selection(ub,spec,"compose",["g0","g1"],"modifier_of_head","新語"),ub,"a"*64,"b"*64))
+    spec=user_spec("zzsyntheticunmatched",["melbi","nanmu"])
+    args_user=["analyze",db,g,rf,spec["query"]]
+    ub=uq.baseline_value(call(*args_user,"--baseline",*spec["hints"]),spec)
+    ids=[next(v["id"] for v in ub["request"]["roots"] if v["row"]["word"]==word) for word in ("melbi","nanmu")]
+    sel=uq.selection(user_selection(ub,spec,"compose",ids,"modifier_of_head","美しい男性"),ub,"a"*64,"b"*64)
+    ur=uq.resolved_value(call(*args_user,save(folder/"user-compose.json",sel),*spec["hints"]),spec,ub,sel,morph)
+    require(ur["result"]["outcome"]=="proposed" and any(v["word"]=="melnau" for v in ur["result"]["new_candidates"]),"user_compose_result")
+    for candidate in ur["result"]["new_candidates"]:
+        require(call("decompose-multi",g,rf,candidate["word"])["candidates"],"user_inverse_decomposition")
+    bad=copy.deepcopy(sel);bad["request_sha256"]="0"*64
+    rejected(lambda:uq.resolved_value(call(*args_user,save(folder/"user-stale.json",bad),*spec["hints"]),spec,ub,sel,morph))
+    spec=user_spec("beautiful",index=si,embedding=qe)
+    ub=uq.baseline_value(baseline,spec)
+    ids=[next(v["id"] for v in ub["request"]["existing"] if v["row"]["sense_id"]=="m")]
+    sel=uq.selection(user_selection(ub,spec,"existing",ids),ub,"a"*64,"b"*64)
+    uq.resolved_value(call(*ia,save(folder/"user-hybrid.json",sel)),spec,ub,sel,morph)
+    fb=uq.baseline_value(fallback,spec)
+    rejected(lambda:uq.selection(user_selection(fb,spec,"abstain",[]),fb,"a"*64,"b"*64))
+    require(state(db)==base,"user_read_only")
 
     existing=call("compose-multi",db,g,rf,"美しい","melbi","nanmu")
     require(existing["outcome"]=="ambiguous" and existing["approval_status"]=="unapproved" and
