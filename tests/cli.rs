@@ -176,7 +176,6 @@ fn offline_cli_import_lookup_and_fail_closed() {
     fs::remove_dir_all(dir).unwrap();
 }
 
-
 #[test]
 fn non_import_cli_commands_never_create_missing_stores() {
     let dir = std::env::temp_dir().join(format!(
@@ -195,12 +194,39 @@ fn non_import_cli_commands_never_create_missing_stores() {
         ("context-candidates", &["query", "context"]),
         ("compose", &["g", "r", "query", "melbi", "nanmu"]),
         ("compose-multi", &["g", "r", "query", "melbi", "nanmu"]),
-        ("approve", &["g", "r", "melnau", "definition", "sense", "melbi", "nanmu", "--approve"]),
-        ("approve-multi", &["g", "r", "melnau", "definition", "sense", "melbi", "nanmu", "--approve"]),
+        (
+            "approve",
+            &[
+                "g",
+                "r",
+                "melnau",
+                "definition",
+                "sense",
+                "melbi",
+                "nanmu",
+                "--approve",
+            ],
+        ),
+        (
+            "approve-multi",
+            &[
+                "g",
+                "r",
+                "melnau",
+                "definition",
+                "sense",
+                "melbi",
+                "nanmu",
+                "--approve",
+            ],
+        ),
         ("validate-eval-db", &["manifest", "cases", "exposures"]),
         ("dev-retrieve", &["batch"]),
         ("analyze", &["g", "r", "query", "--baseline"]),
-        ("analyze-index", &["g", "r", "query", "index", "embedding", "--baseline"]),
+        (
+            "analyze-index",
+            &["g", "r", "query", "index", "embedding", "--baseline"],
+        ),
         ("history", &["sense"]),
         ("edit-approved", &["sense", "1", "definition", "--approve"]),
         ("revoke-approved", &["sense", "1", "--revoke"]),
