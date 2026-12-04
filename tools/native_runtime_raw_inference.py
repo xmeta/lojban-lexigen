@@ -19,27 +19,33 @@ from unittest.mock import patch
 
 import native_runtime_inference_acceptance as u
 import native_worker_raw as raw
+import native_runtime_current_q_install as current
 
 t=u.t;s=u.s;o=u.o;require=o.require;equal=s.equal
 ROOT=o.ROOT
 BASE=ROOT/".local-slice-v"
 FLAGS=dict(t.FLAGS)
 RESULT_FLAGS=dict(full_model_result_acceptance=False,raw_generated_tokens_available=False)
-SCOPE="admitted-native-worker-raw-v1"
+SCOPE="admitted-native-worker-raw-v2-current-q"
 U_PIN="4d6780096046c772b9f150ea0a1c9d9bb01e022c3db6961316bd3682a3b09545"
+CURRENT_FIXED={"native_runtime_current_q_install.py":"74215f59242deecf5410dd588091fd2772ecb05c246d02aebf40f67e2eaac1d8",
+    "native_runtime_current_q_install.sh":"54a630646399fea03349ba8ad4c3bb13addb0b1461b48f3cacb1fea9a9fa625a"}
 NAMES={"admission.json","child.json","outer-stdout.bin","outer-stderr.bin","worker-raw"}
 
 
 def out(attempt):
     require(type(attempt) is int and 1<=attempt<=999,"attempt")
-    return BASE/("runtime-infer-v"+str(attempt))
+    return BASE/("runtime-infer-current-q-v"+str(attempt))
 
 
 def sources():
     old=u.sources()
     require(o.sha(ROOT/"tools/native_runtime_inference_acceptance.py")==U_PIN,"U_source_changed")
+    current_map=current.sources()
+    require(all(current_map.get(k)==v for k,v in CURRENT_FIXED.items()),"V_current_install_source_pin")
     return dict(old,**{n:o.sha(ROOT/"tools"/n) for n in ("native_runtime_inference_acceptance.py",
-        "native_runtime_raw_inference.py","native_runtime_raw_inference.sh","native_worker_raw.py")})
+        "native_runtime_raw_inference.py","native_runtime_raw_inference.sh","native_worker_raw.py")},
+        **{"current-install/"+k:h for k,h in current_map.items()})
 
 
 def admission_header(a,attempt,p):
@@ -55,12 +61,12 @@ def admission(a,attempt,p):
 
 
 def install_binding(a):
-    verified=t.verify_install(a["attempt"],a["pins"])
-    require(equal(verified,a["install_binding"]),"V_install_binding")
-    # T.verify_install already executes O.install_receipt and binds its child.
-    # Read that exact pinned child, without an additional heavy closure scan.
-    folder=o.out("install",a["attempt"])
-    c=o.read_pin(folder/"child.json",verified["install_child_sha256"])
+    verified=current.verify_install(a["attempt"],a["pins"])
+    require(verified["scope"]==current.SCOPE and equal(verified,a["install_binding"]),"V_install_binding")
+    # The new verifier replays the versioned parent/child/audit chain.
+    # A legacy O receipt is not a current-Q admission.
+    folder=current.out(a["attempt"])
+    c=current.read(folder,"child.json",verified["install_child_sha256"])
     exe=folder/"venv/bin/python"
     require(o.sha(exe)==o.receipt.PY_SHA,"V_interpreter")
     return exe,c
@@ -202,7 +208,7 @@ def host(attempt,p):
         from openvino_reference import resource_gate
         gate=resource_gate();disk=shutil.disk_usage(folder).free
         require(o.bootstrap.admitted(gate,disk) and gate["available_ram_bytes"]>=o.m.MIN_RAM,"V_host_resource_refused")
-        a=dict(scope=SCOPE,attempt=attempt,pins=p,host=gate,disk_free_bytes=disk,source_sha256=sources(),install_binding=t.verify_install(attempt,p))
+        a=dict(scope=SCOPE,attempt=attempt,pins=p,host=gate,disk_free_bytes=disk,source_sha256=sources(),install_binding=current.verify_install(attempt,p))
         admission(a,attempt,p);ap=o.bootstrap.write_new(folder/"admission.json",a);h["admission_sha256"]=ap
         capture=raw._capture(folder,"outer",outer_command(attempt,ap),None,ROOT,980,limit=t.STREAM_LIMIT)
         h["outer_process"]=capture
@@ -253,7 +259,7 @@ class Tests(unittest.TestCase):
         gate=dict(admitted=True,cpu_percent=20,available_ram_bytes=o.m.MIN_RAM,gpu_observation=[dict(total_mib=8,used_mib=1,utilization_percent=0)])
         net=dict(parent_namespace="net:[1]",child_namespace="net:[2]",interfaces=["lo"],ipv4_routes=0,ipv6_nonloopback_usable_routes=0)
         with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
-            root=Path(tmp).resolve();folder=root/".local-slice-v/runtime-infer-v1";folder.mkdir(parents=True)
+            root=Path(tmp).resolve();folder=root/".local-slice-v/runtime-infer-current-q-v1";folder.mkdir(parents=True)
             stack.enter_context(patch(__name__+".BASE",folder.parent));stack.enter_context(patch(__name__+".sys",SimpleNamespace(platform="linux")))
             stack.enter_context(patch.object(o.wh,"namespace",return_value=net));stack.enter_context(patch.object(o.m,"route_probe",return_value=dict(ipv4=101,ipv6=99)))
             sample=stack.enter_context(patch.object(o,"sample",side_effect=ValueError("resource_refused_install_prerequisites")))
@@ -275,13 +281,13 @@ class Tests(unittest.TestCase):
             root=Path(tmp).resolve();base=root/".local-slice-v"
             stack.enter_context(patch(__name__+".BASE",base));stack.enter_context(patch(__name__+".os",SimpleNamespace(name="nt")))
             stack.enter_context(patch.object(shutil,"disk_usage",return_value=SimpleNamespace(free=10*o.GIB)))
-            src_mock=stack.enter_context(patch(__name__+".sources",return_value=src));install=stack.enter_context(patch.object(t,"verify_install",return_value={}))
+            src_mock=stack.enter_context(patch(__name__+".sources",return_value=src));install=stack.enter_context(patch.object(current,"verify_install",return_value={}))
             validate_mock=stack.enter_context(patch(__name__+".validate"))
             gm=stack.enter_context(patch("openvino_reference.resource_gate",return_value=denied))
             capture=stack.enter_context(patch.object(raw,"_capture"))
             with redirect_stdout(io.StringIO()):self.assertEqual(host(1,p),2)
             gm.assert_called_once();src_mock.assert_not_called();install.assert_not_called();capture.assert_not_called();validate_mock.assert_not_called()
-            report=o.ls.strict_json((base/"runtime-infer-v1/evidence.json").read_bytes());self.assertFalse(report["complete"])
+            report=o.ls.strict_json((base/"runtime-infer-current-q-v1/evidence.json").read_bytes());self.assertFalse(report["complete"])
             # A child may finish before the post gate refuses. Retain its raw
             # streams and receipt but never validate expensive payload or retry.
             def synthetic_capture(folder,stage,cmd,env,cwd,seconds,limit):
@@ -292,7 +298,7 @@ class Tests(unittest.TestCase):
             capture.side_effect=synthetic_capture;gm.reset_mock();gm.side_effect=[gate,denied]
             with redirect_stdout(io.StringIO()):self.assertEqual(host(2,p),2)
             self.assertEqual(gm.call_count,2);capture.assert_called_once();validate_mock.assert_not_called()
-            folder=base/"runtime-infer-v2";report=o.ls.strict_json((folder/"evidence.json").read_bytes())
+            folder=base/"runtime-infer-current-q-v2";report=o.ls.strict_json((folder/"evidence.json").read_bytes())
             self.assertFalse(report["complete"]);self.assertFalse(report["raw_worker_result_verified"])
             self.assertEqual(report["post_host"],denied);self.assertTrue((folder/"outer-stdout.bin").is_file());self.assertTrue((folder/"child.json").is_file())
 
@@ -320,15 +326,15 @@ class Tests(unittest.TestCase):
         gate=dict(admitted=True,cpu_percent=20,available_ram_bytes=o.m.MIN_RAM,gpu_observation=[dict(total_mib=8,used_mib=1,utilization_percent=0)])
         stages={k:dict(cpu_percent=20,available_ram_bytes=o.m.MIN_RAM,disk_free_bytes=10*o.GIB) for k in ("install_prerequisites","model_launch","post_validation")}
         with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
-            root=Path(tmp).resolve();folder=root/".local-slice-v/runtime-infer-v1"
-            folder.mkdir(parents=True);f={};exe=root/".local-slice-o/runtime-install-v1/venv/bin/python"
+            root=Path(tmp).resolve();folder=root/".local-slice-v/runtime-infer-current-q-v1"
+            folder.mkdir(parents=True);f={};exe=root/".local-slice-o/current-q-install-v1/venv/bin/python"
             prior=dict(venv_identity=dict(files=1,bytes=1,symlinks=0,tree_sha256="a"*64),package_versions=dict(torch="2.11.0+cpu",transformers="5.8.0"))
-            install=dict(install_child_sha256="b"*64,pins=p)
+            install=dict(scope=current.SCOPE,install_child_sha256="b"*64,pins=p)
             stack.enter_context(patch(__name__+".ROOT",root));stack.enter_context(patch(__name__+".BASE",folder.parent))
-            stack.enter_context(patch.object(o,"BASE",root/".local-slice-o"))
+            stack.enter_context(patch.object(current,"BASE",root/".local-slice-o"))
             stack.enter_context(patch(__name__+".sources",return_value=src))
-            stack.enter_context(patch.object(t,"verify_install",return_value=install))
-            stack.enter_context(patch.object(o,"read_pin",return_value=prior))
+            stack.enter_context(patch.object(current,"verify_install",return_value=install))
+            stack.enter_context(patch.object(current,"read",return_value=prior))
             stack.enter_context(patch.object(o,"sha",side_effect=lambda path:o.receipt.PY_SHA if path==exe else raw.sha(path.read_bytes())))
             stack.enter_context(patch.object(raw,"ROOT",root));stack.enter_context(patch.object(raw,"pinned_query",side_effect=lambda:f["q"]))
             fixed=stack.enter_context(patch.object(raw,"fixed_inputs"))
@@ -342,7 +348,7 @@ class Tests(unittest.TestCase):
             net=dict(parent_namespace="net:[1]",child_namespace="net:[2]",interfaces=["lo"],ipv4_routes=0,ipv6_nonloopback_usable_routes=0)
             def fixture_run(folder_arg,exe_arg,parent):
                 self.assertEqual((folder_arg,exe_arg,parent),(folder,exe,"net:[1]"))
-                f.update(raw.Tests.public_fixture(folder));return dict(native_result=f["summary"],raw_evidence_sha256=f["pin"])
+                f.update(raw.Tests.public_fixture(folder,python_path=exe.relative_to(root).as_posix()));return dict(native_result=f["summary"],raw_evidence_sha256=f["pin"])
             def sample(folder_arg,report,stage,ram):
                 self.assertEqual(folder_arg,folder);self.assertEqual(ram,o.m.MIN_RAM)
                 report.setdefault("wsl_stages",{})[stage]=stages[stage]

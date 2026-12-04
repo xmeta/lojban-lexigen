@@ -50,3 +50,8 @@ Windows self-test 5/5、shell構文・公開E2EのPython構文検査成功。公
 ## W source-pin update after Y
 
 X's `W_FIXED` now binds `product_native_decision_replay.py` SHA-256 `9f46aa319fe45c6d704b0931a5eeeaeb155cb7336b14d4167244afab47f258ce`, which includes the exact Y source-delta validator and new V pin. This updates code/pin compatibility only; no user adoption, real Q replay, dedicated DB registration, or publish operation was performed.
+
+
+## Current-Q導入接続の固定SHA
+
+XのW_FIXEDを `daa9936fe88bbc318343c7cf852796f64fe2ded065dbee4f8b409073539669c0` に更新。Xの外部9 SHA・別途明示承認・review packet・元DB保全・専用DB・採用後再検索検証は変更しない。実利用者承認、実登録、実編集・取消の個別承認経路と実Q確認は未達。

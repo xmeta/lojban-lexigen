@@ -31,8 +31,8 @@ FLAGS=dict(new_model_inference=False,approval=False,private_test_accessed=False,
     external_rights_authenticity_verified=False,formal_quality_gate=False,formal_performance_gate=False,
     formal_offline_gate=False,formal_release_gate=False,freeze_allowed=False)
 Q_PATH=".local-slice-r/native-product-build-v1/target/debug/lexigen"
-V_FIXED={"native_worker_raw.py":"4ab768a91acbf074a92b74a3ca77a1350fc06b759651c0f28f4126e3ca599d16",
-    "native_runtime_raw_inference.py":"80d2d0d7475e101f183414ab8b898e69721923ea06cf27fd096046683581cc1c",
+V_FIXED={"native_worker_raw.py":"d6065e540f68e1fcf9e8b4437c9ca63335d1d52970757674e4fd0f8d4afa1933",
+    "native_runtime_raw_inference.py":"94344cdd22670e8bd9e16d850f18aa9368dee70b937d390fa2936edc84151770",
     "native_runtime_raw_inference.sh":"a54806c180a0805835bc253908a2d6d3276677124384954f96ee041d0c0e6b38"}
 CORE_FILES={"decision.json","baseline-stdout.bin","baseline-stderr.bin","replay-stdout.bin","replay-stderr.bin"}
 NAMES={"admission.json","child.json","outer-stdout.bin","outer-stderr.bin","core"}
