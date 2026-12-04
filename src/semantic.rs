@@ -329,6 +329,16 @@ fn resolve(
     selected: &[&Allowed],
     roots: &[&Allowed],
 ) -> Result<Value, StoreError> {
+    // An exact dictionary hit is not proof of semantic equivalence, but a
+    // model must not silently prefer a non-exact sense over that hit. Hold
+    // the full candidate list for explicit review instead.
+    let exact = |a: &Allowed| a.row.word == req.query || a.row.gloss == req.query;
+    if s.decision == "existing"
+        && req.existing.iter().any(exact)
+        && !selected.iter().any(|a| exact(a))
+    {
+        return baseline(db, req, "exact_existing_candidate_requires_review");
+    }
     let selected_evidence = selected
         .iter()
         .map(|a| source(db, a))
@@ -528,6 +538,41 @@ mod tests {
                 .len(),
             2
         );
+        // A hybrid ranker can supply a non-exact candidate alongside an exact
+        // word. The model's choice of that candidate is not user approval.
+        let exact_request = prepare_with_ranked(
+            &db,
+            "melbi",
+            &[],
+            Some(RankedInput {
+                corpus_sha256: &db.corpus_sha256().unwrap(),
+                provenance_sha256: &db.provenance_sha256().unwrap(),
+                existing: &rows,
+                components: &[],
+            }),
+        )
+        .unwrap();
+        let nonexact = exact_request
+            .existing
+            .iter()
+            .find(|a| a.row.word == "nanmu")
+            .unwrap();
+        let decision = json!({"decision":"existing","existing_ids":[nonexact.id],"component_ids":[],"relation":"","definition":"","places":[],"examples":[],"uncertainty":"unknown"});
+        std::fs::write(
+            &dp,
+            serde_json::to_vec(
+                &json!({"request_sha256":hash(&exact_request).unwrap(),"selection":decision}),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        let result = analyze(&db, &lex, exact_request, Some(&dp)).unwrap();
+        assert_eq!(result["result"]["outcome"], "ambiguous");
+        assert_eq!(
+            result["result"]["model_status"],
+            "exact_existing_candidate_requires_review"
+        );
+        assert_eq!(result["result"]["approval_status"], "unapproved");
         let request = prepare(
             &db,
             "unmatched synthetic concept",

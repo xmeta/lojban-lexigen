@@ -37,6 +37,34 @@ def number(v,maximum=None):
     return v
 def near(a,b):return math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-9)
 
+def retrieval_consistency(metrics):
+    """Necessary bounds over the same eligible queries, including missingness.
+
+    MRR is computed on the returned top-20 list. Missing observations can
+    contribute at most one per eligible query; no shared observed subset is
+    assumed. These bounds do not certify per-query rankings.
+    """
+    def le(left,right,scale=1):
+        a,b=metrics[left],metrics[right]
+        if a["eligible"]!=b["eligible"]:
+            raise ValueError("retrieval eligible mismatch")
+        x=a["numerator"]; y=scale*(b["numerator"]+b["missing"])
+        if x>y and not near(x,y):raise ValueError("retrieval metric inconsistency")
+    for prefix in ("recall","hit"):
+        le(f"{prefix}_at_1",f"{prefix}_at_5")
+        le(f"{prefix}_at_5",f"{prefix}_at_20")
+    for k in (1,5,20):
+        le(f"recall_at_{k}",f"hit_at_{k}")
+        le(f"hit_at_{k}","mrr",k)
+    le("mrr","hit_at_20")
+    h=[metrics[f"hit_at_{k}"] for k in (1,5,20)]; m=metrics["mrr"]
+    if all(not x["missing"] for x in [*h,m]):
+        a,b,c=(x["numerator"] for x in h)
+        lo=a+(b-a)/5+(c-b)/20;hi=a+(b-a)/2+(c-b)/6
+        v=m["numerator"]
+        if (v<lo and not near(v,lo)) or (v>hi and not near(v,hi)):
+            raise ValueError("MRR inconsistent with top-20 hits")
+
 def metric(name,m,groups,completed,seed=None):
     pre.exact(m,{"eligible","missing","numerator","value","interval"})
     n=count(m["eligible"],groups)
@@ -272,10 +300,7 @@ def validate(result,manifest,manifest_sha,registered_arms,eligibility_sha=None):
                 place_consistency(s["metrics"][prefix+"place"],s["metrics"][prefix+"place_items"])
             place_by_stratum[stratum]={k:{f:s["metrics"][k][f] for f in ("eligible","missing","numerator","value")}
                                        for k in ("existing_place","novel_place","existing_place_items","novel_place_items")}
-            for prefix in ("recall","hit"):
-                vals=[s["metrics"][f"{prefix}_at_{k}"] for k in (1,5,20)]
-                if all(v["value"] is not None for v in vals) and not vals[0]["value"]<=vals[1]["value"]<=vals[2]["value"]:
-                    raise ValueError("retrieval monotonicity violated")
+            retrieval_consistency(s["metrics"])
         overlay_n=sum(e["overlay_fixture_queries"] for e in result["eligibility"].values())
         overlay=a["overlay_fixture"]
         pre.exact(overlay,{"fixture_sha256","eligible","missing","exact_matches","value"})
@@ -454,6 +479,24 @@ class Tests(unittest.TestCase):
             r,m,h,a,eh=self.fixture_v2();r["eligibility"]["1"][field]=value
             with self.assertRaises(ValueError):validate(r,m,h,a,sha(canonical(r["eligibility"])))
         r,m,h,a,eh=self.fixture_v2();r["arms"]["L"]["strata"]["1"]["metrics"]["recall_at_5"]["eligible"]=24
+        with self.assertRaises(ValueError):validate(r,m,h,a,eh)
+
+    def test_retrieval_consistency(self):
+        r,m,h,a,eh=self.fixture_v2()
+        s=r["arms"]["L"]["strata"]["1"]
+        s.update(completed_groups=24,completed_queries=30,missing_queries=0,abstained=30)
+        ci=dict(method="group_bootstrap",level=.95,lower=0,upper=1,replicates=10000,seed=m["seed"])
+        for k in RETRIEVAL:
+            s["metrics"][k].update(missing=0,numerator=30,value=1,interval=ci)
+        self.assertFalse(validate(r,m,h,a,eh)["gate_pass"])
+        for k in (1,5,20):s["metrics"][f"hit_at_{k}"].update(numerator=0,value=0)
+        with self.assertRaises(ValueError):validate(r,m,h,a,eh)
+        # Missing hit observations could account for the difference; do not
+        # assume an identical observed subset.
+        for k in (1,5,20):s["metrics"][f"hit_at_{k}"].update(missing=30,numerator=0,value=None,interval=None)
+        self.assertFalse(validate(r,m,h,a,eh)["gate_pass"])
+        for k in (1,5,20):s["metrics"][f"hit_at_{k}"].update(missing=0,numerator=30,value=1,interval=ci)
+        s["metrics"]["mrr"].update(numerator=0,value=0)
         with self.assertRaises(ValueError):validate(r,m,h,a,eh)
 
     def test_v2_abstain_and_candidates(self):
