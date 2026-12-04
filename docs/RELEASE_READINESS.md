@@ -32,6 +32,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスR [SLICE_R](SLICE_R.md): 固定Q専用source/cargo-home/targetと隔離build/成功receipt再検証、実製品lookup限定計測入口。外部固定成功SHAで結合し、旧Jの来歴を保持する。資源回復後のみ明示実行。新ELF/実性能未実施、正式ゲート・権利判断を代替しない。
 
+スライスS [SLICE_S](SLICE_S.md): 監査済み導入入口で固定audit-v5/v2成功receiptと外部認証済み権利SHAを結合し、既存導入gateを保持。公開全改訂対応結果を再検証する受入API、Q製品の保存決定・承認操作再生入口を追加。host空きRAM1,406,349,312 Bで実build/監査/導入/計測/推論なし。旧直接installerの証拠を新経路の成功と扱わない。真正な外部権利・独立専門家・正式品質/性能・配布は未達。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |
