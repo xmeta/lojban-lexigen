@@ -1,9 +1,41 @@
 use sha2::{Digest, Sha256};
 use std::{fs, process::Command};
+
+fn immutable_file_uri(path: &std::path::Path) -> String {
+    let canonical = path
+        .canonicalize()
+        .unwrap()
+        .to_string_lossy()
+        .replace('\\', "/");
+    let canonical = if let Some(rest) = canonical.strip_prefix("//?/UNC/") {
+        format!("//{rest}")
+    } else if let Some(rest) = canonical.strip_prefix("//?/") {
+        rest.to_owned()
+    } else {
+        canonical
+    };
+    let normalized = if canonical.starts_with("//") {
+        canonical.trim_start_matches('/').to_owned()
+    } else if canonical.as_bytes().get(1) == Some(&b':') {
+        format!("/{canonical}")
+    } else {
+        canonical
+    };
+    let mut encoded = String::new();
+    for byte in normalized.bytes() {
+        if byte.is_ascii_alphanumeric() || b"/:-._~".contains(&byte) {
+            encoded.push(byte as char);
+        } else {
+            encoded.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    format!("file://{encoded}?mode=ro&immutable=1")
+}
+
 #[test]
 fn offline_cli_import_lookup_and_fail_closed() {
     let dir = std::env::temp_dir().join(format!(
-        "lexigen-cli-{}-{}",
+        "lexigen-cli-{}-{} #uri%test",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -34,6 +66,34 @@ fn offline_cli_import_lookup_and_fail_closed() {
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "ambiguous");
     assert_eq!(value["candidates"][0]["word"], "bajra");
+    let uri = immutable_file_uri(&db);
+    assert!(uri.contains("%20"));
+    assert!(uri.contains("%23"));
+    assert!(uri.contains("%25"));
+    let before_uri = fs::read(&db).unwrap();
+    let uri_lookup = run(&["lookup", uri.as_str(), "run"]);
+    assert!(
+        uri_lookup.status.success(),
+        "{}",
+        String::from_utf8_lossy(&uri_lookup.stderr)
+    );
+    let uri_lookup_value: serde_json::Value = serde_json::from_slice(&uri_lookup.stdout).unwrap();
+    assert_eq!(uri_lookup_value, value);
+    let plain_history = run(&["history", d, "missing"]);
+    let uri_history = run(&["history", uri.as_str(), "missing"]);
+    assert!(plain_history.status.success() && uri_history.status.success());
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&uri_history.stdout).unwrap(),
+        serde_json::from_slice::<serde_json::Value>(&plain_history.stdout).unwrap()
+    );
+    let plain_export = run(&["export-approved", d, "--local-export"]);
+    let uri_export = run(&["export-approved", uri.as_str(), "--local-export"]);
+    assert!(plain_export.status.success() && uri_export.status.success());
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&uri_export.stdout).unwrap(),
+        serde_json::from_slice::<serde_json::Value>(&plain_export.stdout).unwrap()
+    );
+    assert_eq!(fs::read(&db).unwrap(), before_uri);
     let result = run(&["context-candidates", d, "run", "run"]);
     assert!(result.status.success());
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
@@ -68,6 +128,10 @@ fn offline_cli_import_lookup_and_fail_closed() {
         serde_json::json!(["fixture", "one"])
     );
     assert_eq!(value["human_gate"], false);
+    let uri_eval = run(&["dev-retrieve", uri.as_str(), b]);
+    assert!(uri_eval.status.success(), "{}", String::from_utf8_lossy(&uri_eval.stderr));
+    let uri_value: serde_json::Value = serde_json::from_slice(&uri_eval.stdout).unwrap();
+    assert_eq!(uri_value, value);
     assert_eq!(fs::read(&db).unwrap(), before);
     batch["cases"][0]["split"] = serde_json::json!("test");
     fs::write(&batch_path, serde_json::to_vec(&batch).unwrap()).unwrap();
