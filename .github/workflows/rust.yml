@@ -55,6 +55,12 @@ jobs:
       - run: bash -n tools/offline_slice_k_semantic.sh
       - run: python3 -m py_compile tools/offline_slice_l_request.py
       - run: bash -n tools/offline_slice_l_request.sh
+      - run: python3 tools/offline_qwen_native.py --self-test
+      - run: python3 tools/release_dependency_inventory.py --self-test
+      - run: python3 -m py_compile tools/offline_slice_m_json.py tools/offline_slice_m_replay.py
+      - run: bash -n tools/offline_qwen_native.sh
+      - run: bash -n tools/offline_slice_m_json.sh
+      - run: bash -n tools/offline_slice_m_replay.sh
       - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
       - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"
