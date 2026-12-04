@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜O（#2〜#9）
+# v0.1 実装実績 A〜P（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスP](SLICE_P.md): 35実wheelの閉包/RECORD/通知/SBOM監査入口と厳密receipt、実host資源拒否の保存・検証、実35件の未判定権利worksheet、固定Rust lookup同一候補を条件とするresident SQLite診断、独立管理者補助評価6系統の数値adapter。実監査/導入/ABI/新規推論/正式warm/正式goldは未達。
 
 [スライスO](SLICE_O.md): 固定Linux pip-only venv、実辞書15,685語義の隔離CLI5経路と旧子receipt監査、実wheel35/35・241,117,600 B・固定lock、実閉包v2拒否の原因特定とv3限定修正、厳密導入/venv接続入口。v3実閉包はWSL RAM不足で拒否、実license/NOTICE・第三者依存install/ABI・新規native推論・正式性能/品質は未達。
 
