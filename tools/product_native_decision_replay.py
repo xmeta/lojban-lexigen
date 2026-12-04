@@ -31,7 +31,7 @@ FLAGS=dict(new_model_inference=False,approval=False,private_test_accessed=False,
     external_rights_authenticity_verified=False,formal_quality_gate=False,formal_performance_gate=False,
     formal_offline_gate=False,formal_release_gate=False,freeze_allowed=False)
 Q_PATH=".local-slice-r/native-product-build-v1/target/debug/lexigen"
-V_FIXED={"native_worker_raw.py":"798f3f46dc2c9cfe2739d09652f6ca0204fc4bedd02e5a5025566e92f4987341",
+V_FIXED={"native_worker_raw.py":"4ab768a91acbf074a92b74a3ca77a1350fc06b759651c0f28f4126e3ca599d16",
     "native_runtime_raw_inference.py":"80d2d0d7475e101f183414ab8b898e69721923ea06cf27fd096046683581cc1c",
     "native_runtime_raw_inference.sh":"a54806c180a0805835bc253908a2d6d3276677124384954f96ee041d0c0e6b38"}
 CORE_FILES={"decision.json","baseline-stdout.bin","baseline-stderr.bin","replay-stdout.bin","replay-stderr.bin"}
@@ -58,7 +58,7 @@ def source_delta(j,q):
     # unexplained semantic/morphology/dependency change or a new test-only ELF.
     require(set(j)==b.J_NAMES and set(q)==b.Q_NAMES and all(raw.hash_ok(x) for x in (*j.values(),*q.values())),"J_Q_source_census")
     changed={n for n in j if j[n]!=q[n]}
-    require(changed=={"src/main.rs","src/store.rs"} and set(q)-set(j)=={"tests/resident_lookup.rs"},"J_Q_unexpected_source_delta")
+    require(changed=={"src/main.rs","src/store.rs","tests/cli.rs"} and set(q)-set(j)=={"tests/resident_lookup.rs"},"J_Q_unexpected_source_delta")
     return dict(changed=sorted(changed),added=sorted(set(q)-set(j)),shared_unchanged=len(j)-len(changed))
 
 
@@ -341,7 +341,7 @@ class Tests(unittest.TestCase):
         p={k:raw.sha(k.encode()) for k in PINS};f={"identity":{"fixture":True}}
         checkpoints={k:raw.sha(k.encode()) for k in ("initial","approve","edit","revoke")}
         wf=dict(steps=21,evidence_sha256=p["u_sha256"],r_evidence_sha256=p["r_lookup_sha256"],checkpoint_sha256=checkpoints,final_db_sha256=checkpoints["revoke"])
-        j={n:raw.sha(n.encode()) for n in b.J_NAMES};q=dict(j,**{"src/main.rs":"a"*64,"src/store.rs":"b"*64,"tests/resident_lookup.rs":"c"*64})
+        j={n:raw.sha(n.encode()) for n in b.J_NAMES};q=dict(j,**{"src/main.rs":"a"*64,"src/store.rs":"b"*64,"tests/cli.rs":"d"*64,"tests/resident_lookup.rs":"c"*64})
         build=dict(evidence_sha256=p["r_build_sha256"],elf_path=Q_PATH,elf_sha256="a"*64,source_sha256=q)
         with ExitStack() as st:
             st.enter_context(patch.object(u,"verify_completed",return_value=wf))
@@ -353,8 +353,10 @@ class Tests(unittest.TestCase):
             bv.reset_mock();br.return_value=dict(build,elf_sha256="c"*64)
             with self.assertRaisesRegex(ValueError,"R_build_lookup_binding"):prerequisites(1,p)
             bv.assert_not_called()
-        self.assertEqual(source_delta(j,q)["shared_unchanged"],13)
-        with self.assertRaisesRegex(ValueError,"J_Q_unexpected_source_delta"):source_delta(j,dict(q,**{"src/semantic.rs":"d"*64}))
+        self.assertEqual(source_delta(j,q)["shared_unchanged"],12)
+        without_cli=dict(q);without_cli["tests/cli.rs"]=j["tests/cli.rs"]
+        with self.assertRaisesRegex(ValueError,"J_Q_unexpected_source_delta"):source_delta(j,without_cli)
+        with self.assertRaisesRegex(ValueError,"J_Q_unexpected_source_delta"):source_delta(j,dict(q,**{"src/semantic.rs":"e"*64}))
 
     def test_host_child_parent_chain(self):
         # Mock only physical/external prerequisites and Q launch. Real bytes,

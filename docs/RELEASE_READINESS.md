@@ -56,3 +56,6 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 | 配布 | 受入済み構成・再現手順・署名/ハッシュ・通知・データ非公開境界・利用者向け説明・独立査読。未達 |
 
 固定test・人間裁定・許諾の真正な提出は外部当事者が実施する。全項目を満たすまではリリースタグ/バイナリ公開・Issue closeを行わない。合成fixture、限定実辞書再生、過去推論、CI成功を正式品質測定へ算入しない。
+
+
+V/W/X compatibility code has been updated for the Y source revision (historical J snapshot verification, exact W three-file delta, X W_FIXED update). This is not execution evidence: real Q build/R lookup, V/W/X replay/adoption, model rights, human evaluation, formal performance/quality, and distribution gates remain false.

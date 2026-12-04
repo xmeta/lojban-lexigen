@@ -30,3 +30,8 @@ Pで記録された資源拒否直後の再実行は行わない。別の独立�
 4. 正式品質と全登録armの同一条件実測は独立管理者/専門家の真正な提出、事前登録、固定testを前提とする。cold20/warm全query3反復・段階時間・RAM/VRAM・索引/容量/build/update・品質制約付きParetoは未達。
 
 未判定権利35件、gold0、freeze_allowed=false、正式品質/性能gate false、全Issue OPENを維持。公開CI合成試験、旧J実測、限定Q検索を正式v0.1の合格証拠としない。新規実行原本・ELF・辞書・wheel・私有観測は非公開。
+
+
+## Downstream compatibility after Y
+
+The V/W/X compatibility follow-up updates V to validate historical J under its immutable `.local-slice-j/build-source` snapshot, W to accept only the exact Y three-file shared-source delta plus the one resident lookup test addition, and X's fixed W hash. These changes do not produce a new Q ELF, R lookup receipt, V worker result, W decision replay, or X adoption. Those stages remain blocked by resource and rights gates.

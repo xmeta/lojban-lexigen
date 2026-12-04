@@ -29,3 +29,8 @@ python -B -S tools/product_native_decision_replay.py --run --attempt N --r-build
 ## 残存条件
 
 前回host RAM1,406,349,312 Bの拒否を継承。独立回復観測なし、実機再probeなし、私有データ・モデル・wheel未読、WSL再起動なし。実R build/lookup、U21操作、wheel audit-v5/rights/S/O導入/ABI、V新規実推論、W再生、独立専門家・正式品質/性能・配布は未達。全Issue OPEN、gold0、正式閾値不変。
+
+
+## Slice Y source delta compatibility
+
+W now accepts exactly three changed shared source files (`src/main.rs`, `src/store.rs`, `tests/cli.rs`), exactly one added test file (`tests/resident_lookup.rs`), and 12 unchanged shared files. Any missing/extra source change is rejected. `V_FIXED` binds `native_worker_raw.py` SHA-256 `4ab768a91acbf074a92b74a3ca77a1350fc06b759651c0f28f4126e3ca599d16`; updated W script SHA-256: `9f46aa319fe45c6d704b0931a5eeeaeb155cb7336b14d4167244afab47f258ce`. No W replay was executed.

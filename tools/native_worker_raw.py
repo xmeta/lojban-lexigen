@@ -46,6 +46,14 @@ BASE_REASON="retrieval is not semantic equivalence; snapshot absence is not lang
 MODEL_REASON="model proposal only; independent human meaning/place review required"
 COMPOSE_REASON="unverified proposal; existing candidates must be reviewed first; snapshot coverage incomplete"
 MORPH_SCOPE="cll-4.11-4.12/gismu-only/2-6/v1"
+J_SOURCE_MANIFEST=".local-slice-j/source-sha256.txt"
+J_SOURCE_MANIFEST_SHA="797d9ebcdcf1da80c92790831629cad82e76447a9f13d2150c355b92c9b2f6ed"
+J_SOURCE_NAMES={
+    "Cargo.lock","Cargo.toml","tests/cli.rs",
+    "src/context_search.rs","src/dev_retrieval.rs","src/eval.rs","src/lib.rs","src/main.rs",
+    "src/model_retrieval.rs","src/morph.rs","src/retrieval.rs","src/semantic.rs",
+    "src/semantic_detail.rs","src/sqlite_vectors.rs","src/store.rs"
+}
 
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
@@ -202,13 +210,46 @@ def pinned_query():
     return qdoc[0]
 
 
+def verify_historical_j_inputs():
+    # J remains an immutable historical source snapshot; the current checkout
+    # may contain a newer Q source revision and must not be compared to J.
+    require(old.PINS.get(J_SOURCE_MANIFEST)==J_SOURCE_MANIFEST_SHA,"J_source_manifest_pin")
+    for name,expected in old.PINS.items():
+        if name==J_SOURCE_MANIFEST:
+            continue
+        path=ROOT/name
+        checked(path)
+        require(old.digest(path)==expected,"input_pin_mismatch")
+    manifest=raw_file(ROOT/J_SOURCE_MANIFEST,maximum=65536,expected=J_SOURCE_MANIFEST_SHA)
+    seen={}
+    for line in manifest.decode("ascii").splitlines():
+        fields=line.split(None,1)
+        require(len(fields)==2 and hash_ok(fields[0]) and fields[1] in J_SOURCE_NAMES
+                and fields[1] not in seen,"J_source_manifest_entry")
+        path=ROOT/".local-slice-j"/"build-source"/fields[1]
+        checked(path)
+        require(old.digest(path)==fields[0],"J_source_pin_mismatch")
+        seen[fields[1]]=fields[0]
+    require(set(seen)==J_SOURCE_NAMES,"J_source_census")
+    source_root=ROOT/".local-slice-j"/"build-source"
+    checked(source_root,True)
+    require({p.name for p in source_root.iterdir()}=={"Cargo.toml","Cargo.lock","src","tests"},
+            "J_source_root_census")
+    for folder in ("src","tests"):
+        directory=source_root/folder
+        checked(directory,True)
+        expected={PurePosixPath(name).name for name in J_SOURCE_NAMES if name.startswith(folder+"/")}
+        require({p.name for p in directory.iterdir()}==expected,"J_source_dir_census")
+    return seen
+
+
 def fixed_inputs():
     db=ROOT/old.DB
     checked(db)
     require(all(not Path(str(db)+s).exists() and not Path(str(db)+s).is_symlink() for s in ("-wal","-shm","-journal")),"database_sidecar_present")
     elf=ROOT/old.ELF; checked(elf)
     with elf.open("rb") as f:require(f.read(4)==b"\x7fELF","native_elf_magic")
-    old.verify_pins()  # includes old.ELF exact SHA and DB/source pins
+    verify_historical_j_inputs()  # old PINS + historical build-source/manifest; never current-root J equality
     require(all(not Path(str(db)+s).exists() and not Path(str(db)+s).is_symlink() for s in ("-wal","-shm","-journal")),"database_sidecar_present")
 
 
@@ -516,6 +557,34 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):baseline_value(wire(b),"changed")
         with self.assertRaises(ValueError):baseline_value(wire(dict(b,request_sha256="0"*64)),q)
         with self.assertRaises(ValueError):response_value(wire(dict(decision=dict(request_sha256="0"*64,selection={}),metrics={})),b,{})
+
+    def test_historical_j_snapshot_is_separate_from_current_root(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();source=root/".local-slice-j"/"build-source"
+            (source/"src").mkdir(parents=True);(source/"tests").mkdir()
+            pins={}
+            for name in J_SOURCE_NAMES:
+                path=source/name;path.parent.mkdir(parents=True,exist_ok=True)
+                data=("historical:"+name).encode();path.write_bytes(data);pins[name]=sha(data)
+            manifest="".join("%s  %s\n"%(pins[name],name) for name in sorted(pins)).encode("ascii")
+            manifest_path=root/J_SOURCE_MANIFEST;manifest_path.parent.mkdir(parents=True,exist_ok=True)
+            manifest_path.write_bytes(manifest);manifest_sha=sha(manifest)
+            other=root/"other.txt";other.write_bytes(b"other pinned input")
+            old_pins={J_SOURCE_MANIFEST:manifest_sha,"other.txt":sha(other.read_bytes())}
+            with patch.multiple(sys.modules[__name__],ROOT=root,J_SOURCE_MANIFEST_SHA=manifest_sha):
+                with patch.object(old,"PINS",old_pins),patch.object(old,"digest",side_effect=lambda p:sha(p.read_bytes())):
+                    self.assertEqual(verify_historical_j_inputs(),pins)
+                    self.assertFalse((root/"src/main.rs").exists())
+                    main_source=source/"src/main.rs";main_source.write_bytes(b"tampered")
+                    with self.assertRaisesRegex(ValueError,"J_source_pin_mismatch"):
+                        verify_historical_j_inputs()
+                    main_source.write_bytes(("historical:src/main.rs").encode())
+                    bad_pins=dict(old_pins);bad_pins[J_SOURCE_MANIFEST]="c"*64
+                    with patch.object(old,"PINS",bad_pins):
+                        with self.assertRaisesRegex(ValueError,"J_source_manifest_pin"):
+                            verify_historical_j_inputs()
+
 
     @staticmethod
     def public_fixture(folder):
