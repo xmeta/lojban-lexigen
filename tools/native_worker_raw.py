@@ -212,18 +212,65 @@ def fixed_inputs():
     require(all(not Path(str(db)+s).exists() and not Path(str(db)+s).is_symlink() for s in ("-wal","-shm","-journal")),"database_sidecar_present")
 
 
+def rust_marker_spans(gloss):
+    """Frozen J semantic_detail::markers: offsets and boundaries are bytes."""
+    b=gloss.encode("utf-8");spans=[];i=0
+    def boundary(v):return 48<=v<=57 or 65<=v<=90 or 97<=v<=122 or v==95
+    while i<len(b):
+        if b[i]!=120 or (i>0 and boundary(b[i-1])):i+=1;continue
+        j=i+1
+        if j<len(b) and b[j]==95:j+=1
+        brace=j<len(b) and b[j]==123
+        if brace:j+=1
+        if j>=len(b):break
+        v=b[j]
+        if not 49<=v<=53:i+=1;continue
+        j+=1
+        if brace:
+            if j>=len(b) or b[j]!=125:i+=1;continue
+            j+=1
+        if j<len(b) and boundary(b[j]):i+=1;continue
+        spans.append((i,j,v-48));i=j
+    return b,spans
+
+
+# Rust char::is_whitespace uses Unicode White_Space, not Python str.isspace
+# (Python additionally accepts U+001C..U+001F). Frozen punctuation is exact.
+RUST_TRIM="\u0009\u000a\u000b\u000c\u000d\u0020\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000$,;、。"
+DRAFT_UNCERTAINTY="Marker excerpts are not validated role descriptions; head inheritance may be wrong. Omitted arguments are unspecified."
+
+
+def definition_evidence(row):
+    b,spans=rust_marker_spans(row["gloss"])
+    ordered=bool(spans) and all(n==i+1 for i,(_,_,n) in enumerate(spans))
+    items=[]
+    for i,(start,end,n) in enumerate(spans[:32]):
+        stop=spans[i+1][0] if i+1<len(spans) else len(b)
+        span=b[end:stop].decode("utf-8").strip(RUST_TRIM)
+        items.append(dict(index=n,marker=b[start:end].decode("ascii"),byte_offset=start,following_excerpt=span[:240],excerpt_truncated=len(span)>240))
+    return dict(source_id=row["source_id"],sense_id=row["sense_id"],word=row["word"],definition=row["gloss"],marker_mentions=items,marker_count=len(spans),
+        interpretation="ordered_marker_spans_not_roles_verified" if ordered else "no_unambiguous_ordered_marker_spans",semantic_status="unknown",place_status="unknown")
+
+
+def grounded_draft(row,word,head):
+    ev=definition_evidence(row);places=[]
+    if ev["interpretation"]=="ordered_marker_spans_not_roles_verified":
+        places=[dict(index=m["index"],component_place=m["index"],source_id=row["source_id"],sense_id=row["sense_id"],
+            role_excerpt=m["following_excerpt"],status="unverified_hypothesis") for m in ev["marker_mentions"]]
+    examples=[]
+    if places and re.fullmatch(r"[a-z']{1,128}",word):
+        examples=["da "+word]+(["da "+word+" de"] if len(places)>=2 else [])
+    return dict(word=word,basis="last_component_head_hypothesis" if head else "selected_sense_definition",source_evidence=ev,place_hypotheses=places,
+        example_templates=examples,example_status="unverified_template",semantic_status="unknown",place_status="unknown",syntax_status="unknown",uncertainty=DRAFT_UNCERTAINTY)
+
+
 def candidate_evidence(items,allowed):
     require(isinstance(items,list) and len(items)==len(allowed),"candidate_evidence_census")
     for item,a in zip(items,allowed):
         require(isinstance(item,dict) and set(item)=={"candidate_id","row","definition_evidence","manifests","approval"}
             and item["candidate_id"]==a["id"] and equal(item["row"],a["row"]) and isinstance(item["definition_evidence"],dict),"candidate_evidence_binding")
         manifests=item["manifests"];source=a["row"]["source_id"]
-        ev=item["definition_evidence"];row=a["row"]
-        require(set(ev)=={"source_id","sense_id","word","definition","marker_mentions","marker_count","interpretation","semantic_status","place_status"}
-            and all(ev[k]==row[k] for k in ("source_id","sense_id","word")) and ev["definition"]==row["gloss"]
-            and ev["semantic_status"]==ev["place_status"]=="unknown" and isinstance(ev["marker_mentions"],list)
-            and type(ev["marker_count"]) is int and ev["marker_count"]>=0 and len(ev["marker_mentions"])==min(32,ev["marker_count"])
-            and ev["interpretation"] in ("ordered_marker_spans_not_roles_verified","no_unambiguous_ordered_marker_spans"),"candidate_definition_binding")
+        require(equal(item["definition_evidence"],definition_evidence(a["row"])),"candidate_definition_binding")
         require(isinstance(manifests,list),"candidate_manifest_type")
         if source=="approved":require(isinstance(item["approval"],dict),"candidate_approval_missing")
         else:require(item["approval"] is None and bool(manifests),"candidate_provenance_missing")
@@ -298,14 +345,9 @@ def replay_value(raw,b,v):
             and bool(re.fullmatch(r"[a-z']{1,30}",item["word"])) and equal(item["components"],words)
             and isinstance(item["rafsi"],list) and len(item["rafsi"])==len(words) and all(isinstance(x,str) and re.fullmatch(r"[a-z']{3,5}",x) for x in item["rafsi"])
             and type(item["score"]) is int,"new_candidate_binding")
-    drafts=result["grounded_detail_drafts"]
-    expected_drafts=([(x["row"]["word"],"selected_sense_definition",x["definition_evidence"]) for x in result["selected_existing"]]
-        if mode in ("existing","ambiguous") else [(x["word"],"last_component_head_hypothesis",result["component_evidence"][-1]["definition_evidence"]) for x in new] if mode=="compose" else [])
-    require(isinstance(drafts,list) and len(drafts)==len(expected_drafts),"draft_census")
-    for draft,(word,basis,ev) in zip(drafts,expected_drafts):
-        require(isinstance(draft,dict) and set(draft)=={"word","basis","source_evidence","place_hypotheses","example_templates","example_status","semantic_status","place_status","syntax_status","uncertainty"}
-            and draft["word"]==word and draft["basis"]==basis and equal(draft["source_evidence"],ev) and draft["example_status"]=="unverified_template"
-            and all(draft[k]=="unknown" for k in ("semantic_status","place_status","syntax_status")),"draft_binding")
+    expected_drafts=([grounded_draft(x["row"],x["row"]["word"],False) for x in result["selected_existing"]]
+        if mode in ("existing","ambiguous") else [grounded_draft(result["component_evidence"][-1]["row"],x["word"],True) for x in new] if mode=="compose" else [])
+    require(equal(result["grounded_detail_drafts"],expected_drafts),"draft_binding")
     outcome=("existing_candidate" if mode=="existing" else "ambiguous" if mode=="ambiguous" or existing else "proposed" if mode=="compose" and new else "abstain")
     require(result["outcome"]==outcome,"replay_outcome_binding")
     return r
@@ -563,6 +605,75 @@ class Tests(unittest.TestCase):
             b,v,r=fixture("existing",existing,roots,[])
             altered=dict(r["result"]["selected_existing"][0],manifests=[dict(evidence(existing[0])["manifests"][0],sha256="b"*64)])
             with self.assertRaisesRegex(ValueError,"selected_provenance_changed"):replay_value(wire(dict(r,result=dict(r["result"],selected_existing=[altered]))),b,v)
+
+    def test_marker_byte_semantics(self):
+        row=dict(source_id="fixture",sense_id="s0",word="blanu",language="ja",kind="gismu",gloss="日本x_{1}　、青い。; $x2 色\u001c")
+        ev=definition_evidence(row)
+        self.assertEqual(ev["marker_mentions"],[dict(index=1,marker="x_{1}",byte_offset=6,following_excerpt="青い",excerpt_truncated=False),
+            dict(index=2,marker="x2",byte_offset=len("日本x_{1}　、青い。; $".encode("utf-8")),following_excerpt="色\u001c",excerpt_truncated=False)])
+        self.assertEqual(ev["marker_count"],2)
+        draft=grounded_draft(row,"blanu",False)
+        self.assertEqual(draft["example_templates"],["da blanu","da blanu de"])
+        self.assertEqual(draft["place_hypotheses"],[dict(index=1,component_place=1,source_id="fixture",sense_id="s0",role_excerpt="青い",status="unverified_hypothesis"),
+            dict(index=2,component_place=2,source_id="fixture",sense_id="s0",role_excerpt="色\u001c",status="unverified_hypothesis")])
+        self.assertEqual(grounded_draft(row,"BAD",True)["example_templates"],[])
+        self.assertEqual(grounded_draft(row,"a"*129,True)["example_templates"],[])
+        for gloss,markers in (("ax1 _x2 x3a x4_ x{5}z x0 x6 x{2 x_ x{ x1",["x1"]),
+            ("x2 x{1} x_2",["x2","x{1}","x_2"]),("漢x1字 x1",["x1","x1"]),("x1 x_{",["x1"])):
+            actual=definition_evidence(dict(row,gloss=gloss))
+            self.assertEqual([m["marker"] for m in actual["marker_mentions"]],markers)
+            if len(markers)>1:self.assertEqual(grounded_draft(dict(row,gloss=gloss),"blanu",False)["place_hypotheses"],[])
+        many=definition_evidence(dict(row,gloss="x1 "+"😀"*241+"; "+"x2 短 "*32+"x3 終"))
+        self.assertEqual(many["marker_count"],34);self.assertEqual(len(many["marker_mentions"]),32)
+        self.assertEqual(many["marker_mentions"][0]["following_excerpt"],"😀"*240)
+        self.assertTrue(many["marker_mentions"][0]["excerpt_truncated"])
+        self.assertEqual(many["marker_mentions"][-1]["following_excerpt"],"短")
+        self.assertFalse(definition_evidence(dict(row,gloss="x1 "+"字"*240))["marker_mentions"][0]["excerpt_truncated"])
+
+    def test_rehashed_detail_chain(self):
+        from unittest.mock import patch
+        from copy import deepcopy
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();folder=root/".local-slice-v/fixture";out=folder/"worker-raw";f=self.public_fixture(folder)
+            row=dict(source_id="fixture",sense_id="s0",word="blanu",language="ja",kind="gismu",gloss="日本x1 青い x_{2} 色")
+            a=dict(id="s0",row=row);req=dict(f["b"]["request"],existing=[a]);h=sha(json.dumps(req,ensure_ascii=False,separators=(",",":")).encode())
+            # Independently authored fixed expected byte offsets and excerpts.
+            ev=dict(source_id="fixture",sense_id="s0",word="blanu",definition=row["gloss"],marker_mentions=[
+                dict(index=1,marker="x1",byte_offset=6,following_excerpt="青い",excerpt_truncated=False),
+                dict(index=2,marker="x_{2}",byte_offset=16,following_excerpt="色",excerpt_truncated=False)],marker_count=2,
+                interpretation="ordered_marker_spans_not_roles_verified",semantic_status="unknown",place_status="unknown")
+            candidate=dict(candidate_id="s0",row=row,definition_evidence=ev,approval=None,manifests=[dict(schema_version=1,sha256="a"*64,row_count=1,
+                source_id="fixture",language="ja",canonical_url="https://example.invalid/fixture",revision=None,license_status="local_use_permitted")])
+            b=dict(request=req,request_sha256=h,result=dict(f["b"]["result"],outcome="ambiguous",existing_candidates=[candidate]))
+            v=dict(decision=dict(request_sha256=h,selection=dict(f["selection"],decision="existing",existing_ids=["s0"])),metrics=f["v"]["metrics"])
+            draft=dict(word="blanu",basis="selected_sense_definition",source_evidence=ev,place_hypotheses=[
+                dict(index=i,component_place=i,source_id="fixture",sense_id="s0",role_excerpt=t,status="unverified_hypothesis") for i,t in ((1,"青い"),(2,"色"))],
+                example_templates=["da blanu","da blanu de"],example_status="unverified_template",semantic_status="unknown",place_status="unknown",syntax_status="unknown",
+                uncertainty="Marker excerpts are not validated role descriptions; head inheritance may be wrong. Omitted arguments are unspecified.")
+            r=dict(request=req,request_sha256=h,result=dict(f["r"]["result"],outcome="existing_candidate",existing_candidates=[candidate],selected_existing=[candidate],
+                model_requested_decision="existing",grounded_detail_drafts=[draft]))
+            def check(b,r):
+                data=dict(f["data"],**{"baseline-stdout.bin":wire(b),"request.json":wire(dict(b,runner={"status":"not_requested"})),
+                    "response.json":wire(v),"decision.json":wire(v["decision"]),"replay-stdout.bin":wire(r)})
+                files={k:identity(raw) for k,raw in data.items()}
+                for name,raw in data.items():(out/name).write_bytes(raw)
+                summary=deepcopy(f["summary"]);summary.update(request_sha256=h,files=files)
+                for k,p in summary["processes"].items():p["streams"]={s:files[k+"-"+s+".bin"] for s in ("stdout","stderr")}
+                raw=wire(dict(scope=SCOPE,success=True,native_result=summary));(out/"evidence.json").write_bytes(raw)
+                return _verify(folder,sha(raw),summary,f["q"],f["manifest"],f["versions"],f["py"])
+            with patch(__name__+".ROOT",root):
+                self.assertTrue(check(b,r)["raw_worker_result_verified"])
+                # Consistent alteration across baseline, request file, replay,
+                # selected evidence and draft source, with all hashes refreshed.
+                for key,value in (("byte_offset",7),("index",True),("following_excerpt","偽"),("excerpt_truncated",1)):
+                    badb=deepcopy(b);badr=deepcopy(r)
+                    for e in (badb["result"]["existing_candidates"][0]["definition_evidence"],badr["result"]["existing_candidates"][0]["definition_evidence"],
+                        badr["result"]["selected_existing"][0]["definition_evidence"],badr["result"]["grounded_detail_drafts"][0]["source_evidence"]):e["marker_mentions"][0][key]=value
+                    with self.assertRaisesRegex(ValueError,"candidate_definition_binding"):check(badb,badr)
+                for key,value in (("place_hypotheses",[]),("place_hypotheses",None),("example_templates",["invented"]),("example_templates",{"approved":True}),("uncertainty","verified"),("uncertainty",None)):
+                    badr=deepcopy(r);badr["result"]["grounded_detail_drafts"][0][key]=value
+                    with self.assertRaisesRegex(ValueError,"draft_binding"):check(b,badr)
+                self.assertTrue(check(b,r)["raw_worker_result_verified"])
 
     def test_complete_saved_chain(self):
         from unittest.mock import patch
