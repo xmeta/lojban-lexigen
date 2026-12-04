@@ -88,7 +88,10 @@ impl Store {
     /// Product lookup only: open an existing current-format dictionary without
     /// creating or migrating it. Approved local overlays remain visible.
     pub fn open_lookup_readonly(path: impl AsRef<Path>) -> Result<Self, StoreError> {
-        let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+        let db = Connection::open_with_flags(
+            path,
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_URI,
+        )?;
         db.execute_batch(
             "PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA foreign_keys=ON;",
         )?;
@@ -142,7 +145,10 @@ impl Store {
     }
     /// Evaluation reads must not initialize or migrate the dictionary.
     pub fn open_evaluation_readonly(path: impl AsRef<Path>) -> Result<Self, StoreError> {
-        let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+        let db = Connection::open_with_flags(
+            path,
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_URI,
+        )?;
         db.execute_batch("PRAGMA query_only=ON; PRAGMA trusted_schema=OFF;")?;
         if db.query_row("PRAGMA user_version", [], |r| r.get::<_, u32>(0))? != 1 {
             return Err(invalid("evaluation requires an existing version 1 store"));

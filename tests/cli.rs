@@ -1,5 +1,6 @@
 use sha2::{Digest, Sha256};
 use std::{fs, process::Command};
+
 #[test]
 fn offline_cli_import_lookup_and_fail_closed() {
     let dir = std::env::temp_dir().join(format!(
@@ -34,6 +35,38 @@ fn offline_cli_import_lookup_and_fail_closed() {
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "ambiguous");
     assert_eq!(value["candidates"][0]["word"], "bajra");
+    let uri = "file:dict.sqlite?mode=ro&immutable=1";
+    let before_uri = fs::read(&db).unwrap();
+    let run_uri = |args: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_lexigen"))
+            .current_dir(&dir)
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    let uri_lookup = run_uri(&["lookup", uri, "run"]);
+    assert!(
+        uri_lookup.status.success(),
+        "{}",
+        String::from_utf8_lossy(&uri_lookup.stderr)
+    );
+    let uri_lookup_value: serde_json::Value = serde_json::from_slice(&uri_lookup.stdout).unwrap();
+    assert_eq!(uri_lookup_value, value);
+    let plain_history = run(&["history", d, "missing"]);
+    let uri_history = run_uri(&["history", uri, "missing"]);
+    assert!(plain_history.status.success() && uri_history.status.success());
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&uri_history.stdout).unwrap(),
+        serde_json::from_slice::<serde_json::Value>(&plain_history.stdout).unwrap()
+    );
+    let plain_export = run(&["export-approved", d, "--local-export"]);
+    let uri_export = run_uri(&["export-approved", uri, "--local-export"]);
+    assert!(plain_export.status.success() && uri_export.status.success());
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&uri_export.stdout).unwrap(),
+        serde_json::from_slice::<serde_json::Value>(&plain_export.stdout).unwrap()
+    );
+    assert_eq!(fs::read(&db).unwrap(), before_uri);
     let result = run(&["context-candidates", d, "run", "run"]);
     assert!(result.status.success());
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();

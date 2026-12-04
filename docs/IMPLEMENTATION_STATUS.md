@@ -80,3 +80,7 @@ cargo run --locked --offline -- lookup local.sqlite melnau
 
 ## 非公開資産
 ローカルで生成されたSQLite、辞書raw、モデル、評価goldはコミット対象外。ファイルのハッシュは真正性やライセンスの証明ではない。
+
+[スライスYのpin移行制約](SLICE_Y.md): src/main.rs/store.rsは歴史的J/Q固定source setの一部。既存J/Q/R/V/W/X pinは歴史的証拠として保持し、新source revisionに流用しない。新Q build/R lookupとfresh downstream pinsが必要だが、資源条件未達のため未実施。
+
+Y follow-up: immutable file URI regression uses a portable relative URI and explicit subprocess working directory; lookup/history/export JSON parity and DB byte preservation are checked. Production absolute Path.as_uri() is covered by public Linux CLI E2E; direct Windows UNC paths are not claimed.
