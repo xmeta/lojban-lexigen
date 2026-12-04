@@ -179,6 +179,49 @@ def read_local_json(path):
         raise ValueError("JSON input too large")
     return json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
 
+def validate_worker_request(envelope):
+    """Validate and re-hash Rust Request v1 before importing model runtimes.
+
+    The ordered fields mirror src/semantic.rs Request/Allowed and store.rs Row.
+    This binds the request bytes, not the origin/authenticity of dictionary rows;
+    the Rust resolver must still validate the decision against a fresh request.
+    """
+    fields=("schema_version","query","hints","corpus_sha256","provenance_sha256","retrieval","existing","roots")
+    row_fields=("source_id","sense_id","word","language","kind","gloss")
+    def digest(v):return isinstance(v,str) and re.fullmatch(r"[0-9a-f]{64}",v) is not None
+    def valid_text(v):return isinstance(v,str) and bool(v.strip()) and "\0" not in v and len(v.encode("utf-8"))<=4096
+    if not isinstance(envelope,dict) or not digest(envelope.get("request_sha256")):
+        raise ValueError("invalid request digest")
+    request=envelope.get("request")
+    if not isinstance(request,dict) or set(request)!=set(fields) or type(request["schema_version"]) is not int or request["schema_version"]!=1:
+        raise ValueError("invalid request schema")
+    if not valid_text(request["query"]) or not isinstance(request["hints"],list) or len(request["hints"])>6 or not all(map(valid_text,request["hints"])):
+        raise ValueError("invalid concept or hints")
+    if not all(digest(request[k]) for k in ("corpus_sha256","provenance_sha256")) or request["retrieval"] not in ("lexical","hybrid"):
+        raise ValueError("invalid retrieval identity")
+    ordered={k:request[k] for k in fields}
+    for key,prefix,limit in (("existing","s",12),("roots","g",24)):
+        values=request[key]
+        if not isinstance(values,list) or len(values)>limit:
+            raise ValueError("candidate limit exceeded")
+        seen=set(); rows=[]
+        for i,value in enumerate(values):
+            if not isinstance(value,dict) or set(value)!={"id","row"} or value["id"]!=prefix+str(i):
+                raise ValueError("invalid candidate ID")
+            row=value["row"]
+            if not isinstance(row,dict) or set(row)!=set(row_fields) or not all(isinstance(v,str) for v in row.values()):
+                raise ValueError("invalid candidate row")
+            identity=(row["source_id"],row["sense_id"])
+            if identity in seen or not all(identity) or (key=="roots" and row["kind"]!="gismu"):
+                raise ValueError("invalid candidate identity")
+            seen.add(identity)
+            rows.append(dict(id=value["id"],row={k:row[k] for k in row_fields}))
+        ordered[key]=rows
+    raw=json.dumps(ordered,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8")
+    if hashlib.sha256(raw).hexdigest()!=envelope["request_sha256"]:
+        raise ValueError("request digest mismatch")
+    return request
+
 def analyzer_path(args):
     supplied = getattr(args, "native_elf", None)
     digest = getattr(args, "native_elf_sha256", None)
@@ -300,8 +343,10 @@ def choice_constraint(tokenizer,request,prefix_len,detail=False):
 
 def infer(key, request_file, output_file, format_mode):
     request=read_local_json(request_file)
-    if not isinstance(request,dict) or not isinstance(request.get("request"),dict) or not isinstance(request.get("request_sha256"),str):
-        raise ValueError("invalid request envelope")
+    validate_worker_request(request)
+    output=local_path(output_file)
+    if output.exists() or not output.parent.is_dir():
+        raise ValueError("new worker output required")
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ["TRANSFORMERS_OFFLINE"]="1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
@@ -375,7 +420,7 @@ def infer(key, request_file, output_file, format_mode):
     except (ValueError, TypeError):
         metrics["status"]="invalid_json"
         result={"decision":None,"metrics":metrics}
-    with local_path(output_file).open("x",encoding="utf-8") as f:
+    with output.open("x",encoding="utf-8") as f:
         json.dump(result,f,ensure_ascii=False,allow_nan=False)
 
 def run(args):
@@ -661,6 +706,24 @@ def self_test():
                 with self.assertRaises(ValueError):read_local_json(p)
                 with p.open("wb") as f:f.truncate(MAX_JSON_BYTES+1)
                 with self.assertRaises(ValueError):read_local_json(p)
+        def test_request_identity(self):
+            import copy
+            row=dict(source_id="fixture",sense_id="1",word="melbi",language="ja",kind="gismu",gloss="合成\n\"語義\"")
+            req=dict(schema_version=1,query="合成",hints=[],corpus_sha256="a"*64,provenance_sha256="b"*64,retrieval="hybrid",existing=[],roots=[dict(id="g0",row=row)])
+            envelope=dict(request=req,request_sha256=hashlib.sha256(json.dumps(req,ensure_ascii=False,separators=(",",":")).encode()).hexdigest())
+            self.assertEqual(validate_worker_request(envelope),req)
+            reordered=json.loads(json.dumps(envelope,sort_keys=True))
+            self.assertEqual(validate_worker_request(reordered),req)
+            for mode in ("query","digest","duplicate","root_kind","hint","schema"):
+                bad=copy.deepcopy(envelope)
+                r=bad["request"]
+                if mode=="query":r["query"]+="x"
+                elif mode=="digest":bad["request_sha256"]="f"*64
+                elif mode=="duplicate":r["roots"].append(dict(id="g1",row=row))
+                elif mode=="root_kind":r["roots"][0]["row"]["kind"]="lujvo"
+                elif mode=="hint":r["hints"]=["x"]*7
+                else:r["schema_version"]=True
+                with self.assertRaises(ValueError):validate_worker_request(bad)
         def test_schema_ids(self):
             s=decision_schema({"existing":[{"id":"s0"}],"roots":[{"id":"g2"}]})
             self.assertEqual(s["properties"]["existing_ids"]["items"]["enum"],["s0"])
