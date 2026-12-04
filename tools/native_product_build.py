@@ -1,8 +1,10 @@
 """R: explicit one-shot, isolated offline Q product build (not a test run).
 
-Only the externally pinned Q staging tree is compiled; historical J root,
-build-source, manifest and ELF remain pinned. A bounded private copy of the
-existing J Cargo registry is used, never J's writable Cargo home/target.
+Only the externally pinned 16-file Q source set in the current public
+checkout is copied into an exclusive R staging tree and compiled. The
+historical J build-source snapshot, manifest and ELF remain separately pinned;
+the old Q staging tree is not overwritten or reused. A bounded private copy
+of the existing J Cargo registry is used, never J's writable Cargo home/target.
 Missing cache/toolchain, resource or namespace failures are terminal; no fetch,
 retry, installation, model/data access, or formal quality/performance credit.
 The resource thresholds are admission snapshots, not hard process quotas.
@@ -26,10 +28,10 @@ import time
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-Q = ROOT / ".local-slice-q"
 J = ROOT / ".local-slice-j"
 OUT = ROOT / ".local-slice-r" / "native-product-build-v1"
-Q_SHA = "d4d44f71431ab80711432153dc3ac44c3b5e426b32aa0f5db9c74cf8c33f4a2d"
+Q_MANIFEST = "tools/native_product_q_source.sha256"
+Q_SHA = "4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946"
 J_SHA = "797d9ebcdcf1da80c92790831629cad82e76447a9f13d2150c355b92c9b2f6ed"
 J_ELF = "5c1eeef62c269720e6e63c31af7d8c7792dbd802925ed938645c2cd0c3f19726"
 J_NAMES = {"Cargo.toml", "Cargo.lock", "tests/cli.rs"} | {"src/"+x+".rs" for x in (
@@ -106,13 +108,17 @@ def verify_tree(base, pins, exact=True):
     for name,h in pins.items(): require(digest(safe_under(base,name),MAX_SOURCE)==h,"source_pin_mismatch")
 
 
+def historical_j_pins():
+    j=manifest(safe_under(J,"source-sha256.txt"),J_SHA,J_NAMES)
+    verify_tree(safe_under(J,"build-source",True),j)
+    require(digest(safe_under(J,"linux-target/debug/lexigen"),512*2**20)==J_ELF,"historical_elf_pin")
+    return j
+
+
 def pins():
-    q=manifest(safe_under(ROOT,".local-slice-q/product-source-sha256.txt"),Q_SHA,Q_NAMES)
-    j=manifest(safe_under(ROOT,".local-slice-j/source-sha256.txt"),J_SHA,J_NAMES)
-    verify_tree(safe_under(ROOT,".local-slice-q/product-source",True),q)
-    verify_tree(safe_under(ROOT,".local-slice-j/build-source",True),j)
-    verify_tree(ROOT,j,False)  # historical root files; no new files inferred from root
-    require(digest(safe_under(ROOT,".local-slice-j/linux-target/debug/lexigen"),512*2**20)==J_ELF,"historical_elf_pin")
+    q=manifest(safe_under(ROOT,Q_MANIFEST),Q_SHA,Q_NAMES)
+    verify_tree(ROOT,q,False)
+    historical_j_pins()
     return q
 
 
@@ -189,7 +195,7 @@ def namespace(parent):
 def copy_source(q):
     dest=OUT/"source"; dest.mkdir(); (dest/"src").mkdir(); (dest/"tests").mkdir()
     for n,h in q.items():
-        actual,raw=digest(safe_under(Q/"product-source",n),MAX_SOURCE,True); require(actual==h,"copy_source_pin")
+        actual,raw=digest(safe_under(ROOT,n),MAX_SOURCE,True); require(actual==h,"copy_source_pin")
         with (dest/n).open("xb") as f: f.write(raw)
     verify_tree(dest,q)
 
@@ -406,6 +412,43 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError): verify_tree(source,p)
             m.write_bytes(("a"*64+"  ../manifest\n").encode())
             with self.assertRaises(ValueError): manifest(m,digest(m,8192),names)
+
+    def test_current_q_source_manifest_matches_checkout(self):
+        q=manifest(safe_under(ROOT,Q_MANIFEST),Q_SHA,Q_NAMES)
+        self.assertEqual(list(q),sorted(Q_NAMES))
+        verify_tree(ROOT,q,False)
+
+    def test_copy_current_q_source(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t).resolve(); out=root/"out"; out.mkdir(); pins={}
+            for name in Q_NAMES:
+                path=root/name; path.parent.mkdir(parents=True,exist_ok=True)
+                raw=("synthetic:"+name).encode(); path.write_bytes(raw)
+                pins[name]=hashlib.sha256(raw).hexdigest()
+            with patch.multiple(sys.modules[__name__],ROOT=root,OUT=out):
+                copy_source(pins)
+            verify_tree(out/"source",pins)
+
+    def test_historical_j_snapshot_is_independent_of_current_root(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t).resolve(); jroot=root/".local-slice-j"; source=jroot/"build-source"
+            (source/"src").mkdir(parents=True); (source/"tests").mkdir()
+            pins={}
+            for name in J_NAMES:
+                path=source/name; path.parent.mkdir(parents=True,exist_ok=True)
+                raw=("historical:"+name).encode(); path.write_bytes(raw)
+                pins[name]=hashlib.sha256(raw).hexdigest()
+            manifest_raw="".join("%s  %s\n"%(pins[name],name) for name in sorted(pins)).encode("ascii")
+            (jroot/"source-sha256.txt").write_bytes(manifest_raw)
+            elf=jroot/"linux-target/debug/lexigen"; elf.parent.mkdir(parents=True)
+            elf_raw=b"historical J ELF"; elf.write_bytes(elf_raw)
+            with patch.multiple(sys.modules[__name__],ROOT=root,J=jroot,
+                                J_SHA=hashlib.sha256(manifest_raw).hexdigest(),
+                                J_ELF=hashlib.sha256(elf_raw).hexdigest()):
+                self.assertEqual(historical_j_pins(),pins)
+            self.assertFalse((root/"src/main.rs").exists())
 
     def test_cache_copy(self):
         with tempfile.TemporaryDirectory() as t:
