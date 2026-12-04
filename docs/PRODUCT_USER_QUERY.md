@@ -14,3 +14,15 @@ W/X は既露出1要求の真正推論・決定再生・採用を対象とする
 ## 証拠と限界
 
 成功は親の厳密schema/namespace/資源/全raw process/command digest/原本/外部selection検証後だけ。独立SQLでの全検索順位再計算や利用者本人性の認証を主張しない。任意入力の候補を登録・編集・取消する一般化X経路、真正user embedding/LLM、実性能・正式品質・権利・配布は別途未達。既存W/X/lifecycleは変更しない。公開CIは小型合成receiptの検証、公開fixtureでの日本語文脈・候補選択・造語・逆分解・hybrid・fallback・stale選択・非破壊を試験する。本番形態SHAを緩めず、合成形態はtest-only Rust bridgeである。実Q/モデル/私有データを起動・読取しない。正式評価分母に加えない。gold0、freeze false、全正式gate false、全Issue OPEN。
+
+
+## 任意入力からの別途承認・登録・限定ライフサイクル
+
+`tools/product_user_query_adoption.py` / `.sh` は上記resolve成功を独立再検証し、5外部SHA（request、R build、baseline、selection、resolve evidence）と現行Q/原本/候補/構成根拠を結合する。Wの固定実験承認は受入しない。既存候補なしのcompose/proposed、非fallback、非空候補だけを対象にする。
+
+- `--inspect --attempt N` と5外部SHAで `.local-user-query-adoption/review-vN/packet.json` を排他生成する。本人が別途確認してcanonical JSON `approval-vN.json` を同base直下に用意する。scopeは `current-Q explicit user query adoption v1; unpublished candidate snapshot`。packet_sha256、base_db_sha256、candidate（完全な候補object）、definition、sense_id、confirm_local_adoption=trueを明示する。作成者の真正性は外部確認事項であり、プログラムは承認を代行しない。
+- `--apply --attempt N` と5外部SHA、`--packet-sha256`、`--approval-sha256` を要求。元DBを変更せず排他的コピーで同一query/hints/index/embeddingのbaselineと決定をfresh replayし、raw SHA同一、逆分解一意、承認直前再照合、実Q approve-multi、lookup/history/exportを実行する。Xの固定独立SQL/FTS差分validator、全非対象行、履歴、原本、DB hash chain、親子raw、exclusive output censusを再利用。失敗はquarantine、公開なし。
+- `tools/product_user_query_lifecycle.py` / `.sh` は同一attemptの受入済み一般入力採用を起点とする。step1はeditまたはrevoke、step2は受入済みeditからrevokeのみ。5外部SHAにadoption_packet_sha256/adoption_approval_sha256/adoption_evidence_sha256を加える。step2はさらにprior_lifecycle_packet_sha256/prior_lifecycle_approval_sha256/prior_lifecycle_evidence_sha256。inspect時にoperationとeditの新定義を指定、apply時はpacket/approval SHAだけで操作を再指定しない。
+- `.local-user-query-lifecycle/` のreview-vN（step2はreview-revoke-vN）packetに対し、別途canonical approval-vN.json（step2はapproval-revoke-vN.json）を用意。scope=`current-Q general user query bounded lifecycle v1; unpublished snapshot`、attempt、step、packet_sha256、prior_evidence_sha256、base_db_sha256、operation、current、history_prefix、new_definition、confirm_local_lifecycle=true。旧W/Xまたは先行承認の再利用を拒否。元採用DBと先行編集DBは不変。独立SQL/FTS/history/lookup/export検証を維持。
+
+この経路は非LLM、固定原本からの1件の独立候補snapshotと限定edit→revokeを対象とする。任意の複数語連続登録や任意分岐・再編集、自動公開は未実装。実行は外部の真正な資源回復・権利・利用者承認が前提。公開CIは小型合成親子receiptと実CLIのedit/revoke/lookup/history/export、test-only初回形態からの任意入力compose→登録→編集→取消を検証する。真の利用者入力・本番Q・実辞書・実性能・権利・正式評価/配布の証明ではない。gold0、freeze false、全正式gate false、全Issue OPENを維持。

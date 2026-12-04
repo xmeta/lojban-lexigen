@@ -113,3 +113,6 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 ### 利用者入力の非LLM分析入口
 
 [PRODUCT_USER_QUERY](PRODUCT_USER_QUERY.md) は固定W/X実験と分離した任意入力の現行Q読み取り専用分析・明示候補選択入口。R build外部SHA、利用者request/baseline/selection SHAと原本を結合し、lexical/hybridと非採用fallback、既存語優先、候補ID制約、意味・項構造・構文unknownを維持する。一般化された採用・編集・取消への接続、実Q/モデル/資源/権利/独立品質/配布は未達。公開fixtureはtest-only形態を使用し、実製品・正式評価を代替しない。
+
+
+一般入力のresolve→別途承認→専用DB登録→限定編集/取消を、[PRODUCT_USER_QUERY](PRODUCT_USER_QUERY.md) の専用版付き経路で接続する。固定W/X/lifecycleを変更せず、その独立SQL/FTS/CLI validatorを再利用。非LLMで1件の未公開snapshot、step1 edit/revoke・step2 revokeのみ。真正資源・権利・人間承認・実Q/実性能・正式品質/配布は未達。
