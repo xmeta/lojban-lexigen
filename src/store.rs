@@ -1,4 +1,4 @@
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{params, Connection, OpenFlags, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{error::Error, path::Path};
@@ -162,7 +162,20 @@ impl Store {
         Ok(result)
     }
     pub fn open(path: impl AsRef<Path>) -> Result<Self, StoreError> {
-        let mut db = Connection::open(path)?;
+        Self::open_connection(Connection::open(path)?)
+    }
+
+    /// Open an existing store for mutation without creating a missing path.
+    /// Existing schema migrations remain centralized in open_connection.
+    pub fn open_existing(path: impl AsRef<Path>) -> Result<Self, StoreError> {
+        let db = Connection::open_with_flags(
+            path,
+            OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_URI,
+        )?;
+        Self::open_connection(db)
+    }
+
+    fn open_connection(mut db: Connection) -> Result<Self, StoreError> {
         db.execute_batch("PRAGMA foreign_keys=ON;")?;
         let initial_version: u32 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
         if initial_version > 1 {

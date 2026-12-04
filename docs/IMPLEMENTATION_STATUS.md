@@ -1,7 +1,9 @@
-# v0.1 実装実績 A〜X（#2〜#9）
+# v0.1 実装実績 A〜Y（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
 
-[スライスX](SLICE_X.md): W受入済み新語候補を別途明示承認に結合し、専用DB copyにQの再生・逆分解・登録・検索・履歴・exportを行う入口。元DB・旧履歴・出典・FTS不変と新規登録差分を独立検証。承認変更/途中失敗は非受入。公開回帰は実小SQLite、mock物理境界、実CI CLIと別test-only形態経路を区別。実W/X・正式品質/性能/配布未達。
+[スライスY](SLICE_Y.md): 明示importだけが新規DBを作成するよう製品CLIのopen modeを分離。読取は既存version 1のreadonly、承認/編集/取消は既存DBのREAD_WRITE no-CREATE、評価検証はevaluation-readonly。missing path全コマンドmatrixとschema0 readonly byte-preservationを公開CIで回帰。実辞書/実Q/実モデル/権利/正式品質/性能/配布未達。
+
+[スライスX](SLICE_X.md): W受入済み新語候補を別途明示承認に結合し、専用DB copyにQの再生・逆分解・登録・検索・履歴・exportを行う入口。元DB・旧履歴・出典・FTS不変と新規登録差分を独立検証。承認変更/途中失敗は非受入。公開回帰は実小SQLite、mock物理境界、実CI CLIと別test-only形態経路を区別。実W/X・正式品質/性能/配布未達.
 
 [スライスW](SLICE_W.md): R build/lookup・U全21操作・V実worker原本とS/O/v5/rightsを外部8 SHAで結合し、既露出1要求の決定を同一固定DBでQ CLIへ再生する入口。全値parity・原本・資源・隔離・非採用状態を検証。公開合成回帰と実CI CLI readonly URI回帰を区別。実Q/V/W・正式品質/性能/配布未達、実資源再probeなし。
 
