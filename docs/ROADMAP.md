@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-04。計画改訂 r19（実装スライスA〜Qの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-04。計画改訂 r20（実装スライスA〜Rの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -132,6 +132,11 @@
 
 - 製品Rust resident JSONLを追加し単発検索と根拠を共通化。新Q sourceを旧固定J実行証拠から分離。合成回帰と正式性能を区別する。資源回復後の新隔離buildと新ELF固定実辞書計測が残る。
 - 35合成component完全成功receiptで実validatorを検査、公開主/補助/改訂の整合validatorと公開合成pipelineを追加。実archive監査・権利receipt・導入/ABI・専門家・正式評価は未達。正式閾値、gold0、freeze false、全Issue openを維持。
+
+## スライスRの実装・残存条件
+
+- 新Qの固定16 sourceから専用隔離locked offline jobs1 build、厳密な成功receipt再検証、外部固定build SHAを用いた製品lookup限定計測入口を追加。実build/実計測は未実施。旧J/Pの固定証拠を上書きしない。独立資源回復時のみ実行。
+- 実wheel監査、外部権利、導入/ABI、新規推論、正式cold/warm全query・性能/品質・専門家・正式gold/releaseは未達。正式閾値・freeze false・全Issue OPENを維持。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。
