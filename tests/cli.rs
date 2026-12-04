@@ -175,3 +175,91 @@ fn offline_cli_import_lookup_and_fail_closed() {
     .success());
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn non_import_cli_commands_never_create_missing_stores() {
+    let dir = std::env::temp_dir().join(format!(
+        "lexigen-missing-store-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&dir).unwrap();
+    let cases: &[(&str, &[&str])] = &[
+        ("lookup", &["query"]),
+        ("propose", &["query"]),
+        ("lookup-resident", &[]),
+        ("context-candidates", &["query", "context"]),
+        ("compose", &["g", "r", "query", "melbi", "nanmu"]),
+        ("compose-multi", &["g", "r", "query", "melbi", "nanmu"]),
+        (
+            "approve",
+            &[
+                "g",
+                "r",
+                "melnau",
+                "definition",
+                "sense",
+                "melbi",
+                "nanmu",
+                "--approve",
+            ],
+        ),
+        (
+            "approve-multi",
+            &[
+                "g",
+                "r",
+                "melnau",
+                "definition",
+                "sense",
+                "melbi",
+                "nanmu",
+                "--approve",
+            ],
+        ),
+        ("validate-eval-db", &["manifest", "cases", "exposures"]),
+        ("dev-retrieve", &["batch"]),
+        ("analyze", &["g", "r", "query", "--baseline"]),
+        (
+            "analyze-index",
+            &["g", "r", "query", "index", "embedding", "--baseline"],
+        ),
+        ("history", &["sense"]),
+        ("edit-approved", &["sense", "1", "definition", "--approve"]),
+        ("revoke-approved", &["sense", "1", "--revoke"]),
+        ("export-approved", &["--local-export"]),
+        ("index-input", &[]),
+        ("build-index", &["embeddings"]),
+        ("hybrid", &["query", "bundle", "embedding"]),
+        ("hybrid-sqlite", &["query", "index", "embedding"]),
+    ];
+    for (name, tail) in cases {
+        let db = dir.join(format!("{name}.sqlite"));
+        let mut args = vec![(*name).to_owned(), db.to_string_lossy().into_owned()];
+        args.extend(tail.iter().map(|s| (*s).to_owned()));
+        let output = Command::new(env!("CARGO_BIN_EXE_lexigen"))
+            .args(&args)
+            .output()
+            .unwrap();
+        assert!(
+            !output.status.success(),
+            "{name} unexpectedly accepted a missing dictionary: {}",
+            String::from_utf8_lossy(&output.stdout)
+        );
+        assert!(!db.exists(), "{name} created {}", db.display());
+    }
+
+    let uninitialized = dir.join("uninitialized.sqlite");
+    drop(rusqlite::Connection::open(&uninitialized).unwrap());
+    let before = fs::read(&uninitialized).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_lexigen"))
+        .args(["lookup", uninitialized.to_str().unwrap(), "query"])
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert_eq!(fs::read(&uninitialized).unwrap(), before);
+    fs::remove_dir_all(&dir).unwrap();
+}
