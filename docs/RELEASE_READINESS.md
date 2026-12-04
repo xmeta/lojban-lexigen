@@ -30,6 +30,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスQ [SLICE_Q](SLICE_Q.md): 完全35合成component成功receiptで既存実validatorの成功・拒否経路を回帰検査。実監査の代替ではない。Rust製品residentは新sourceで、J固定runnerのsource/ELF pinは変更しない。新checkoutの旧pin拒否を回避せず、旧snapshotと新隔離buildを分離する。実Q ELF、計測、実wheel監査、権利receipt、導入/ABIは未達。
 
+スライスR [SLICE_R](SLICE_R.md): 固定Q専用source/cargo-home/targetと隔離build/成功receipt再検証、実製品lookup限定計測入口。外部固定成功SHAで結合し、旧Jの来歴を保持する。資源回復後のみ明示実行。新ELF/実性能未実施、正式ゲート・権利判断を代替しない。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |
