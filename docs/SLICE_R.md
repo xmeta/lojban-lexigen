@@ -4,13 +4,13 @@
 
 ## 1. 独立資源回復後の製品build
 
-`native_product_build.py` / `.sh` は明示実行のWindows host admissionと専用Linux network namespaceを結合する。新規 `.local-slice-r/native-product-build-v1` 以外へ出力しない。J旧root 15件、旧build-source 15件、J manifest/ELF、Q隔離16 sourceとmanifest（SHA256 `d4d44f71431ab80711432153dc3ac44c3b5e426b32aa0f5db9c74cf8c33f4a2d`）を固定。旧J rootをQ新checkoutで置き換えない。Q sourceを別の新規sourceへ複製し、既存J cargo registryから上限1 GiB/50,000 entriesの独立cacheを構成する。symlink/hardlink・安全でないpath、未知のCargo ancestor configを拒否する。
+`native_product_build.py` / `.sh` は明示実行のWindows host admissionと専用Linux network namespaceを結合する。新規 `.local-slice-r/native-product-build-v1` 以外へ出力しない。新Q sourceはmain commit `3b3bdb5b27ec34d0ee71f11e508e8b9b5f78c71a` / tree `67a80bca1ac04fb1c335d4c79fac314f105e466b` の16ファイルを `tools/native_product_q_source.sha256`（manifest SHA256 `4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946`）で固定し、現在のpublic checkoutから排他的なR stagingへ複製する。旧Q staging `.local-slice-q` は歴史的原本として保持し、読み書き・再利用しない。旧Jの15 source/manifest（SHA256 `797d9ebcdcf1da80c92790831629cad82e76447a9f13d2150c355b92c9b2f6ed`）とELF（SHA256 `5c1eeef62c269720e6e63c31af7d8c7792dbd802925ed938645c2cd0c3f19726`）は `.local-slice-j/build-source` と `.local-slice-j/linux-target/debug/lexigen` から別々に検証し、現在のrootを旧J sourceと一致させない。既存J cargo registryから上限1 GiB/50,000 entriesの独立cacheを構成する。symlink/hardlink・安全でないpath、未知のCargo ancestor configを拒否する。
 
 host CPU≤50%・RAM≥3 GiB・GPU観測・disk≥4 GiB、WSL CPU≤50%・RAM≥3 GiB・初期disk≥4 GiBとbuild直前disk≥3 GiBを要求する。`unshare -Urn` による別namespace、loのみ、IPv4/非loopback利用可能IPv6 routeなし。固定native toolchainの直接binary、環境変数の明示、`cargo build --locked --offline --jobs 1 --bin lexigen` とtimeout。自動再試行・fetch・既存cacheへの書き込みなし。成功条件はhost/child receipt、source before/after、build log、native Linux x86_64 ELFのSHA結合。現実の資源・cache容量・toolchain互換は未確認。資源gateはadmission時点の測定で、プロセス全体の強制資源quotaではない。WSLの全interop経路の遮断や独立した依存供給真正性は主張しない。
 
 `verify_completed_build(expected_sha256)` は外部保持の成功host receipt SHAを必須とし、成功receiptと参照原本を再検証する読み取り専用API。新しいELFは旧J ELFではない。buildのみであり、fmt/clippy/試験は別CI、正式品質・性能/配布は別受入条件。
 
-実行入口は `python -B tools/native_product_build.py --run`。成功時の `evidence.json` とその外部固定SHAを後続へ渡す。現状は実行しない。新Q sourceを再構成する際は、Q統合tree `07fca879fdc5b7042ccfdaacb9f588177297962e` の固定16 sourceだけを独立領域へ配置し、manifestの行形式（SHA256、空白2個、相対path、LF）とpath昇順の固定manifest SHAを照合する。既存領域を上書きしない。旧Jの15件と旧ELFも必要であり、汎用の新規インストール手順ではない。
+実行入口は `python -B tools/native_product_build.py --run`。成功時の `evidence.json` とその外部固定SHAを後続へ渡す。現状は実行しない。新Q manifestは16 sourceのSHA256をpath昇順・`SHA256  relative/path`・LFで固定し、build前後に現在のcheckoutを検証してから排他的なR stagingへコピーする。旧Jは `.local-slice-j/build-source` と旧ELFを別snapshotとして検証し、main rootの変更済み `src/main.rs` / `src/store.rs` / `tests/cli.rs` を旧Jに流用しない。`native_product_lookup_measure.py` も旧cold runnerのroot一致検査を呼ばず、旧J snapshot・ELF・他の固定参照原本・過去receiptを個別検証する。新manifest/コードはCIでのみ検査し、実build/lookupは資源回復まで行わない。
 
 ## 2. 製品lookupの限定計測
 

@@ -30,7 +30,7 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスQ [SLICE_Q](SLICE_Q.md): 完全35合成component成功receiptで既存実validatorの成功・拒否経路を回帰検査。実監査の代替ではない。Rust製品residentは新sourceで、J固定runnerのsource/ELF pinは変更しない。新checkoutの旧pin拒否を回避せず、旧snapshotと新隔離buildを分離する。実Q ELF、計測、実wheel監査、権利receipt、導入/ABIは未達。
 
-スライスR [SLICE_R](SLICE_R.md): 固定Q専用source/cargo-home/targetと隔離build/成功receipt再検証、実製品lookup限定計測入口。外部固定成功SHAで結合し、旧Jの来歴を保持する。資源回復後のみ明示実行。新ELF/実性能未実施、正式ゲート・権利判断を代替しない。
+スライスR [SLICE_R](SLICE_R.md): main `3b3bdb5b27ec34d0ee71f11e508e8b9b5f78c71a` に対応する16-file Q source manifest `tools/native_product_q_source.sha256`（SHA256 `4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946`）を固定し、現在のpublic sourceをexclusive stagingへコピー。歴史的Jは別のbuild-source snapshot/ELFで検証し、rootの旧J一致を要求しない。隔離offline build/成功receipt再検証、実製品lookup限定計測入口を維持。これはsource-pin準備のみで実build/lookup未実施。資源回復後のみ明示実行。新ELF/実性能未実施、正式ゲート・権利判断を代替しない。
 
 スライスS [SLICE_S](SLICE_S.md): 監査済み導入入口で固定audit-v5/v2成功receiptと外部認証済み権利SHAを結合し、既存導入gateを保持。公開全改訂対応結果を再検証する受入API、Q製品の保存決定・承認操作再生入口を追加。host空きRAM1,406,349,312 Bで実build/監査/導入/計測/推論なし。旧直接installerの証拠を新経路の成功と扱わない。真正な外部権利・独立専門家・正式品質/性能・配布は未達。
 

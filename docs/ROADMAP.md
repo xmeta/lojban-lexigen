@@ -188,3 +188,9 @@ v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v
 
 
 - Y follow-up regression uses a portable relative immutable file URI with an explicit subprocess working directory and compares plain-path versus URI lookup/history/export output while checking DB bytes unchanged. The public Linux CLI E2E exercises the production absolute file: URI built from the POSIX DB path; the Python parent-side read-only check uses Path.as_uri(). URI input is guaranteed for W/X lookup/history/export only; context-candidates and dev-retrieve keep filesystem-path prechecks. Direct Windows UNC paths remain unverified and are not claimed.
+
+
+### R source-pin follow-up after Y
+
+- New Q source manifest `tools/native_product_q_source.sha256` fixes the 16-file source set at main `3b3bdb5b27ec34d0ee71f11e508e8b9b5f78c71a` (manifest SHA256 `4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946`). R copies only this pinned public source set into its exclusive staging tree.
+- Historical J source and ELF are now checked from `.local-slice-j/build-source` and the fixed J ELF, not by requiring the changed main root to equal old J. The old Q staging tree and old J evidence remain untouched. R build/lookup are still not executed; no resource probe or WSL launch is permitted before an independent resource-recovery event.

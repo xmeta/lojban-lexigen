@@ -66,6 +66,31 @@ def verified_build(pin):
     return b
 
 
+def verify_historical_reference():
+    # Keep the old J oracle immutable without requiring its source files to
+    # remain duplicated at the now-updated repository root.
+    j=build.historical_j_pins()
+    for path,expected in cold.PINS.items():
+        if path==".local-slice-j/source-sha256.txt":
+            continue  # already checked with the historical J manifest above
+        require(build.digest(build.safe_under(ROOT,path),512*2**20)==expected,
+                "historical_reference_pin")
+    prior_path=build.safe_under(ROOT,cold.PRIOR)
+    old=cold.ls.strict_json(prior_path.read_bytes())
+    require(isinstance(old,dict) and old.get("completed")==4
+            and old.get("complete_cold_smoke") is False and old.get("latency_s") is None
+            and isinstance(old.get("trial_hashes"),list) and len(old["trial_hashes"])==4,
+            "prior_scope_mismatch")
+    for i,h in enumerate(old["trial_hashes"]):
+        require(isinstance(h,str) and build.HEX.fullmatch(h),"prior_trial_hash")
+        file=prior_path.parent/("trial-%02d.json"%i)
+        require(build.digest(file,65536)==h,"prior_trial_changed")
+        row=cold.ls.strict_json(file.read_bytes())
+        require(row.get("candidate_count")==cold.EXPECTED_COUNT
+                and row.get("stdout_sha256")==cold.EXPECTED_STDOUT,"prior_result_mismatch")
+    return j
+
+
 def parse_result(raw,query,db):
     require(0<len(raw)<=MAX_OUTPUT,"output_budget")
     # The historical raw pretty-printed stdout pin also binds all semantic
@@ -302,7 +327,7 @@ def child(parent,ap):
         network_ok(report["namespace"],report["route_probe"])
         report["initial_resources"]=gate()
         require(verified_build(a["build"]["evidence_sha256"])==a["build"],"build_changed")
-        cold.pins()
+        verify_historical_reference()
         db=OUT/"fixture.sqlite"
         report["corpus_rows"]=cold.prior.snapshot(ROOT/cold.DB,db)
         report["backup_sha256"]=build.digest(db,512*2**20)
@@ -357,7 +382,7 @@ def child(parent,ap):
         report["cold_summary"]=summarize([r["elapsed_s"] for r in report["cold"]],N)
         report["resident_first_s"]=report["resident"][0]["elapsed_s"]
         report["resident_repeat_summary"]=summarize([r["elapsed_s"] for r in report["resident"][1:]],3)
-        cold.pins()
+        verify_historical_reference()
         require(build.digest(db,512*2**20)==report["backup_sha256"] and runner_pins()==a["runner"]
                 and verified_build(a["build"]["evidence_sha256"])==a["build"]
                 and build.digest(OUT/"admission.json",65536)==ap
@@ -381,7 +406,7 @@ def host(pin):
         g=resource_gate();disk=shutil.disk_usage(ROOT).free
         report.update(host_gate=g,disk_free_bytes=disk)
         require(cold.admission(g,disk),"host_resource_refused")
-        b=verified_build(pin);cold.pins()
+        b=verified_build(pin);verify_historical_reference()
         a=dict(gate=g,disk_free_bytes=disk,build=b,runner=runner_pins())
         ap=cold.write_new(OUT/"admission.json",a)
         report["admission_sha256"]=ap
@@ -405,7 +430,7 @@ def host(pin):
         require(build.digest(OUT/"fixture.sqlite",512*2**20)==r["backup_sha256"] and
                 verified_build(pin)==b and runner_pins()==a["runner"] and
                 build.read_json(OUT/"admission.json",ap)==a,"host_post_pins")
-        cold.pins()
+        verify_historical_reference()
         report.update(complete=True,child=r)
     except Exception as exc:
         report.update(complete=False,failure=type(exc).__name__+": "+str(exc)[:100])
@@ -432,6 +457,32 @@ class Tests(unittest.TestCase):
             ipv6_nonloopback_usable_routes=0)
         network_ok(n,dict(ipv4=101,ipv6=99))
         with self.assertRaises(ValueError):network_ok(n,dict(ipv4=0,ipv6=99))
+
+    def test_historical_reference_uses_separate_j_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            other=root/"other.txt"; other.write_bytes(b"pinned public input")
+            prior_dir=root/"prior"; prior_dir.mkdir()
+            trial_hashes=[]
+            for i in range(4):
+                path=prior_dir/("trial-%02d.json"%i)
+                raw=json.dumps({"candidate_count":20,"stdout_sha256":"b"*64}).encode()
+                path.write_bytes(raw); trial_hashes.append(hash_bytes(raw))
+            prior_raw=json.dumps({"completed":4,"complete_cold_smoke":False,
+                                  "latency_s":None,"trial_hashes":trial_hashes}).encode()
+            (prior_dir/"evidence.json").write_bytes(prior_raw)
+            pins={".local-slice-j/source-sha256.txt":"c"*64,
+                  "other.txt":hash_bytes(other.read_bytes()),
+                  "prior/evidence.json":hash_bytes(prior_raw)}
+            with patch.multiple(sys.modules[__name__],ROOT=root):
+                with patch.object(build,"historical_j_pins",return_value={"src/main.rs":"a"*64}):
+                    with patch.object(cold,"PINS",pins),patch.object(cold,"PRIOR","prior/evidence.json"),\
+                         patch.object(cold,"EXPECTED_COUNT",20),patch.object(cold,"EXPECTED_STDOUT","b"*64):
+                        self.assertEqual(verify_historical_reference(),{"src/main.rs":"a"*64})
+                        other.write_bytes(b"tampered")
+                        with self.assertRaisesRegex(ValueError,"historical_reference_pin"):
+                            verify_historical_reference()
+
 
     def test_full_replay(self):
         # Synthetic lookup oracle only. Real raw file binding, JSONL parser,
