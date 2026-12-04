@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-05。計画改訂 r22（実装スライスA〜Tの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-05。計画改訂 r23（実装スライスA〜Uの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -147,6 +147,11 @@
 
 - Sの21操作を新規T領域で実行する親生出力・全子ファイル・最終辞書/出典/FTS照合付き受入入口、全21操作の公開合成回帰を追加。実Q build/lookup/21操作未達。
 - S監査済み導入・O導入・audit-v5・外部権利の4 SHAを必須とするnative推論入口、主/補助全改訂の独立索引結合を追加。実監査、真正権利、実導入/ABI、新規推論、独立評価・正式性能/配布は未達。独立資源回復を確認できず再probe/実処理なし。全正式閾値、gold0、freeze false、全Issue OPEN維持。
+
+## スライスUの実装・残存条件
+
+- Tの最終DB照合から、承認前・登録後・編集後・取消後の4状態と21操作のhash連鎖・実CLI形態証拠/出典・FTS MATCHを独立再検証する専用実行入口へ拡張。公開fixtureは実Rust CLIによる検索・索引・編集/取消/履歴/再検索・本番pin拒否と、別のtest-only Rustハーネスによる形態依存の意味/造語/承認を区別。初回CIの本番pin拒否による失敗は保持。ローカル実Q・正式性能は未達。新規実機資源probeなし。
+- T推論成功の外部固定5 SHA・全outer raw・S/O/v5/rights来歴を再検証するAPI追加。旧Oはinner worker rawを保存しないため全モデル結果再生は未達。真正外部権利、実監査/導入/ABI/推論、独立専門家・正式品質/性能/配布未達。gold0/freeze false、正式閾値不変、全Issue OPEN。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

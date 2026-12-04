@@ -1,0 +1,150 @@
+//! Test-only bridge to the unmodified production modules.
+//! This is not the product executable and never accepts real morphology data.
+#![allow(dead_code)]
+#[path = "../src/model_retrieval.rs"]
+mod model_retrieval;
+#[path = "../src/morph.rs"]
+mod morph;
+#[path = "../src/retrieval.rs"]
+mod retrieval;
+#[path = "../src/semantic.rs"]
+mod semantic;
+#[path = "../src/semantic_detail.rs"]
+mod semantic_detail;
+#[path = "../src/sqlite_vectors.rs"]
+mod sqlite_vectors;
+#[path = "../src/store.rs"]
+mod store;
+use serde_json::{json, Value};
+use std::path::Path;
+use store::{Proposal, Row, Store};
+type Error = Box<dyn std::error::Error + Send + Sync>;
+
+fn execute(args: &[String]) -> Result<Value, Error> {
+    let lex = morph::Lexicon::synthetic_fixture();
+    match args.first().map(String::as_str) {
+        Some("analyze") if args.len() >= 6 => {
+            let db = Store::open(&args[1])?;
+            let req = semantic::prepare(&db, &args[4], &args[6..])?;
+            let path = (args[5] != "--baseline").then(|| Path::new(&args[5]));
+            semantic::analyze(&db, &lex, req, path)
+        }
+        Some("analyze-index") if args.len() >= 8 => {
+            let db = Store::open(&args[1])?;
+            let (req, status) = match sqlite_vectors::hybrid(
+                &db,
+                &args[4],
+                Path::new(&args[5]),
+                Path::new(&args[6]),
+            ) {
+                Ok(rank) => {
+                    let rows = |key: &str| -> Result<Vec<Row>, Error> {
+                        Ok(rank[key]
+                            .as_array()
+                            .ok_or("rank array")?
+                            .iter()
+                            .map(|v| serde_json::from_value(v["row"].clone()))
+                            .collect::<Result<Vec<_>, _>>()?)
+                    };
+                    let existing = rows("candidates")?;
+                    let components = rows("components")?;
+                    let req = semantic::prepare_with_ranked(
+                        &db,
+                        &args[4],
+                        &args[8..],
+                        Some(semantic::RankedInput {
+                            corpus_sha256: rank["metadata"]["corpus_sha256"]
+                                .as_str()
+                                .ok_or("corpus")?,
+                            provenance_sha256: rank["metadata"]["provenance_sha256"]
+                                .as_str()
+                                .ok_or("provenance")?,
+                            existing: &existing,
+                            components: &components,
+                        }),
+                    )?;
+                    (req, "validated_index")
+                }
+                Err(_) => (
+                    semantic::prepare(&db, &args[4], &args[8..])?,
+                    "index_unavailable_invalid_or_stale_lexical_fallback",
+                ),
+            };
+            let path = (args[7] != "--baseline").then(|| Path::new(&args[7]));
+            let mut result = semantic::analyze(&db, &lex, req, path)?;
+            result["index_status"] = json!(status);
+            Ok(result)
+        }
+        Some("compose-multi") if (7..=11).contains(&args.len()) => {
+            let db = Store::open(&args[1])?;
+            let existing = db.search(&args[4], 20)?;
+            if !existing.is_empty() {
+                return Ok(
+                    json!({"outcome":"ambiguous","candidates":existing,"approval_status":"unapproved"}),
+                );
+            }
+            let roots = args[5..].iter().map(String::as_str).collect::<Vec<_>>();
+            let mut choices = Vec::new();
+            for candidate in lex.generate_multi(&roots)? {
+                if !db.exact_word_exists(&candidate.word)? {
+                    choices.push(candidate);
+                }
+            }
+            Ok(
+                json!({"outcome":if choices.is_empty() {"abstain"} else {"proposed"},
+                      "candidates":choices,"approval_status":"unapproved"}),
+            )
+        }
+        Some("decompose-multi") if args.len() == 4 => {
+            Ok(json!({"candidates":lex.decompose_multi(&args[3])?}))
+        }
+        Some("approve-multi")
+            if (10..=14).contains(&args.len()) && args.last().is_some_and(|x| x == "--approve") =>
+        {
+            let mut db = Store::open(&args[1])?;
+            let p = Proposal {
+                word: args[4].clone(),
+                definition: args[5].clone(),
+                source_id: "approved".into(),
+                sense_id: args[6].clone(),
+            };
+            let roots = args[7..args.len() - 1]
+                .iter()
+                .map(String::as_str)
+                .collect::<Vec<_>>();
+            db.approve_multi_validated(&p, &lex, &roots)?;
+            Ok(
+                json!({"approval_status":"approved_local_only","semantic_status":"unknown",
+                      "word":p.word,"sense_id":p.sense_id,"evidence":db.approval_evidence(&p.sense_id)?}),
+            )
+        }
+        _ => Err("unsupported test-only fixture operation".into()),
+    }
+}
+
+/// Private protocol: the Python fixture supplies one command in a temp dir.
+/// Ordinary cargo test checks the test lexicon itself; explicit CI must also
+/// run the Python fixture with --fixture-harness for the subprocess workflow.
+#[test]
+fn public_fixture_bridge() {
+    let Ok(input) = std::env::var("LEXIGEN_PUBLIC_FIXTURE_ARGS") else {
+        let lex = morph::Lexicon::synthetic_fixture();
+        let candidates = lex.generate_multi(&["melbi", "nanmu"]).unwrap();
+        let expected = candidates.iter().find(|c| c.word == "melnau").unwrap();
+        assert_eq!(
+            lex.decompose_multi("melnau").unwrap(),
+            vec![expected.clone()]
+        );
+        return;
+    };
+    assert!(input.len() < 32768);
+    let args: Vec<String> = serde_json::from_str(&input).unwrap();
+    let result = match execute(&args) {
+        Ok(v) => json!({"ok":true,"value":v}),
+        Err(e) => json!({"ok":false,"value":{"error":e.to_string()}}),
+    };
+    println!(
+        "PUBLIC_FIXTURE_RESPONSE {}",
+        serde_json::to_string(&result).unwrap()
+    );
+}

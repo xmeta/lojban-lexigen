@@ -36,6 +36,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスT [SLICE_T](SLICE_T.md): 新Q横断実行の親生出力・全子成果・最終辞書/FTS/出典の再検証、監査済みS/O導入とaudit-v5/権利の4外部SHAを必須とする推論入口、主/補助の全公開改訂検証を追加。実Q・実依存・真正権利・実推論・正式品質/性能の代用ではない。旧直接入口を正式T成功と扱わない。
 
+スライスU [SLICE_U](SLICE_U.md): 実Q workflowの中間3 checkpointと最終DB、FTS MATCH/原本・形態証拠・段階時間の限定受入、公開fixtureの実CLI CI入口と別test-only形態依存ハーネス。本番辞書pinを保持し、初回CI失敗を記録。T推論成功は追加の外部T SHAでouter rawまで再検証するが、旧Oで失われるinner worker rawは復元不能としてfull_model_result_acceptance=false。実監査/権利/導入/推論・正式評価/配布は未達。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |
