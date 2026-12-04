@@ -10,6 +10,7 @@ import hashlib
 import json
 import sqlite3
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -30,6 +31,11 @@ def require(ok, reason):
 
 def string(v):
     return isinstance(v, str) and bool(v.strip()) and "\0" not in v and len(v) <= 65536
+
+
+def actor_key(v):
+    require(string(v),"invalid actor ID")
+    return unicodedata.normalize("NFKC",v).strip().casefold()
 
 
 def strings(v):
@@ -92,11 +98,15 @@ def validate_edit(case, fields, keys, sources, memberships):
         require(not row["acceptable_alternatives"],"existing alternatives conflict with stratum")
     if row["gold_component_sets"] is not None:
         require(isinstance(row["gold_component_sets"],list),"invalid component alternatives")
+        seen_alternatives=set()
         for alt in row["gold_component_sets"]:
             require(isinstance(alt,dict) and set(alt)=={"components","relation"} and string(alt["relation"]),"invalid relation")
             cs=alt["components"]
             require(isinstance(cs,list) and 2<=len(cs)<=6,"invalid component length")
             refs.update(key(c,keys,True) for c in cs)
+            ident=ex.canonical(alt)
+            require(ident not in seen_alternatives,"duplicate component alternative")
+            seen_alternatives.add(ident)
     if row["expected_outcomes"] is not None:
         require(bool(strings(row["expected_outcomes"])) and set(row["expected_outcomes"])<=OUTCOMES,"invalid expected outcomes")
     if row["tags"] is not None:strings(row["tags"])
@@ -104,9 +114,9 @@ def validate_edit(case, fields, keys, sources, memberships):
     if row["place_rubric"] is not None:
         require(isinstance(row["place_rubric"],list),"invalid place rubric")
         seen=set()
-        for p in row["place_rubric"]:
+        for i,p in enumerate(row["place_rubric"],1):
             require(isinstance(p,dict) and set(p)=={"index","role","reason","component_sense_id","component_place"},"invalid place fields")
-            require(type(p["index"]) is int and 1<=p["index"]<=5 and p["index"] not in seen and string(p["role"]) and string(p["reason"]),"invalid place")
+            require(type(p["index"]) is int and 1<=p["index"]<=5 and p["index"]==i and p["index"] not in seen and string(p["role"]) and string(p["reason"]),"invalid place")
             seen.add(p["index"])
             if p["component_sense_id"] is None:require(p["component_place"] is None,"unbound component place")
             else:
@@ -129,10 +139,10 @@ def template(packet_raw, exposure_raw):
                         "reason":None,"status":"defer"} for c in packet["cases"]]}
 
 
-def adjudicate(raw, packet_raw, exposure_raw, cases, reviews, keys, sources, memberships):
+def adjudicate(raw, packet_raw, exposure_raw, cases, reviews, keys, sources, memberships, prior_adjudication_digests=()):
     a=intake.load_json(raw)
     require(isinstance(a,dict) and set(a)=={"schema","intake_sha256","exposures_sha256","adjudicator","records"} and a["schema"]=="dev-adjudication-v1","invalid adjudication")
-    require(a["intake_sha256"]==intake.digest(packet_raw) and a["exposures_sha256"]==intake.digest(exposure_raw),"stale adjudication")
+    require(a["intake_sha256"]==intake.digest(packet_raw) and (a["exposures_sha256"]==intake.digest(exposure_raw) or intake.digest(raw) in prior_adjudication_digests),"stale adjudication")
     require(string(a["adjudicator"]),"missing adjudicator")
     require(isinstance(a["records"],list),"invalid adjudication records")
     result={}
@@ -145,7 +155,7 @@ def adjudicate(raw, packet_raw, exposure_raw, cases, reviews, keys, sources, mem
         require(set(strings(rec["review_record_sha256"]))==hashes,"adjudication must bind all review records")
         row=validate_edit(cases[cid],rec["edits"],keys,sources,memberships)
         if rec["status"]=="provisional_resolution":
-            require(len({r["reviewer_id"] for r in inputs if r["record"]["status"]=="submitted"})>=2 and all(r["reviewer_id"]!=a["adjudicator"] for r in inputs),"two submitted records and separate adjudicator required")
+            require(len({actor_key(r["reviewer_id"]) for r in inputs if r["record"]["status"]=="submitted"})>=2 and all(actor_key(r["reviewer_id"])!=actor_key(a["adjudicator"]) for r in inputs),"two submitted records and separate adjudicator required")
             require(all(row[f] is not None for f in intake.UNLABELLED),"unresolved curation fields")
             require(bool(row["evidence_source_ids"]),"missing evidence")
             if row["primary_stratum"]==5:require(bool(row["gold_component_sets"]),"missing component alternatives")
@@ -153,23 +163,35 @@ def adjudicate(raw, packet_raw, exposure_raw, cases, reviews, keys, sources, mem
     return result
 
 
-def run(packet_raw, expected_raw, exposure_raw, db, submissions, adjudication=None):
+def run(packet_raw, expected_raw, exposure_raw, db, submissions, adjudication=None, anchored_previous=None):
     require(packet_raw==expected_raw,"intake differs from original draft/pilot")
     packet=intake.load_json(packet_raw)
     digest,provenance,keys,sources,memberships=corpus(db)
     require((digest,provenance)==(packet["provisional_corpus_sha256"],packet["provisional_provenance_sha256"]),"stale corpus")
     exposures=strings(intake.load_json(exposure_raw)); norm={ex.normalized(x) for x in exposures}
     require("" not in norm,"empty normalized exposure")
+    # Replay of byte-identical submissions from an externally anchored prior
+    # revision is allowed across monotonic exposure expansion. New submissions
+    # must bind the current registry. The caller verifies the ancestor chain.
+    prior_submissions=set(); prior_adjudications=set()
+    if anchored_previous is not None:
+        require(anchored_previous["intake_sha256"]==intake.digest(packet_raw),"previous intake changed")
+        require(set(anchored_previous["exposure_registry"])<=set(exposures),"previous exposure omitted")
+        prior_submissions={r["submission_sha256"] for rs in anchored_previous["records_by_case"].values() for r in rs}
+        prior_adjudications={r["adjudication_sha256"] for r in anchored_previous["provisional_adjudications"].values()}
     require(all(ex.normalized(c["query"]) in norm for c in packet["cases"]),"unregistered draft exposure")
     cases={c["case_id"]:c for c in packet["cases"]}
-    reviews=collections.defaultdict(list); seen=set(); reviewers={}; extra=set()
+    reviews=collections.defaultdict(list); seen=set(); reviewers={}; actor_ids={}; extra=set()
     for raw in submissions:
         s=intake.load_json(raw)
         require(isinstance(s,dict) and set(s)=={"schema","intake_sha256","exposures_sha256","reviewer","records"} and s["schema"]=="dev-review-submission-v1","invalid submission")
-        require(s["intake_sha256"]==intake.digest(packet_raw) and s["exposures_sha256"]==intake.digest(exposure_raw),"stale submission")
+        require(s["intake_sha256"]==intake.digest(packet_raw) and (s["exposures_sha256"]==intake.digest(exposure_raw) or intake.digest(raw) in prior_submissions),"stale submission")
         r=s["reviewer"]
         require(isinstance(r,dict) and set(r)=={"id","competence_evidence_ref","independence_attestation","blind_attestation"} and all(string(x) for x in r.values()),"missing reviewer declarations")
         rid=r["id"]
+        normalized_id=actor_key(rid)
+        require(normalized_id not in actor_ids or actor_ids[normalized_id]==rid,"ambiguous normalized reviewer identity")
+        actor_ids[normalized_id]=rid
         require(rid not in reviewers or reviewers[rid]==r,"conflicting reviewer identity")
         reviewers[rid]=r
         require(isinstance(s["records"],list) and bool(s["records"]),"empty submission")
@@ -183,7 +205,7 @@ def run(packet_raw, expected_raw, exposure_raw, db, submissions, adjudication=No
             row=validate_edit(cases[cid],rec["edits"],keys,sources,memberships)
             if row["optional_context"]:extra.add(row["optional_context"]);extra.add(row["query"]+" "+row["optional_context"])
             reviews[cid].append({"reviewer_id":rid,"submission_sha256":intake.digest(raw),"record":rec})
-    decisions=adjudicate(adjudication,packet_raw,exposure_raw,cases,reviews,keys,sources,memberships) if adjudication is not None else {}
+    decisions=adjudicate(adjudication,packet_raw,exposure_raw,cases,reviews,keys,sources,memberships,prior_adjudications) if adjudication is not None else {}
     for d in decisions.values():
         row=d["case"]
         if row["optional_context"]:extra.add(row["optional_context"]);extra.add(row["query"]+" "+row["optional_context"])
@@ -238,6 +260,8 @@ class Tests(unittest.TestCase):
         self.assertIn("x",adjudicate(ex.canonical(decision),b"p",b"e",{"x":c},reviews,keys,sources,memberships))
         decision["adjudicator"]="a"
         with self.assertRaises(ValueError):adjudicate(ex.canonical(decision),b"p",b"e",{"x":c},reviews,keys,sources,memberships)
+        decision["adjudicator"]="Ａ"
+        with self.assertRaises(ValueError):adjudicate(ex.canonical(decision),b"p",b"e",{"x":c},reviews,keys,sources,memberships)
         decision["adjudicator"]="c";decision["records"][0]["review_record_sha256"]=[]
         with self.assertRaises(ValueError):adjudicate(ex.canonical(decision),b"p",b"e",{"x":c},reviews,keys,sources,memberships)
 
@@ -271,6 +295,12 @@ class Tests(unittest.TestCase):
         self.assertFalse(state["human_gate"])
         self.assertFalse(state["fixed_test_freeze_allowed"])
         with self.assertRaises(ValueError):run(packet,packet,exposure_raw,db,[records[0],records[0]])
+        with self.assertRaises(ValueError):run(packet,packet,exposure_raw,db,[records[0],submission("Ｒ1")])
+        expanded=ex.canonical(intake.load_json(exposure_raw)+["synthetic extra exposure"])
+        with self.assertRaises(ValueError):run(packet,packet,expanded,db,records)
+        replay=run(packet,packet,expanded,db,records,anchored_previous=state)
+        self.assertEqual(replay["records_by_case"],state["records_by_case"])
+        with self.assertRaises(ValueError):run(packet,packet,expanded,db,[*records,submission("r3")],anchored_previous=state)
         with self.assertRaises(ValueError):run(packet,b"other",exposure_raw,db,records)
         db.close()
 
