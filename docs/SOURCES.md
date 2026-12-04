@@ -1,4 +1,4 @@
-# 出典・取得監査（#2、2026-12-04 JST）
+# 出典・取得監査（#2、2026-12-05 JST）
 状態: 調査中。取得成功は全語彙の正確性・網羅性・再配布許可を保証しない。原データはコミットしない。
 
 ## 採用候補と実取得結果
@@ -7,8 +7,8 @@
 | LLG-G | https://www.lojban.org/publications/wordlists/gismu.txt | 取得成功、368403 bytes、ASCII、1342個の5文字語形候補（重複0）。混在する短いcmavo行とヘッダを別処理する |
 | LLG-R | https://www.lojban.org/publications/wordlists/rafsi.txt | 取得成功、30883 bytes、ASCII、1545行/rafsiキー重複0。cmavo由来も含む |
 | LLG-PD | https://www.lojban.org/publications/wordlists/public_domain.txt | 取得成功、1023 bytes。LLGのpublic domain宣言と由来・連絡先記載の要請 |
-| CLL | https://lojban.github.io/cll/4/11/ , /4/12/ , /4/13/ | 3節を取得。生成・採点・例の規範候補。本文の転載はせず、固定版の特定は残作業 |
-| CLL-12 | https://vrici.lojban.org/~gleki/cll/xhtml_section_chunks/chapter-lujvo.html | 項構造の設計指針。形態合格から意味同値を導かない。固定版照合は未完 |
+| CLL | https://lojban.org/publications/cll/cll_v1.1_book.pdf （閲覧用HTML: https://lojban.github.io/cll/4/11/ , /4/12/ , /4/13/） | 公式PDFの書誌情報で Version 1.1 / Generated 2016-08-26 を確認。§4.11–4.13（pp.68–70）を形態生成・採点の規範参照に固定。HTMLは閲覧用参照で、PDFとの完全な内容/バイト同一性は未検証 |
+| CLL-12 | https://lojban.org/publications/cll/cll_v1.1_book.pdf §12（pp.263–281） （閲覧用HTML: https://vrici.lojban.org/~gleki/cll/xhtml_section_chunks/chapter-lujvo.html） | CLL v1.1の項構造設計指針。HTMLは閲覧補助であり、規範参照は公式PDF。形態合格から意味同値を導かない |
 | JV | https://jbovlaste.lojban.org/export/xml.html | 読取専用化、後継Lensisku、public domain表示を確認。en/ja XMLはCAPTCHA画面が返り未取得。XMLとして取り込まない |
 | LS-JA | https://lensisku.lojban.org/api/export/cached/ja/json | 取得成功、1307968 bytes、2493件、2493個の非空かつ一意なdefinition_id、2493個の異なるword。日本語Unicode確認。キャッシュは全定義を含むとは限らない |
 | LS-EN | https://lensisku.lojban.org/api/export/cached/en/json | HTTP 404。liveキャッシュの英語カバレッジは未確定 |
@@ -16,7 +16,15 @@
 | BEKKO | https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m | モデルカード上MIT、384次元、query/document共通encode、prefix不要、正規化指定。実ファイル/依存/版/推論は未取得・未検証 |
 
 公式一覧の索引: https://lojban.org/publications/wordlists/ 、https://mw.lojban.org/papri/lojban_Wordlists 。
-LLGの宣言が掲示されている公式一覧を基礎辞書候補とする。配布時は宣言の適用範囲を確認し、出典・由来・LLGへの参照を保持する。Lensisku側のpublic domain投稿条件は公開ページで確認したが、キャッシュの全フィールド・付帯データの再配布は未承認。ユーザー識別情報を含むため取り込みは語彙の許可フィールドに限定し、原JSONやユーザー情報を公開しない。CLL規則は参照のみ、本文/例の再配布は別途確認。コード/モデル/依存は別ライセンスとして確認する。
+LLGの宣言が掲示されている公式一覧を基礎辞書候補とする。公開のwordlist索引はgismu/rafsiを含む各種一覧をpublic-domain材料として説明し、public-domain declarationへのリンクを掲示している。配布時は宣言の適用範囲を確認し、出典・由来・LLGへの参照を保持する。Lensiskuは公開ページで全コンテンツをpublic domainと表示し、投稿者にも許容される法域の範囲でpublic domainへの提供を求める。ただしキャッシュの全フィールド・付帯データの再配布は別途確認し、ユーザー識別情報を含むため取り込みは許可された語彙フィールドに限定し、原JSONやユーザー情報を公開しない。コード/モデル/依存はデータと別ライセンスとして確認する。
+
+## CLL v1.1の固定版と利用条件
+
+公式配布PDF `cll_v1.1_book.pdf` の表紙/書誌情報に `Version 1.1, Generated 2016-08-26` とある。§4.11（lujvo-making algorithm）、§4.12（scoring algorithm）、§4.13（examples）はpp.68–70、§12（place structures）はpp.263–281を参照版として固定する。既存のCLL 4.11/4.12/4.13 SHA値は取得済みHTML節の原バイトに対するもので、公式PDFのSHAではない。HTML節と公式PDFの完全な一致は確認していないため、HTML hashをPDF hashまたはPDF同一性の証明として扱わない。
+
+CLL §1.8（PDF pp.13–14）は Copyright ©1997 The Logical Language Group, Inc. とし、著作権・許諾通知を保持する逐語コピーの配布、変更を明示し同一の許諾通知のもとで派生物全体を配布する変更版、所定条件の翻訳を許可する。Chapter 21の内容は同節でpublic domainと明記される。したがってCLL全体をpublic domainと扱わない。本プロジェクトは規則の参照に限定し、本文・例文の転載をしない。将来、本文や例を複製・改変する場合は当該通知と派生物条件を個別に満たす必要がある。
+
+公開参照: https://lojban.org/publications/cll/cll_v1.1_book.pdf （版情報・§1.8・§4・§12）、https://lojban.org/publications/cll/ （公式配布物一覧）、https://lojban.github.io/cll/4/11/ （閲覧用HTML）、https://mw.lojban.org/papri/lojban_Wordlists （wordlistのpublic-domain説明）、https://lensisku.lojban.org/wiki/mini-dictionary （Lensiskuのpublic-domain表示）。
 
 ## 取得バイトの固定
 SHA-256（実取得バイト、改行/文字コード変換前）:
@@ -83,4 +91,4 @@ CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固�
 - 公開に許可されたmanifestと集計のみGitHubへ。オフラインimportの再現手順とハッシュ固定を#3で実装する。
 
 ## 残作業
-英語lujvo/fu'ivlaの代替dumpは取得済み。元の版・生成条件・再配布条件とliveとの差分、Lensiskuの版/キャッシュ生成条件と再配布条件、CLL版/ライセンス、モデルファイル実物、独立参照実装の比較、既存非公開資産の所有者許可と固定APIを確定する。いずれも未完。#2の完了チェックは独立査読と証拠確認後。
+英語lujvo/fu'ivlaの代替dumpは取得済みだが、元の版・生成条件・再配布条件とliveとの差分は未確定。Lensiskuの版/キャッシュ生成条件・全フィールドの再配布条件、Bekko実ファイルのhash/依存/実行版、独立参照実装の固定版・比較、既存非公開Rust資産の所有者許可・ライセンス・固定API、35 Linux wheelの真正な権利判断は未完。CLL v1.1の規範版と§1.8の許諾条件は上記のとおり一次資料で確認したが、HTML節との完全一致やCLL本文/例の再配布は承認していない。#2の完了チェックは残件の解消、独立査読、証拠確認後に限る。
