@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-05。計画改訂 r21（実装スライスA〜Sの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-05。計画改訂 r22（実装スライスA〜Tの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -142,6 +142,11 @@
 
 - 独立host観測CPU11.7%、空きRAM1,406,349,312 Bで実行不可。Q実製品のbuild/lookup成功後に固定証拠を用いる21操作の横断再生入口を追加。旧J/M/R証拠を保持する。
 - audit-v5/v2成功と真正外部権利receiptの両方を要求する導入入口、公開評価の全改訂対応原本再検証を追加。実監査・導入/ABI・推論・専門家・正式評価・配布は未達。再試行禁止、正式閾値不変、gold0/freeze false。
+
+## スライスTの実装・残存条件
+
+- Sの21操作を新規T領域で実行する親生出力・全子ファイル・最終辞書/出典/FTS照合付き受入入口、全21操作の公開合成回帰を追加。実Q build/lookup/21操作未達。
+- S監査済み導入・O導入・audit-v5・外部権利の4 SHAを必須とするnative推論入口、主/補助全改訂の独立索引結合を追加。実監査、真正権利、実導入/ABI、新規推論、独立評価・正式性能/配布は未達。独立資源回復を確認できず再probe/実処理なし。全正式閾値、gold0、freeze false、全Issue OPEN維持。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。
