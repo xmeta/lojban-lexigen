@@ -100,6 +100,12 @@ jobs:
       - run: python3 -B -S tools/product_workflow_replay.py --self-test
       - run: bash -n tools/native_runtime_admitted_install.sh
       - run: bash -n tools/product_workflow_replay.sh
+      - run: python3 -B -S tools/product_workflow_admission.py --self-test
+      - run: python3 -B -S tools/product_workflow_regression.py
+      - run: python3 -B -S tools/native_runtime_admitted_inference.py --self-test
+      - run: python3 -B -S tools/public_evaluation_complete_history.py --self-test
+      - run: bash -n tools/product_workflow_admission.sh
+      - run: bash -n tools/native_runtime_admitted_inference.sh
       - run: bash -n tools/native_runtime_audit_v4.sh
       - run: bash -n tools/native_runtime_audit_resume.sh
       - run: bash -n tools/native_lexical_resident.sh

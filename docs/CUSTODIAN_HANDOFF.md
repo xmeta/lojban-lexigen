@@ -49,6 +49,10 @@ Qでは `public_auxiliary_bundle.validate` に許諾済み公開raw bytesと登�
 
 提出前に独立管理者は実際の本人性・所属/能力・権限・独立性を開発者以外の経路で確認し、専門家2名以上の盲検個別提出と別裁定者による裁定の対応を私有台帳に記録する。形態159件は個別2判定と別裁定を要する。権利担当は各資産の出典、固定hash、実行許可と再配布許可、通知・帰属、判断根拠、判断主体の権限を私有保存する。開発側への提供は許諾済み公開集計と独立保持hashに限定。外部主体の真正性はこのAPIで認証しない。自己生成receiptでの承認は禁止。
 
-## 6. 未決
+## 6. 主・補助全公開改訂の提出（T）
+
+Sの10 anchorsに加え、独立管理者が公開時に別保管する索引rawのSHA256を別経路で受領する。索引は `schema="public-evaluation-complete-history-v1"`, `manifest_sha256`, `registry_sha256`, `entries` の厳密4キー。entriesは最新から順に `revision`（連続整数）, `revision_sha256`, `result_sha256`, `auxiliary_sha256` の組。開発側へ渡す全改訂を `(revision raw, 主schema2 raw, 補助schema1 raw)` の三つ組として提出し、`public_evaluation_complete_history.verify(manifest_raw, registry_raw, index_raw, history, anchors=anchors, index_sha256=external_index_sha256)` を呼ぶ。32改訂、総32 MiB、各2 MiB（索引64 KiB）の上限。全祖先、主結果の保存validation、全補助算術/主指標整合、各層・armの補助eligible census不変を検査する。既存Sの最新補助のみの検証は完全履歴の代用不可。真正な外部管理者・事前登録・権限・独立性・私有評価・再標本化・許諾は引き続き別確認。公開許諾のないraw/私有データは提出しない。索引SHAを開発側で自己発行して承認しない。合成fixture以外の実提出なし。
+
+## 7. 未決
 
 独立管理者、人間専門家2名以上、別裁定者、許諾権者の実提出なし。正式gold0、実test未生成・未閲覧。開発r4は96群1884候補全ambiguous。受入閾値はPROJECT_GOAL/EVALUATION_PROTOCOLのまま。正式品質制約付きPareto・全機能offline・リリース未達。公開結果に含められない失敗例は私有保管、開発側には許諾済み集計のみ。開発側の追加技術作業は独立参照、実推論隔離、補助指標と資源計測、実用機能の検証を継続する。
