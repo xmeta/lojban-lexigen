@@ -180,3 +180,8 @@ v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v
 - 製品CLIのDB open modeを分離。明示的なimportだけが新規DBを作成し、検索/提案/構成/分析/履歴/export/索引/検索融合は既存version 1 DBのreadonly接続、承認/編集/取消は既存DBへのREAD_WRITE接続（CREATEなし）を使用する。評価DB検証はapproved overlayを拒否する既存evaluation-readonly経路へ統一。
 - 公開CLI回帰で、DBを読む/変更する全非importコマンドがmissing pathを作成しないこと、version 0 DBがreadonly lookupでbyte-for-byte不変であることを検査。既存importによる新規DB作成は維持。
 - 公開合成CIのみ。実辞書/実Q/実モデル、権利、正式品質/性能、全機能offline、配布受入は未達。全Issue OPEN、gold0、freeze false、正式release gate false。
+
+
+### スライスYの固定ソースpin移行
+
+- Yは歴史的J/Q固定source setに含まれるsrc/main.rsとsrc/store.rsを変更する。旧J/Q ELF/source hashとR/V/W/X pin bundleは上書きせず歴史的証拠として保持し、新revisionへ流用しない。実製品再生には新Q source revision・R build/lookup・新しい下流pin束が必要。現在の資源制限下ではprobe/build/実Qを行わない。

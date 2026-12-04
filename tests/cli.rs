@@ -34,6 +34,22 @@ fn offline_cli_import_lookup_and_fail_closed() {
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["outcome"], "ambiguous");
     assert_eq!(value["candidates"][0]["word"], "bajra");
+    let uri = format!("file://{}?mode=ro&immutable=1", d);
+    for args in [
+        vec!["lookup", uri.as_str(), "run"],
+        vec!["history", uri.as_str(), "missing"],
+        vec!["export-approved", uri.as_str(), "--local-export"],
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_lexigen"))
+            .args(&args)
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
     let result = run(&["context-candidates", d, "run", "run"]);
     assert!(result.status.success());
     let value: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
