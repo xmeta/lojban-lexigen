@@ -1,5 +1,7 @@
-# v0.1 実装実績 A〜N（#2〜#9）
+# v0.1 実装実績 A〜O（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
+
+[スライスO](SLICE_O.md): 固定Linux pip-only venv、実辞書15,685語義の隔離CLI5経路と旧子receipt監査、実wheel35/35・241,117,600 B・固定lock、実閉包v2拒否の原因特定とv3限定修正、厳密導入/venv接続入口。v3実閉包はWSL RAM不足で拒否、実license/NOTICE・第三者依存install/ABI・新規native推論・正式性能/品質は未達。
 
 [スライスN](SLICE_N.md): native lexical cold計測入口の厳密な実結果・receipt・資源判定、v1実測4/20と修正版v3起動前拒否、保存済み同一入力のORT/OpenVINO比較の集計再検証、Linux Qwen wheelhouse準備判定。正式cold/warm・新規実推論・品質Pareto・許諾・全機能offline未達。
 
