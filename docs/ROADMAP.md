@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-05。計画改訂 r25（実装スライスA〜Wの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)・[スライスW](SLICE_W.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-05。計画改訂 r26（実装スライスA〜Xの観測を反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)・[スライスW](SLICE_W.md)・[スライスX](SLICE_X.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -164,6 +164,12 @@
 - VはPR #35、独立再査読6194492465、PR/main CI各114/114、Issue #1〜#9同期9/9（全OPEN）。初回指摘6194404988と修正履歴を保持。
 - Wは真正R build/lookup、U全21操作、V原本、S/O/v5/rightsを外部8 SHAで結合する新規Q決定再生入口。既露出lexical要求1件、原本決定bytes不変、同一固定DB・形態辞書、J/Q baselineとreplay全値比較。新規推論・承認・DB書込は行わない。公開合成回帰と本番CLIの合成DB readonly URI試験を分離。実R固定ELFによる再生は未達。
 - 独立資源回復と真正権利の確認を待つ。実監査・導入/ABI・V実推論・W実再生・正式品質/性能/配布を合成成功から推定しない。正式閾値不変、gold0、freeze false、全Issue OPEN。
+
+## スライスXの実装・残存条件
+
+- WはPR #36、独立正式承認6194703101、PR/main CI各117/117、main 235a659e861911e3b8bbe08746c235b15110de01、Issue #1〜#9同期9/9（全OPEN）。
+- XはWの真正な候補を対象に、確認用packetと利用者の別途明示承認を結合する実製品登録入口。既存候補がないcompose/proposedに限定し、元DB不変の専用copyに再生・逆分解・登録・検索・履歴・exportを実行、全DB差分とFTSを検証する。承認前・直前・後段の原本pinを照合し、失敗は未受入の隔離領域に保持する。利用者の本人性や意味・項・構文を自動認定しない。
+- 本番形態pinと旧source/成果は変更しない。公開CIでは本番CLIの拒否・読み取りとtest-only形態依存登録を区別。真正W成功、外部利用者承認、資源回復が揃うまではX実登録未達。汎用対話入力、実測、独立専門家評価・正式品質/配布は未達。
 
 ## 後続候補（未着手・未起票）
 v0.2 GUI、辞書編集UX、多言語、バッチ提案、エクスポート。v0.3 追加学習、意味論連携強化、ドメイン辞書。v0.1の品質実証後に優先順位を決める。実装や成果のない段階でリリース日を約束しない。

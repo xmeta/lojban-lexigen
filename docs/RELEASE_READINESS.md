@@ -42,6 +42,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスW [SLICE_W](SLICE_W.md): 真正R/U/V成功とS/O/v5/rightsの外部8 SHAを要求し、固定Q ELFで既露出1要求をread-only再生する入口。Uの21操作受入とWの2 CLI呼出を分離する。Vの技術的原本連鎖から意味品質・法的権利・正式性能を推定しない。公開合成DBによるCI CLIのURI回帰は実J/R ELFの互換性や全機能offlineの証明ではない。実W未達。
 
+スライスX [SLICE_X](SLICE_X.md): Wの成功原本と外部承認を結合した候補DB登録入口。元DB非破壊、独立した新DB差分・FTS・CLI履歴/再検索の照合。新規DBはdigestで同定する未公開候補であり、正式配布・利用者本人性・意味評価を認定しない。実X未達、外部承認未取得。公開test-only形態経路は本番形態pinを変更しない。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |
