@@ -40,6 +40,8 @@ WSL CPython3.12.3 x86_64、`unshare -Urn` 下のself-test5/5、実readinessはro
 
 スライスV [SLICE_V](SLICE_V.md): S/O/v5/rightsの4外部SHAと完成Vの外部SHAを要求する独立新規推論入口。固定Jの生baseline、実infer-worker入出力ファイル、実replayと内外streamを保存/再検証。原本連鎖検証は法的許諾・生token・意味品質・実製品Q連携・正式offline/性能の証明ではない。旧Uを遡及修復しない。実モデル起動、実監査/権利判断/導入は未達。正式release受入を変更しない。
 
+スライスW [SLICE_W](SLICE_W.md): 真正R/U/V成功とS/O/v5/rightsの外部8 SHAを要求し、固定Q ELFで既露出1要求をread-only再生する入口。Uの21操作受入とWの2 CLI呼出を分離する。Vの技術的原本連鎖から意味品質・法的権利・正式性能を推定しない。公開合成DBによるCI CLIのURI回帰は実J/R ELFの互換性や全機能offlineの証明ではない。実W未達。
+
 | ゲート | 必要証拠・状態 |
 |---|---|
 | コード | main固定commit、独立査読・必須CI、再現build・実辞書CLI、依存SBOM/通知、所有者ライセンス。部分実証 |
