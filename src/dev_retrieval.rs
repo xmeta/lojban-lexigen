@@ -4,6 +4,7 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 use std::{
     collections::{BTreeMap, BTreeSet},
+    io::Read,
     path::Path,
     time::Instant,
 };
@@ -55,15 +56,27 @@ fn validate(input: &Input) -> Result<(), StoreError> {
     }
     Ok(())
 }
+const MAX_INPUT: u64 = 2 * 1024 * 1024;
+
+fn read_input(path: &Path) -> Result<Input, StoreError> {
+    let meta = std::fs::metadata(path)?;
+    if !meta.is_file() || meta.len() > MAX_INPUT {
+        return Err("input too large".into());
+    }
+    let file = std::fs::File::open(path)?;
+    let meta = file.metadata()?;
+    if !meta.is_file() || meta.len() > MAX_INPUT {
+        return Err("invalid development input file".into());
+    }
+    let mut raw = Vec::new();
+    file.take(MAX_INPUT + 1).read_to_end(&mut raw)?;
+    if raw.len() as u64 > MAX_INPUT {
+        return Err("input too large".into());
+    }
+    Ok(serde_json::from_slice(&raw)?)
+}
 pub fn run(db: &Store, path: &Path) -> Result<Value, StoreError> {
-    if std::fs::metadata(path)?.len() > 2 * 1024 * 1024 {
-        return Err("input too large".into());
-    }
-    let raw = std::fs::read(path)?;
-    if raw.len() > 2 * 1024 * 1024 {
-        return Err("input too large".into());
-    }
-    let input: Input = serde_json::from_slice(&raw)?;
+    let input = read_input(path)?;
     validate(&input)?;
     db.read_snapshot(|db| {
         if db.corpus_sha256()? != input.corpus_sha256
@@ -111,6 +124,18 @@ pub fn run(db: &Store, path: &Path) -> Result<Value, StoreError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn bounded_input_file() {
+        let dir = std::env::temp_dir().join(format!("lexigen-dev-input-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        assert!(read_input(&dir).is_err());
+        let p = dir.join("input.json");
+        std::fs::write(&p, vec![b' '; MAX_INPUT as usize + 1]).unwrap();
+        assert!(read_input(&p).is_err());
+        std::fs::write(&p, b"{}").unwrap();
+        assert!(read_input(&p).is_err());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
     #[test]
     fn reject_nondev_and_incomplete_groups() {
         let mut i = Input {

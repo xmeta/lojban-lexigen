@@ -32,7 +32,7 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let db=Store::open(&a[1])?;
  let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
  let existing=db.search(&a[4],20)?;
- if !existing.is_empty(){return Ok(json!({"outcome":"ambiguous","candidates":existing,"reason":"existing candidates take priority; review before composing"}))}
+ if !existing.is_empty(){return Ok(json!({"outcome":"ambiguous","candidates":existing,"semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":"existing candidates take priority; review before composing"}))}
  let mut choices=Vec::new();
  for c in lex.generate(&a[5],&a[6])?{
  if !db.search(&c.word,20)?.iter().any(|r|r.word==c.word){choices.push(c)}
@@ -55,7 +55,7 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
  let roots=a[5..].iter().map(String::as_str).collect::<Vec<_>>();
  let existing=db.search(&a[4],20)?;
- if !existing.is_empty(){return Ok(json!({"outcome":"ambiguous","candidates":existing,"reason":"existing candidates take priority; review before composing"}))}
+ if !existing.is_empty(){return Ok(json!({"outcome":"ambiguous","candidates":existing,"semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":"existing candidates take priority; review before composing"}))}
  let mut choices=Vec::new();
  for c in lex.generate_multi(&roots)? {
  if !db.search(&c.word,20)?.iter().any(|r|r.word==c.word){choices.push(c)}

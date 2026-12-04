@@ -76,6 +76,61 @@ def verify_ancestry(prior_raw, expected_sha, ancestors):
     return chain
 
 
+def verify_curation_records(state, packet, db):
+    """Recheck retained reviewer records against the actual development corpus.
+
+    Historical hashes and counts alone do not establish valid evidence. This
+    does not authenticate reviewers, adjudicators or source permissions.
+    """
+    digest,provenance,keys,sources,memberships=cw.corpus(db)
+    cw.require((digest,provenance)==(state["corpus_sha256"],state["provenance_sha256"]),"curation corpus changed")
+    cw.require(state["intake_sha256"]==intake.digest(ex.canonical(packet)),"curation intake changed")
+    cases={c["case_id"]:c for c in packet["cases"]}
+    cw.require(len(cases)==96 and all(c["split"]=="dev" and set(c)==set(intake.FIELDS) for c in cases.values()),"invalid development packet")
+    reviews=state["records_by_case"]; actors=state["reviewers"]; digests=state["review_record_digests"]
+    cw.require(set(reviews)==set(cases)==set(digests),"curation record universe mismatch")
+    cw.require(len({cw.actor_key(x) for x in actors})==len(actors),"duplicate normalized actor")
+    for rid,a in actors.items():
+        cw.require(set(a)=={"id","competence_evidence_ref","independence_attestation","blind_attestation"} and a["id"]==rid and all(cw.string(v) for v in a.values()),"invalid reviewer declaration")
+    used=set(); missing=collections.Counter(); n=0; both=0
+    exposures=set(state["exposure_registry"])
+    for cid,rs in reviews.items():
+        cw.require(isinstance(rs,list),"invalid reviewer list")
+        seen=set()
+        for r in rs:
+            cw.require(set(r)=={"reviewer_id","submission_sha256","record"},"invalid retained reviewer record")
+            rid=r["reviewer_id"]; rec=r["record"]
+            cw.require(rid in actors and rid not in seen and intake.valid_hash(r["submission_sha256"]),"invalid reviewer record identity")
+            seen.add(rid);used.add(rid);n+=1
+            cw.require(set(rec)=={"case_id","edits","labels","reason","status"} and rec["case_id"]==cid and rec["status"] in {"submitted","defer"} and cw.string(rec["reason"]),"invalid retained submission")
+            cw.require(set(rec["labels"])==set(cw.AXES) and all(v in cw.LABELS for v in rec["labels"].values()),"invalid retained labels")
+            row=cw.validate_edit(cases[cid],rec["edits"],keys,sources,memberships)
+            if row["optional_context"]:
+                cw.require({row["optional_context"],row["query"]+" "+row["optional_context"]}<=exposures,"retained context not exposed")
+        cw.require(digests[cid]==[intake.digest(ex.canonical(r)) for r in rs],"review record digest mismatch")
+        both+=int(len(rs)>=2)
+        for axis in cw.AXES:
+            missing[axis]+=int(sum(r["record"]["status"]=="submitted" and r["record"]["labels"][axis] in {"pass","fail"} for r in rs)<2)
+    cw.require(used==set(actors),"unused reviewer declaration")
+    resolved=0
+    for cid,d in state["provisional_adjudications"].items():
+        cw.require(cid in cases and set(d)=={"adjudicator","adjudication_sha256","record","case"} and intake.valid_hash(d["adjudication_sha256"]),"invalid retained adjudication")
+        r=d["record"]; actor=cw.actor_key(d["adjudicator"])
+        cw.require(set(r)=={"case_id","review_record_sha256","edits","status","reason"} and r["case_id"]==cid and r["status"] in {"provisional_resolution","defer"} and cw.string(r["reason"]),"invalid retained adjudication record")
+        cw.require(set(cw.strings(r["review_record_sha256"]))==set(digests[cid]),"adjudication review binding mismatch")
+        row=cw.validate_edit(cases[cid],r["edits"],keys,sources,memberships)
+        cw.require(row==d["case"],"adjudication case mismatch")
+        if row["optional_context"]:
+            cw.require({row["optional_context"],row["query"]+" "+row["optional_context"]}<=exposures,"adjudicated context not exposed")
+        if r["status"]=="provisional_resolution":
+            cw.require(sum(x["record"]["status"]=="submitted" for x in reviews[cid])>=2 and actor not in {cw.actor_key(x["reviewer_id"]) for x in reviews[cid]},"insufficient independent declarations")
+            cw.require(all(row[f] is not None for f in intake.UNLABELLED) and bool(row["evidence_source_ids"]) and (row["primary_stratum"]!=5 or bool(row["gold_component_sets"])),"incomplete retained adjudication")
+            resolved+=1
+    expected=dict(cases=96,corpus_rows=len(keys),reviewer_records=n,cases_with_two_records=both,missing_two_binary_labels=dict(missing),provisional_resolutions=resolved,unresolved_groups=96-resolved)
+    cw.require(state["counts"]==expected and all(state[k] is False for k in ("human_gate","gates_pass","fixed_test_freeze_allowed","competence_verified","independence_verified","blind_verified")) and state["formal_gold_groups"]==0,"curation counts or gate mismatch")
+    return expected
+
+
 def retrieval_input(packet, state):
     cases=[]
     for c in packet["cases"]:
@@ -201,7 +256,14 @@ def main():
     prior_record=intake.load_json(previous_raw)
     prior_curation=prior_record["curation"] if prior_record["schema"]=="dev-evaluation-revision-v1" else prior_record
     dbpath=ex.local_path(a.db);db=sv.open_read(dbpath)
-    try:state=cw.run(raw,expected,read(a.exposures),db,[read(x) for x in a.submission],read(a.adjudication) if a.adjudication else None,anchored_previous=prior_curation)
+    try:
+        packet=intake.load_json(raw)
+        verify_curation_records(prior_curation,packet,db)
+        for ancestor_path in a.ancestor:
+            historical=intake.load_json(read(ancestor_path))
+            verify_curation_records(historical["curation"] if historical["schema"]=="dev-evaluation-revision-v1" else historical,packet,db)
+        state=cw.run(raw,expected,read(a.exposures),db,[read(x) for x in a.submission],read(a.adjudication) if a.adjudication else None,anchored_previous=prior_curation)
+        verify_curation_records(state,packet,db)
     finally:db.close()
     prev,revision,changes=check_history(state,previous_raw,a.previous_sha256,a.reason)
     packet=intake.load_json(raw);inputs=retrieval_input(packet,state)
@@ -238,6 +300,27 @@ def main():
 
 
 class Tests(unittest.TestCase):
+    def test_retained_curation_records(self):
+        import sqlite3
+        db=sqlite3.connect(":memory:")
+        try:
+            db.executescript("CREATE TABLE senses(id INTEGER,source_id,sense_id,word,language,kind,gloss); CREATE TABLE snapshots(sha256,manifest); CREATE TABLE snapshot_senses(sha256,sense_row); CREATE TABLE approval_evidence(sense_row,evidence); CREATE TABLE approval_history(sense_id,revision);")
+            sha="a"*64
+            db.execute("INSERT INTO senses VALUES(1,'s','a','melbi','en','gismu','synthetic')")
+            db.execute("INSERT INTO snapshots VALUES(?,?)",(sha,json.dumps({"sha256":sha,"source_id":"s"})))
+            db.execute("INSERT INTO snapshot_senses VALUES(?,1)",(sha,))
+            corpus,prov,_,_,_=cw.corpus(db)
+            draft,pilot=intake.Tests().fixture();pilot["summary"].update(corpus_sha256=corpus,provenance_sha256=prov)
+            packet=intake.create_packet(ex.canonical(draft),ex.canonical(pilot));raw=ex.canonical(packet)
+            exp=ex.canonical([r["query"] for r in draft["groups"]]);cid=packet["cases"][0]["case_id"]
+            submission=ex.canonical(dict(schema="dev-review-submission-v1",intake_sha256=intake.digest(raw),exposures_sha256=intake.digest(exp),reviewer=dict(id="r1",competence_evidence_ref="synthetic",independence_attestation="synthetic",blind_attestation="synthetic"),records=[dict(case_id=cid,edits={"gold_sense_ids":['["s","a"]'],"evidence_source_ids":[sha]},labels=dict.fromkeys(cw.AXES,"unknown"),reason="synthetic",status="submitted")]))
+            state=cw.run(raw,raw,exp,db,[submission]);self.assertEqual(verify_curation_records(state,packet,db)["reviewer_records"],1)
+            import copy
+            for mutate in (lambda x:x["counts"].update(reviewer_records=2),lambda x:x["review_record_digests"][cid].clear(),lambda x:x["records_by_case"][cid][0]["record"]["edits"].update(gold_sense_ids=['["s","absent"]']),lambda x:x.update(formal_gold_groups=1)):
+                bad=copy.deepcopy(state);mutate(bad)
+                with self.assertRaises(ValueError):verify_curation_records(bad,packet,db)
+        finally:db.close()
+
     def test_history(self):
         s=dict(schema="dev-curation-workflow-v1",intake_sha256="i",corpus_sha256="c",provenance_sha256="p",exposure_registry=["q"],records_by_case={},provisional_adjudications={})
         b=ex.canonical(s)
