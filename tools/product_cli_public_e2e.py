@@ -14,6 +14,7 @@ from contextlib import closing
 import local_semantic as ls
 import sqlite_vectors as sv
 import product_workflow_checkpoints as cp
+import product_native_user_lifecycle as lifecycle
 
 
 def require(ok,label):
@@ -280,24 +281,43 @@ def run(binary,folder,harness):
     require(len(state(db)["approval_history"])==1,"approved_history")
     checkpoint("approve")
     reject("edit-approved",db,rid,"0",new,"--approve")
-    require(call("edit-approved",db,rid,"1",new,"--approve")["revision"]==2,"edit")
+    edit_receipt=call("edit-approved",db,rid,"1",new,"--approve")
+    require(edit_receipt["revision"]==2,"edit")
     lookup(old);lookup(new,"melnau")
     hit=lookup("melnau","melnau")
     require(hit["candidates"][0]["gloss"]==new and hit["provenance"][0]["approval"]==proof,"edited_proof")
     edited_hit=hit
+    edited_history=call("history",db,rid)
+    edited_export=call("export-approved",db,"--local-export")
     checkpoint("edit")
     reject("revoke-approved",db,rid,"1","--revoke")
-    require(call("revoke-approved",db,rid,"2","--revoke")["revision"]==3,"revoke")
-    lookup("melnau");lookup(new)
+    revoke_receipt=call("revoke-approved",db,rid,"2","--revoke")
+    require(revoke_receipt["revision"]==3,"revoke")
+    revoked_hit=lookup("melnau");lookup(new)
     history=call("history",db,rid)["history"]
     require([(x["revision"],x["action"],x["definition"]) for x in history]==
         [(1,"approved",old),(2,"edited",new),(3,"revoked",new)] and
         all(x["evidence"]==proof for x in history),"history")
     reject(*a,"--approve")
-    require(call("export-approved",db,"--local-export")["entries"]==[],"final_export")
+    revoked_export=call("export-approved",db,"--local-export")
+    require(revoked_export["entries"]==[],"final_export")
     final=state(db);unchanged_base(base,final)
     require(not final["approval_evidence"] and len(final["approval_history"])==3,"final_history")
     checkpoint("revoke")
+    # Real CI binary edit/revoke outputs checked by the independent lifecycle
+    # verifier. The initial approval is deliberately test-only morphology.
+    pins_before=[sha(path.read_bytes()) for path in copies]
+    with closing(sqlite3.connect(copies[1].as_uri()+"?mode=ro&immutable=1",uri=True)) as c:
+        ident=c.execute("SELECT id FROM senses WHERE source_id='approved' AND sense_id=?",(rid,)).fetchone()[0]
+    pkt1=dict(step=1,operation="edit",new_definition=new,current=history[0],history_prefix=history[:1],row_id=ident)
+    pkt2=dict(step=2,operation="revoke",new_definition=None,current=history[1],history_prefix=history[:2],row_id=ident)
+    for before,after,pkt,outputs in (
+        (copies[1],copies[2],pkt1,(edit_receipt,edited_hit,edited_history,edited_export)),
+        (copies[2],copies[3],pkt2,(revoke_receipt,revoked_hit,dict(history=history),revoked_export))):
+        expected=lifecycle.state(before,after,pkt)
+        for stage,value in zip(lifecycle.STAGES,outputs):
+            lifecycle.check_cli(stage,raw(value),pkt,expected)
+    require([sha(path.read_bytes()) for path in copies]==pins_before,"lifecycle_readonly")
     ctx=dict(rid=rid,word="melnau",definition=old,edited=new)
     for revision,path in enumerate(copies):
         pin=sha(path.read_bytes())
