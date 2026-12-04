@@ -35,6 +35,12 @@ python tools/public_evaluation_workflow.py --manifest preregistration-manifest.j
 
 改訂時は新規出力ディレクトリ、`--previous`、外部保管した `--previous-sha256`、最新から順の全 `--ancestor`、固定enum `--reason` を使用。旧版を上書きしない。公開結果と改訂SHAは監査台帳に保持。validatorの成功は構造・必要条件に限る。全arm実出力の同一候補の軸間結合、専門家資格、独立保管、test commitmentの開示整合、許諾、実通信遮断は別の真正な証拠が必要。現実装のfreeze/formal gateはfalse固定。外部の承認を得ても開発側が手でtrueに書き換えない。
 
-## 4. 未決
+## 4. 補助指標（スライスP・別報告）
+
+`custodian_auxiliary_reference.evaluate` はLと同じprivate contract/observations/resources/overlays/anchorsに、同一arm/query universeの `aux_contract` と `aux_observations`、事前固定した `aux_contract_sha256` を追加する。各queryのcontractは `query_language="ja"`、`gold_language_counts`（ja/en/otherの非負整数、合計がK gold_count）、`component_gold_counts`（0〜6単位、gold0も明示）、`risk_eligible`（hard_negative/antonym/place_directionのbool、後二者は前者の部分集合）。observationは `language_gold_positions`（各言語別top20 gold順位の昇順整数列または主retrieval欠測時null）、`component_gold_positions`（固定各単位の順位列またはnull、gold0はnull）、`confusion`（各riskの0/1/null）。未実行・未判定を0にしない。非採用は混同なし0だが、誤採用率や適切回答ゲートの代替にしない。実際の語義ID・gold partition・risk/成分ラベル・専門家判定の真正性は管理者側で検証。
+
+主schema2は不変。返却 `auxiliary_bytes` は主result SHA・manifest SHA・registry SHAに結合した別のpublic auxiliary schema1。goldあり言語別query/成分単位のRecall@1/5/20・Hit・MRR(top20)とrisk queryの混同率、別census、欠測、全群bootstrap10000、層別point。私有group/query/anchorを公開しない。正式test前にこの補助定義・MRR cutoff・公開範囲を独立事前登録する。合成試験以外未実施、正式gate false、主schema2の補助欄の欠測表示を勝手に置換しない。
+
+## 5. 未決
 
 独立管理者、人間専門家2名以上、別裁定者、許諾権者の実提出なし。正式gold0、実test未生成・未閲覧。開発r4は96群1884候補全ambiguous。受入閾値はPROJECT_GOAL/EVALUATION_PROTOCOLのまま。正式品質制約付きPareto・全機能offline・リリース未達。公開結果に含められない失敗例は私有保管、開発側には許諾済み集計のみ。開発側の追加技術作業は独立参照、実推論隔離、補助指標と資源計測、実用機能の検証を継続する。
