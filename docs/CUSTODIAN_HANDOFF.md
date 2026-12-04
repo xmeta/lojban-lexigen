@@ -41,6 +41,8 @@ python tools/public_evaluation_workflow.py --manifest preregistration-manifest.j
 
 主schema2は不変。返却 `auxiliary_bytes` は主result SHA・manifest SHA・registry SHAに結合した別のpublic auxiliary schema1。goldあり言語別query/成分単位のRecall@1/5/20・Hit・MRR(top20)とrisk queryの混同率、別census、欠測、全群bootstrap10000、層別point。私有group/query/anchorを公開しない。正式test前にこの補助定義・MRR cutoff・公開範囲を独立事前登録する。合成試験以外未実施、正式gate false、主schema2の補助欄の欠測表示を勝手に置換しない。
 
+Qでは `public_auxiliary_bundle.validate` に許諾済み公開raw bytesと登録arm、最新からの公開改訂祖先、独立保持の期待SHA（manifest/development/exposure/eligibility/main/auxiliary/revision/contract）を渡す。主schema2/補助schema1の結合、共通eligible、欠測と比率・census・主指標との必要条件、祖先SHAと最新改訂検証を確認する。私有anchor・個票は渡さない。元の旧改訂結果の再検証、私有観測からの独立再計算、真正性や正式gate認定は別作業。CLIは公開数値合成試験のみ。実test144やgoldの作成を要求しない。
+
 ## 5. 未決
 
 独立管理者、人間専門家2名以上、別裁定者、許諾権者の実提出なし。正式gold0、実test未生成・未閲覧。開発r4は96群1884候補全ambiguous。受入閾値はPROJECT_GOAL/EVALUATION_PROTOCOLのまま。正式品質制約付きPareto・全機能offline・リリース未達。公開結果に含められない失敗例は私有保管、開発側には許諾済み集計のみ。開発側の追加技術作業は独立参照、実推論隔離、補助指標と資源計測、実用機能の検証を継続する。
