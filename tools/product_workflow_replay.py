@@ -86,10 +86,31 @@ def capture(cmd,stdout,stderr):
             f.flush();os.fsync(f.fileno())
 
 
+def verify_historical_replay(sources):
+    """Use the exact historical J snapshot, not the current Q source root.
+
+    R's verifier already checks the historical J manifest, exact source tree,
+    ELF and all cold reference pins/trials. Cross-bind M to the very same J,
+    then retain every other M input pin and the current public tool pins.
+    Callers must have passed their existing resource/namespace admission.
+    """
+    manifest_name=".local-slice-j/source-sha256.txt"
+    require(m.ELF==".local-slice-j/linux-target/debug/lexigen" and
+            m.PINS.get(manifest_name)==b.J_SHA and m.PINS.get(m.ELF)==b.J_ELF,
+            "m_historical_j_pin")
+    r.verify_historical_reference()
+    for name,expected in m.PINS.items():
+        if name not in (manifest_name,m.ELF):
+            require(b.digest(b.safe_under(ROOT,name),512*2**20)==expected,
+                    "m_input_pin_mismatch")
+    with b.safe_under(ROOT,m.ELF).open("rb") as f:
+        require(f.read(4)==b"\x7fELF","native_elf_required")
+    require(m.source_pins()==sources,"runtime_source_changed")
+
+
 def pins():
     sources=m.source_pins()
-    m.pins(sources)
-    cold.pins()
+    verify_historical_replay(sources)
     for path,h in OLD_PINS.items():
         require(b.digest(ROOT/path,CAP)==h,"old_replay_pin")
     return dict(r.runner_pins(),**sources,**{
@@ -383,6 +404,77 @@ def host(pin):
 
 
 class Tests(unittest.TestCase):
+    def test_historical_replay_with_distinct_current_q_root(self):
+        # Real R/J/M pin verification on a small, public synthetic tree.
+        # Only the unrelated current runner source map is mocked.
+        from contextlib import ExitStack
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();j=root/".local-slice-j"
+            def put(name,data):
+                p=root/name;p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_bytes(data)
+                return sha(data)
+            source={}
+            for name in sorted(b.J_NAMES):
+                data=("historical:"+name).encode()
+                source[name]=put(".local-slice-j/build-source/"+name,data)
+                put(name,("current:"+name).encode())
+            manifest_name=".local-slice-j/source-sha256.txt"
+            manifest_sha=put(manifest_name,("".join(h+"  "+n+"\n" for n,h in source.items())).encode())
+            elf_name=".local-slice-j/linux-target/debug/lexigen"
+            elf_sha=put(elf_name,b"\x7fELFsynthetic")
+            prior_name=".fixture/prior/evidence.json"
+            trial_hashes=[put(".fixture/prior/trial-%02d.json"%i,
+                r.canonical(dict(candidate_count=cold.EXPECTED_COUNT,stdout_sha256=cold.EXPECTED_STDOUT))) for i in range(4)]
+            prior_sha=put(prior_name,r.canonical(dict(completed=4,complete_cold_smoke=False,
+                latency_s=None,trial_hashes=trial_hashes)))
+            m_name=".fixture/m.json";m_sha=put(m_name,b"synthetic M")
+            old_name=".fixture/old.json";old_sha=put(old_name,b"synthetic old receipt")
+            tool_name="tools/fixture.py";tool_sha=put(tool_name,b"public tool")
+            for name in ("product_workflow_replay.py","product_workflow_replay.sh"):
+                put("tools/"+name,b"public runner")
+            with ExitStack() as st:
+                st.enter_context(patch.multiple(b,ROOT=root,J=j,J_SHA=manifest_sha,J_ELF=elf_sha))
+                st.enter_context(patch.multiple(r,ROOT=root,runner_pins=lambda:{}))
+                st.enter_context(patch.multiple(cold,ROOT=root,PRIOR=prior_name,
+                    PINS={manifest_name:manifest_sha,elf_name:elf_sha,prior_name:prior_sha}))
+                st.enter_context(patch.multiple(m,ROOT=root,ELF=elf_name,
+                    SOURCE_FILES=(tool_name,),PINS={manifest_name:manifest_sha,elf_name:elf_sha,m_name:m_sha}))
+                st.enter_context(patch.multiple(sys.modules[__name__],ROOT=root,OLD_PINS={old_name:old_sha}))
+                # The old equality check must fail on current source bytes.
+                with self.assertRaisesRegex(ValueError,"source_pin_mismatch"):
+                    m.pins(m.source_pins())
+                with self.assertRaisesRegex(ValueError,"source mismatch"):
+                    cold.pins()
+                # The operational S entry now succeeds without mutating J.
+                self.assertEqual(pins()[tool_name],tool_sha)
+                with patch.dict(m.PINS,{manifest_name:"0"*64}):
+                    with self.assertRaisesRegex(ValueError,"m_historical_j_pin"):pins()
+                with patch.dict(m.PINS,{elf_name:"0"*64}):
+                    with self.assertRaisesRegex(ValueError,"m_historical_j_pin"):pins()
+                with patch.dict(cold.PINS,{manifest_name:"0"*64}):
+                    with self.assertRaisesRegex(ValueError,"historical_j_manifest_pin"):pins()
+                historical=j/"build-source/src/main.rs";saved=historical.read_bytes()
+                historical.write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError,"source_pin_mismatch"):pins()
+                historical.write_bytes(saved)
+                extra=j/"build-source/src/extra.rs";extra.write_bytes(b"extra")
+                with self.assertRaisesRegex(ValueError,"source_file_census"):pins()
+                extra.unlink()
+                (root/m_name).write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError,"m_input_pin_mismatch"):pins()
+                (root/m_name).write_bytes(b"synthetic M")
+                trial=root/".fixture/prior/trial-00.json";saved=trial.read_bytes()
+                trial.write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError,"prior_trial_changed"):pins()
+                trial.write_bytes(saved)
+                (root/old_name).write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError,"old_replay_pin"):pins()
+                (root/old_name).write_bytes(b"synthetic old receipt")
+                self.assertEqual(pins()[tool_name],tool_sha)
+                self.assertEqual(sha(historical.read_bytes()),source["src/main.rs"])
+
     def test_step(self):
         args=["lookup","synthetic"];out=b'{"candidates":[]}';err=b""
         row=dict(name="lookup",command_sha256=command_sha(args),expected_exit=0,exit_code=0,

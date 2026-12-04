@@ -27,3 +27,10 @@ Windows最終ローカル試験: product_workflow_admission 4/4、product_workfl
 ## 未達
 
 資源回復、実Q build/性能/21操作、実監査/権利/導入/ABI/推論、独立専門家2名以上+別裁定、159形態裁定、独立形態/構文参照、正式固定評価/全test warm/配布。旧原本・未達を保持し、タグ、バイナリ公開、正式採用ADR、Issue closeを行わない。公開CIは軽量合成回帰とshell構文検査のみ追加。
+
+
+## Y後のS/T/U製品経路の修正
+
+Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在rootのJ15等値を強制するため、新Qに対して停止していた。Rの `verify_historical_reference()` を再利用し、MのJ manifest/ELF pinをRの固定Jとcross-bind、Mの残る全固定原本・旧replay原本・現行tool SHAを検証する。旧M/cold/J/R runner・Q16 source・本番形態pinを変更しない。TのS固定SHAは `8b3cfdd28985c5b4cb92d675160348c80d87f90a5f300e462aca6d1f1e529dde`、UのT固定SHAは `84b18805a16e925fe714a3fff06040639db5f04af55259be34a89a86fb16c1c1` へ更新。W/Xの外部pin・既存source mapは現行Uを結合するため、そのコードは変更しない。
+
+公開回帰は合成J15 snapshotと異なる現在root、合成ELF/保存trial/M原本で実validatorを通し、旧検証器の拒否、新入口の成功、manifest/ELF cross-bind・歴史source改変/extra・M原本/trial/旧receipt改変拒否を確認する構成。既存の公開実CLI/4 checkpoint/21操作合成回帰を維持。実Q/R/Uは未実施であり、S/O導入→T/Vには別途旧J root照合が残る。真正外部権利・資源回復・実推論・X人間承認・正式品質/性能/配布は未達。全正式gate false、gold0、freeze false、全Issue OPEN。
