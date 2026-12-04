@@ -15,13 +15,9 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked --offline
       - run: |
-          shopt -s nullglob
-          harnesses=()
-          for p in target/debug/deps/product_public_fixture-*; do
-            if [[ -f "$p" && -x "$p" ]]; then harnesses+=("$p"); fi
-          done
-          [[ ${#harnesses[@]} == 1 ]]
-          python3 -B -S tools/product_cli_public_e2e.py --binary target/debug/lexigen --fixture-harness "${harnesses[0]}"
+          set -euo pipefail
+          harness=$(cargo test --locked --offline --test product_public_fixture --no-run --message-format=json | python3 -B -S -c 'import json, os, sys; paths = [d["executable"] for d in map(json.loads, sys.stdin) if d.get("reason") == "compiler-artifact" and d.get("target", {}).get("name") == "product_public_fixture" and d.get("executable") and d.get("profile", {}).get("test") is True]; assert len(paths) == 1 and os.path.isfile(paths[0]) and os.access(paths[0], os.X_OK), "exact test executable required"; print(paths[0])')
+          python3 -B -S tools/product_cli_public_e2e.py --binary target/debug/lexigen --fixture-harness "$harness"
       - run: python3 tools/normalize_llg.py --self-test
       - run: python3 tools/normalize_community.py --self-test
       - run: python3 tools/sqlite_vectors.py --self-test
