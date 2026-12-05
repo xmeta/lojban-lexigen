@@ -270,3 +270,5 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 ### 不変の終了条件
 
 Issue #1/#65はOPEN/BLOCKED。gold0=true（0件）、freeze=false、formal gate=false、formal_g0_accepted=false。実archive監査0/35、実行許諾0/35、再配布許諾0/35を維持する。公開metadata・合成fixture・CI成功を実物/権利/性能証拠に格上げしない。
+
+CIのNumPy wheel install/reference self-testは、権利・実行許可が0/35であるためfail-closedで無効化した。新規PR CIではNumPy wheelを取得しない。監査ツールのpy_compileは継続する。NumPy reference self-testのskipはruntime受入ではなく、権利受領後に別途復帰させる。
