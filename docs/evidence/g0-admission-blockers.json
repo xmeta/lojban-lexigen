@@ -15,18 +15,19 @@
   "blockers": [
     {
       "id": "project-license",
-      "issue": 2,
       "status": "blocked",
       "provider": "repository owner",
       "required": [
         "explicit license choice and scope for lexigen source",
         "copyright and third-party notices; publication authorization"
       ],
-      "evidence": "docs/RELEASE_READINESS.md"
+      "evidence": "docs/RELEASE_READINESS.md",
+      "issues": [
+        2
+      ]
     },
     {
       "id": "private-rust-assets",
-      "issue": 2,
       "status": "blocked",
       "provider": "asset owner",
       "required": [
@@ -34,7 +35,10 @@
         "fixed API, tests, dependency versions and validation limits reviewed in authorized environment",
         "reuse or non-adoption ADR"
       ],
-      "evidence": "docs/adr/0001-private-validation-boundary.md"
+      "evidence": "docs/adr/0001-private-validation-boundary.md",
+      "issues": [
+        2
+      ]
     },
     {
       "id": "dictionary-rights",
@@ -77,11 +81,15 @@
         "upstream fixed weights/tokenizer/config/LICENSE, actual file SHA256 and notice census",
         "GGUF conversion provenance and version; local use and redistribution scope separately"
       ],
-      "evidence": "docs/G0_SOURCE_AUDIT.md"
+      "evidence": "docs/G0_SOURCE_AUDIT.md",
+      "bekko_fixed_revisions": {
+        "a8m": "c721113d59a1d91b447450324f51c4b3332c924a",
+        "a25m": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+        "fixed_cards_this_attempt": "unavailable"
+      }
     },
     {
       "id": "native-wheel-rights",
-      "issue": 2,
       "status": "blocked",
       "provider": "authorized runtime operator and independent rights reviewer",
       "wheel_count": 35,
@@ -98,11 +106,13 @@
         "tools/native_runtime_audit_resume.py",
         "tools/native_runtime_rights_handoff.py",
         "tools/native_runtime_current_q_install.py"
+      ],
+      "issues": [
+        2
       ]
     },
     {
       "id": "selected-dependency-closure",
-      "issue": 50,
       "status": "blocked",
       "provider": "authorized build operator",
       "required": [
@@ -111,11 +121,13 @@
         "rights and resource approval before execution; no automatic downloads"
       ],
       "static_ledger": "docs/evidence/g0-jbotci-lock-audit.json",
-      "actual_runtime_closure_verified": false
+      "actual_runtime_closure_verified": false,
+      "issues": [
+        50
+      ]
     },
     {
       "id": "common-snapshot-diff",
-      "issue": 51,
       "status": "blocked",
       "provider": "authorized data custodian and independent producer",
       "required": [
@@ -124,7 +136,10 @@
         "aggregate comparison and review of actual differences; no contributor data"
       ],
       "existing_tool": "tools/g0_snapshot_audit.py",
-      "actual_comparison": null
+      "actual_comparison": null,
+      "issues": [
+        51
+      ]
     },
     {
       "id": "runtime-resources",
@@ -145,7 +160,6 @@
     },
     {
       "id": "independent-integration",
-      "issue": 65,
       "status": "blocked",
       "provider": "independent reviewer metasquare-jp then developer xmeta",
       "required": [
@@ -155,6 +169,9 @@
       "prs": [
         72,
         73
+      ],
+      "issues": [
+        65
       ]
     }
   ]

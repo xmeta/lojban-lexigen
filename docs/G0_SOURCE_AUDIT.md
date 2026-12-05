@@ -128,7 +128,7 @@ F2LLMの固定ソース内のモデルpinは確認済みだが、実GGUFのSHA�
 
 ### 公開lock台帳の再現
 
-Python 3.11以上の標準ライブラリのみで [g0_lock_audit.py](../tools/g0_lock_audit.py) を実行する。固定jbotciの公開Cargo.lockとTHIRD-PARTY-NOTICES.md、既存JSONの3件を隔離コピーし、Git blobをそれぞれ f56c905dd07440fd50fb411a4d1e590f556d1d1c / 9ec6bcbbd778793d9daedd64d1d610d9e61acb71 / 72454b0d4792b879a2e38c2565df956b6ed95b51 と実照合した。Python 3.13.12で全878 lock項目・635通知名/version・8 root・434到達項目（全項目・全辺・通知分類・checksum）のJSON再計算が既存台帳と完全一致し、self-test 4/4成功。実archive/権利はfalseのまま。
+Python 3.11以上の標準ライブラリのみで [g0_lock_audit.py](../tools/g0_lock_audit.py) を実行する。固定jbotciの公開Cargo.lockとTHIRD-PARTY-NOTICES.md、既存JSONの3件を隔離コピーし、Git blobをそれぞれ f56c905dd07440fd50fb411a4d1e590f556d1d1c / 9ec6bcbbd778793d9daedd64d1d610d9e61acb71 / 72454b0d4792b879a2e38c2565df956b6ed95b51 と実照合した。Python 3.13.12で全878 lock項目・635通知名/version・8 root・434到達項目（全項目・全辺・通知分類・checksum）のJSON再計算が既存台帳と完全一致し、self-test 5/5成功。実archive/権利はfalseのまま。
 
 ```sh
 python -B -S tools/g0_lock_audit.py --self-test
@@ -137,13 +137,13 @@ python -B -S tools/g0_lock_audit.py --ledger docs/evidence/g0-jbotci-lock-audit.
 python -B -S tools/g0_lock_audit.py --ledger docs/evidence/g0-jbotci-lock-audit.json --lock PATH_TO_PUBLIC_CARGO_LOCK --notices PATH_TO_PUBLIC_NOTICES
 ```
 
-CIは公開JSONの構造・到達数・権利未確認フラグを検証する。ネットワークで外部sourceを取得せず、原本との照合は上記別手順。lockは保守的上限であり最小実行閉包とは異なる。固定manifestの直接依存からjvozbaの実行候補はbityzba/dictionary/interrupt/morphology/serde/thiserror、dictionary-dataはdevのみ、bityzba contract_scannerはbuild依存。jvozbaを最初の狭い比較候補とし、dictionary-dataの埋込取得は必須にしない。morphologyにはnative stacker、dictionaryにはphoneticとoptional serde_json(import)がある。embeddingsはnative-llamaを外してもureq・CLL・dictionary-data等をnormal依存に含む。f2llm-core単体はdevice実行を行わないため、独自EmbeddingProviderと固定runtimeの候補を別に比較する。CLI全体434件・embeddings312件・jvozba98件のlock上限は導入費用の指標に限る。時間・RAM・性能は未測定。
+CIは固定JSONのGit blob、構造・到達数・権利未確認フラグを検証する。ネットワークで外部sourceを取得せず、原本との照合は上記別手順。lockは保守的上限であり最小実行閉包とは異なる。固定manifestの直接依存からjvozbaの実行候補はbityzba/dictionary/interrupt/morphology/serde/thiserror、dictionary-dataはdevのみ、bityzba contract_scannerはbuild依存。jvozbaを最初の狭い比較候補とし、dictionary-dataの埋込取得は必須にしない。morphologyにはnative stacker、dictionaryにはphoneticとoptional serde_json(import)がある。embeddingsはnative-llamaを外してもureq・CLL・dictionary-data等をnormal依存に含む。f2llm-core単体はdevice実行を行わないため、独自EmbeddingProviderと固定runtimeの候補を別に比較する。CLI全体434件・embeddings312件・jvozba98件のlock上限は導入費用の指標に限る。時間・RAM・性能は未測定。
 
 実際の選択閉包は許可済み環境の隔離wrapper（固定commit/lock/target/feature）で記録する。まずx86_64-unknown-linux-gnu、jvozbaのdefault feature無し・辞書入力を外部で構成するarmと、CLI armを分離する。cargo metadata --locked --offline --format-version 1 --filter-platform x86_64-unknown-linux-gnu と cargo tree --locked --offline -e normal,build --target x86_64-unknown-linux-gnu を用い、実際に選んだroot/feature、normal/buildの区別、dev除外、workspace feature統合、vendor/native linkを確認する。metadata/treeの解決グラフと実buildのSBOMを別記する。未キャッシュ依存・権利・資源不足の場合は拒否して欠測を記録し、自動取得しない。#54の試作範囲ADR・#53の差分と比較後の採否ADRへ接続する。現時点で採用・ビルド成功は主張しない。
 
 ### 許諾済み共通snapshot比較入口
 
-[g0_snapshot_audit.py](../tools/g0_snapshot_audit.py) は独立に作成・検査した二つの非個人情報投影を、各投影SHA256、各producer Git revision、共通source ID/言語/原本SHA256、真正な権利receipt参照SHA256、外部固定原本行数で照合し、集計JSONだけをstdoutへ返す。原辞書・DB・ネットワークを自動探索せず、出力ファイルも作成しない。入力は32MiB/100,000行上限。公開合成self-test 7/7成功。既存fixture 5/5を保持しCIに追加する。
+[g0_snapshot_audit.py](../tools/g0_snapshot_audit.py) は独立に作成・検査した二つの非個人情報投影を、各投影SHA256、各producer Git revision、共通source ID/言語/原本SHA256、真正な権利receipt参照SHA256、外部固定原本行数で照合し、集計JSONだけをstdoutへ返す。原辞書・DB・ネットワークを自動探索せず、出力ファイルも作成しない。入力は32MiB/100,000行上限。公開合成self-test 7/7成功。別途合成ファイルで実CLI正常集計1件、明示確認欠落/投影SHA不一致の拒否2件、入力byte同一と語彙非出力を確認。既存fixture 5/5を保持しCIに追加する。
 
 投影schema 1: top-level keysは schema, arm (lexigen/jbotci), producer_revision, source_id, language, snapshot_sha256, rights_receipt_sha256, source_row_count, excluded_counts, unknown_count, rows。各rowは正のu64のcanonical十進文字列 definition_id、word、word_type、definitionを必須とし、上表の許可された補助fieldのみを受ける。keywordsはword/meaningの組のみ、rafsi列は文字列配列、scoreは有限数（数値同値で比較）、欠落/null/空は別。未知field・nested contributor field・重複ID・異なるarm/原本/版/権利pin・不正censusを拒否。excluded_countsは non_word / unsupported_kind / malformed / rights_excluded の正整数集計のみで、known + unknown + excluded = 外部固定原本行数。known ID unionで一致/欠落/衝突、unknownは照合対象外。rafsiは同一word/form/standingの重複を集合化し、所有語とstandingの両方が衝突する場合はboth_conflict。欠落列/nullを別集計し、known行に列があることを原本全体の完全性とみなさない。除外・unknownの件数照合は個別の対応の真正性を証明しない。自由記述からの個人情報自動除去は行わないため、許諾済み・個人情報検査済みの投影以外は入力不可。
 
@@ -165,3 +165,5 @@ python -B -S tools/g0_snapshot_audit.py --confirm-authorized-local-projections \
 ### 外部証拠と既存監査の引継ぎ
 
 [evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。独立査読未完・main統合未完につき全対象IssueはOPEN。
+
+追加の公開metadata照会ではF2LLM 160M/330M/0.6BおよびBekko a8m/a25mの各固定版tree/READMEを閲覧できなかった。既知のカード宣言を実ファイルの権利確認へ昇格させない。Bekko固定版はa8m c721113d59a1d91b447450324f51c4b3332c924a、a25m 44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c（BEKKO_REFERENCE.md）。

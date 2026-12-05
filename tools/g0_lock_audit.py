@@ -12,6 +12,7 @@ import unittest
 COMMIT = "a331d2de77b4346393243434b4f9cfe40fb16864"
 BLOBS = {"Cargo.lock": "f56c905dd07440fd50fb411a4d1e590f556d1d1c",
          "THIRD-PARTY-NOTICES.md": "9ec6bcbbd778793d9daedd64d1d610d9e61acb71"}
+LEDGER_BLOB = "72454b0d4792b879a2e38c2565df956b6ed95b51"
 SCOPE = ("static Cargo.lock overapproximation (all recorded edges, including "
          "build/dev/optional/target; not resolved runtime SBOM or rights approval)")
 ROOTS = {
@@ -49,6 +50,11 @@ def unique_object(pairs):
 
 def git_blob(raw):
     return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+
+
+def decode_ledger(raw):
+    require(git_blob(raw) == LEDGER_BLOB, "fixed ledger Git blob mismatch")
+    return json.loads(raw, object_pairs_hook=unique_object)
 
 
 def package_id(p):
@@ -191,6 +197,10 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"a":1,"a":2}', object_pairs_hook=unique_object)
 
+    def test_ledger_tamper(self):
+        with self.assertRaises(ValueError):
+            decode_ledger(b'{"schema":1}')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -203,7 +213,7 @@ def main():
         require(not (args.ledger or args.lock or args.notices), "test mode only")
         unittest.main(argv=["g0_lock_audit"], exit=True)
     require(args.ledger and bool(args.lock) == bool(args.notices), "ledger and both or neither sources required")
-    doc = json.loads(read_bounded(args.ledger), object_pairs_hook=unique_object)
+    doc = decode_ledger(read_bounded(args.ledger))
     check_ledger(doc)
     if args.lock:
         require(doc == derive(read_bounded(args.lock), read_bounded(args.notices)),
