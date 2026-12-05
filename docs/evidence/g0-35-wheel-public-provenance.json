@@ -225,7 +225,7 @@
       "pypi_json_url": "https://pypi.org/pypi/annotated-doc/0.0.4/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\annotated-doc--0.0.4.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/annotated-doc--0.0.4.json",
         "bytes": 8702,
         "sha256": "40b1040f64491b8bbbe12f510d65fdc2e944246e6dafe81e409b5fad4b7e0c14"
       },
@@ -243,7 +243,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\annotated-doc--0.0.4--annotated_doc-0.0.4-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/annotated-doc--0.0.4--annotated_doc-0.0.4-py3-none-any.whl.provenance.json",
         "bytes": 9476,
         "sha256": "3f8e3311a4180646fbaa823e670b5eb8497c2c548df2926ef8d20744f61dcc1f"
       },
@@ -382,7 +382,7 @@
       "pypi_json_url": "https://pypi.org/pypi/anyio/4.12.1/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\anyio--4.12.1.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/anyio--4.12.1.json",
         "bytes": 9972,
         "sha256": "9874776440d25590018d172a950c4a175b44c86bacf9e7a473620a1671d6b50f"
       },
@@ -400,7 +400,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\anyio--4.12.1--anyio-4.12.1-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/anyio--4.12.1--anyio-4.12.1-py3-none-any.whl.provenance.json",
         "bytes": 9130,
         "sha256": "e8803d9b1e0604f0847acd04deb5e9b49031721cc153543fee4c1213842eea5c"
       },
@@ -540,7 +540,7 @@
       "pypi_json_url": "https://pypi.org/pypi/certifi/2026.2.25/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\certifi--2026.2.25.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/certifi--2026.2.25.json",
         "bytes": 6515,
         "sha256": "bcba9a19a7cdc5b8666b2f5122178fe1a3cbd2386f6e71447875e303334d57ca"
       },
@@ -558,7 +558,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\certifi--2026.2.25--certifi-2026.2.25-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/certifi--2026.2.25--certifi-2026.2.25-py3-none-any.whl.provenance.json",
         "bytes": 9407,
         "sha256": "96bde7bd2b8604e384db5018000bcb4db1e1b76a2a0d65a249bde4b5810f7147"
       },
@@ -707,7 +707,7 @@
       "pypi_json_url": "https://pypi.org/pypi/click/8.3.1/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\click--8.3.1.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/click--8.3.1.json",
         "bytes": 4762,
         "sha256": "1ed76d70caa32c45942bdbee7f9c6a7546384fc8b4aa676d2487c4f7554c1bf2"
       },
@@ -725,7 +725,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\click--8.3.1--click-8.3.1-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/click--8.3.1--click-8.3.1-py3-none-any.whl.provenance.json",
         "bytes": 8972,
         "sha256": "284a5b93caed90de8476ac18a5766eb6942a6a2a279b33ed0582a2dd17632802"
       },
@@ -864,7 +864,7 @@
       "pypi_json_url": "https://pypi.org/pypi/filelock/3.25.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\filelock--3.25.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/filelock--3.25.2.json",
         "bytes": 176207,
         "sha256": "4d79c39f141c00237f486d9e115a1546e0e049779bfd5ac231cf6ad31a92310b"
       },
@@ -882,7 +882,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\filelock--3.25.2--filelock-3.25.2-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/filelock--3.25.2--filelock-3.25.2-py3-none-any.whl.provenance.json",
         "bytes": 9585,
         "sha256": "c53a0e8e276e98fe04104c7c815eabed71152d5b567b9b239b502abca755abb8"
       },
@@ -1031,7 +1031,7 @@
       "pypi_json_url": "https://pypi.org/pypi/fsspec/2026.2.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\fsspec--2026.2.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/fsspec--2026.2.0.json",
         "bytes": 24584,
         "sha256": "2bf41d54e840ce7dfc55018eaf086daee1feab1d418f6179743ee024472261bb"
       },
@@ -1082,7 +1082,7 @@
       "pypi_json_url": "https://pypi.org/pypi/h11/0.16.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\h11--0.16.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/h11--0.16.0.json",
         "bytes": 10603,
         "sha256": "97f4efb9cc00826f0408076983adc1a1e48e8f2cabf403aaf250f724e081440d"
       },
@@ -1133,7 +1133,7 @@
       "pypi_json_url": "https://pypi.org/pypi/hf-xet/1.5.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\hf-xet--1.5.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/hf-xet--1.5.0.json",
         "bytes": 26664,
         "sha256": "68b7759efab55f925da6b4680de51de05d2f6aa72a458c485634cabc055b6038"
       },
@@ -1184,7 +1184,7 @@
       "pypi_json_url": "https://pypi.org/pypi/httpcore/1.0.9/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\httpcore--1.0.9.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/httpcore--1.0.9.json",
         "bytes": 24057,
         "sha256": "e26eca5c3d288fe9e6446af9bcbca1038ba688629d5c8a2886c47d74718d87a2"
       },
@@ -1268,7 +1268,7 @@
       "pypi_json_url": "https://pypi.org/pypi/huggingface-hub/1.14.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\huggingface-hub--1.14.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/huggingface-hub--1.14.0.json",
         "bytes": 15102,
         "sha256": "80e6a260068771a50130550bc6962da920ef9d550633503b72dc32e33f0d2887"
       },
@@ -1319,7 +1319,7 @@
       "pypi_json_url": "https://pypi.org/pypi/idna/3.11/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\idna--3.11.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/idna--3.11.json",
         "bytes": 13360,
         "sha256": "457168a1724094ccefd9b67322313f4d004596c0aded815de4f8d97016250cf8"
       },
@@ -1337,7 +1337,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\idna--3.11--idna-3.11-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/idna--3.11--idna-3.11-py3-none-any.whl.provenance.json",
         "bytes": 8924,
         "sha256": "e6aa77e6fe04a538c4519efef7b64c501094c5040edbc9b7a3cdc03a6b0182ef"
       },
@@ -1476,7 +1476,7 @@
       "pypi_json_url": "https://pypi.org/pypi/jinja2/3.1.6/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\jinja2--3.1.6.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/jinja2--3.1.6.json",
         "bytes": 4925,
         "sha256": "1bc757d7065f3e67d3a49e72ebc731d0774055575732592eede9820c136329cc"
       },
@@ -1494,7 +1494,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\jinja2--3.1.6--jinja2-3.1.6-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/jinja2--3.1.6--jinja2-3.1.6-py3-none-any.whl.provenance.json",
         "bytes": 9055,
         "sha256": "3eadc671f7178d8e0fdf2b24ca941ae788a4ee6b5980dd0641301ca5454264e8"
       },
@@ -1634,7 +1634,7 @@
       "pypi_json_url": "https://pypi.org/pypi/markdown-it-py/4.0.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\markdown-it-py--4.0.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/markdown-it-py--4.0.0.json",
         "bytes": 9122,
         "sha256": "0e85cd8a3624c3d7cb4a18666b50e8417f834c8469474d72195acb0d5b9c4e54"
       },
@@ -1685,7 +1685,7 @@
       "pypi_json_url": "https://pypi.org/pypi/markupsafe/3.0.3/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\markupsafe--3.0.3.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/markupsafe--3.0.3.json",
         "bytes": 80718,
         "sha256": "0de4f18187d0fc2318de8504c4178f2297bc7cfa7a55adfb6d013190aff8cff4"
       },
@@ -1703,7 +1703,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\markupsafe--3.0.3--markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/markupsafe--3.0.3--markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.provenance.json",
         "bytes": 9357,
         "sha256": "dfe84f7c412b13033930acea7047cc5fb2bf1277d7268fd442dcb29d7bf0e47d"
       },
@@ -1841,7 +1841,7 @@
       "pypi_json_url": "https://pypi.org/pypi/mdurl/0.1.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\mdurl--0.1.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/mdurl--0.1.2.json",
         "bytes": 3705,
         "sha256": "c7baac0b363d92cf55f1f3a313f4bb0564bff27343e6a0a4e9d7ff03afc8a6c7"
       },
@@ -1892,7 +1892,7 @@
       "pypi_json_url": "https://pypi.org/pypi/mpmath/1.3.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\mpmath--1.3.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/mpmath--1.3.0.json",
         "bytes": 10700,
         "sha256": "cc8d63714e311b9a2f9419d8dcb63d52190b5f69a63bc85e570987a434dc7a57"
       },
@@ -1943,7 +1943,7 @@
       "pypi_json_url": "https://pypi.org/pypi/networkx/3.6.1/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\networkx--3.6.1.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/networkx--3.6.1.json",
         "bytes": 8458,
         "sha256": "086ea20eae0bce8c0100f4ad27141818546f904be441a713ce4c3a7f2d650d19"
       },
@@ -1961,7 +1961,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\networkx--3.6.1--networkx-3.6.1-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/networkx--3.6.1--networkx-3.6.1-py3-none-any.whl.provenance.json",
         "bytes": 9594,
         "sha256": "cb33cd4fb2b207ce840fb53e73234cf7204bdb540ff7bfcb55957944a800a043"
       },
@@ -2179,7 +2179,7 @@
         "independent_cryptographic_verification_performed": false
       },
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\numpy-2.3.5-provenance.json",
+        "path": ".g0-pypi-provenance-20261205/numpy-2.3.5-provenance.json",
         "bytes": 9674,
         "sha256": "cd87f5b3a7fb9d6d76c24a05d4ef656471b350e943a851272ff15826d034ca8c"
       }
@@ -2211,7 +2211,7 @@
       "pypi_json_url": "https://pypi.org/pypi/packaging/26.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\packaging--26.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/packaging--26.0.json",
         "bytes": 5518,
         "sha256": "49a5c50c3fa6e6d09364c68b44b608b502caa86bf52c8edaf9d8880925c327c5"
       },
@@ -2229,7 +2229,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\packaging--26.0--packaging-26.0-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/packaging--26.0--packaging-26.0-py3-none-any.whl.provenance.json",
         "bytes": 9333,
         "sha256": "7c12e00bf39ef11eb75adfdb1ddf44a062d0a68160f1752cc0f6a620c95e8639"
       },
@@ -2370,7 +2370,7 @@
       "pypi_json_url": "https://pypi.org/pypi/psutil/7.2.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\psutil--7.2.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/psutil--7.2.2.json",
         "bytes": 40819,
         "sha256": "84f9d2597c3c15fe19d1ce069bfdbf25951dc423dc51d67c3979468c029b6415"
       },
@@ -2422,7 +2422,7 @@
       "pypi_json_url": "https://pypi.org/pypi/pygments/2.19.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\pygments--2.19.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/pygments--2.19.2.json",
         "bytes": 5778,
         "sha256": "9d6987788c1a0373de4d6320d2afbc50745cb39a33b15893fd879e1bf6fc9d4f"
       },
@@ -2473,7 +2473,7 @@
       "pypi_json_url": "https://pypi.org/pypi/pyyaml/6.0.3/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\pyyaml--6.0.3.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/pyyaml--6.0.3.json",
         "bytes": 66402,
         "sha256": "ed1ceae926c2f66777da8f1d2643a97f5e589c0a40f0f1fc8c58d160b65dbc3d"
       },
@@ -2524,7 +2524,7 @@
       "pypi_json_url": "https://pypi.org/pypi/regex/2026.2.28/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\regex--2026.2.28.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/regex--2026.2.28.json",
         "bytes": 142694,
         "sha256": "94fc89fdad768a6e277af9855aec20dfb71f15ec91c020c66bc043e9ac6c5fb0"
       },
@@ -2575,7 +2575,7 @@
       "pypi_json_url": "https://pypi.org/pypi/rich/14.3.3/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\rich--14.3.3.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/rich--14.3.3.json",
         "bytes": 21016,
         "sha256": "f4ecfe2860d02265f23847741a7175895004a94ded52c0cf1bfccebc9964c639"
       },
@@ -2626,7 +2626,7 @@
       "pypi_json_url": "https://pypi.org/pypi/safetensors/0.7.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\safetensors--0.7.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/safetensors--0.7.0.json",
         "bytes": 24318,
         "sha256": "cb0a55ffb97d7590e21a5caabe6d2faa4fff4876ebe7defb31561ab318a3f9b9"
       },
@@ -2677,7 +2677,7 @@
       "pypi_json_url": "https://pypi.org/pypi/setuptools/80.10.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\setuptools--80.10.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/setuptools--80.10.2.json",
         "bytes": 15398,
         "sha256": "9a92e88b5a4493c35c35caa9728b44b2fc82fe2f34798f53841fae00fb75fe0d"
       },
@@ -2728,7 +2728,7 @@
       "pypi_json_url": "https://pypi.org/pypi/shellingham/1.5.4/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\shellingham--1.5.4.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/shellingham--1.5.4.json",
         "bytes": 5706,
         "sha256": "9381443cd6295d50fc7f7bd34a457243b0f3a54732cde45b0fc2d0994b61f3af"
       },
@@ -2780,7 +2780,7 @@
       "pypi_json_url": "https://pypi.org/pypi/sympy/1.14.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\sympy--1.14.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/sympy--1.14.0.json",
         "bytes": 15089,
         "sha256": "be92fe0c65756a269abf1633405957d5339d2e7f1a397d6188354e363f65287d"
       },
@@ -2798,7 +2798,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\sympy--1.14.0--sympy-1.14.0-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/sympy--1.14.0--sympy-1.14.0-py3-none-any.whl.provenance.json",
         "bytes": 9160,
         "sha256": "d2da0ad5d7125400fbf74cf6ca0869e15fd0ec3b1d16389f9db143501eb0fce8"
       },
@@ -2935,7 +2935,7 @@
       "pypi_json_url": "https://pypi.org/pypi/tokenizers/0.22.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\tokenizers--0.22.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/tokenizers--0.22.2.json",
         "bytes": 29063,
         "sha256": "e0d26d6f718da53613086be74e029862d02e1ad2789e5fc7129c761eafda3f50"
       },
@@ -2985,7 +2985,7 @@
       "pypi_artifact_match": "not_applicable_external_host",
       "source_index_url": "https://download.pytorch.org/whl/cpu/torch/",
       "index_response": {
-        "path": ".g0-pypi-provenance-20261205\\pytorch-cpu-torch-simple.html",
+        "path": ".g0-pypi-provenance-20261205/pytorch-cpu-torch-simple.html",
         "bytes": 431099,
         "sha256": "7e678403d179944941ba691e25a51db5db34ad7b0b830da507b7fb7b4e6a540f"
       },
@@ -3027,7 +3027,7 @@
       "pypi_json_url": "https://pypi.org/pypi/tqdm/4.67.3/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\tqdm--4.67.3.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/tqdm--4.67.3.json",
         "bytes": 60955,
         "sha256": "d3d6be0717e8cbb4dec97bb892cb9d84bd9bb9f428fd5185910048ebb83aaa32"
       },
@@ -3045,7 +3045,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\tqdm--4.67.3--tqdm-4.67.3-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/tqdm--4.67.3--tqdm-4.67.3-py3-none-any.whl.provenance.json",
         "bytes": 9246,
         "sha256": "5824cc13bfe19905e8d059ea0dae1b5bfdfb76a6dbb7756bb3221c3e10dd3756"
       },
@@ -3186,7 +3186,7 @@
       "pypi_json_url": "https://pypi.org/pypi/transformers/5.8.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\transformers--5.8.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/transformers--5.8.0.json",
         "bytes": 37216,
         "sha256": "fce2cb5e1d060975f92bbd5ac9e28e740f6971249819413d9251a6931ff54b98"
       },
@@ -3204,7 +3204,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\transformers--5.8.0--transformers-5.8.0-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/transformers--5.8.0--transformers-5.8.0-py3-none-any.whl.provenance.json",
         "bytes": 9759,
         "sha256": "3168e14eac68845232ee8634b984d643be35e4e21754c108784766a39d08098e"
       },
@@ -3353,7 +3353,7 @@
       "pypi_json_url": "https://pypi.org/pypi/typer/0.21.2/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\typer--0.21.2.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/typer--0.21.2.json",
         "bytes": 18691,
         "sha256": "9f7277db0140e9f55ec104fc604bd34892df82a2f4dc783e8a6398833e62681f"
       },
@@ -3404,7 +3404,7 @@
       "pypi_json_url": "https://pypi.org/pypi/typing-extensions/4.15.0/json",
       "pypi_json_http_status": 200,
       "pypi_json_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\pypi-json\\typing-extensions--4.15.0.json",
+        "path": ".g0-pypi-provenance-20261205/collection/pypi-json/typing-extensions--4.15.0.json",
         "bytes": 5590,
         "sha256": "e97e0b1087254aa1c7e8b2074c3796124dfd7d26e0f54ffcdc3a975b53047938"
       },
@@ -3422,7 +3422,7 @@
       "pypi_integrity_http_status": 200,
       "pypi_provenance_status": "present",
       "pypi_provenance_raw": {
-        "path": ".g0-pypi-provenance-20261205\\collection\\provenance\\typing-extensions--4.15.0--typing_extensions-4.15.0-py3-none-any.whl.provenance.json",
+        "path": ".g0-pypi-provenance-20261205/collection/provenance/typing-extensions--4.15.0--typing_extensions-4.15.0-py3-none-any.whl.provenance.json",
         "bytes": 9673,
         "sha256": "82de6d992c539f0edef2b82a901f972db8c885ce4cb18d32fdd65be70048c19e"
       },
