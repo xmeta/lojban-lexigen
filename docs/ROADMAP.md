@@ -1,5 +1,5 @@
 # ロードマップ
-基準日 2026-12-05。計画改訂 r28（実装スライスA〜Yの観測と戦略Cを反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)・[スライスW](SLICE_W.md)・[スライスX](SLICE_X.md)・[スライスY](SLICE_Y.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
+基準日 2026-12-05。計画改訂 r29（実装スライスA〜Y・戦略C・管理ゲートを反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)・[スライスW](SLICE_W.md)・[スライスX](SLICE_X.md)・[スライスY](SLICE_Y.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |
 |---|---|---|---|
@@ -234,3 +234,6 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 
 ## 計画改訂 r28: 戦略C（2026-12-05）
 [STRATEGY_C.md](STRATEGY_C.md) に #50〜#63 の機能別依存・受入を定義。#50/#51/#53 を優先し、#8の独立評価準備と並行。#55/#57の公開fixture/契約設計、依存成立後に#52/#54/#56/#58/#59/#60/#61。#62/#63はP2。現行実行・正式受入ゲート、旧J/Q原本、gold0/freeze false、全Issue OPENを維持する。代替backendは比較結果により採用しない場合もある。正式実機受入・独立品質評価・権利・配布を優先し、不要な拡張でv0.1を遅延させない。
+
+## 計画改訂 r29: マイルストーン管理（2026-12-05）
+[MILESTONES.md](MILESTONES.md) に管理ゲートG0〜G6、トラッカー #65〜#71、主所属、着手・終了条件、並行作業、G5正式受入との共同判定を定義した。従来のM0〜M4は技術段階として維持。G6はv0.1必須外、#1は上位Epic。ネイティブMilestone未作成、期限未設定、正式ゲート不変。
