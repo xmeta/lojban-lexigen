@@ -248,3 +248,27 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 - NumPy release recipe固定commitのbuild設定4ファイルをraw SHA256/Git blobで照合。OpenBLAS供給要求版、Linux通知テンプレート、mutable `maintenance/2.3.x` source refを記録。これらはwheel payload・同梱版・リンクSBOM・権利の証明ではない。
 - 詳細は [G0 source audit](G0_SOURCE_AUDIT.md) と [machine-readable public artifact evidence](evidence/g0-httpx-numpy-public-artifacts.json)。
 - 正式受入条件は変更しない。35 wheel実archive監査・local execution・redistributionは各0/35。private Rust許諾、辞書/モデル原本と権利、選択依存閉包、許諾済み共通snapshot差分、資源回復・真正性能はBLOCKED。全Issue OPEN、gold0、freeze=false、正式release gate=false。
+
+## 計画改訂 r31 — 2026-12-05 公開provenanceとG0残存ゲート
+
+### 今回確定した実証
+
+- 固定35 wheelについて、34件のPyPI artifact filename/SHA256とlockの一致を確認。新規32件ではPyPI release JSONのbyte size・既存source URLも全件一致。torchはPyTorch CPU simple indexで別管理。
+- PyPI Publish Attestationは34件中15件。19件にはPyPI Integrity API上のprovenanceがない。15件のattestation subjectはfilenameとlock digestに一致するが、独立暗号検証は未実施で、SLSA Build Provenanceも確認されていない。
+- HTTPX/NumPyの固定原文4件をworkspaceに保存。新規2件をraw SHA256/Git blobで検証。既存2件は再ハッシュしない。
+- NumPy 2.3.5はpublisher workflow commit 6003b1...を特定。source v2.3.5 tagの候補commitはc3d60fc...だが、実build checkoutは可変maintenance/2.3.xで、run metadata/logsが404のため未確定。Linux notice templateは実wheel構成の証明ではなく、release READMEはwheel SBOM未実装と明記。
+- 現在のhost RAM 4.116 GiBはbuild/audit用3 GiB閾値を満たすが、native inference用6,120,513,720 bytesに1,700,462,776 bytes不足。WSLメモリ未取得。実行許可なし。
+
+### G0の次の実行順
+
+1. 各wheel maintainer/rightsholderから、固定filename・SHA・source URLに紐づくローカル実行許可と、別個の再配布許可を取得する。公開attestationやLICENSE文字列を許諾とみなさない。
+2. 許諾済み配布物のみ、独立権利レビュー後にarchive/RECORD/NOTICE/native library/SBOMを監査する。既存の未許諾payloadを開かない。
+3. NumPyを含むpublisher workflowについて、実build checkout SHAをSLSAまたはrun logsでartifact digestに結び付ける。Publish Attestationのみの場合はsource revision unknownとして保持する。
+4. project root LICENSE、private Rust資産、辞書raw snapshot、モデルweights/tokenizer/configの所有者別許諾を取得し、固定版・hash・scopeを記録する。
+5. 選択依存閉包、共通辞書の真正差分、資源回復、個別実行許可、固定評価・真正性能測定を独立ゲートとして進める。
+
+### 不変の終了条件
+
+Issue #1/#65はOPEN/BLOCKED。gold0=true（0件）、freeze=false、formal gate=false、formal_g0_accepted=false。実archive監査0/35、実行許諾0/35、再配布許諾0/35を維持する。公開metadata・合成fixture・CI成功を実物/権利/性能証拠に格上げしない。
+
+CIのNumPy wheel install/reference self-testは、権利・実行許可が0/35であるためfail-closedで無効化した。新規PR CIではNumPy wheelを取得しない。監査ツールのpy_compileは継続する。NumPy reference self-testのskipはruntime受入ではなく、権利受領後に別途復帰させる。

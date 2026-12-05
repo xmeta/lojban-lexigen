@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
-  "observed_main": "691bf54c5becb559d91993b4640ef26383aabb06",
+  "observed_main": "8212ff875f8c1b64ad554dc069d85616f5457536",
   "issues": [
     1,
     2,
@@ -243,10 +243,70 @@
           "workflow_log_retrieved": false
         }
       },
-      "block_reason": "The 35-wheel archive/member/NOTICE/SBOM audit and per-wheel rights receipts are absent. PyPI metadata now confirms two lock digests and NumPy publishing identity only; it does not verify wheel contents or grant permission.",
-      "acceptance_threshold": "35/35 exact archive SHA256s match lock; all members and RECORD are verified; per-wheel notices/attributions and native dependencies are inventoried; each wheel has an authenticated local-execution decision and a separate redistribution decision; no unresolved component or rights row remains.",
-      "resume_when": "An authorized operator provides the exact locked archives and permission to inspect them; an independent rights reviewer authenticates the per-wheel license/notice and use/redistribution decisions. Do not infer permission from PyPI metadata.",
-      "owner_scope": "Package-specific license/NOTICE and any bundled third-party component are evaluated per exact filename and SHA; no aggregate license assumption."
+      "block_reason": "Public metadata now matches 34/34 PyPI artifact filenames and lock digests; 15/34 have PyPI Publish Attestations and 19/34 have no PyPI provenance; the external torch index also matches its locked digest. These results do not authorize use or redistribution. The historical 35/35 acquisition receipt explicitly says permission_verified=false, installed=false, dependency_closure_verified=false, and has no license inventory. No actual archive/RECORD/NOTICE/native-library/SBOM audit is authorized or completed.",
+      "acceptance_threshold": "For all 35 artifacts, an authorized operator and independent rights reviewer must verify exact archive SHA256, every member and RECORD, all NOTICE/license/attribution files, linked native components and SBOM; each artifact must have an authenticated local-execution decision and a separate redistribution decision. Current counters remain archive audit 0/35, execution 0/35, redistribution 0/35.",
+      "resume_when": "Each distribution maintainer/rightsholder provides a traceable per-wheel local-execution approval and a separate redistribution decision bound to exact filename/version/SHA/source URL. Only then may an authorized operator inspect the approved archive, RECORD, NOTICE and native components; an independent rights reviewer verifies completeness. Do not reuse the historical unapproved acquisition as permission.",
+      "owner_scope": "Package-specific license/NOTICE and any bundled third-party component are evaluated per exact filename and SHA; no aggregate license assumption.",
+      "evidence": [
+        "docs/evidence/g0-35-wheel-public-provenance.json",
+        "docs/evidence/g0-httpx-numpy-public-artifacts.json",
+        "docs/evidence/g0-third-party-license-source-verification.json",
+        "historical workspace acquire-v1 receipt (metadata only)"
+      ],
+      "ci_execution_gate": {
+        "workflow": ".github/workflows/rust.yml",
+        "step": "NumPy reference self-tests (G0 wheel-rights gate)",
+        "condition": "if: false",
+        "effect": "No NumPy wheel is downloaded/installed/executed by automatic PR CI while local-execution authorization is 0/35.",
+        "reactivation_condition": "Exact per-wheel local-execution permission and explicit per-attempt operator authorization; update the workflow only after evidence is recorded."
+      },
+      "owner": "Each of 34 PyPI distribution maintainers/rightsholders plus the PyTorch distribution maintainer/rightsholder for torch; xmeta authorized runtime operator; independent rights reviewer.",
+      "owner_targeting": {
+        "pypi_publish_attestation_publishers_not_assumed_to_be_rightsholders": [
+          "fastapi/annotated-doc",
+          "agronholm/anyio",
+          "certifi/python-certifi",
+          "pallets/click",
+          "tox-dev/filelock",
+          "kjd/idna",
+          "pallets/jinja",
+          "pallets/markupsafe",
+          "networkx/networkx",
+          "pypa/packaging",
+          "sympy/sympy",
+          "tqdm/tqdm",
+          "huggingface/transformers",
+          "python/typing_extensions",
+          "numpy/numpy-release"
+        ],
+        "pypi_integrity_provenance_404_or_absent": [
+          "httpx",
+          "fsspec",
+          "h11",
+          "hf_xet",
+          "httpcore",
+          "huggingface_hub",
+          "markdown_it_py",
+          "mdurl",
+          "mpmath",
+          "psutil",
+          "pygments",
+          "pyyaml",
+          "regex",
+          "rich",
+          "safetensors",
+          "setuptools",
+          "shellingham",
+          "tokenizers",
+          "typer"
+        ],
+        "external_index": {
+          "package": "torch",
+          "maintainer_scope": "PyTorch CPU wheel distribution",
+          "index": "https://download.pytorch.org/whl/cpu/torch/"
+        },
+        "caveat": "Publisher identity is evidence of who published the file, not proof that this entity owns all copyright or can grant local-use/redistribution permission. Obtain rights-holder approval for each exact artifact."
+      }
     },
     {
       "id": "selected-dependency-closure",
@@ -262,10 +322,14 @@
       "issues": [
         50
       ],
-      "block_reason": "No authorized fixed target/features execution has produced the actual selected normal/build dependency closure and linked native SBOM; the static lock graph is not that closure.",
+      "block_reason": "Public PyPI metadata and publisher attestations do not establish the actual selected normal/build dependency closure or linked native SBOM. The historical acquisition receipt says dependency_closure_verified=false and records refusal due to foreign distribution metadata. No authorized fixed target/features offline closure or linked-library evidence exists.",
       "acceptance_threshold": "For each selected product profile, fixed target/features and locked offline metadata/tree identify all normal/build dependencies with no unresolved edges; archive rights/notices and native linked SBOM are complete and match the installed build.",
-      "resume_when": "The authorized build operator fixes the intended profile and receives resource and rights authorization; then produce the isolated --locked --offline closure and native link evidence.",
-      "owner_scope": "The operator fixes target/features and runs only after separate rights and resource admission."
+      "resume_when": "After target/features are fixed and the operator receives resource and rights authorization, produce the locked --offline normal/build closure, archive/license evidence and native link/SBOM for the selected profile. No automatic downloads.",
+      "owner_scope": "The operator fixes target/features and runs only after separate rights and resource admission.",
+      "evidence": [
+        "docs/evidence/g0-35-wheel-public-provenance.json",
+        "historical workspace acquire-v1 receipt (metadata only)"
+      ]
     },
     {
       "id": "common-snapshot-diff",
@@ -342,10 +406,10 @@
         "independent new resource recovery evidence before existing preflight and new attempt",
         "do not reuse historical refusal or synthetic success"
       ],
-      "evidence": "docs/SLICE_S.md",
-      "block_reason": "Historical available RAM was below the build/audit and native inference gates; no new independent resource recovery receipt or execution authorization exists.",
+      "evidence": "docs/evidence/g0-resource-snapshot-20261205.json",
+      "block_reason": "A new read-only Windows host snapshot has 4,420,050,944 bytes available RAM: it passes the >=3 GiB build/audit sub-gate but fails the >=6,120,513,720-byte native-inference gate by 1,700,462,776 bytes. WSL memory is unavailable from the current shell, GPU free memory is 4,738 MiB, and no separate execution authorization exists.",
       "acceptance_threshold": "A new resource snapshot passes the existing >=3 GiB build/audit gate; native inference separately passes >=6,120,513,720 bytes RAM plus applicable CPU/GPU/runtime checks; operator explicitly authorizes each attempt.",
-      "resume_when": "The host operator documents a new resource recovery event and grants permission; rerun the existing preflight once under the new snapshot, without reusing historical refusal or synthetic success.",
+      "resume_when": "Host operator frees RAM and provides a fresh host/WSL resource snapshot with >=6,120,513,720 bytes available, applicable CPU/GPU/runtime checks passing, and explicit authorization for each resource-consuming attempt. Then rerun only the authorized preflight; do not run a model before all gates pass.",
       "owner_scope": "A fresh resource recovery observation and explicit execution authorization are required; historical or synthetic evidence is not reusable."
     },
     {
@@ -359,12 +423,13 @@
       "prs": [
         73,
         74,
-        75
+        75,
+        76
       ],
       "issues": [
         65
       ],
-      "scope": "Historical integration evidence for PRs 73, 74 and 75 only; this does not constitute G0 formal acceptance. Subsequent changes require their own independent review and CI.",
+      "scope": "Historical integration evidence for PRs 73, 74, 75 and 76 only; this does not constitute G0 formal acceptance. Subsequent changes require their own independent review and CI.",
       "evidence": [
         {
           "pr": 73,
@@ -436,11 +501,38 @@
               "conclusion": "success"
             }
           ]
+        },
+        {
+          "pr": 76,
+          "head": "11d0c215ff5851f5c8c3621424a9764c080232ed",
+          "base": "691bf54c5becb559d91993b4640ef26383aabb06",
+          "review_id": 6203566218,
+          "reviewer": "metasquare-jp",
+          "review_state": "APPROVED",
+          "merge_sha": "8212ff875f8c1b64ad554dc069d85616f5457536",
+          "tree": "46da9e9e89acf85c726ad0b889a3fc5177b1bd0f",
+          "unresolved_threads": 0,
+          "pull_request_ci": [
+            {
+              "run_id": 47529489951,
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ],
+          "main_push_ci": [
+            {
+              "run_id": 47529760517,
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ]
         }
       ]
     }
   ],
-  "observed_tree": "a8ab8a0407a8175776d43e9e9a57aa162d8c81ef",
+  "observed_tree": "46da9e9e89acf85c726ad0b889a3fc5177b1bd0f",
   "native_wheel_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json",
   "formal_gate": false,
   "gold0": true,
@@ -453,5 +545,52 @@
     "51": "open",
     "65": "open"
   },
-  "acceptance_note": "PR integration and public-source metadata evidence are not G0 acceptance. Keep the parent Epic and G0 tracker OPEN/BLOCKED; do not freeze, promote gold, or enable formal release gate until every external evidence condition is independently satisfied."
+  "acceptance_note": "PR integration and public-source metadata evidence are not G0 acceptance. Keep the parent Epic and G0 tracker OPEN/BLOCKED; do not freeze, promote gold, or enable formal release gate until every external evidence condition is independently satisfied.",
+  "observed_at_utc": "2026-12-05T14:50:00Z",
+  "wheel_provenance_summary": {
+    "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+    "wheel_count": 35,
+    "total_bytes": 241117600,
+    "pypi_hosted": 34,
+    "pypi_filename_sha256_matches": "34/34",
+    "new_pypi_exact_size_and_source_url_matches": "32/32",
+    "pypi_publish_attestations": "15/34",
+    "pypi_integrity_404": "19/34",
+    "external_pytorch_index": 1,
+    "slsa_build_provenance_in_pypi_bundles": 0,
+    "independent_cryptographic_verifications": 0,
+    "attestation_subjects_matching_lock": "15/15",
+    "actual_archive_record_notice_audit": "0/35",
+    "local_execution_authorized": "0/35",
+    "redistribution_authorized": "0/35"
+  },
+  "resource_snapshot": {
+    "evidence": "docs/evidence/g0-resource-snapshot-20261205.json",
+    "host_available_ram_bytes": 4420050944,
+    "build_audit_ram_pass": true,
+    "native_inference_ram_pass": false,
+    "native_inference_ram_shortfall_bytes": 1700462776,
+    "wsl_meminfo": "unavailable",
+    "model_or_build_executed": false,
+    "explicit_execution_authorization": false
+  },
+  "historical_acquisition_receipt": {
+    "evidence": "workspace .local-slice-o/acquire-v1/evidence.json",
+    "historical_rows_digest_verified": "35/35",
+    "received_bytes": 241117600,
+    "permission_verified": false,
+    "installed": false,
+    "dependency_closure_verified": false,
+    "license_inventory_count": 0,
+    "counts_as_archive_record_notice_audit": false
+  },
+  "last_observation": {
+    "date": "2026-12-05",
+    "result": "35-wheel public provenance and raw license evidence advanced; G0 remains blocked",
+    "evidence": [
+      "docs/evidence/g0-35-wheel-public-provenance.json",
+      "docs/evidence/g0-third-party-license-source-verification.json",
+      "docs/evidence/g0-resource-snapshot-20261205.json"
+    ]
+  }
 }

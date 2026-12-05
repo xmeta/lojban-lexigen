@@ -98,3 +98,14 @@ CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固�
 
 ## G0受入の補助台帳 (#65 #2 #50 #51)
 [固定ソース・辞書差分監査](G0_SOURCE_AUDIT.md)、[jbotci固定lock/通知照合台帳](evidence/g0-jbotci-lock-audit.json)、[外部証拠未達台帳](evidence/g0-admission-blockers.json)。公開静的監査と合成検証は真正な権利・実原本・実機受入の代替ではない。既存取得hashと原本・正式ゲートを変更しない。
+
+## Public artifact provenance and fixed license-source evidence (2026-12-05)
+
+- PyPI release JSON API: https://docs.pypi.org/api/json/ — release-specific filename, digest, size, and upload metadata. Project-level info license fields are not a substitute for the selected wheel's PEP 658 metadata.
+- PyPI Integrity API: https://docs.pypi.org/api/integrity/ — public per-file provenance bundles. Presence of a Publish Attestation does not by itself establish SLSA build provenance or actual archive contents.
+- PyPI provenance documentation: https://docs.pypi.org/using-pypi/package-security/provenance/ and PEP 740: https://peps.python.org/pep-0740/.
+- NumPy release workflow at fixed commit: https://github.com/numpy/numpy-release/tree/6003b1fd946d18026b4811d97478e02c70208c52; README and wheels.yml identify the publisher workflow, SOURCE_REF_TO_BUILD behavior, and the stated absence of wheel SBOM shipping.
+- NumPy source candidate: signed v2.3.5 tag https://github.com/numpy/numpy/releases/tag/v2.3.5 resolves to c3d60fc8393f3ca3306b8ce8b6453d43737e3d90. This is a candidate only, not verified as the exact wheel build checkout.
+- PyTorch CPU simple index: https://download.pytorch.org/whl/cpu/torch/ — the locked torch wheel is not a PyPI-hosted artifact; its index link exposes the file digest and PEP 658 metadata digest but no data-provenance attribute.
+- Fixed license source raw URLs are recorded in docs/evidence/g0-third-party-license-source-verification.json. Raw files are retained in the COS workspace at .g0-public-license-evidence-691bf54c and are not committed here.
+- Full 35-wheel per-file results and response hashes: docs/evidence/g0-35-wheel-public-provenance.json. Metadata-only collection script: tools/collect_pypi_public_provenance.py. Fixed-license verifier: tools/verify_public_license_sources.py.

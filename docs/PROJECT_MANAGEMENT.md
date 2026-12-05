@@ -58,3 +58,17 @@ Bekko a25mは意味検索の第一候補、a8mは省資源候補。採用確定�
 
 ## マイルストーン管理（2026-12-05）
 [MILESTONES.md](MILESTONES.md) を工程管理の正本とし、#65〜#71 の受入トラッカーと同期する。各機能Issueの主所属は一意、横断依存は別記。実装準備と正式受入を区別し、G2〜G4とG5の循環閉鎖条件を避ける。予定日は資源・権利・独立評価者の確保と見積もり後に設定。件数による完成率や欠測の合格扱いは禁止。ネイティブMilestone利用可能時は同名の工程に移行し、既存トラッカーを保持する。
+
+## G0 continuation record — 2026-12-05
+
+The PR #73–#76 merged results and successful CI are inherited; none was rerun. The current baseline before this evidence PR is main 8212ff875f8c1b64ad554dc069d85616f5457536 (tree 46da9e9e89acf85c726ad0b889a3fc5177b1bd0f).
+
+This continuation adds four kinds of substantive evidence: (1) raw HTTPX/NumPy license-source persistence completed 4/4, with only the two previously missing files newly hashed; (2) a complete 35-wheel public provenance survey, including 32 new PyPI JSON/Integrity queries and the PyTorch external-index record; (3) a deeper NumPy publisher/source/build-linkage analysis; and (4) a new read-only host resource snapshot. New machine-readable manifests and two standard-library audit tools are included in the evidence PR.
+
+The provenance survey does not grant rights or complete actual archive review. Keep per-wheel execution and redistribution permission separate. The historical acquire-v1 digest receipt has permission_verified=false and cannot authorize opening or executing those files. The NumPy Linux notice template and build configuration do not prove actual wheel components; the release repository states SBOM shipping is not implemented.
+
+Current resource observation: host available RAM 4.116 GiB passes the build/audit sub-gate but fails native inference RAM by 1,700,462,776 bytes; WSL resource data is unavailable. No build/model was run and no execution permission was assumed.
+
+Role separation remains mandatory: xmeta implements and owns development writes; metasquare-jp independently reviews and alone posts formal reviews. G0 Issue #65 and parent Epic #1 stay OPEN/BLOCKED until all external rights, real artifacts, authorized tests, independent quality evaluation, and release conditions are satisfied. The user-only operation ur_971vxj45tb7p is not a merge prerequisite and must not be proxy-completed.
+
+CI safety change: the prior automated NumPy wheel download/install and reference self-tests are now fail-closed until exact per-wheel execution permission and explicit attempt authorization exist. The new audit scripts are compiled by CI. A skipped NumPy step must remain visible as skipped and must not be counted as a completed runtime gate.

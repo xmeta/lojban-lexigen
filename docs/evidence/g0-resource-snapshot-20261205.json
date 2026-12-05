@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "Read-only resource observation only; no model, build, wheel audit, or inference executed.",
+  "observed_at_utc": "2026-12-05T14:50:00.4887418Z",
+  "host": {
+    "os": "Windows host via COS PowerShell",
+    "total_ram_bytes": 34282315776,
+    "available_ram_bytes": 4420050944,
+    "available_ram_gib": 4.116,
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logical_processors": 16,
+    "system_drive_free_bytes": 12666077184,
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "gpu_memory_total_mib": 8192,
+    "gpu_memory_free_mib": 4738
+  },
+  "thresholds": {
+    "build_audit_min_available_ram_bytes": 3221225472,
+    "build_audit_ram_pass": true,
+    "native_inference_min_available_ram_bytes": 6120513720,
+    "native_inference_ram_pass": false,
+    "native_inference_ram_shortfall_bytes": 1700462776
+  },
+  "wsl_meminfo": "unavailable_from_current_shell",
+  "explicit_execution_authorization": false,
+  "model_or_build_executed": false,
+  "formal_resource_recovery_verified": false,
+  "decision": "Build/audit RAM sub-gate passes on the Windows host snapshot; native-inference RAM gate fails. WSL memory and runtime-specific checks are unavailable, and no execution authorization was supplied. Do not run inference or build tasks.",
+  "reopen_when": "Capture a fresh WSL/host resource receipt with available RAM >= 6120513720 bytes, verify CPU/GPU/runtime gates, and obtain explicit authorization for each resource-consuming attempt."
+}
