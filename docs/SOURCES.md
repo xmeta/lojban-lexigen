@@ -95,3 +95,6 @@ CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固�
 
 ## 戦略Cの外部比較対象（#50 #51 #53）
 [jbotci固定commit a331d2d](https://github.com/int19h/jbotci/commit/a331d2de77b4346393243434b4f9cfe40fb16864)、[MIT本体](https://github.com/int19h/jbotci/blob/a331d2de77b4346393243434b4f9cfe40fb16864/LICENSE.md)、[第三者通知](https://github.com/int19h/jbotci/blob/a331d2de77b4346393243434b4f9cfe40fb16864/THIRD-PARTY-NOTICES.md)。本体MITは付属データ・モデル・推移依存の許諾を代替しない。colojban系CLLと現行lexigen規範版を区別する。F2LLM-v2 80M/160M/330M/0.6Bの各モデル・GGUF変換・runtimeのrevision/hash/権利を別途固定する。Lensiskuフィールド対応は#51で監査し、投稿者情報や未許諾原本を取り込まない。現時点は静的比較対象であり、実資産取得・再配布・コード導入の承認ではない。
+
+## G0受入の補助台帳 (#65 #2 #50 #51)
+[固定ソース・辞書差分監査](G0_SOURCE_AUDIT.md)、[jbotci固定lock/通知照合台帳](evidence/g0-jbotci-lock-audit.json)、[外部証拠未達台帳](evidence/g0-admission-blockers.json)。公開静的監査と合成検証は真正な権利・実原本・実機受入の代替ではない。既存取得hashと原本・正式ゲートを変更しない。
