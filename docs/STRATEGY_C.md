@@ -55,3 +55,6 @@ flowchart TD
 
 - [jbotci-jvozba](https://github.com/int19h/jbotci/tree/a331d2de77b4346393243434b4f9cfe40fb16864/crates/jbotci-jvozba), [dictionary](https://github.com/int19h/jbotci/tree/a331d2de77b4346393243434b4f9cfe40fb16864/crates/jbotci-dictionary), [embeddings](https://github.com/int19h/jbotci/tree/a331d2de77b4346393243434b4f9cfe40fb16864/crates/jbotci-embeddings), [権利通知](https://github.com/int19h/jbotci/blob/a331d2de77b4346393243434b4f9cfe40fb16864/THIRD-PARTY-NOTICES.md)
 - [現行実績](IMPLEMENTATION_STATUS.md)、[正式受入](RELEASE_READINESS.md)、[一般入力](PRODUCT_USER_QUERY.md)、[評価契約](EVALUATION_PROTOCOL.md)
+
+## マイルストーン管理
+[MILESTONES.md](MILESTONES.md) のG0〜G6、#65〜#71を工程管理に使用する。C01〜C14の実装単位・着手条件・既存正式ゲートは不変。#62/#63はG6（v0.2以降）。G5の独立品質・性能・配布を既存親課題の最終受入と共同で判定する。
