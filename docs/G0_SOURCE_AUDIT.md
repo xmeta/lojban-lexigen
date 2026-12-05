@@ -79,7 +79,7 @@ F2LLM-v2 upstreamはcodefuse-ai、GGUFはmradermacher。すべてQ4_K_M。出典
 | vendor native | notices MIT/Apache-2.0、llama.cpp/ggml等別通知 | 実選択feature、C++依存、組込み範囲、通知を別監査 |
 | Rust推移依存 | lockのversion/checksum、noticesに配布用ライセンス一覧 | 対象閉包ごとの全件原本・選択式・通知・実リンク検証未達。noticesのみで許諾認定しない |
 | F2LLM 80M upstream/GGUF | [upstream固定版](https://huggingface.co/codefuse-ai/F2LLM-v2-80M/tree/f4a16a11c9f5c8c7e22694653de6ce75430f4538)、[GGUF固定版](https://huggingface.co/mradermacher/F2LLM-v2-80M-GGUF/tree/f39be191bbbd6d6f13894d53d63c8291d7b31182) とも表示Apache-2.0 | 宣言確認のみ。実ファイル・変換来歴・通知・配布判断未達 |
-| F2LLM 160M/330M/0.6B upstream/GGUF | 固定ソースに上記pin | 固定版カード/実原本/変換権利未確認。160M/0.6B固定upstreamページの今回閲覧失敗を欠測とする |
+| F2LLM 160M/330M/0.6B upstream/GGUF | GGUF固定版 [160M](https://huggingface.co/mradermacher/F2LLM-v2-160M-GGUF/tree/a1f45469b2b9b3a2d0df7150fad56f65a37b8937)、[330M](https://huggingface.co/mradermacher/F2LLM-v2-330M-GGUF/tree/03158c3a78ea1c7a7eea2d6829c49e3f1d63f85f)、[0.6B](https://huggingface.co/mradermacher/F2LLM-v2-0.6B-GGUF/tree/641cb8859b59035469cb7d93fbd96f61cd5be4a7) のカードはApache-2.0表示 | 3件の固定upstreamページは今回閲覧不可。実原本・変換来歴・通知・配布判断未達 |
 
 採否候補（ADR 0002に従う）: まず現行独自実装を基準線に維持。CLI比較はプロセス隔離が容易だが、全依存・辞書の同梱/入出力・起動費用が大きくなり得る。jvozbaライブラリ比較は狭いAPIでキャンセル/上限を指定できるが、borrowed dictionary構築・方言・依存/ABIの整合が必要。独自維持は軽量・制約/来歴の管理が容易だが規則保守と独立照合が必要。価格・性能は未測定。#53で公開fixtureを用いる比較を設計し、#54の試作前ADRと実測後の採否を別に決める。F2LLMは#55/#56の独立候補、現時点で依存導入なし。候補を無条件に必須化しない。
 
