@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
-  "observed_main": "0b9d19d4959ff8d5b4de21143168a5fb4e7eb0d7",
+  "observed_main": "5b1f272312ecef187e5616b6ea01a6aeb7409c0c",
   "issues": [
     2,
     50,
@@ -208,8 +208,7 @@
         "merge and main regression; checklist, roadmap, parent Epic sync"
       ],
       "prs": [
-        72,
-        73
+        74
       ],
       "issues": [
         65
