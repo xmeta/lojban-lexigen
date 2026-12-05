@@ -47,6 +47,11 @@ flowchart TD
 - ネイティブMilestonesを利用可能になった時はG0〜G6を同名で作成し、上表の主所属を1 Issueにつき1 Milestoneに割り当て、既存トラッカーと相互リンクする。既存Issue/受入条件を変更・重複作成しない。期限は上記方針に従う。
 
 
-### G0観測状態（2026-12-05）
+### G0観測状態（PR #75統合・公開配布digest追加後、2026-12-05）
 
-PR #73・#74は独立正式承認（metasquare-jp、review 6201892048 / 6202375609）とxmetaによるsquash merge、main push回帰まで完了した。観測main `330a0a9c219edbe94bb20623849428ace0408cbc`、tree `6f4f183556f928deba48df5017c10f7b3df020f1`。#73 main CI 47504891314 135/135、#74 main CI 47509900336 7/7・47509900319 135/135成功。詳細は[外部証拠台帳](evidence/g0-admission-blockers.json)。これはPR統合の実績であり、真正外部証拠・正式G0/v0.1受入は未達。 #65/#2/#50/#51/#1の複合受入チェックは未達のまま、gold0、freeze=false、正式gate=false。Issueベースの主所属とG0〜G6の終了基準・予定日方針は変更しない。
+- PR #73: metasquare-jp review 6201892048、merge `5b1f272312ecef187e5616b6ea01a6aeb7409c0c`、main push CI 47504891314 135/135。
+- PR #74: metasquare-jp review 6202375609、merge `330a0a9c219edbe94bb20623849428ace0408cbc`、main push CI 47509900336 7/7・47509900319 135/135。
+- PR #75: metasquare-jp review 6202461473（HEAD `1e37ff3284a2da2848a592d8fd6c0e6f558cb725`）、merge `691bf54c5becb559d91993b4640ef26383aabb06`、tree `a8ab8a0407a8175776d43e9e9a57aa162d8c81ef`、PR CI 47510625979 135/135・main push CI 47511030999 135/135。thread 0。
+- HTTPX 0.28.1とNumPy 2.3.5の対象wheelについてPyPI公開digestと既存lock SHA256の一致を確認。NumPyの対象wheelはPyPI Publish Attestationのpublisher/subject表示あり。HTTPXはprovenanceなし。NumPyのbuild recipeは固定release commitで照合したが、可変 `maintenance/2.3.x` のsource ref・実archive内容・同梱/リンク・許諾は未達。[G0補助証拠台帳](evidence/g0-httpx-numpy-public-artifacts.json)と[外部証拠blocker台帳](evidence/g0-admission-blockers.json)を参照。
+- これは公開metadataと統合証拠の追加であり、wheel payload/RECORD/NOTICE監査、利用・再配布許諾、実依存閉包、真正辞書差分、資源回復・実性能の代替ではない。35 wheel実archive監査0/35、実行許諾0/35、再配布許諾0/35を維持する。
+- #65/#2/#50/#51/#1の複合受入チェックは未達。Issue OPEN、gold0、freeze=false、正式gate=false。G0〜G6の終了基準、主所属、予定日方針は変更しない。
