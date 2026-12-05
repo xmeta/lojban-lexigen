@@ -222,7 +222,7 @@ sidecarでライセンス宣言の不足していた5パッケージについて
 | NumPy 2.3.5 | [LICENSES_bundled.txt](https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSES_bundled.txt) | 974 | `b3d8aa8bed06eb259663551a13223bd851771b26` | `7fe52683ce840a3103e9cc82fe92252b2c533061ca4f9b8d6f3d4d835f7c32f9` | worker-8独立照合。workspace raw/base64保存済み |
 | NumPy 2.3.5 | [tools/wheels/LICENSE_linux.txt](https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/tools/wheels/LICENSE_linux.txt) | 45244 | `db488c6cff47c30c2504069251d554963e27dfbd` | `a8683fdcd75a8dbd2cf7f638e5b77ada6c61a31f4cb1c8a77e7bfa9f40560442` | worker-8独立照合。workspace raw/base64保存済み |
 
-保存先はCOS workspaceの `.g0-public-license-evidence-691bf54c/`。このうち上記2ファイルだけがraw/base64の両方で存在し、残り2件は独立検証報告と固定公開出典/hashのみ。全4件のrawが保存済みとは扱わない。原文はupstream sourceのライセンス/通知証拠であり、wheel内の同一文書・同梱・適用許諾を直接証明しない。
+保存先はCOS workspaceの `.g0-public-license-evidence-691bf54c/`。このうち上記2ファイルだけがraw/base64の両方で存在し、残り2件は独立検証報告と固定公開出典/hashのみ。全4件のrawが保存済みとは扱わない。worker-8のHTTPX確認ではhash/size/blobの値が出力された後、後続copyright文字列のCP932表示でUnicodeEncodeError（process exit 1）が起きたとの報告がある。hash不一致ではなく、workerは4/4一致と明示したため、出力エラーも証拠境界として記録する。原文はupstream sourceのライセンス/通知証拠であり、wheel内の同一文書・同梱・適用許諾を直接証明しない。
 
 ### NumPy release repositoryのbuild設定4件（ライセンス原文とは別種）
 
