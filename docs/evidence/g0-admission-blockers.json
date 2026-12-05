@@ -159,6 +159,18 @@
         "raw_acquired": false,
         "raw_verified": false,
         "rights_verified": false
+      },
+      "projection_contract": {
+        "schema": 2,
+        "stages": [
+          "raw-import",
+          "selected-definition"
+        ],
+        "same_stage_required": true,
+        "known_id_union_census_required": true,
+        "selection_exclusion": "not_selected only in selected-definition",
+        "unknown_count_unit": "arm-observations",
+        "actual_provenance_verified": false
       }
     },
     {

@@ -21,9 +21,10 @@ FIELDS = (
     "rafsi", "experimental_rafsi",
 )
 REQUIRED = set(FIELDS[:4])
-HEADER = {"schema", "arm", "producer_revision", "source_id", "language",
+HEADER = {"schema", "arm", "projection_stage", "producer_revision", "source_id", "language",
           "snapshot_sha256", "rights_receipt_sha256", "source_row_count",
           "excluded_counts", "unknown_count", "rows"}
+STAGES = {"raw-import", "selected-definition"}
 EXCLUSIONS = {"non_word", "unsupported_kind", "malformed", "rights_excluded"}
 LIMIT = 32 * 1024 * 1024
 MAX_ROWS = 100_000
@@ -94,7 +95,7 @@ def validate_row(row):
 
 
 def parse_projection(raw, digest, arm, revision, source, language, snapshot, rights,
-                     source_count):
+                     source_count, stage):
     require(len(raw) <= LIMIT and hex_pin(digest) and sha(raw) == digest,
             "projection hash or size mismatch")
     require(hex_pin(revision, 40) and hex_pin(snapshot) and hex_pin(rights),
@@ -102,7 +103,8 @@ def parse_projection(raw, digest, arm, revision, source, language, snapshot, rig
     doc = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
                      parse_float=Decimal, parse_constant=invalid_constant)
     require(isinstance(doc, dict) and set(doc) == HEADER
-            and type(doc["schema"]) is int and doc["schema"] == 1, "projection header")
+            and type(doc["schema"]) is int and doc["schema"] == 2, "projection header")
+    require(stage in STAGES and doc["projection_stage"] == stage, "projection stage binding")
     require((doc["arm"], doc["producer_revision"], doc["source_id"], doc["language"],
              doc["snapshot_sha256"], doc["rights_receipt_sha256"]) ==
             (arm, revision, source, language, snapshot, rights), "projection binding")
@@ -112,7 +114,8 @@ def parse_projection(raw, digest, arm, revision, source, language, snapshot, rig
     require(type(source_count) is int and 0 < source_count <= MAX_ROWS
             and type(doc["source_row_count"]) is int
             and doc["source_row_count"] == source_count, "source census binding")
-    require(isinstance(excluded, dict) and excluded.keys() <= EXCLUSIONS
+    allowed_exclusions = EXCLUSIONS | ({"not_selected"} if stage == "selected-definition" else set())
+    require(isinstance(excluded, dict) and excluded.keys() <= allowed_exclusions
             and all(type(n) is int and 0 < n <= source_count for n in excluded.values()),
             "invalid exclusion counts")
     require(isinstance(rows, list) and type(unknown) is int
@@ -142,13 +145,16 @@ def claim_index(rows):
     return out, dict(absent)
 
 
-def compare(left, right):
+def compare(left, right, source_count):
     a, ua, ea = left
     b, ub, eb = right
+    known_ids = a.keys() | b.keys()
+    require(type(source_count) is int and 0 < source_count <= MAX_ROWS
+            and len(known_ids) <= source_count, "combined ID census")
     counts = dict(equal=0, missing_right=0, right_only=0, conflict=0,
                   provenance_unknown=ua + ub)
     field_diffs = Counter()
-    for identifier in a.keys() | b.keys():
+    for identifier in known_ids:
         if identifier not in a:
             counts["right_only"] += 1
         elif identifier not in b:
@@ -183,6 +189,7 @@ def compare(left, right):
         else:
             claim_counts["equal"] += 1
     return dict(scope="authorized-projection-comparison-only",
+                known_id_union_count=len(known_ids), provenance_unknown_unit="arm-observations",
                 left_known=len(a), right_known=len(b), left_unknown=ua, right_unknown=ub,
                 left_excluded_counts=ea, right_excluded_counts=eb,
                 sense_counts=counts, field_difference_counts=dict(field_diffs),
@@ -202,7 +209,8 @@ def read_bounded(path):
 
 class Tests(unittest.TestCase):
     def projection(self, arm, rows, unknown=0, **changes):
-        doc = dict(schema=1, arm=arm, producer_revision="a"*40, source_id="fixture",
+        doc = dict(schema=2, arm=arm, projection_stage="raw-import",
+                   producer_revision="a"*40, source_id="fixture",
                    language="ja", snapshot_sha256="b"*64, rights_receipt_sha256="c"*64,
                    rows=rows, unknown_count=unknown, source_row_count=4,
                    excluded_counts=({"unsupported_kind":4-len(rows)-unknown}
@@ -210,9 +218,9 @@ class Tests(unittest.TestCase):
         doc.update(changes)
         return json.dumps(doc).encode()
 
-    def parse(self, raw, arm, digest=None):
+    def parse(self, raw, arm, digest=None, stage="raw-import"):
         return parse_projection(raw, digest or sha(raw), arm, "a"*40,
-                                "fixture", "ja", "b"*64, "c"*64, 4)
+                                "fixture", "ja", "b"*64, "c"*64, 4, stage)
 
     def row(self, identifier, word="fixture", **fields):
         return dict(definition_id=str(identifier), word=word, word_type="gismu",
@@ -223,10 +231,12 @@ class Tests(unittest.TestCase):
                                                   self.row(3, notes=None)]), "lexigen")
         b = self.parse(self.projection("jbotci", [self.row(1), self.row(3, notes=""),
                                                   self.row(4)], 1), "jbotci")
-        result = compare(a, b)
+        result = compare(a, b, 4)
         self.assertEqual(result["sense_counts"], dict(equal=1, missing_right=1,
                           right_only=1, conflict=1, provenance_unknown=1))
         self.assertEqual(result["field_difference_counts"], {"notes": 1})
+        self.assertEqual(result["known_id_union_count"], 4)
+        self.assertEqual(result["provenance_unknown_unit"], "arm-observations")
         self.assertFalse(result["rafsi_fields_complete_for_known_rows"])
         self.assertEqual(result["left_excluded_counts"], {"unsupported_kind":1})
         self.assertFalse(result["formal_g0_accepted"])
@@ -239,7 +249,7 @@ class Tests(unittest.TestCase):
         b = self.parse(self.projection("jbotci", [
             self.row(1, "x", rafsi=["a"], experimental_rafsi=["d"]),
             self.row(2, "y", rafsi=["c"], experimental_rafsi=[])]), "jbotci")
-        result = compare(a, b)
+        result = compare(a, b, 4)
         self.assertTrue(result["rafsi_fields_complete_for_known_rows"])
         self.assertEqual(result["rafsi_counts"], dict(equal=1, missing_left=0,
                          missing_right=1, owner_conflict=1, standing_conflict=1,
@@ -267,7 +277,7 @@ class Tests(unittest.TestCase):
     def test_duplicate_json_key_and_nonfinite_rejected(self):
         raw = self.projection("lexigen", [self.row(1)])
         with self.assertRaises(ValueError):
-            self.parse(raw.replace(b'"schema": 1', b'"schema": 1, "schema": 1'), "lexigen")
+            self.parse(raw.replace(b'"schema": 2', b'"schema": 2, "schema": 2'), "lexigen")
         with self.assertRaises(ValueError):
             self.parse(self.projection("lexigen", [self.row(1, score=float("nan"))]), "lexigen")
 
@@ -275,7 +285,7 @@ class Tests(unittest.TestCase):
         a = self.parse(self.projection("lexigen", [self.row(1)]), "lexigen")
         for notes in (None, ""):
             b = self.parse(self.projection("jbotci", [self.row(1, notes=notes)]), "jbotci")
-            self.assertEqual(compare(a, b)["field_difference_counts"], {"notes": 1})
+            self.assertEqual(compare(a, b, 4)["field_difference_counts"], {"notes": 1})
 
     def test_census_rejects_unaccounted_or_unknown_exclusions(self):
         for changes in ({"source_row_count":5}, {"excluded_counts":{}},
@@ -283,6 +293,31 @@ class Tests(unittest.TestCase):
                         {"excluded_counts":{"malformed":True}}):
             with self.assertRaises(ValueError):
                 self.parse(self.projection("lexigen", [self.row(1)], **changes), "lexigen")
+
+    def test_combined_id_census_rejected(self):
+        a = self.parse(self.projection("lexigen", [self.row(i) for i in range(1, 5)]),
+                       "lexigen")
+        b = self.parse(self.projection("jbotci", [self.row(i) for i in range(5, 9)]),
+                       "jbotci")
+        with self.assertRaisesRegex(ValueError, "combined ID census"):
+            compare(a, b, 4)
+
+    def test_stage_and_selection_exclusion_bound(self):
+        raw = self.projection("lexigen", [self.row(1)])
+        selected = self.projection("jbotci", [self.row(1)],
+                                   projection_stage="selected-definition",
+                                   excluded_counts={"not_selected": 3})
+        with self.assertRaisesRegex(ValueError, "projection stage binding"):
+            self.parse(selected, "jbotci")
+        with self.assertRaisesRegex(ValueError, "projection stage binding"):
+            self.parse(raw, "lexigen", stage="selected-definition")
+        with self.assertRaisesRegex(ValueError, "invalid exclusion counts"):
+            self.parse(self.projection("lexigen", [self.row(1)],
+                                       excluded_counts={"not_selected": 3}), "lexigen")
+        accepted = self.parse(selected, "jbotci", stage="selected-definition")
+        self.assertEqual(accepted[2], {"not_selected": 3})
+        with self.assertRaisesRegex(ValueError, "projection header"):
+            self.parse(self.projection("lexigen", [self.row(1)], schema=1), "lexigen")
 
 
 def main():
@@ -294,6 +329,7 @@ def main():
                 "rights-receipt-sha256"):
         parser.add_argument("--" + key)
     parser.add_argument("--source-row-count", type=int)
+    parser.add_argument("--stage", choices=sorted(STAGES))
     args = parser.parse_args()
     if args.self_test:
         require(not any(v for k, v in vars(args).items() if k != "self_test"),
@@ -304,16 +340,17 @@ def main():
     require(bool(re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", args.source))
             and bool(re.fullmatch(r"[a-z]{2,8}", args.language)), "source identity")
     common = (args.source, args.language, args.snapshot_sha256, args.rights_receipt_sha256,
-              args.source_row_count)
+              args.source_row_count, args.stage)
     left = parse_projection(read_bounded(args.left), args.left_sha256,
                             "lexigen", args.left_revision, *common)
     right = parse_projection(read_bounded(args.right), args.right_sha256,
                              "jbotci", args.right_revision, *common)
-    result = compare(left, right)
+    result = compare(left, right, args.source_row_count)
     result.update(left_sha256=args.left_sha256, right_sha256=args.right_sha256,
                   snapshot_sha256=args.snapshot_sha256, rights_receipt_sha256=args.rights_receipt_sha256,
                   left_revision=args.left_revision, right_revision=args.right_revision,
-                  source_row_count=args.source_row_count)
+                  source_row_count=args.source_row_count, source_id=args.source,
+                  language=args.language, projection_stage=args.stage, projection_schema=2)
     print(json.dumps(result, sort_keys=True, allow_nan=False))
 
 

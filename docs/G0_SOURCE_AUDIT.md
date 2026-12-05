@@ -145,7 +145,7 @@ CIは固定JSONのGit blob、構造・到達数・権利未確認フラグを検
 
 [g0_snapshot_audit.py](../tools/g0_snapshot_audit.py) は独立に作成・検査した二つの非個人情報投影を、各投影SHA256、各producer Git revision、共通source ID/言語/原本SHA256、真正な権利receipt参照SHA256、外部固定原本行数で照合し、集計JSONだけをstdoutへ返す。原辞書・DB・ネットワークを自動探索せず、出力ファイルも作成しない。入力は32MiB/100,000行上限。公開合成self-test 7/7成功。別途合成ファイルで実CLI正常集計1件、明示確認欠落/投影SHA不一致の拒否2件、入力byte同一と語彙非出力を確認。既存fixture 5/5を保持しCIに追加する。
 
-投影schema 1: top-level keysは schema, arm (lexigen/jbotci), producer_revision, source_id, language, snapshot_sha256, rights_receipt_sha256, source_row_count, excluded_counts, unknown_count, rows。各rowは正のu64のcanonical十進文字列 definition_id、word、word_type、definitionを必須とし、上表の許可された補助fieldのみを受ける。keywordsはword/meaningの組のみ、rafsi列は文字列配列、scoreは有限数（数値同値で比較）、欠落/null/空は別。未知field・nested contributor field・重複ID・異なるarm/原本/版/権利pin・不正censusを拒否。excluded_countsは non_word / unsupported_kind / malformed / rights_excluded の正整数集計のみで、known + unknown + excluded = 外部固定原本行数。known ID unionで一致/欠落/衝突、unknownは照合対象外。rafsiは同一word/form/standingの重複を集合化し、所有語とstandingの両方が衝突する場合はboth_conflict。欠落列/nullを別集計し、known行に列があることを原本全体の完全性とみなさない。除外・unknownの件数照合は個別の対応の真正性を証明しない。自由記述からの個人情報自動除去は行わないため、許諾済み・個人情報検査済みの投影以外は入力不可。
+投影schema 2: top-level keysは schema, arm (lexigen/jbotci), projection_stage (raw-import / selected-definition), producer_revision, source_id, language, snapshot_sha256, rights_receipt_sha256, source_row_count, excluded_counts, unknown_count, rows。各rowは正のu64のcanonical十進文字列 definition_id、word、word_type、definitionを必須とし、上表の許可された補助fieldのみを受ける。keywordsはword/meaningの組のみ、rafsi列は文字列配列、scoreは有限数（数値同値で比較）、欠落/null/空は別。未知field・nested contributor field・重複ID・異なるarm/原本/版/権利pin・不正censusを拒否。excluded_countsは non_word / unsupported_kind / malformed / rights_excluded の正整数集計のみ（selected-definition 段階に限り not_selected を追加）で、known + unknown + excluded = 外部固定原本行数。両armの既知ID和集合も外部固定原本行数を超えた場合は拒否する。known ID unionで一致/欠落/衝突、unknownは照合対象外。provenance_unknown は両armの観測件数の和であり、原本の一意なunknown行数ではない。rafsiは同一word/form/standingの重複を集合化し、所有語とstandingの両方が衝突する場合はboth_conflict。欠落列/nullを別集計し、known行に列があることを原本全体の完全性とみなさない。除外・unknownの件数照合は個別の対応の真正性を証明しない。自由記述からの個人情報自動除去は行わないため、許諾済み・個人情報検査済みの投影以外は入力不可。
 
 lexigenの既存normalize_community.pyは (source_id, sense_id=language:definition_id) とgloss=definition.strip()を生成し、補助fieldを省略する。固定原本のsource/languageとIDを対応させ、欠落した補助fieldは欠落のまま報告する。jbotci parse_lensisku_jsonはuser構造を要求するため、権利者の許可済み環境でのみ真正な原本を入力し、投影では投稿者情報を除く。許可がない場合、ダミーuserで真正実験の代替をせずBLOCKED。規則的rafsi除外・null notes変換などは実差分として観測し、仕様による差と不具合を別途裁定する。
 
@@ -157,8 +157,11 @@ python -B -S tools/g0_snapshot_audit.py --confirm-authorized-local-projections \
   --left-sha256 LEFT_SHA --right-sha256 RIGHT_SHA \
   --left-revision LEXIGEN_COMMIT --right-revision JBOTCI_COMMIT \
   --source SOURCE_ID --language LANGUAGE --snapshot-sha256 RAW_SHA \
-  --source-row-count ORIGINAL_ROW_COUNT --rights-receipt-sha256 EXTERNAL_RIGHTS_SHA
+  --source-row-count ORIGINAL_ROW_COUNT --rights-receipt-sha256 EXTERNAL_RIGHTS_SHA \
+  --stage raw-import
 ```
+
+schema 2は両投影・CLIの比較段階を固定し、出力にstage・source ID・language・schema・既知ID和集合件数を含める。選択後比較は `--stage selected-definition` とする。schema 1は受け付けない。開発側の追加合成検証: 旧HEADでは同一原本census 4に対し相異なる既知ID 8を受理できることを再現。修正後self-test 9/9（既存7件、和集合上限・段階/選択除外の追加2件）、メモリ上の合成投影でCLI main呼出の出力bindingも確認。段階と除外理由の真正性は外部custodianの証拠を要する。
 
 このCLIは原本・権利receipt本体を読み込まず、外部の担当者が認証済みのハッシュを受け取る。合成receiptやハッシュの一致を許諾・真正性・G0受入としない。実データについては現在両armの適法な同一原本由来投影未提出、実差分欠測。原本取得・私有データへのアクセス・実行/配布承認を行っていない。
 
