@@ -87,3 +87,20 @@ Current-Q専用導入・受入経路は旧J root等値の技術的障害を回�
 
 
 一般入力のresolve→別途承認→専用DB登録→限定編集/取消を、[PRODUCT_USER_QUERY](PRODUCT_USER_QUERY.md) の専用版付き経路で接続する。固定W/X/lifecycleを変更せず、その独立SQL/FTS/CLI validatorを再利用。非LLMで1件の未公開snapshot、step1 edit/revoke・step2 revokeのみ。真正資源・権利・人間承認・実Q/実性能・正式品質/配布は未達。
+
+## G0 evidence update — 2026-12-05
+
+Status: BLOCKED; this update is not a G0 or v0.1 acceptance.
+
+- Fixed lock: 35 wheels / 241,117,600 bytes / SHA256 22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab.
+- Public artifact identity: 34/34 PyPI filename+SHA256 matches; 32/32 new PyPI queries also match exact byte size and prior source URL. The torch wheel is on the PyTorch CPU simple index and matches its lock digest and existing PEP 658 sidecar digest.
+- PyPI provenance: 15/34 PyPI-hosted files have a Publish Attestation; 19/34 have no PyPI provenance. All 15 attestation subjects match filename+lock digest. No SLSA Build Provenance bundle and no independent cryptographic verification were completed.
+- Source identity: publisher workflow commits are identified for the 15 attested artifacts, but Publish Attestations are not source-build provenance. Two new workflows use unbound input refs. NumPy's candidate source tag is v2.3.5 at c3d60fc, but its mutable maintenance/2.3.x build checkout is not verified from the unavailable run logs.
+- Raw third-party sources: HTTPX LICENSE.md and NumPy LICENSE.txt were newly saved and verified; the two existing NumPy notice files remain previously verified. Four files are present in the COS workspace; raw texts are not committed.
+- NumPy component notices: Linux-only build-template evidence lists OpenBLAS, LAPACK, GCC runtime, and libquadmath. The release README says wheel SBOM generation/shipping is not implemented. Actual wheel components and NOTICE members remain unverified.
+- Historical acquisition: prior receipt records 35/35 digest matches but permission_verified=false, installed=false, dependency_closure_verified=false, and no license inventory. It is not an authorization or archive notice audit.
+- Resource snapshot: 4.116 GiB available host RAM passes the 3 GiB build/audit sub-gate but fails the 6,120,513,720-byte native inference RAM gate by 1,700,462,776 bytes. WSL memory was unavailable; no model/build ran and no execution authorization was supplied.
+
+Still required before release: project-owner root LICENSE and publication scope; separate permissions for private Rust assets; custodian-approved fixed dictionary snapshot with field-level rights; model weights/tokenizer/config and rights; per-wheel local-execution and separate redistribution receipts; authorized archive member/RECORD/NOTICE/native-SBOM audit; actual selected dependency closure; common-snapshot comparison; new resource recovery and explicit per-attempt execution authorization; fixed evaluation and genuine performance measurements.
+
+Unchanged acceptance metrics: actual archive/RECORD/NOTICE audit 0/35; local execution authorization 0/35; redistribution authorization 0/35; gold0=true (0 gold rows); freeze=false; formal_gate=false; formal_g0_accepted=false. Issues #1 and #65 remain OPEN/BLOCKED.
