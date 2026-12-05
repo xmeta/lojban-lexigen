@@ -102,7 +102,7 @@ jbotci dictionary/src/import.rsはLensiskuRowを厳格deserializeし、公式raf
 
 可逆性は許諾された非個人情報の投影に限定する。原本manifest (source_id, language, revision, raw_sha256, schema)、行ID、field presence、原値、変換版、除外理由を別に保持し、原値の復元は投影内のみ可能。元のJSON全体/投稿者情報は復元対象外。原本と比較対象のsnapshot SHAが同じ場合だけ実差分集計を行う。
 
-公開合成ケースの仕様（実データではない）: source=fixture-ja, snapshot=fixture-A、definition_id 1/2は同じwordを持つ別語義、3は別word。比較側で1のdefinition同一、2欠落、3のdefinition異なる、4のみ存在、5は出典未確認。期待: 一致1、比較側欠落1、内容衝突1、比較側のみ1、出典不明1（出典不明は照合対象外、各行一分類）。rafsi fixtureでは同一owner/standing 1、片側欠落1、同一form異owner 1、同一form両standing 1を別集計。実行済み試験ではない。実snapshot未照合につき、これらの数を実集計に使わない。
+公開合成ケースの仕様（実データではない）: source=fixture-ja, snapshot=fixture-A、definition_id 1/2は同じwordを持つ別語義、3は別word。比較側で1のdefinition同一、2欠落、3のdefinition異なる、4のみ存在、5は出典未確認。期待: 一致1、比較側欠落1、内容衝突1、比較側のみ1、出典不明1（出典不明は照合対象外、各行一分類）。rafsi fixtureでは同一owner/standing 1、片側欠落1、同一form異owner 1、同一form両standing 1を別集計。この合成ケースを tools/g0_dictionary_fixture.py に実装し、固定blob c7e48e558a33525b93bd77b6122cad09eed92884 と一致する隔離コピーで python -B -S g0-public-check-f14142c.py -v を実行、5/5成功（SHA256 11a11abac1797f7749f7d1b147d04773a296cd6a39672da05d0c8d2a76a1b5a2）。リポジトリでは python -B -S tools/g0_dictionary_fixture.py -v で再現する。実snapshot未照合につき、これらの数を実集計に使わない。
 
 ## G0の未達・安全な次工程
 
@@ -111,9 +111,15 @@ jbotci dictionary/src/import.rsはLensiskuRowを厳格deserializeし、公式raf
 | 終了条件 | 現状・次の必要証拠 |
 |---|---|
 | #2 | LLG/CLL/歴史的取得hashあり。Lensisku全フィールド・英語dump権利、モデル実ファイルとの許諾結合、非公開Rust資産所有者の許可/API、所有者ライセンス、実依存監査未達。Cargo 48中46の既存監査、欠測2、通知候補欠落を保持 |
-| #50 | 上記公開固定ソース、宣言モデルpin、API/保守的グラフ、採否候補。全選択依存の権利・最小feature閉包・独立査読未達 |
-| #51 | 対応契約と合成ケース仕様。許諾済み同一snapshot原本、実差分、実装したfixture検証、独立査読未達 |
+| #50 | 上記公開固定ソース、宣言モデルpin、API/保守的グラフ、採否候補。固定lock到達434件の機械可読台帳あり。全選択依存の権利・最小feature閉包・独立査読未達 |
+| #51 | 対応契約と合成ケース仕様。許諾済み同一snapshot原本、実差分、合成fixture 5/5成功、独立査読未達 |
 | 資源・真正実行 | 歴史的S host RAM 1406349312 Bで拒否、Q build/監査の3 GiB条件、native推論host/WSL最低6120513720 Bを保持。現在値は未測定。35 wheel/241117600 Bの実RECORD/通知/SBOM・外部権利35件全未判定。独立資源回復・原本固定後に既存audit入口→外部権利SHA→現Q専用導入→ABI、別資源gate後に推論 |
 | 管理・受入 | #65/#2/#50/#51はOPEN。#72は観測時点未マージ・レビュー0件、関連文書の統合と最新HEADの独立査読/CIを要する。親Epic #1の正式条件不変 |
 
 現在のlocal checkoutはGitコミットなし・多数の未追跡ファイルがあったため編集しない。公開GitHub固定版からの調査に限定した。実資産取得、依存導入、WSL起動、再probe、モデル実行、私有データ読取、権利承認代行を行っていない。実機証拠なし、gold0、freeze=false、正式gate=false。G0の完了には上記の真正証拠と独立査読/CI、ロードマップ・#1への同期が必要。
+
+### 追加: lock到達集合と通知の照合
+
+[evidence/g0-jbotci-lock-audit.json](evidence/g0-jbotci-lock-audit.json) に8 rootの到達和集合434件のversion/source/checksum/依存辺/上流通知のライセンス分類を保存した。固定THIRD-PARTY-NOTICESの生成付録635種類のname/versionを照合し、registry到達件数に対する通知掲載数はjvozba 71/83、morphology 55/66、dictionary 56/67、dictionary-data 71/83、embeddings 203/282、f2llm-core 26/30、f2llm-runtime 128/177、CLI 313/399。付録は配布物向けであり、dev/optional/別targetを含むlock到達集合との不足差は権利違反の証明ではない。全434件の実archive/権利は未確認。実選択閉包を確定してから通知・適用式・実原本を照合する。
+
+F2LLMの固定ソース内のモデルpinは確認済みだが、実GGUFのSHA照合および変換・再配布権利は未達。モデルカードの宣言を正式な原本検証・許諾判断に算入しない。
