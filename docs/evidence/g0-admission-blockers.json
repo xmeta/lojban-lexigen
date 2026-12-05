@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
-  "observed_main": "5b1f272312ecef187e5616b6ea01a6aeb7409c0c",
+  "observed_main": "330a0a9c219edbe94bb20623849428ace0408cbc",
   "issues": [
     2,
     50,
@@ -109,7 +109,97 @@
       ],
       "issues": [
         2
-      ]
+      ],
+      "public_source_license_evidence": {
+        "scope": "source-tag license files only; not wheel archive census, artifact provenance verification or permission receipt",
+        "raw_blob_verified": true,
+        "raw_sha256_computed": true,
+        "package_count": 5,
+        "file_count": 6,
+        "distinct_blob_count": 5,
+        "rows": [
+          {
+            "name": "jinja2",
+            "version": "3.1.6",
+            "repository": "pallets/jinja",
+            "tag": "3.1.6",
+            "commit": "15206881c006c79667fe5154fe80c01c65410679",
+            "path": "LICENSE.txt",
+            "git_blob": "c37cae49ec77ad6ebb25568c1605f1fee5313cfb",
+            "bytes": 1475,
+            "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+            "license_text_type": "BSD-3-Clause"
+          },
+          {
+            "name": "markdown_it_py",
+            "version": "4.0.0",
+            "repository": "executablebooks/markdown-it-py",
+            "tag": "v4.0.0",
+            "commit": "c62983f1554124391b47170180e6c62df4d476ca",
+            "path": "LICENSE",
+            "git_blob": "582ddf59e08277fe6e78cee924d2c84805fe36fe",
+            "bytes": 1078,
+            "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+            "license_text_type": "MIT"
+          },
+          {
+            "name": "markdown_it_py",
+            "version": "4.0.0",
+            "repository": "executablebooks/markdown-it-py",
+            "tag": "v4.0.0",
+            "commit": "c62983f1554124391b47170180e6c62df4d476ca",
+            "path": "LICENSE.markdown-it",
+            "git_blob": "7ffa058cb78f8fb9beb974d9fd429004d2d2e585",
+            "bytes": 1073,
+            "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+            "license_text_type": "MIT"
+          },
+          {
+            "name": "mdurl",
+            "version": "0.1.2",
+            "repository": "executablebooks/mdurl",
+            "tag": "0.1.2",
+            "commit": "596bf1c8752de45fa576a52c315d6d8cc5bb1a4e",
+            "path": "LICENSE",
+            "git_blob": "2a920c59d8abdd485a774087915986448495fd7c",
+            "bytes": 2338,
+            "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+            "license_text_type": "MIT (includes separate Joyent/Node attribution)"
+          },
+          {
+            "name": "safetensors",
+            "version": "0.7.0",
+            "repository": "safetensors/safetensors",
+            "tag": "v0.7.0",
+            "commit": "fa27fa835a466cb50d07696ec20b94f46aed0e31",
+            "path": "LICENSE",
+            "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "license_text_type": "Apache-2.0"
+          },
+          {
+            "name": "tokenizers",
+            "version": "0.22.2",
+            "repository": "huggingface/tokenizers",
+            "tag": "v0.22.2",
+            "commit": "f383101a26663708484cac0727792aad74f78234",
+            "path": "LICENSE",
+            "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "license_text_type": "Apache-2.0"
+          }
+        ],
+        "wheel_archive_notice_review_completed": 0,
+        "local_execution_authorized_count": 0,
+        "redistribution_authorized_count": 0,
+        "metadata_issue_comments": [
+          7436414088,
+          7436467322
+        ],
+        "worksheet_sha256": "5654c5ccc400fc05f203add8396cf851cbdf51a32ff4c117af85ae85434e81bf"
+      }
     },
     {
       "id": "selected-dependency-closure",
@@ -201,17 +291,63 @@
     },
     {
       "id": "independent-integration",
-      "status": "blocked",
+      "status": "completed",
       "provider": "independent reviewer metasquare-jp then developer xmeta",
       "required": [
         "latest HEAD independent formal approval and all required CI",
         "merge and main regression; checklist, roadmap, parent Epic sync"
       ],
       "prs": [
+        73,
         74
       ],
       "issues": [
         65
+      ],
+      "scope": "Historical integration of PRs 73 and 74 only; subsequent changes require their own independent review and CI; not G0 formal acceptance",
+      "evidence": [
+        {
+          "pr": 73,
+          "head": "79100865a274f37b012ebdf25f417c562ab737d7",
+          "review_id": 6201892048,
+          "reviewer": "metasquare-jp",
+          "merge_sha": "5b1f272312ecef187e5616b6ea01a6aeb7409c0c",
+          "tree": "9475a280b1864f997558f9514ea0066d3aa28225",
+          "unresolved_threads": 0,
+          "main_push_ci": [
+            {
+              "run_id": 47504891314,
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "pr": 74,
+          "head": "a26c55c634109fa6d24e9288786e54351ed38896",
+          "review_id": 6202375609,
+          "reviewer": "metasquare-jp",
+          "merge_sha": "330a0a9c219edbe94bb20623849428ace0408cbc",
+          "tree": "6f4f183556f928deba48df5017c10f7b3df020f1",
+          "unresolved_threads": 0,
+          "main_push_ci": [
+            {
+              "run_id": 47509900336,
+              "job_id": 145642547016,
+              "steps_success": 7,
+              "steps_total": 7,
+              "conclusion": "success"
+            },
+            {
+              "run_id": 47509900319,
+              "job_id": 145642547343,
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ]
+        }
       ]
     }
   ]

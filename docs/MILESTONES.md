@@ -45,3 +45,8 @@ flowchart TD
 - 予定日: 全工程未設定。真正資源・権利・独立評価者の確保と初期見積もり後、依存を考慮して設定する。根拠のない日付・自動合格・資源制限の緩和を行わない。
 - xmetaが管理・進捗・コミット・PR、metasquare-jpが独立査読。mainに入る文書/コードはGitHub Flowに従う。
 - ネイティブMilestonesを利用可能になった時はG0〜G6を同名で作成し、上表の主所属を1 Issueにつき1 Milestoneに割り当て、既存トラッカーと相互リンクする。既存Issue/受入条件を変更・重複作成しない。期限は上記方針に従う。
+
+
+### G0観測状態（2026-12-05）
+
+PR #73・#74は独立正式承認（metasquare-jp、review 6201892048 / 6202375609）とxmetaによるsquash merge、main push回帰まで完了した。観測main `330a0a9c219edbe94bb20623849428ace0408cbc`、tree `6f4f183556f928deba48df5017c10f7b3df020f1`。#73 main CI 47504891314 135/135、#74 main CI 47509900336 7/7・47509900319 135/135成功。詳細は[外部証拠台帳](evidence/g0-admission-blockers.json)。これはPR統合の実績であり、真正外部証拠・正式G0/v0.1受入は未達。 #65/#2/#50/#51/#1の複合受入チェックは未達のまま、gold0、freeze=false、正式gate=false。Issueベースの主所属とG0〜G6の終了基準・予定日方針は変更しない。

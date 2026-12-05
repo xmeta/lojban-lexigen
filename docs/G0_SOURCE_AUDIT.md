@@ -169,7 +169,7 @@ schema 2は両投影・CLIの比較段階を固定し、出力にstage・source 
 
 ### 外部証拠と既存監査の引継ぎ
 
-[evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。PR #73の独立正式査読・main統合は完了済み。PR #74は新baseに対する最新HEADの独立正式査読待ち。G0外部証拠は未達のため #65/#2/#50/#51 はOPENを維持する。
+[evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。PR #73・#74は独立正式承認（metasquare-jp、review 6201892048 / 6202375609）とxmetaによるsquash merge、main push回帰まで完了した。観測main `330a0a9c219edbe94bb20623849428ace0408cbc`、tree `6f4f183556f928deba48df5017c10f7b3df020f1`。#73 main CI 47504891314 135/135、#74 main CI 47509900336 7/7・47509900319 135/135成功。詳細は[外部証拠台帳](evidence/g0-admission-blockers.json)。これはPR統合の実績であり、真正外部証拠・正式G0/v0.1受入は未達。G0外部証拠は未達のため #65/#2/#50/#51 はOPENを維持する。
 
 追加の公開metadata照会ではF2LLM 160M/330M/0.6BおよびBekko a8m/a25mの各固定版tree/READMEを閲覧できなかった。既知のカード宣言を実ファイルの権利確認へ昇格させない。Bekko固定版はa8m c721113d59a1d91b447450324f51c4b3332c924a、a25m 44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c（BEKKO_REFERENCE.md）。
 
@@ -200,3 +200,8 @@ GitHub MCPで固定upstream `int19h/jbotci@a331d2de77b4346393243434b4f9cfe40fb16
 ### 現在のG0判定
 
 `docs/evidence/g0-admission-blockers.json` の `observed_main` は `5b1f272312ecef187e5616b6ea01a6aeb7409c0c` に更新し、独立統合blockerはPR #74に限定した。ライセンス、非公開Rust資産、辞書/モデル権利、35 wheelの外部権利・実監査、選択依存閉包、真正共通snapshot差分、資源回復は引き続きBLOCKED。 `formal_g0_accepted=false`、`rights_authorized=false`、`actual_snapshot_comparison_completed=false`、`resource_recovery_verified=false` を維持する。Issue #1/#2/#50/#51/#65はOPEN、`gold0`、`freeze=false`、正式gate=falseを維持する。
+
+
+### wheel上流ライセンス原文の固定照合（2026-12-05）
+
+sidecarでライセンス宣言の不足していた5パッケージについて、公開リリースタグの解決先commitからライセンス原文6ファイル（異なるblob 5件）を取得し、Git blob SHA-1と生byte SHA256を再計算した。上記台帳の `native-wheel-rights.public_source_license_evidence` に固定commit・path・blob・bytes・SHA256・原文種別を記録。Jinja2はBSD-3-Clause、markdown-it-pyは本体と移植元のMIT文書2件、mdurlはMIT文書内のJoyent/Node由来通知も保持、safetensorsとtokenizersは同一Apache-2.0原文を確認。固定タグとソース原文は実wheelのビルド来歴・archive全member・RECORD・NOTICEの完全性を証明しない。PyPI公開metadataとの対応は[Issue #65の先行記録](https://github.com/xmeta/lojban-lexigen/issues/65#issuecomment-7436467322)を参照。35件の実archive監査・真正なlocal execution/redistribution個別許諾はいずれも0/35のまま。公開ライセンス文書のみ取得し、wheel payload・モデル・辞書・private資産の取得や実行なし。
