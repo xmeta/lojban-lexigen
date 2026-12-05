@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "observed_main_before_evidence_commit": "691bf54c5becb559d91993b4640ef26383aabb06",
+  "scope": "Public upstream source-license, release-build configuration and PyPI artifact metadata evidence only. This is not a wheel payload/member/RECORD/NOTICE audit, not an independently cryptographically verified attestation, not a legal permission receipt, and not a performance or selected-runtime closure result.",
+  "source_license_files": [
+    {
+      "package": "httpx",
+      "version": "0.28.1",
+      "repository": "encode/httpx",
+      "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "path": "LICENSE.md",
+      "bytes": 1508,
+      "git_blob_sha1": "ab79d16a3f4c6c894c028d1f7431811e8711b42b",
+      "raw_sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "license": "BSD-3-Clause",
+      "verification": "worker-8 independent raw-byte SHA256 and Git blob verification; 4/4 additional source files matched",
+      "raw_storage": {
+        "status": "not_persisted_in_workspace",
+        "note": "Fetched as base64 by worker-8 for independent verification; hash result and fixed upstream URL are recorded, but no raw local file was found."
+      },
+      "url": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/LICENSE.md"
+    },
+    {
+      "package": "numpy",
+      "version": "2.3.5",
+      "repository": "numpy/numpy",
+      "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "LICENSE.txt",
+      "bytes": 1543,
+      "git_blob_sha1": "f37a12cc4cccf83af4517809791777e71c1df2a9",
+      "raw_sha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491",
+      "license": "BSD-3-Clause",
+      "verification": "worker-8 independent raw-byte SHA256 and Git blob verification; 4/4 additional source files matched",
+      "raw_storage": {
+        "status": "not_persisted_in_workspace",
+        "note": "Fetched as base64 by worker-8 for independent verification; hash result and fixed upstream URL are recorded, but no raw local file was found."
+      },
+      "url": "https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSE.txt"
+    },
+    {
+      "package": "numpy",
+      "version": "2.3.5",
+      "repository": "numpy/numpy",
+      "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "LICENSES_bundled.txt",
+      "bytes": 974,
+      "git_blob_sha1": "b3d8aa8bed06eb259663551a13223bd851771b26",
+      "raw_sha256": "7fe52683ce840a3103e9cc82fe92252b2c533061ca4f9b8d6f3d4d835f7c32f9",
+      "license_scope": "Bundled source notices; not all entries are installed in built wheels",
+      "verification": "worker-8 independent raw-byte SHA256 and Git blob verification; existing saved raw file matched public Git blob",
+      "raw_storage": {
+        "status": "saved_in_COS_workspace",
+        "raw_path": ".g0-public-license-evidence-691bf54c/LICENSES_bundled.txt",
+        "base64_path": ".g0-public-license-evidence-691bf54c/LICENSES_bundled.txt.b64",
+        "version_controlled": false
+      },
+      "url": "https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSES_bundled.txt"
+    },
+    {
+      "package": "numpy",
+      "version": "2.3.5",
+      "repository": "numpy/numpy",
+      "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "tools/wheels/LICENSE_linux.txt",
+      "bytes": 45244,
+      "git_blob_sha1": "db488c6cff47c30c2504069251d554963e27dfbd",
+      "raw_sha256": "a8683fdcd75a8dbd2cf7f638e5b77ada6c61a31f4cb1c8a77e7bfa9f40560442",
+      "license_scope": "NumPy Linux wheel build notification template only",
+      "verification": "worker-8 independent raw-byte SHA256 and Git blob verification; existing saved raw file matched public Git blob",
+      "raw_storage": {
+        "status": "saved_in_COS_workspace",
+        "raw_path": ".g0-public-license-evidence-691bf54c/LICENSE_linux.txt",
+        "base64_path": ".g0-public-license-evidence-691bf54c/LICENSE_linux.txt.b64",
+        "version_controlled": false
+      },
+      "url": "https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/tools/wheels/LICENSE_linux.txt"
+    }
+  ],
+  "build_configuration_files": [
+    {
+      "repository": "numpy/numpy-release",
+      "revision": "6003b1fd946d18026b4811d97478e02c70208c52",
+      "path": "requirements/openblas_requirements.txt",
+      "bytes": 59,
+      "git_blob_sha1": "c470bfa8f6add25129abe328dd5ab66e76e46c6e",
+      "raw_sha256": "03405a93d821dfad0b43dd9006e3cbfeb7cc5bd730a5141e10d3cf06f790ff73",
+      "verification": "xmeta raw bytes decoded from GitHub base64 and checked against fixed Git blob",
+      "storage": {
+        "raw": ".g0-public-license-evidence-691bf54c/numpy-release-openblas_requirements.txt",
+        "base64": ".g0-public-license-evidence-691bf54c/numpy-release-openblas_requirements.txt.b64",
+        "version_controlled": false
+      },
+      "url": "https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/requirements/openblas_requirements.txt"
+    },
+    {
+      "repository": "numpy/numpy-release",
+      "revision": "6003b1fd946d18026b4811d97478e02c70208c52",
+      "path": "cibuildwheel.toml",
+      "bytes": 2146,
+      "git_blob_sha1": "2f389155aef2945e994227cfdf3e41880cc3d58e",
+      "raw_sha256": "b88418048bb3e2fcbca46c298494d8e03b54208e11dd12479bda21dcd942ba10",
+      "verification": "xmeta raw bytes decoded from GitHub base64 and checked against fixed Git blob",
+      "storage": {
+        "raw": ".g0-public-license-evidence-691bf54c/numpy-release-cibuildwheel.toml",
+        "base64": ".g0-public-license-evidence-691bf54c/numpy-release-cibuildwheel.toml.b64",
+        "version_controlled": false
+      },
+      "url": "https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/cibuildwheel.toml"
+    },
+    {
+      "repository": "numpy/numpy-release",
+      "revision": "6003b1fd946d18026b4811d97478e02c70208c52",
+      "path": "tools/wheels/cibw_before_build.sh",
+      "bytes": 2642,
+      "git_blob_sha1": "9a53282714bcbb562577e42e31d8e3efe8cb5205",
+      "raw_sha256": "4b576d1f8672715300e67e718d8abfa1bbc2cc2c15c69e6228bef642c7c85faa",
+      "verification": "xmeta raw bytes decoded from GitHub base64 and checked against fixed Git blob",
+      "storage": {
+        "raw": ".g0-public-license-evidence-691bf54c/numpy-release-cibw_before_build.sh",
+        "base64": ".g0-public-license-evidence-691bf54c/numpy-release-cibw_before_build.sh.b64",
+        "version_controlled": false
+      },
+      "url": "https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/tools/wheels/cibw_before_build.sh"
+    },
+    {
+      "repository": "numpy/numpy-release",
+      "revision": "6003b1fd946d18026b4811d97478e02c70208c52",
+      "path": ".github/workflows/wheels.yml",
+      "bytes": 11917,
+      "git_blob_sha1": "e097f07ee3574b77cc069c6f5cbcc6d76be87c58",
+      "raw_sha256": "c8b9ffec0040406d3ebcd701cb741a59e4545424f5c7446aeca9d86672e95f4c",
+      "verification": "xmeta raw bytes decoded from GitHub base64 and checked against fixed Git blob",
+      "storage": {
+        "raw": ".g0-public-license-evidence-691bf54c/numpy-release-wheels.yml",
+        "base64": ".g0-public-license-evidence-691bf54c/numpy-release-wheels.yml.b64",
+        "version_controlled": false
+      },
+      "url": "https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/.github/workflows/wheels.yml"
+    }
+  ],
+  "pypi_artifacts": [
+    {
+      "package": "httpx",
+      "version": "0.28.1",
+      "filename": "httpx-0.28.1-py3-none-any.whl",
+      "target": "py3-none-any",
+      "size_bytes": 73517,
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+      "lock_sha256_match": true,
+      "pypi_upload_date": "2024-12-06",
+      "pypi_license_declaration": "BSD-3-Clause",
+      "trusted_publishing": false,
+      "provenance_status": "none; PyPI reports no provenance metadata for either release file",
+      "uploaded_via": "twine/6.0.1 CPython/3.8.18",
+      "archive_downloaded": false,
+      "archive_member_record_notice_audit": false,
+      "local_execution_authorized": false,
+      "redistribution_authorized": false,
+      "url": "https://pypi.org/project/httpx/0.28.1/"
+    },
+    {
+      "package": "numpy",
+      "version": "2.3.5",
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "target": "CPython 3.12; Linux glibc 2.27+/2.28+ x86_64",
+      "size_bytes": 16606086,
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "lock_sha256_match": true,
+      "pypi_upload_date": "2025-11-16",
+      "pypi_release_provenance": "PyPI states all 74 release files have provenance metadata",
+      "attestation": {
+        "type": "PyPI Publish Attestation",
+        "signed_by": "GitHub Actions",
+        "verified_by_pypi_date": "2025-11-16",
+        "publisher_repository": "numpy/numpy-release",
+        "publisher_commit": "6003b1fd946d18026b4811d97478e02c70208c52",
+        "workflow_path": ".github/workflows/wheels.yml",
+        "workflow_run_id": 19411238591,
+        "workflow_attempt": 2,
+        "subject_filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "subject_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+        "independent_cryptographic_verification_performed": false
+      },
+      "slsa_build_provenance_verified": false,
+      "archive_downloaded": false,
+      "archive_member_record_notice_audit": false,
+      "local_execution_authorized": false,
+      "redistribution_authorized": false,
+      "url": "https://pypi.org/project/numpy/2.3.5/"
+    }
+  ],
+  "numpy_linux_build_observations": {
+    "release_repository_commit": "6003b1fd946d18026b4811d97478e02c70208c52",
+    "workflow_source_ref_to_build": "maintenance/2.3.x",
+    "source_ref_is_immutable": false,
+    "openblas_requirements": [
+      "scipy-openblas32==0.3.30.0.7",
+      "scipy-openblas64==0.3.30.0.7"
+    ],
+    "expected_linux_x86_64_path": "openblas64 selected by cibw_before_build; ILP64 setup requested; manylinux_2_28 configured; cp312 is in workflow matrix",
+    "before_build_license_append": "LICENSES_bundled.txt plus tools/wheels/LICENSE_linux.txt are appended to source LICENSE.txt",
+    "notice_template_components": [
+      {
+        "name": "OpenBLAS",
+        "license": "BSD-3-Clause",
+        "status": "listed_in_Linux_template_only"
+      },
+      {
+        "name": "LAPACK",
+        "license": "BSD-3-Clause-Open-MPI",
+        "status": "listed_in_Linux_template_only"
+      },
+      {
+        "name": "GCC runtime",
+        "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "status": "listed_in_Linux_template_only"
+      },
+      {
+        "name": "libquadmath",
+        "license": "LGPL-2.1-or-later",
+        "status": "listed_in_Linux_template_only"
+      }
+    ],
+    "actual_component_versions_in_wheel_verified": false,
+    "actual_members_or_dynamic_libraries_verified": false,
+    "notice_completeness_verified": false,
+    "exact_numpy_source_commit_used_for_wheel_verified": false,
+    "note": "The PyPI Publish Attestation identifies the publishing workflow/repository commit and artifact digest. It does not by itself identify the exact NumPy source commit checked out by the workflow. SOURCE_REF_TO_BUILD is a mutable branch reference."
+  },
+  "unchanged_35_wheel_metrics": {
+    "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+    "rights_worksheet_sha256": "5654c5ccc400fc05f203add8396cf851cbdf51a32ff4c117af85ae85434e81bf",
+    "wheel_count": 35,
+    "total_bytes": 241117600,
+    "actual_archive_notice_audit": "0/35",
+    "local_execution_authorized": "0/35",
+    "redistribution_authorized": "0/35"
+  },
+  "acceptance_interpretation": [
+    "The PyPI SHA256 for the exact HTTPX and NumPy wheel filenames matches the pre-existing lock entry; this verifies the public release-page digest association, not local archive bytes.",
+    "NumPy's PyPI Publish Attestation is a publishing-identity attestation, not an independently verified SLSA build-provenance attestation. No wheel download or cryptographic verification was performed.",
+    "HTTPX 0.28.1 has no PyPI provenance metadata; its public digest is available but the upload has no Trusted Publishing provenance.",
+    "Upstream source LICENSE/NOTICE files and build recipe files are distinct evidence types from the actual wheel archive, its RECORD, included notices, shared libraries, dependency closure, and permissions.",
+    "No rights count, archive audit count, runtime closure, or performance result is advanced by this metadata evidence."
+  ],
+  "source_urls": [
+    "https://pypi.org/project/httpx/0.28.1/",
+    "https://pypi.org/project/numpy/2.3.5/",
+    "https://docs.pypi.org/using-pypi/package-security/provenance/",
+    "https://docs.pypi.org/attestations/consuming-attestations/",
+    "https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/.github/workflows/wheels.yml"
+  ]
+}
