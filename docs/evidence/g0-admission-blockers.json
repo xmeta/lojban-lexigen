@@ -229,7 +229,13 @@
           "workflow_run_id": 19411238591,
           "workflow_attempt": 2,
           "exact_numpy_source_commit_verified": false,
-          "archive_content_verified": false
+          "archive_content_verified": false,
+          "trusted_publishing": true,
+          "uploaded_via": "twine/6.1.0 CPython/3.12.9",
+          "source_ref": "maintenance/2.3.x (mutable)",
+          "source_tag_check_job_present": true,
+          "source_tag_resolved_commit_verified": false,
+          "workflow_log_retrieved": false
         }
       },
       "block_reason": "The 35-wheel archive/member/NOTICE/SBOM audit and per-wheel rights receipts are absent. PyPI metadata now confirms two lock digests and NumPy publishing identity only; it does not verify wheel contents or grant permission.",
