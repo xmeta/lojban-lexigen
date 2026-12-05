@@ -241,7 +241,7 @@ Linux通知テンプレートはOpenBLAS BSD-3-Clause、LAPACK BSD-3-Clause-Open
 
 ### PyPIの対象wheel digestとprovenance表示
 
-固定lock/worksheetの対象2行だけを照合し、PyPI release pageの表示を確認した。wheel payloadはダウンロードしていない。
+固定lock/worksheetの対象2行だけを照合し、PyPI release pageの表示を確認した。下表のbytesはlockの正確な値であり、PyPI画面のサイズ表示はHTTPX 73.5 kB、NumPy 16.6 MBに丸められている。PyPI側の正確なbyte数は別途取得していない。wheel payloadはダウンロードしていない。
 
 | 配布物 | lock SHA256 | PyPI SHA256 | PyPI表示 |
 |---|---|---|---|
