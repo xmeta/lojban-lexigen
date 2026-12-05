@@ -169,7 +169,7 @@ schema 2は両投影・CLIの比較段階を固定し、出力にstage・source 
 
 ### 外部証拠と既存監査の引継ぎ
 
-[evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。独立査読未完・main統合未完につき全対象IssueはOPEN。
+[evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。PR #73の独立正式査読・main統合は完了済み。PR #74は新baseに対する最新HEADの独立正式査読待ち。G0外部証拠は未達のため #65/#2/#50/#51 はOPENを維持する。
 
 追加の公開metadata照会ではF2LLM 160M/330M/0.6BおよびBekko a8m/a25mの各固定版tree/READMEを閲覧できなかった。既知のカード宣言を実ファイルの権利確認へ昇格させない。Bekko固定版はa8m c721113d59a1d91b447450324f51c4b3332c924a、a25m 44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c（BEKKO_REFERENCE.md）。
 
@@ -178,3 +178,24 @@ schema 2は両投影・CLIの比較段階を固定し、出力にstage・source 
 固定jbotci commitの `crates/jbotci-dictionary-data/data/dictionary-en.metadata.toml` (blob 5aeae07a05ac629808fe9e1a31a4b2904510db50) と同README (blob ce172ceda02ae4acfd2384a7570f4573b720b4a6)、build.rs (blob 3429d658d1bd2d7bb43ab71418c0d880f58d06d3) を照合した。原本JSONは取得していない。GitHub directory metadata上の原本blob c6987ba676a9b081456dc842806c667ff84588c0、19,116,612 bytes。上流manifestの宣言: Lensisku 2026-10-30T17:00:44Z、en / source jbo / positive_scores_only=false、SHA256 dbc9f4955001c4f42b2dd8258f1e9c6e2d0a789026fb50b7dd9ef3f90d605a8c、34,316定義→31,504埋込語。従来LL-EN 17,056行・SHA861e71...とは別原本であり、現行lexigen原本を置換しない。上流の取得経路は認証が必要で、匿名cached経路は同一exportを提供しないとのREADME説明。既存vendored原本を権利・個人情報処理の許可が得られたときのみ候補として扱う。
 
 jbotci build.rs は全行のstructured rafsiを収集後、wiki/未定義行を除外し、score最大・definition_id最小の選択規則で1語1定義に縮約し、別来歴の抽出rafsiを合流する。upstream宣言差2,812は除外理由別の実測値ではない。比較前に同じ原本を両armに供給し、全行import段階とbest-definition選択後を別々に監査する。既存投影集計器は単一段階ずつ適用し、選択・未定義・非語彙・権利除外の理由別対応表をcustodianが外部提出する。抽出・規則導出rafsiは原本structured列に混入させず別来歴で監査する。上流manifestは真正な公開固定ソース観測であるが、原本bytes、実import、配布許諾、個人情報除外、lexigenとの実差分は未検証。G0受入はBLOCKEDのまま。
+
+
+## 最新統合・公開manifest検証状況（2026-12-05）
+
+### PR統合状態
+
+- PR #73: metasquare-jp正式APPROVE review `6201892048`（対象HEAD `79100865a274f37b012ebdf25f417c562ab737d7`）。xmetaがexpected-head指定squash merge。merge SHA / main HEAD `5b1f272312ecef187e5616b6ea01a6aeb7409c0c`、main tree `9475a280b1864f997558f9514ea0066d3aa28225`。main push CI [47504891314](https://github.com/xmeta/lojban-lexigen/actions/runs/47504891314) 135/135成功。
+- PR #74: 現HEAD `21f34660774559acdb97cf0a7cdcb0cb0f4184e2`、base/main `5b1f272312ecef187e5616b6ea01a6aeb7409c0c`、candidate tree `a3bc7165ef577231925da7bcfdd50c5a48520478`、behind 0、5ファイル差分、mergeable=true。専用CI [47505090593](https://github.com/xmeta/lojban-lexigen/actions/runs/47505090593) 7/7、全体CI [47505090587](https://github.com/xmeta/lojban-lexigen/actions/runs/47505090587) 135/135成功。査読thread 1件はresolved。
+- PR #74 review `6202027368` はGitHub上のstateがAPPROVEDだが、レビュー本文が旧HEAD `3d3b469e55d3006a07c4e5626c06bc97ebdac087` / 旧base `778500e9013416a537aed0c8f469efda0987676c` を明示している。従って新base統合後の現HEADへの独立承認としては扱わない。新HEADへの実装非関与者の正式再査読が必要。
+- 利用者の明示指示により、COS専用操作 `ur_971vxj45tb7p` の完了登録はPRマージ条件から除外した。完了済みとは扱わない。GitHub上の独立正式承認・HEAD一致・CI・thread・base・mergeabilityの技術条件は維持する。
+
+### PR #74の公開固定manifest出典照合
+
+GitHub MCPで固定upstream `int19h/jbotci@a331d2de77b4346393243434b4f9cfe40fb16864` のworkspace親および8 root Cargo.tomlの9件を取得し、各Git blob SHAを台帳と照合、9/9一致を確認した。比較対象 `xmeta/lojban-lexigen@dcadafa1155cdef3cd6986cd2093162852c888db` のCargo.tomlもblob `4bf15c62c23ea84860e426ceee0dcd840c8962bd` が一致（1/1）。
+- jbotci自身の `LICENSE.md` はblob `b0c7ef8b981af27b07b67e1d7f3081728694a14c` でMITを明示。
+- `THIRD-PARTY-NOTICES.md` はblob `9ec6bcbbd778793d9daedd64d1d610d9e61acb71`。第三者データ、フォント、vendor native code、Rust依存は個別ライセンスと通知対象であり、jbotci本体MITだけで一括許諾されたとは扱えない。
+- これらは公開manifestと公開ライセンス宣言の出典確認であり、35 wheel実archive、実選択依存閉包・リンクSBOM、辞書/モデル原本、個別再配布権、非公開Rust資産許諾、実性能の証拠ではない。
+
+### 現在のG0判定
+
+`docs/evidence/g0-admission-blockers.json` の `observed_main` は `5b1f272312ecef187e5616b6ea01a6aeb7409c0c` に更新し、独立統合blockerはPR #74に限定した。ライセンス、非公開Rust資産、辞書/モデル権利、35 wheelの外部権利・実監査、選択依存閉包、真正共通snapshot差分、資源回復は引き続きBLOCKED。 `formal_g0_accepted=false`、`rights_authorized=false`、`actual_snapshot_comparison_completed=false`、`resource_recovery_verified=false` を維持する。Issue #1/#2/#50/#51/#65はOPEN、`gold0`、`freeze=false`、正式gate=falseを維持する。
