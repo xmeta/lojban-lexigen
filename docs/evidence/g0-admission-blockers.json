@@ -423,12 +423,13 @@
       "prs": [
         73,
         74,
-        75
+        75,
+        76
       ],
       "issues": [
         65
       ],
-      "scope": "Historical integration evidence for PRs 73, 74 and 75 only; this does not constitute G0 formal acceptance. Subsequent changes require their own independent review and CI.",
+      "scope": "Historical integration evidence for PRs 73, 74, 75 and 76 only; this does not constitute G0 formal acceptance. Subsequent changes require their own independent review and CI.",
       "evidence": [
         {
           "pr": 73,
