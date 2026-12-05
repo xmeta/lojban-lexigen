@@ -259,6 +259,53 @@
         "condition": "if: false",
         "effect": "No NumPy wheel is downloaded/installed/executed by automatic PR CI while local-execution authorization is 0/35.",
         "reactivation_condition": "Exact per-wheel local-execution permission and explicit per-attempt operator authorization; update the workflow only after evidence is recorded."
+      },
+      "owner": "Each of 34 PyPI distribution maintainers/rightsholders plus the PyTorch distribution maintainer/rightsholder for torch; xmeta authorized runtime operator; independent rights reviewer.",
+      "owner_targeting": {
+        "pypi_publish_attestation_publishers_not_assumed_to_be_rightsholders": [
+          "fastapi/annotated-doc",
+          "agronholm/anyio",
+          "certifi/python-certifi",
+          "pallets/click",
+          "tox-dev/filelock",
+          "kjd/idna",
+          "pallets/jinja",
+          "pallets/markupsafe",
+          "networkx/networkx",
+          "pypa/packaging",
+          "sympy/sympy",
+          "tqdm/tqdm",
+          "huggingface/transformers",
+          "python/typing_extensions",
+          "numpy/numpy-release"
+        ],
+        "pypi_integrity_provenance_404_or_absent": [
+          "httpx",
+          "fsspec",
+          "h11",
+          "hf_xet",
+          "httpcore",
+          "huggingface_hub",
+          "markdown_it_py",
+          "mdurl",
+          "mpmath",
+          "psutil",
+          "pygments",
+          "pyyaml",
+          "regex",
+          "rich",
+          "safetensors",
+          "setuptools",
+          "shellingham",
+          "tokenizers",
+          "typer"
+        ],
+        "external_index": {
+          "package": "torch",
+          "maintainer_scope": "PyTorch CPU wheel distribution",
+          "index": "https://download.pytorch.org/whl/cpu/torch/"
+        },
+        "caveat": "Publisher identity is evidence of who published the file, not proof that this entity owns all copyright or can grant local-use/redistribution permission. Obtain rights-holder approval for each exact artifact."
       }
     },
     {
