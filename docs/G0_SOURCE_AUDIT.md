@@ -289,3 +289,7 @@ A new read-only Windows host snapshot reports 4,420,050,944 bytes available RAM 
 Machine-readable evidence: docs/evidence/g0-35-wheel-public-provenance.json, docs/evidence/g0-third-party-license-source-verification.json, and docs/evidence/g0-resource-snapshot-20261205.json. Raw PyPI JSON/provenance responses and the PyTorch simple-index response are retained in the COS workspace with response hashes recorded in the manifest.
 
 G0 remains NOT ACCEPTED: actual archive/RECORD/NOTICE audit 0/35, local execution authorization 0/35, redistribution authorization 0/35, gold0 true with zero gold rows, freeze false, formal gate false, and formal_g0_accepted false. Issues #1, #2, #50, #51, and #65 remain OPEN.
+
+### CI wheel-execution safety
+
+The existing Rust CI workflow contained a step that created a venv, downloaded/installed NumPy 2.3.5, and ran the Bekko/OpenVINO reference self-tests. Because per-wheel execution authorization remains 0/35, that step is now fail-closed with an explicit false condition. The workflow still compiles the new metadata-only collector and fixed-license verifier. The NumPy reference self-tests are intentionally skipped; a green CI job with that skip is not evidence of NumPy runtime acceptance or G0 completion. Do not re-enable the step until the exact wheel has a traceable local-execution approval and an explicit authorized attempt.
