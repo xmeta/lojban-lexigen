@@ -252,7 +252,14 @@
         "docs/evidence/g0-httpx-numpy-public-artifacts.json",
         "docs/evidence/g0-third-party-license-source-verification.json",
         "historical workspace acquire-v1 receipt (metadata only)"
-      ]
+      ],
+      "ci_execution_gate": {
+        "workflow": ".github/workflows/rust.yml",
+        "step": "NumPy reference self-tests (G0 wheel-rights gate)",
+        "condition": "if: false",
+        "effect": "No NumPy wheel is downloaded/installed/executed by automatic PR CI while local-execution authorization is 0/35.",
+        "reactivation_condition": "Exact per-wheel local-execution permission and explicit per-attempt operator authorization; update the workflow only after evidence is recorded."
+      }
     },
     {
       "id": "selected-dependency-closure",
