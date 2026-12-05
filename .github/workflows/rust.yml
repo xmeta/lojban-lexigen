@@ -149,8 +149,12 @@ jobs:
       - run: bash -n tools/native_runtime_audit_v4.sh
       - run: bash -n tools/native_runtime_audit_resume.sh
       - run: bash -n tools/native_lexical_resident.sh
-      - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
-      - run: |
+      - name: Compile Python audit tools
+        run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py
+      - name: NumPy reference self-tests (G0 wheel-rights gate)
+        # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
+        if: ${{ false }}
+        run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"
           "$RUNNER_TEMP/bekko-test/bin/python" -m pip install numpy==2.3.5
           "$RUNNER_TEMP/bekko-test/bin/python" tools/bekko_reference.py self-test
