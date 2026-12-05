@@ -179,14 +179,20 @@
         "workflow_attempt": 2,
         "subject_filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
         "subject_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
-        "independent_cryptographic_verification_performed": false
+        "independent_cryptographic_verification_performed": false,
+        "workflow_log_retrieved": false,
+        "workflow_log_url": "https://github.com/numpy/numpy-release/actions/runs/19411238591/attempts/2",
+        "exact_numpy_source_commit_verified": false,
+        "independent_note": "worker-8 independently confirmed PyPI page fields. The attestation shows the publishing repository commit, not the exact NumPy source checkout used by each build job."
       },
       "slsa_build_provenance_verified": false,
       "archive_downloaded": false,
       "archive_member_record_notice_audit": false,
       "local_execution_authorized": false,
       "redistribution_authorized": false,
-      "url": "https://pypi.org/project/numpy/2.3.5/"
+      "url": "https://pypi.org/project/numpy/2.3.5/",
+      "trusted_publishing": true,
+      "uploaded_via": "twine/6.1.0 CPython/3.12.9"
     }
   ],
   "numpy_linux_build_observations": {
@@ -225,7 +231,15 @@
     "actual_members_or_dynamic_libraries_verified": false,
     "notice_completeness_verified": false,
     "exact_numpy_source_commit_used_for_wheel_verified": false,
-    "note": "The PyPI Publish Attestation identifies the publishing workflow/repository commit and artifact digest. It does not by itself identify the exact NumPy source commit checked out by the workflow. SOURCE_REF_TO_BUILD is a mutable branch reference."
+    "note": "The PyPI Publish Attestation identifies the publishing workflow/repository commit and artifact digest. It does not by itself identify the exact NumPy source commit checked out by the workflow. SOURCE_REF_TO_BUILD is a mutable branch reference.",
+    "check_version_job": {
+      "present": true,
+      "condition": "workflow_dispatch with environment=pypi",
+      "operation": "checks git describe HEAD for the SOURCE_REF_TO_BUILD checkout and rejects a non-tagged commit",
+      "run_log_inspected": false,
+      "source_tag_resolved_from_attestation": false,
+      "note": "The source ref is maintenance/2.3.x. The public attestation page identifies the release-repository workflow commit and run reference but not the resolved NumPy source commit; the referenced Actions run logs were not retrievable in this review."
+    }
   },
   "unchanged_35_wheel_metrics": {
     "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
@@ -241,7 +255,8 @@
     "NumPy's PyPI Publish Attestation is a publishing-identity attestation, not an independently verified SLSA build-provenance attestation. No wheel download or cryptographic verification was performed.",
     "HTTPX 0.28.1 has no PyPI provenance metadata; its public digest is available but the upload has no Trusted Publishing provenance.",
     "Upstream source LICENSE/NOTICE files and build recipe files are distinct evidence types from the actual wheel archive, its RECORD, included notices, shared libraries, dependency closure, and permissions.",
-    "No rights count, archive audit count, runtime closure, or performance result is advanced by this metadata evidence."
+    "No rights count, archive audit count, runtime closure, or performance result is advanced by this metadata evidence.",
+    "PyPI marks the exact NumPy wheel as Trusted Publishing and shows a PyPI Publish Attestation; this confirms the publishing identity/subject claim as displayed by PyPI, but not an independently verified SLSA build statement or resolved NumPy source commit. The workflow has a check_version job that requires a tag for PyPI publishing, but the run log was not inspected and the resolved tag/commit remains unverified."
   ],
   "source_urls": [
     "https://pypi.org/project/httpx/0.28.1/",
