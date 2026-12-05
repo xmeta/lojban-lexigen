@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
-  "observed_main": "330a0a9c219edbe94bb20623849428ace0408cbc",
+  "observed_main": "691bf54c5becb559d91993b4640ef26383aabb06",
   "issues": [
     2,
     50,
@@ -24,7 +24,10 @@
       "evidence": "docs/RELEASE_READINESS.md",
       "issues": [
         2
-      ]
+      ],
+      "block_reason": "The repository owner has not provided an explicit license selection/scope or publication authorization for the lexigen source.",
+      "acceptance_threshold": "A fixed owner-approved license file and explicit scope for local use, modification, redistribution and publication, plus complete copyright/third-party notices; independent review confirms the declared scope matches repository contents.",
+      "resume_when": "The repository owner supplies the signed/traceable decision and the license/notice files at a fixed commit; verify raw bytes, hashes and scope before reconsidering."
     },
     {
       "id": "private-rust-assets",
@@ -38,7 +41,10 @@
       "evidence": "docs/adr/0001-private-validation-boundary.md",
       "issues": [
         2
-      ]
+      ],
+      "block_reason": "Both referenced Rust repositories are private and no authorized inspection/reuse/disclosure grant has been supplied; they have not been accessed.",
+      "acceptance_threshold": "Each owner separately authorizes the exact local inspection, execution, modification, integration and disclosure scope; fixed commits, API/tests/dependencies and validation limitations are independently recorded; adoption or non-adoption ADR is completed.",
+      "resume_when": "Both owners provide least-privilege written permissions and immutable source references; conduct only the authorized inspection and keep any non-disclosable material private."
     },
     {
       "id": "dictionary-rights",
@@ -67,7 +73,10 @@
           "row_count": 17056
         }
       ],
-      "evidence": "docs/SOURCES.md"
+      "evidence": "docs/SOURCES.md",
+      "block_reason": "No rights-reviewed fixed common snapshot with local-use and field-specific redistribution permissions is available to both comparison arms.",
+      "acceptance_threshold": "A custodian-approved raw snapshot with immutable revision and SHA256, language/row census, attribution and privacy-screened projection; separate rights for each retained field; both arms use the identical authorized raw snapshot; every discrepancy is classified.",
+      "resume_when": "The data custodian and rights reviewer provide the same fixed raw snapshot and traceable field-level permission receipt for both producers."
     },
     {
       "id": "model-rights",
@@ -86,7 +95,10 @@
         "a8m": "c721113d59a1d91b447450324f51c4b3332c924a",
         "a25m": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
         "fixed_cards_this_attempt": "unavailable"
-      }
+      },
+      "block_reason": "The actual model/tokenizer/config files, conversion lineage and separately scoped local-use/redistribution rights have not been received and approved.",
+      "acceptance_threshold": "Every selected model file has fixed upstream revision and SHA256, tokenizer/config and notices; GGUF conversion tool/version/source lineage is fixed; rights reviewer explicitly approves local execution and separately any redistribution.",
+      "resume_when": "The model owner supplies the exact files or authorized download references and rights scope; only then perform isolated hash/notice verification."
     },
     {
       "id": "native-wheel-rights",
@@ -111,7 +123,7 @@
         2
       ],
       "public_source_license_evidence": {
-        "scope": "source-tag license files only; not wheel archive census, artifact provenance verification or permission receipt",
+        "scope": "Original 5-package/6-file source-tag license texts only; not a wheel archive census, independent cryptographic attestation verification, or permission receipt. Supplemental HTTPX/NumPy source and PyPI artifact metadata are recorded separately.",
         "raw_blob_verified": true,
         "raw_sha256_computed": true,
         "package_count": 5,
@@ -199,7 +211,30 @@
           7436467322
         ],
         "worksheet_sha256": "5654c5ccc400fc05f203add8396cf851cbdf51a32ff4c117af85ae85434e81bf"
-      }
+      },
+      "supplemental_public_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json",
+      "public_artifact_metadata_evidence": {
+        "httpx_0_28_1": {
+          "filename": "httpx-0.28.1-py3-none-any.whl",
+          "lock_digest_matches_pypi": true,
+          "pypi_provenance": "none",
+          "trusted_publishing": false,
+          "archive_content_verified": false
+        },
+        "numpy_2_3_5": {
+          "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "lock_digest_matches_pypi": true,
+          "pypi_attestation": "PyPI Publish Attestation; PyPI-verified display, not independently cryptographically verified and not SLSA build provenance",
+          "publisher_commit": "6003b1fd946d18026b4811d97478e02c70208c52",
+          "workflow_run_id": 19411238591,
+          "workflow_attempt": 2,
+          "exact_numpy_source_commit_verified": false,
+          "archive_content_verified": false
+        }
+      },
+      "block_reason": "The 35-wheel archive/member/NOTICE/SBOM audit and per-wheel rights receipts are absent. PyPI metadata now confirms two lock digests and NumPy publishing identity only; it does not verify wheel contents or grant permission.",
+      "acceptance_threshold": "35/35 exact archive SHA256s match lock; all members and RECORD are verified; per-wheel notices/attributions and native dependencies are inventoried; each wheel has an authenticated local-execution decision and a separate redistribution decision; no unresolved component or rights row remains.",
+      "resume_when": "An authorized operator provides the exact locked archives and permission to inspect them; an independent rights reviewer authenticates the per-wheel license/notice and use/redistribution decisions. Do not infer permission from PyPI metadata."
     },
     {
       "id": "selected-dependency-closure",
@@ -214,7 +249,10 @@
       "actual_runtime_closure_verified": false,
       "issues": [
         50
-      ]
+      ],
+      "block_reason": "No authorized fixed target/features execution has produced the actual selected normal/build dependency closure and linked native SBOM; the static lock graph is not that closure.",
+      "acceptance_threshold": "For each selected product profile, fixed target/features and locked offline metadata/tree identify all normal/build dependencies with no unresolved edges; archive rights/notices and native linked SBOM are complete and match the installed build.",
+      "resume_when": "The authorized build operator fixes the intended profile and receives resource and rights authorization; then produce the isolated --locked --offline closure and native link evidence."
     },
     {
       "id": "common-snapshot-diff",
@@ -270,7 +308,10 @@
         "keyword_meaning_presence": "optional; missing, null and text distinct when preserved by producer",
         "unknown_count_unit": "arm-observations",
         "actual_provenance_verified": false
-      }
+      },
+      "block_reason": "The raw source remains unacquired/unverified or not rights-cleared, so neither arm can produce an authorized common-snapshot projection.",
+      "acceptance_threshold": "Both independent producers use the same rights-cleared source ID/language/revision/raw SHA256 and row census; projection hashes and producer commits are fixed; all row/field/rafsi mismatches, exclusions and unknowns are categorized with no contributor data.",
+      "resume_when": "The custodian supplies a rights-cleared fixed raw snapshot and both producers independently create privacy-screened projections under the agreed schema."
     },
     {
       "id": "runtime-resources",
@@ -287,7 +328,10 @@
         "independent new resource recovery evidence before existing preflight and new attempt",
         "do not reuse historical refusal or synthetic success"
       ],
-      "evidence": "docs/SLICE_S.md"
+      "evidence": "docs/SLICE_S.md",
+      "block_reason": "Historical available RAM was below the build/audit and native inference gates; no new independent resource recovery receipt or execution authorization exists.",
+      "acceptance_threshold": "A new resource snapshot passes the existing >=3 GiB build/audit gate; native inference separately passes >=6,120,513,720 bytes RAM plus applicable CPU/GPU/runtime checks; operator explicitly authorizes each attempt.",
+      "resume_when": "The host operator documents a new resource recovery event and grants permission; rerun the existing preflight once under the new snapshot, without reusing historical refusal or synthetic success."
     },
     {
       "id": "independent-integration",
@@ -299,12 +343,13 @@
       ],
       "prs": [
         73,
-        74
+        74,
+        75
       ],
       "issues": [
         65
       ],
-      "scope": "Historical integration of PRs 73 and 74 only; subsequent changes require their own independent review and CI; not G0 formal acceptance",
+      "scope": "Historical integration evidence for PRs 73, 74 and 75 only; this does not constitute G0 formal acceptance. Subsequent changes require their own independent review and CI.",
       "evidence": [
         {
           "pr": 73,
@@ -347,8 +392,39 @@
               "conclusion": "success"
             }
           ]
+        },
+        {
+          "pr": 75,
+          "head": "1e37ff3284a2da2848a592d8fd6c0e6f558cb725",
+          "base": "330a0a9c219edbe94bb20623849428ace0408cbc",
+          "review_id": 6202461473,
+          "reviewer": "metasquare-jp",
+          "review_state": "APPROVED",
+          "merge_sha": "691bf54c5becb559d91993b4640ef26383aabb06",
+          "tree": "a8ab8a0407a8175776d43e9e9a57aa162d8c81ef",
+          "unresolved_threads": 0,
+          "pull_request_ci": [
+            {
+              "run_id": 47510625979,
+              "event": "pull_request",
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ],
+          "main_push_ci": [
+            {
+              "run_id": 47511030999,
+              "event": "push",
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "observed_tree": "a8ab8a0407a8175776d43e9e9a57aa162d8c81ef",
+  "native_wheel_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json"
 }
