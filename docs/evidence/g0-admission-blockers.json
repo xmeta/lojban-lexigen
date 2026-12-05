@@ -3,6 +3,7 @@
   "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
   "observed_main": "691bf54c5becb559d91993b4640ef26383aabb06",
   "issues": [
+    1,
     2,
     50,
     51,
@@ -440,5 +441,17 @@
     }
   ],
   "observed_tree": "a8ab8a0407a8175776d43e9e9a57aa162d8c81ef",
-  "native_wheel_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json"
+  "native_wheel_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json",
+  "formal_gate": false,
+  "gold0": true,
+  "gold_set_count": 0,
+  "freeze": false,
+  "issue_states": {
+    "1": "open",
+    "2": "open",
+    "50": "open",
+    "51": "open",
+    "65": "open"
+  },
+  "acceptance_note": "PR integration and public-source metadata evidence are not G0 acceptance. Keep the parent Epic and G0 tracker OPEN/BLOCKED; do not freeze, promote gold, or enable formal release gate until every external evidence condition is independently satisfied."
 }
