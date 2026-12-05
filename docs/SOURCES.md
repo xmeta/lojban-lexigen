@@ -92,3 +92,6 @@ CLL 4.11のrafsi連結/ハイフン/tosmabru、4.12の採点、4.13の例を固�
 
 ## 残作業
 英語lujvo/fu'ivlaの代替dumpは取得済みだが、元の版・生成条件・再配布条件とliveとの差分は未確定。Lensiskuの版/キャッシュ生成条件・全フィールドの再配布条件、Bekko実ファイルのhash/依存/実行版、独立参照実装の固定版・比較、既存非公開Rust資産の所有者許可・ライセンス・固定API、35 Linux wheelの真正な権利判断は未完。CLL v1.1の規範版と§1.8の許諾条件は上記のとおり一次資料で確認したが、HTML節との完全一致やCLL本文/例の再配布は承認していない。#2の完了チェックは残件の解消、独立査読、証拠確認後に限る。
+
+## 戦略Cの外部比較対象（#50 #51 #53）
+[jbotci固定commit a331d2d](https://github.com/int19h/jbotci/commit/a331d2de77b4346393243434b4f9cfe40fb16864)、[MIT本体](https://github.com/int19h/jbotci/blob/a331d2de77b4346393243434b4f9cfe40fb16864/LICENSE.md)、[第三者通知](https://github.com/int19h/jbotci/blob/a331d2de77b4346393243434b4f9cfe40fb16864/THIRD-PARTY-NOTICES.md)。本体MITは付属データ・モデル・推移依存の許諾を代替しない。colojban系CLLと現行lexigen規範版を区別する。F2LLM-v2 80M/160M/330M/0.6Bの各モデル・GGUF変換・runtimeのrevision/hash/権利を別途固定する。Lensiskuフィールド対応は#51で監査し、投稿者情報や未許諾原本を取り込まない。現時点は静的比較対象であり、実資産取得・再配布・コード導入の承認ではない。

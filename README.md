@@ -23,3 +23,6 @@ Rustをコアの第一候補とし、軽量ローカルLLMは比較評価で決�
 GitHub Flow: xmeta が実装・Issue・PR・マージ、metasquare-jp が独立査読。初期コミット以後、変更はPRで進める。
 
 進捗: [Issues](https://github.com/xmeta/lojban-lexigen/issues) / [Pull requests](https://github.com/xmeta/lojban-lexigen/pulls)
+
+## 開発戦略C（2026-12-05）
+日本語検索・意味判断・承認辞書を中核に維持し、jbotciの形態・検索・索引・推論技術を固定版で比較し選択的に再利用する。詳細は [戦略C計画](docs/STRATEGY_C.md) と [ADR 0002](docs/adr/0002-selective-jbotci-reuse.md)。採用は実測・権利・独立査読に基づく。正式v0.1の受入条件は変更しない。
