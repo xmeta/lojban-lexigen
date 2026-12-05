@@ -1,0 +1,2050 @@
+{
+  "archive_rights_verified": false,
+  "build_verified": false,
+  "comparison_revision": "dcadafa1155cdef3cd6986cd2093162852c888db",
+  "formal_g0_accepted": false,
+  "manifest_git_blobs": {
+    "comparison/Cargo.toml": "4bf15c62c23ea84860e426ceee0dcd840c8962bd",
+    "upstream/Cargo.toml": "8ac0fb147510bccbcb6556d6448672fb499ff632",
+    "upstream/apps/jbotci/Cargo.toml": "9ac24ed1fe3b2bcf48e8f739c8c32bb2a3be7b91",
+    "upstream/crates/jbotci-dictionary-data/Cargo.toml": "815088d606e5ba765c07aecadec76b6f636c29a2",
+    "upstream/crates/jbotci-dictionary/Cargo.toml": "60bf995123c45451de0ad4c25d0281138a85baf1",
+    "upstream/crates/jbotci-embeddings/Cargo.toml": "e26cfbc95537546bc5b6371b3dd8f83572ed7459",
+    "upstream/crates/jbotci-f2llm-core/Cargo.toml": "a46c9dcdec202629e15b4aba0a9a83861e47dd2c",
+    "upstream/crates/jbotci-f2llm-runtime/Cargo.toml": "e816a4147a9f92b212df29d2190126dfb525e173",
+    "upstream/crates/jbotci-jvozba/Cargo.toml": "048a4171d3f4d5398ae399edce9398aac7ef9d85",
+    "upstream/crates/jbotci-morphology/Cargo.toml": "c519bc74a396139f79670cb25c30ffff1c60feef"
+  },
+  "records": {
+    "comparison/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "features": [
+              "bundled"
+            ],
+            "version": "0.32"
+          },
+          "kind": "normal",
+          "name": "rusqlite",
+          "target": null,
+          "workspace_declaration": null
+        },
+        {
+          "declaration": {
+            "features": [
+              "derive"
+            ],
+            "version": "1"
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": null
+        },
+        {
+          "declaration": {
+            "version": "1"
+          },
+          "kind": "normal",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": null
+        },
+        {
+          "declaration": {
+            "version": "0.10"
+          },
+          "kind": "normal",
+          "name": "sha2",
+          "target": null,
+          "workspace_declaration": null
+        }
+      ],
+      "features": {},
+      "package": {
+        "edition": "2021",
+        "license": null,
+        "name": "lexigen",
+        "rust-version": null,
+        "version": "0.1.0"
+      }
+    },
+    "upstream/apps/jbotci/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "anyhow",
+          "target": null,
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "async-lsp",
+          "target": null,
+          "workspace_declaration": {
+            "default-features": false,
+            "features": [
+              "stdio",
+              "tokio"
+            ],
+            "version": "0.2.4"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "clap",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive"
+            ],
+            "version": "4"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "clx",
+          "target": null,
+          "workspace_declaration": {
+            "version": "3.0.6"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "concolor",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "auto"
+            ],
+            "version": "0.1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "concolor-clap",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-cll",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-cll"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-diagnostics",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-diagnostics"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dialect",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dialect"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dictionary",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dictionary-data",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary-data"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "native-llama"
+            ],
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-embeddings",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-embeddings"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-gentufa",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-gentufa"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-gimfihi",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-gimfihi"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-ide",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-ide"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-jvozba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-jvozba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-morphology",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-morphology"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-output",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-output"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-phonetic",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-phonetic"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-search",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-search"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-source",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-source"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-syntax",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-syntax"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-tree",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-tree"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-web-core",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-web-core"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "owo-colors",
+          "target": null,
+          "workspace_declaration": {
+            "version": "4"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "schemars",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "preserve_order",
+              "unbounded_depth"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "terminal_size",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.4"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "io-std",
+              "io-util",
+              "time"
+            ],
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "tokio",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "macros",
+              "rt-multi-thread",
+              "net",
+              "fs",
+              "signal",
+              "sync"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "tokio-util",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "compat"
+            ],
+            "version": "0.7"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "tower",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.5"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "unicode-width",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.2"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "base64",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.23.1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "roxmltree",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.21.1"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "test-util"
+            ],
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "tokio",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "macros",
+              "rt-multi-thread",
+              "net",
+              "fs",
+              "signal",
+              "sync"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "stub_io"
+            ],
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "xtask-common",
+          "target": null,
+          "workspace_declaration": {
+            "path": "xtask-common"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "libc",
+          "target": "cfg(unix)",
+          "workspace_declaration": {
+            "version": "0.2"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "Win32_Foundation",
+              "Win32_System_ProcessStatus",
+              "Win32_System_Threading"
+            ],
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "windows-sys",
+          "target": "cfg(windows)",
+          "workspace_declaration": {
+            "version": "0.101.0"
+          }
+        }
+      ],
+      "features": {
+        "disable_contracts": [
+          "bityzba/disable_contracts"
+        ],
+        "embeddings-metal": [
+          "jbotci-embeddings/metal"
+        ],
+        "embeddings-native-cpu": [
+          "jbotci-embeddings/native-cpu"
+        ],
+        "expensive_contracts": []
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-dictionary-data/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dictionary",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-phonetic",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-phonetic"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "base16ct",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "alloc"
+            ],
+            "version": "1.0"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "import"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "jbotci-dictionary",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "jbotci-jvozba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-jvozba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "jbotci-morphology",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-morphology"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "jbotci-phonetic",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-phonetic"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "prettyplease",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.3.0"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "proc-macro2",
+          "target": null,
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "quote",
+          "target": null,
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "rayon",
+          "target": null,
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "preserve_order",
+              "unbounded_depth"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "sha2",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.11.3"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "syn",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "full",
+              "extra-traits"
+            ],
+            "version": "3.0.10"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "toml",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "unbounded"
+            ],
+            "version": "1.2.3"
+          }
+        }
+      ],
+      "features": {
+        "expensive_contracts": []
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-dictionary-data",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-dictionary/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-morphology",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-morphology"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-phonetic",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-phonetic"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "preserve_order",
+              "unbounded_depth"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "thiserror",
+          "target": null,
+          "workspace_declaration": {
+            "version": "2"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "vec1",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "serde",
+              "smallvec-v1"
+            ],
+            "version": "1.12.1"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        }
+      ],
+      "features": {
+        "expensive_contracts": [],
+        "import": [
+          "serde_json"
+        ]
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-dictionary",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-embeddings/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "base16ct",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "alloc"
+            ],
+            "version": "1.0"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "brotli",
+          "target": null,
+          "workspace_declaration": {
+            "version": "9.1.3"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "directories",
+          "target": null,
+          "workspace_declaration": {
+            "version": "6.0.0"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-cll",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-cll"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dictionary",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dictionary-data",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary-data"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-embedding-inputs",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-embedding-inputs"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-f2llm-core",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-f2llm-core"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "llama-cpp-4",
+          "target": null,
+          "workspace_declaration": {
+            "default-features": false,
+            "version": "0.3.0"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "llama-cpp-sys-4",
+          "target": null,
+          "workspace_declaration": {
+            "default-features": false,
+            "path": "crates/vendor/llama-cpp-sys-4"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "preserve_order",
+              "unbounded_depth"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "sha2",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.11.3"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "thiserror",
+          "target": null,
+          "workspace_declaration": {
+            "version": "2"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "unicode-normalization",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "ureq",
+          "target": null,
+          "workspace_declaration": {
+            "version": "3"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "jbotci-f2llm-runtime",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-f2llm-runtime"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "jbotci-search",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-search"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "tempfile",
+          "target": null,
+          "workspace_declaration": {
+            "version": "3.27.0"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "stub_io"
+            ],
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "xtask-common",
+          "target": null,
+          "workspace_declaration": {
+            "path": "xtask-common"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "libc",
+          "target": "cfg(unix)",
+          "workspace_declaration": {
+            "version": "0.2"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "Win32_Storage_FileSystem"
+            ],
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "windows-sys",
+          "target": "cfg(windows)",
+          "workspace_declaration": {
+            "version": "0.101.0"
+          }
+        }
+      ],
+      "features": {
+        "default": [],
+        "expensive_contracts": [
+          "jbotci-f2llm-core/expensive_contracts"
+        ],
+        "metal": [
+          "native-llama",
+          "llama-cpp-sys-4/metal"
+        ],
+        "native-cpu": [
+          "native-llama",
+          "llama-cpp-sys-4/native"
+        ],
+        "native-llama": [
+          "dep:llama-cpp-4",
+          "dep:llama-cpp-sys-4"
+        ]
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-embeddings",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-f2llm-core/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        }
+      ],
+      "features": {
+        "default": [],
+        "expensive_contracts": []
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-f2llm-core",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-f2llm-runtime/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "base16ct",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "alloc"
+            ],
+            "version": "1.0"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "fancy-regex",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.20.2"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-f2llm-core",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-f2llm-core"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "preserve_order",
+              "unbounded_depth"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "sha2",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.11.3"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "thiserror",
+          "target": null,
+          "workspace_declaration": {
+            "version": "2"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "unicode-normalization",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.1"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bytemuck",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"linux\"))",
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "futures-channel",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"linux\"))",
+          "workspace_declaration": {
+            "version": "0.3"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "std",
+              "vulkan",
+              "gles",
+              "wgsl"
+            ],
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "wgpu",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"linux\"))",
+          "workspace_declaration": {
+            "default-features": false,
+            "version": "30.0.2"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bytemuck",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"macos\"))",
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "futures-channel",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"macos\"))",
+          "workspace_declaration": {
+            "version": "0.3"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "std",
+              "metal",
+              "gles",
+              "wgsl"
+            ],
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "wgpu",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"macos\"))",
+          "workspace_declaration": {
+            "default-features": false,
+            "version": "30.0.2"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bytemuck",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"windows\"))",
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "futures-channel",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"windows\"))",
+          "workspace_declaration": {
+            "version": "0.3"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "std",
+              "dx12",
+              "vulkan",
+              "gles",
+              "wgsl"
+            ],
+            "optional": true,
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "wgpu",
+          "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"windows\"))",
+          "workspace_declaration": {
+            "default-features": false,
+            "version": "30.0.2"
+          }
+        },
+        {
+          "declaration": {
+            "version": "1.0.3"
+          },
+          "kind": "dev",
+          "name": "pollster",
+          "target": "cfg(not(target_arch = \"wasm32\"))",
+          "workspace_declaration": null
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bytemuck",
+          "target": "cfg(target_arch = \"wasm32\")",
+          "workspace_declaration": {
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "futures-channel",
+          "target": "cfg(target_arch = \"wasm32\")",
+          "workspace_declaration": {
+            "version": "0.3"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "std",
+              "webgpu",
+              "wgsl"
+            ],
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "wgpu",
+          "target": "cfg(target_arch = \"wasm32\")",
+          "workspace_declaration": {
+            "default-features": false,
+            "version": "30.0.2"
+          }
+        }
+      ],
+      "features": {
+        "default": [],
+        "expensive_contracts": [
+          "jbotci-f2llm-core/expensive_contracts"
+        ],
+        "native": [
+          "dep:bytemuck",
+          "dep:futures-channel",
+          "dep:wgpu"
+        ]
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-f2llm-runtime",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-jvozba/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dictionary",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-morphology",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-morphology"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "thiserror",
+          "target": null,
+          "workspace_declaration": {
+            "version": "2"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "jbotci-dictionary-data",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dictionary-data"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "cancellation_test_hook"
+            ],
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "cmevla_boundary_counter"
+            ],
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "jbotci-morphology",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-morphology"
+          }
+        }
+      ],
+      "features": {
+        "expensive_contracts": []
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-jvozba",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    },
+    "upstream/crates/jbotci-morphology/Cargo.toml": {
+      "direct_declarations": [
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-diagnostics",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-diagnostics"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-dialect",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-dialect"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-source",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-source"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "jbotci-tree",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-tree"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "serde_json",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "preserve_order",
+              "unbounded_depth"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "smallvec",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "serde"
+            ],
+            "version": "1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "thiserror",
+          "target": null,
+          "workspace_declaration": {
+            "version": "2"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "unicode-normalization",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.1"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "unicode-properties",
+          "target": null,
+          "workspace_declaration": {
+            "version": "0.1.4"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "vec1",
+          "target": null,
+          "workspace_declaration": {
+            "features": [
+              "serde",
+              "smallvec-v1"
+            ],
+            "version": "1.12.1"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "contract_scanner"
+            ],
+            "workspace": true
+          },
+          "kind": "build",
+          "name": "bityzba",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/bityzba"
+          }
+        },
+        {
+          "declaration": {
+            "features": [
+              "cancellation_test_hook"
+            ],
+            "workspace": true
+          },
+          "kind": "dev",
+          "name": "jbotci-interrupt",
+          "target": null,
+          "workspace_declaration": {
+            "path": "crates/jbotci-interrupt"
+          }
+        },
+        {
+          "declaration": {
+            "workspace": true
+          },
+          "kind": "normal",
+          "name": "stacker",
+          "target": "cfg(not(target_arch = \"wasm32\"))",
+          "workspace_declaration": {
+            "version": "0.1"
+          }
+        }
+      ],
+      "features": {
+        "cmevla_boundary_counter": [],
+        "expensive_contracts": [],
+        "morphology_work_test_hook": []
+      },
+      "package": {
+        "edition": "2024",
+        "license": "MIT",
+        "name": "jbotci-morphology",
+        "rust-version": "1.96",
+        "version": "0.3.0"
+      }
+    }
+  },
+  "runtime_closure_verified": false,
+  "schema": 1,
+  "scope": "static-direct-manifest-declarations-only",
+  "upstream_revision": "a331d2de77b4346393243434b4f9cfe40fb16864",
+  "workspace_patch": {
+    "crates-io": {
+      "annotate-snippets": {
+        "path": "crates/vendor/annotate-snippets"
+      },
+      "llama-cpp-4": {
+        "path": "crates/vendor/llama-cpp-4"
+      },
+      "llama-cpp-sys-4": {
+        "path": "crates/vendor/llama-cpp-sys-4"
+      }
+    }
+  },
+  "workspace_resolver": "3"
+}
