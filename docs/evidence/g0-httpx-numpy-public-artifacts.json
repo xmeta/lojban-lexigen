@@ -18,7 +18,9 @@
         "status": "not_persisted_in_workspace",
         "note": "Fetched as base64 by worker-8 for independent verification; hash result and fixed upstream URL are recorded, but no raw local file was found."
       },
-      "url": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/LICENSE.md"
+      "url": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/LICENSE.md",
+      "verification_execution_exit_code": 1,
+      "verification_note": "The independent worker reported that the HTTPX hash/size/blob outputs were fully emitted and matched before an unrelated CP932 UnicodeEncodeError occurred while printing a later copyright-containing value. The nonzero process exit was an output-encoding issue, not a hash mismatch; the worker explicitly reported all four checks matched."
     },
     {
       "package": "numpy",
