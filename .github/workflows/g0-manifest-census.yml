@@ -4,11 +4,13 @@ on:
     paths:
       - 'tools/g0_manifest_census.py'
       - 'docs/evidence/g0-manifest-census.json'
+      - 'docs/evidence/.gitattributes'
       - '.github/workflows/g0-manifest-census.yml'
   push:
     paths:
       - 'tools/g0_manifest_census.py'
       - 'docs/evidence/g0-manifest-census.json'
+      - 'docs/evidence/.gitattributes'
       - '.github/workflows/g0-manifest-census.yml'
 permissions:
   contents: read
