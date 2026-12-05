@@ -239,3 +239,12 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 
 ## 計画改訂 r29: マイルストーン管理（2026-12-05）
 [MILESTONES.md](MILESTONES.md) に管理ゲートG0〜G6、トラッカー #65〜#71、主所属、着手・終了条件、並行作業、G5正式受入との共同判定を定義した。従来のM0〜M4は技術段階として維持。G6はv0.1必須外、#1は上位Epic。ネイティブMilestone未作成、期限未設定、正式ゲート不変。
+
+
+## 計画改訂 r30: G0のHTTPX/NumPy公開配布証拠とPR #75統合（2026-12-05）
+
+- PR #75は独立正式APPROVE（metasquare-jp review 6202461473）後にsquash merge。main `691bf54c5becb559d91993b4640ef26383aabb06`、tree `a8ab8a0407a8175776d43e9e9a57aa162d8c81ef`、PR CI 47510625979 135/135、main push CI 47511030999 135/135。#74後の全体push CI 47509900319も135/135。
+- HTTPX 0.28.1とNumPy 2.3.5の固定wheelについて、PyPI公開SHA256と既存lockの一致を確認。NumPyはTrusted PublishingありのPyPI Publish Attestation（PyPI検証表示）だが、SLSA build provenanceではなく、source ref `maintenance/2.3.x` の解決commitやwheel内部構成を証明しない。HTTPXはPyPI provenanceなし。
+- NumPy release recipe固定commitのbuild設定4ファイルをraw SHA256/Git blobで照合。OpenBLAS供給要求版、Linux通知テンプレート、mutable `maintenance/2.3.x` source refを記録。これらはwheel payload・同梱版・リンクSBOM・権利の証明ではない。
+- 詳細は [G0 source audit](G0_SOURCE_AUDIT.md) と [machine-readable public artifact evidence](evidence/g0-httpx-numpy-public-artifacts.json)。
+- 正式受入条件は変更しない。35 wheel実archive監査・local execution・redistributionは各0/35。private Rust許諾、辞書/モデル原本と権利、選択依存閉包、許諾済み共通snapshot差分、資源回復・真正性能はBLOCKED。全Issue OPEN、gold0、freeze=false、正式release gate=false。

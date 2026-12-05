@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
-  "observed_main": "330a0a9c219edbe94bb20623849428ace0408cbc",
+  "observed_main": "691bf54c5becb559d91993b4640ef26383aabb06",
   "issues": [
+    1,
     2,
     50,
     51,
@@ -16,7 +17,7 @@
     {
       "id": "project-license",
       "status": "blocked",
-      "provider": "repository owner",
+      "provider": "xmeta repository owner (GitHub account xmeta)",
       "required": [
         "explicit license choice and scope for lexigen source",
         "copyright and third-party notices; publication authorization"
@@ -24,12 +25,16 @@
       "evidence": "docs/RELEASE_READINESS.md",
       "issues": [
         2
-      ]
+      ],
+      "block_reason": "The repository owner has not provided an explicit license selection/scope or publication authorization for the lexigen source.",
+      "acceptance_threshold": "A fixed owner-approved license file and explicit scope for local use, modification, redistribution and publication, plus complete copyright/third-party notices; independent review confirms the declared scope matches repository contents.",
+      "resume_when": "The repository owner supplies the signed/traceable decision and the license/notice files at a fixed commit; verify raw bytes, hashes and scope before reconsidering.",
+      "owner_scope": "Public repository xmeta/lojban-lexigen; root LICENSE is absent from the fixed main snapshot."
     },
     {
       "id": "private-rust-assets",
       "status": "blocked",
-      "provider": "asset owner",
+      "provider": "xmeta owners/maintainers of xmeta/lojban_peg_rs and xmeta/lojban-verified-logic",
       "required": [
         "explicit local inspection/reuse permission and permissible public disclosure scope for both private Rust repositories",
         "fixed API, tests, dependency versions and validation limits reviewed in authorized environment",
@@ -38,7 +43,11 @@
       "evidence": "docs/adr/0001-private-validation-boundary.md",
       "issues": [
         2
-      ]
+      ],
+      "block_reason": "Both referenced Rust repositories are private and no authorized inspection/reuse/disclosure grant has been supplied; they have not been accessed.",
+      "acceptance_threshold": "Each owner separately authorizes the exact local inspection, execution, modification, integration and disclosure scope; fixed commits, API/tests/dependencies and validation limitations are independently recorded; adoption or non-adoption ADR is completed.",
+      "resume_when": "Both owners provide least-privilege written permissions and immutable source references; conduct only the authorized inspection and keep any non-disclosable material private.",
+      "owner_scope": "Both repositories are identified as private by the existing G0 source audit; no private contents were accessed."
     },
     {
       "id": "dictionary-rights",
@@ -47,7 +56,7 @@
         51
       ],
       "status": "blocked",
-      "provider": "data rights reviewer and custodian",
+      "provider": "Logical Language Group (LLG wordlists/CLL rights holder); Lensisku maintainer/custodian; xmeta project data custodian; independent rights reviewer",
       "required": [
         "snapshot-specific permitted local use and separately redistribution scope for each retained field",
         "canonical origin, retrieval version/date, raw SHA256, attribution and privacy-screened projection policy",
@@ -67,7 +76,11 @@
           "row_count": 17056
         }
       ],
-      "evidence": "docs/SOURCES.md"
+      "evidence": "docs/SOURCES.md",
+      "block_reason": "No rights-reviewed fixed common snapshot with local-use and field-specific redistribution permissions is available to both comparison arms.",
+      "acceptance_threshold": "A custodian-approved raw snapshot with immutable revision and SHA256, language/row census, attribution and privacy-screened projection; separate rights for each retained field; both arms use the identical authorized raw snapshot; every discrepancy is classified.",
+      "resume_when": "The data custodian and rights reviewer provide the same fixed raw snapshot and traceable field-level permission receipt for both producers.",
+      "owner_scope": "LLG-G/LLG-R/LLG-PD and CLL v1.1 are separate from Lensisku ja/en snapshots and from La-Lojban English dump; each snapshot/field needs its own scope."
     },
     {
       "id": "model-rights",
@@ -76,7 +89,7 @@
         50
       ],
       "status": "blocked",
-      "provider": "model rights reviewer and authorized operator",
+      "provider": "hotchpotch model publisher for Bekko candidates; Qwen model publisher for Qwen candidates; xmeta authorized operator; independent model rights reviewer",
       "required": [
         "upstream fixed weights/tokenizer/config/LICENSE, actual file SHA256 and notice census",
         "GGUF conversion provenance and version; local use and redistribution scope separately"
@@ -86,12 +99,16 @@
         "a8m": "c721113d59a1d91b447450324f51c4b3332c924a",
         "a25m": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
         "fixed_cards_this_attempt": "unavailable"
-      }
+      },
+      "block_reason": "The actual model/tokenizer/config files, conversion lineage and separately scoped local-use/redistribution rights have not been received and approved.",
+      "acceptance_threshold": "Every selected model file has fixed upstream revision and SHA256, tokenizer/config and notices; GGUF conversion tool/version/source lineage is fixed; rights reviewer explicitly approves local execution and separately any redistribution.",
+      "resume_when": "The model owner supplies the exact files or authorized download references and rights scope; only then perform isolated hash/notice verification.",
+      "owner_scope": "Bekko model-card MIT declaration is not a verified grant for actual weights/dependencies or redistribution; Qwen 0.6B/1.7B public LICENSE blobs are separate from actual local weights and GGUF conversion."
     },
     {
       "id": "native-wheel-rights",
       "status": "blocked",
-      "provider": "authorized runtime operator and independent rights reviewer",
+      "provider": "Each of the 35 PyPI distribution maintainers/rightsholders; xmeta authorized runtime operator; independent rights reviewer",
       "wheel_count": 35,
       "total_bytes": 241117600,
       "pending_rights_count": 35,
@@ -111,7 +128,7 @@
         2
       ],
       "public_source_license_evidence": {
-        "scope": "source-tag license files only; not wheel archive census, artifact provenance verification or permission receipt",
+        "scope": "Original 5-package/6-file source-tag license texts only; not a wheel archive census, independent cryptographic attestation verification, or permission receipt. Supplemental HTTPX/NumPy source and PyPI artifact metadata are recorded separately.",
         "raw_blob_verified": true,
         "raw_sha256_computed": true,
         "package_count": 5,
@@ -199,12 +216,42 @@
           7436467322
         ],
         "worksheet_sha256": "5654c5ccc400fc05f203add8396cf851cbdf51a32ff4c117af85ae85434e81bf"
-      }
+      },
+      "supplemental_public_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json",
+      "public_artifact_metadata_evidence": {
+        "httpx_0_28_1": {
+          "filename": "httpx-0.28.1-py3-none-any.whl",
+          "lock_digest_matches_pypi": true,
+          "pypi_provenance": "none",
+          "trusted_publishing": false,
+          "archive_content_verified": false
+        },
+        "numpy_2_3_5": {
+          "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "lock_digest_matches_pypi": true,
+          "pypi_attestation": "PyPI Publish Attestation; PyPI-verified display, not independently cryptographically verified and not SLSA build provenance",
+          "publisher_commit": "6003b1fd946d18026b4811d97478e02c70208c52",
+          "workflow_run_id": 19411238591,
+          "workflow_attempt": 2,
+          "exact_numpy_source_commit_verified": false,
+          "archive_content_verified": false,
+          "trusted_publishing": true,
+          "uploaded_via": "twine/6.1.0 CPython/3.12.9",
+          "source_ref": "maintenance/2.3.x (mutable)",
+          "source_tag_check_job_present": true,
+          "source_tag_resolved_commit_verified": false,
+          "workflow_log_retrieved": false
+        }
+      },
+      "block_reason": "The 35-wheel archive/member/NOTICE/SBOM audit and per-wheel rights receipts are absent. PyPI metadata now confirms two lock digests and NumPy publishing identity only; it does not verify wheel contents or grant permission.",
+      "acceptance_threshold": "35/35 exact archive SHA256s match lock; all members and RECORD are verified; per-wheel notices/attributions and native dependencies are inventoried; each wheel has an authenticated local-execution decision and a separate redistribution decision; no unresolved component or rights row remains.",
+      "resume_when": "An authorized operator provides the exact locked archives and permission to inspect them; an independent rights reviewer authenticates the per-wheel license/notice and use/redistribution decisions. Do not infer permission from PyPI metadata.",
+      "owner_scope": "Package-specific license/NOTICE and any bundled third-party component are evaluated per exact filename and SHA; no aggregate license assumption."
     },
     {
       "id": "selected-dependency-closure",
       "status": "blocked",
-      "provider": "authorized build operator",
+      "provider": "xmeta authorized build operator and authorized host administrator",
       "required": [
         "fixed target and features, isolated wrapper metadata/tree normal/build closure",
         "actual archive/license/notice and build/native SBOM for selected candidate",
@@ -214,12 +261,16 @@
       "actual_runtime_closure_verified": false,
       "issues": [
         50
-      ]
+      ],
+      "block_reason": "No authorized fixed target/features execution has produced the actual selected normal/build dependency closure and linked native SBOM; the static lock graph is not that closure.",
+      "acceptance_threshold": "For each selected product profile, fixed target/features and locked offline metadata/tree identify all normal/build dependencies with no unresolved edges; archive rights/notices and native linked SBOM are complete and match the installed build.",
+      "resume_when": "The authorized build operator fixes the intended profile and receives resource and rights authorization; then produce the isolated --locked --offline closure and native link evidence.",
+      "owner_scope": "The operator fixes target/features and runs only after separate rights and resource admission."
     },
     {
       "id": "common-snapshot-diff",
       "status": "blocked",
-      "provider": "authorized data custodian and independent producer",
+      "provider": "LLG/Lensisku source custodians as applicable; xmeta data custodian; independent producer/reviewer",
       "required": [
         "independently authenticated rights and common raw source/language/SHA/census",
         "both producer revisions and projection SHA256, reasoned exclusion/census ledgers",
@@ -270,7 +321,11 @@
         "keyword_meaning_presence": "optional; missing, null and text distinct when preserved by producer",
         "unknown_count_unit": "arm-observations",
         "actual_provenance_verified": false
-      }
+      },
+      "block_reason": "The raw source remains unacquired/unverified or not rights-cleared, so neither arm can produce an authorized common-snapshot projection.",
+      "acceptance_threshold": "Both independent producers use the same rights-cleared source ID/language/revision/raw SHA256 and row census; projection hashes and producer commits are fixed; all row/field/rafsi mismatches, exclusions and unknowns are categorized with no contributor data.",
+      "resume_when": "The custodian supplies a rights-cleared fixed raw snapshot and both producers independently create privacy-screened projections under the agreed schema.",
+      "owner_scope": "Both arms must use the same separately authorized raw snapshot; public metadata/old snapshot hashes are not a common-snapshot receipt."
     },
     {
       "id": "runtime-resources",
@@ -279,7 +334,7 @@
         65
       ],
       "status": "blocked",
-      "provider": "authorized host operator",
+      "provider": "Authorized operator/admin of the user-controlled Windows/WSL host",
       "historical_host_available_ram_bytes": 1406349312,
       "build_audit_min_ram_bytes": 3221225472,
       "native_inference_min_ram_bytes": 6120513720,
@@ -287,7 +342,11 @@
         "independent new resource recovery evidence before existing preflight and new attempt",
         "do not reuse historical refusal or synthetic success"
       ],
-      "evidence": "docs/SLICE_S.md"
+      "evidence": "docs/SLICE_S.md",
+      "block_reason": "Historical available RAM was below the build/audit and native inference gates; no new independent resource recovery receipt or execution authorization exists.",
+      "acceptance_threshold": "A new resource snapshot passes the existing >=3 GiB build/audit gate; native inference separately passes >=6,120,513,720 bytes RAM plus applicable CPU/GPU/runtime checks; operator explicitly authorizes each attempt.",
+      "resume_when": "The host operator documents a new resource recovery event and grants permission; rerun the existing preflight once under the new snapshot, without reusing historical refusal or synthetic success.",
+      "owner_scope": "A fresh resource recovery observation and explicit execution authorization are required; historical or synthetic evidence is not reusable."
     },
     {
       "id": "independent-integration",
@@ -299,12 +358,13 @@
       ],
       "prs": [
         73,
-        74
+        74,
+        75
       ],
       "issues": [
         65
       ],
-      "scope": "Historical integration of PRs 73 and 74 only; subsequent changes require their own independent review and CI; not G0 formal acceptance",
+      "scope": "Historical integration evidence for PRs 73, 74 and 75 only; this does not constitute G0 formal acceptance. Subsequent changes require their own independent review and CI.",
       "evidence": [
         {
           "pr": 73,
@@ -347,8 +407,51 @@
               "conclusion": "success"
             }
           ]
+        },
+        {
+          "pr": 75,
+          "head": "1e37ff3284a2da2848a592d8fd6c0e6f558cb725",
+          "base": "330a0a9c219edbe94bb20623849428ace0408cbc",
+          "review_id": 6202461473,
+          "reviewer": "metasquare-jp",
+          "review_state": "APPROVED",
+          "merge_sha": "691bf54c5becb559d91993b4640ef26383aabb06",
+          "tree": "a8ab8a0407a8175776d43e9e9a57aa162d8c81ef",
+          "unresolved_threads": 0,
+          "pull_request_ci": [
+            {
+              "run_id": 47510625979,
+              "event": "pull_request",
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ],
+          "main_push_ci": [
+            {
+              "run_id": 47511030999,
+              "event": "push",
+              "steps_success": 135,
+              "steps_total": 135,
+              "conclusion": "success"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "observed_tree": "a8ab8a0407a8175776d43e9e9a57aa162d8c81ef",
+  "native_wheel_evidence_file": "docs/evidence/g0-httpx-numpy-public-artifacts.json",
+  "formal_gate": false,
+  "gold0": true,
+  "gold_set_count": 0,
+  "freeze": false,
+  "issue_states": {
+    "1": "open",
+    "2": "open",
+    "50": "open",
+    "51": "open",
+    "65": "open"
+  },
+  "acceptance_note": "PR integration and public-source metadata evidence are not G0 acceptance. Keep the parent Epic and G0 tracker OPEN/BLOCKED; do not freeze, promote gold, or enable formal release gate until every external evidence condition is independently satisfied."
 }

@@ -106,7 +106,7 @@ jbotci dictionary/src/import.rsはLensiskuRowを厳格deserializeし、公式raf
 
 ## G0の未達・安全な次工程
 
-既存 [SOURCES](SOURCES.md)、[RELEASE_READINESS](RELEASE_READINESS.md)、[SLICE_S](SLICE_S.md) の証拠を正本とする。追加確認: GitHub repository metadata上、lojban_peg_rs / lojban-verified-logic はprivate、lexigenはpublic。非公開ソース/APIを今回読まず、所有者の再利用・公開範囲確定待ち。lexigenの固定mainにはroot LICENSEがなく、所有者のライセンス決定が必要。LLG公式宣言とmelnau/na'u回帰の既存確認は保持。
+既存 [SOURCES](SOURCES.md)、[RELEASE_READINESS](RELEASE_READINESS.md)、[SLICE_S](SLICE_S.md) の証拠を正本とする。GitHub repository metadata上、`xmeta/lojban_peg_rs` と `xmeta/lojban-verified-logic` はprivate、`xmeta/lojban-lexigen` はpublic。非公開ソース/APIは未閲覧。private資産の提供主体は各repo owner/maintainer（現行所有者xmeta）であり、再利用・実行・改変・統合・公開範囲を個別に書面許可する必要がある。lexigenの固定mainにはroot LICENSEがなく、project owner xmetaのライセンス選択・範囲・通知・公開許可が必要。LLG公式宣言とmelnau/na'u回帰の既存確認は保持。
 
 | 終了条件 | 現状・次の必要証拠 |
 |---|---|
@@ -199,9 +199,57 @@ GitHub MCPで固定upstream `int19h/jbotci@a331d2de77b4346393243434b4f9cfe40fb16
 
 ### 現在のG0判定
 
-`docs/evidence/g0-admission-blockers.json` の `observed_main` は `5b1f272312ecef187e5616b6ea01a6aeb7409c0c` に更新し、独立統合blockerはPR #74に限定した。ライセンス、非公開Rust資産、辞書/モデル権利、35 wheelの外部権利・実監査、選択依存閉包、真正共通snapshot差分、資源回復は引き続きBLOCKED。 `formal_g0_accepted=false`、`rights_authorized=false`、`actual_snapshot_comparison_completed=false`、`resource_recovery_verified=false` を維持する。Issue #1/#2/#50/#51/#65はOPEN、`gold0`、`freeze=false`、正式gate=falseを維持する。
+この段落はPR #74時点の履歴観測である。後続PR #75までの現行統合・main観測点と独立統合記録は本書後段の「PR #75統合後の補足」および最新の `docs/evidence/g0-admission-blockers.json` を正本とする。G0の外部権利、実archive、実選択依存閉包、真正共通snapshot差分、資源回復はBLOCKEDのまま。
 
 
 ### wheel上流ライセンス原文の固定照合（2026-12-05）
 
 sidecarでライセンス宣言の不足していた5パッケージについて、公開リリースタグの解決先commitからライセンス原文6ファイル（異なるblob 5件）を取得し、Git blob SHA-1と生byte SHA256を再計算した。上記台帳の `native-wheel-rights.public_source_license_evidence` に固定commit・path・blob・bytes・SHA256・原文種別を記録。Jinja2はBSD-3-Clause、markdown-it-pyは本体と移植元のMIT文書2件、mdurlはMIT文書内のJoyent/Node由来通知も保持、safetensorsとtokenizersは同一Apache-2.0原文を確認。固定タグとソース原文は実wheelのビルド来歴・archive全member・RECORD・NOTICEの完全性を証明しない。PyPI公開metadataとの対応は[Issue #65の先行記録](https://github.com/xmeta/lojban-lexigen/issues/65#issuecomment-7436467322)を参照。35件の実archive監査・真正なlocal execution/redistribution個別許諾はいずれも0/35のまま。公開ライセンス文書のみ取得し、wheel payload・モデル・辞書・private資産の取得や実行なし。
+
+
+## PR #75統合後の補足: HTTPX/NumPy原文・PyPI artifact digest・release recipe（2026-12-05）
+
+この節は、上記のPR #73/#74時点の統合記録を後続のPR #75まで更新する。PR #75は実装非関与のmetasquare-jpによる正式APPROVE review `6202461473`（対象HEAD `1e37ff3284a2da2848a592d8fd6c0e6f558cb725`、base `330a0a9c219edbe94bb20623849428ace0408cbc`、thread 0）後、xmetaがsquash merge。merge/main `691bf54c5becb559d91993b4640ef26383aabb06`、tree `a8ab8a0407a8175776d43e9e9a57aa162d8c81ef`。PR CI `47510625979` 135/135、main push CI `47511030999` 135/135成功。#74後のmain push CI `47509900319` も135/135成功。これは文書統合・回帰の実績であり、G0正式受入ではない。
+
+### 追加の固定上流ライセンス原文4件
+
+実装非関与worker-8が、固定upstream revision/path、raw byte size、Git blob SHA-1、raw SHA256を独立に照合し4/4一致を報告。先行6原文の照合は再実行していない。
+
+| package/version | 固定revision / path | bytes | Git blob SHA-1 | raw SHA256 | raw保存状態 |
+|---|---|---:|---|---|---|
+| HTTPX 0.28.1 | [encode/httpx@26d48e0 LICENSE.md](https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/LICENSE.md) | 1508 | `ab79d16a3f4c6c894c028d1f7431811e8711b42b` | `4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d` | worker-8が固定GitHub base64から検証。workspace raw未保存 |
+| NumPy 2.3.5 | [numpy/numpy@c3d60fc LICENSE.txt](https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSE.txt) | 1543 | `f37a12cc4cccf83af4517809791777e71c1df2a9` | `1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491` | worker-8が固定GitHub base64から検証。workspace raw未保存 |
+| NumPy 2.3.5 | [LICENSES_bundled.txt](https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSES_bundled.txt) | 974 | `b3d8aa8bed06eb259663551a13223bd851771b26` | `7fe52683ce840a3103e9cc82fe92252b2c533061ca4f9b8d6f3d4d835f7c32f9` | worker-8独立照合。workspace raw/base64保存済み |
+| NumPy 2.3.5 | [tools/wheels/LICENSE_linux.txt](https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/tools/wheels/LICENSE_linux.txt) | 45244 | `db488c6cff47c30c2504069251d554963e27dfbd` | `a8683fdcd75a8dbd2cf7f638e5b77ada6c61a31f4cb1c8a77e7bfa9f40560442` | worker-8独立照合。workspace raw/base64保存済み |
+
+保存先はCOS workspaceの `.g0-public-license-evidence-691bf54c/`。このうち上記2ファイルだけがraw/base64の両方で存在し、残り2件は独立検証報告と固定公開出典/hashのみ。全4件のrawが保存済みとは扱わない。worker-8のHTTPX確認ではhash/size/blobの値が出力された後、後続copyright文字列のCP932表示でUnicodeEncodeError（process exit 1）が起きたとの報告がある。hash不一致ではなく、workerは4/4一致と明示したため、出力エラーも証拠境界として記録する。原文はupstream sourceのライセンス/通知証拠であり、wheel内の同一文書・同梱・適用許諾を直接証明しない。
+
+### NumPy release repositoryのbuild設定4件（ライセンス原文とは別種）
+
+PyPIのNumPy 2.3.5対象wheelに表示されるpublisher commit `6003b1fd946d18026b4811d97478e02c70208c52` のrelease repository `numpy/numpy-release` から4設定ファイルを固定取得。xmetaがGitHub base64をrawへ復号し、Git blob SHA-1とraw SHA256を照合した。worker-8による独立検証の対象は上記原文4件であり、以下4設定ファイルはxmeta検証である。
+
+| 固定source | bytes | Git blob SHA-1 | raw SHA256 |
+|---|---:|---|---|
+| [requirements/openblas_requirements.txt](https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/requirements/openblas_requirements.txt) | 59 | `c470bfa8f6add25129abe328dd5ab66e76e46c6e` | `03405a93d821dfad0b43dd9006e3cbfeb7cc5bd730a5141e10d3cf06f790ff73` |
+| [cibuildwheel.toml](https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/cibuildwheel.toml) | 2146 | `2f389155aef2945e994227cfdf3e41880cc3d58e` | `b88418048bb3e2fcbca46c298494d8e03b54208e11dd12479bda21dcd942ba10` |
+| [tools/wheels/cibw_before_build.sh](https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/tools/wheels/cibw_before_build.sh) | 2642 | `9a53282714bcbb562577e42e31d8e3efe8cb5205` | `4b576d1f8672715300e67e718d8abfa1bbc2cc2c15c69e6228bef642c7c85faa` |
+| [.github/workflows/wheels.yml](https://github.com/numpy/numpy-release/blob/6003b1fd946d18026b4811d97478e02c70208c52/.github/workflows/wheels.yml) | 11917 | `e097f07ee3574b77cc069c6f5cbcc6d76be87c58` | `c8b9ffec0040406d3ebcd701cb741a59e4545424f5c7446aeca9d86672e95f4c` |
+
+raw/base64は同じCOS workspaceフォルダの `numpy-release-*` と `.b64` に保存。これらはbuild recipe・workflow設定であり、ライセンス原文やwheel実物ではない。requirementsはscipy-openblas32/64双方 `0.3.30.0.7` を宣言し、通常のLinux x86_64経路はopenblas64、ILP64、manylinux_2_28、cp312 matrixを指定する。before-buildはNumPy source LICENSEへLICENSES_bundled.txtとLinux別通知を追記する。
+
+Linux通知テンプレートはOpenBLAS BSD-3-Clause、LAPACK BSD-3-Clause-Open-MPI、GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1、libquadmath LGPL-2.1-or-laterを列挙する。これはLinux通知テンプレートの宣言に限る。実wheel内の同梱、版、リンク、NOTICE完全性、対応する実バイナリは未確認。他OS・他配布物へ一般化しない。
+
+### PyPIの対象wheel digestとprovenance表示
+
+固定lock/worksheetの対象2行だけを照合し、PyPI release pageの表示を確認した。下表のbytesはlockの正確な値であり、PyPI画面のサイズ表示はHTTPX 73.5 kB、NumPy 16.6 MBに丸められている。PyPI側の正確なbyte数は別途取得していない。wheel payloadはダウンロードしていない。
+
+| 配布物 | lock SHA256 | PyPI SHA256 | PyPI表示 |
+|---|---|---|---|
+| HTTPX `httpx-0.28.1-py3-none-any.whl`（73517 bytes） | `d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad` | 一致 | provenanceなし、Trusted Publishingなし、twine/6.0.1 CPython/3.8.18 |
+| NumPy `numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`（16606086 bytes） | `0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28` | 一致 | Trusted Publishingあり。PyPI Publish AttestationはGitHub Actions署名、PyPIが2025-11-16に検証した表示。twine/6.1.0 CPython/3.12.9 |
+
+NumPyの対象wheel attestationはpublisher repository `numpy/numpy-release`、publisher commit `6003b1fd946d18026b4811d97478e02c70208c52`、workflow `.github/workflows/wheels.yml`、run `19411238591` attempt 2、subject SHA256はlockと同一。PyPIは対象wheelをTrusted Publishingあり、GitHub Actions署名の**PyPI Publish Attestation**として2025-11-16に検証したと表示し、upload clientはtwine/6.1.0 CPython/3.12.9。これはSLSA Build Provenanceではない。PyPIの公開画面によるpublisher/subject表示とPyPI側検証済み表示を記録しただけで、こちらで署名を独立暗号検証していない（検証CLIはwheelを取得するためpayload未取得の本作業では実施しない）。publisher commitはrelease repositoryのcommitであり、NumPy source commitとは異なる。
+
+さらに固定workflowの `SOURCE_REF_TO_BUILD` は可変 `maintenance/2.3.x`。workflowにはPyPI workflow_dispatch時の `check_version` jobがあり、同じsource refのcheckoutで `git describe HEAD` を検査してtagであることを要求するが、PyPI attestation画面は解決済みNumPy source tag/commitを示さず、参照run `19411238591` attempt 2のログも今回取得できていない。従ってpublisher workflow commitとartifact digestが結合しても、ビルド時にcheckoutされたNumPy sourceの正確なcommitまでは確定しない。実wheelの実体、同梱第三者component、実リンク閉包、通知・再配布義務を確定するには、許諾された実archiveと真正build input/provenanceが必要。
+
+機械可読な補助台帳: [g0-httpx-numpy-public-artifacts.json](evidence/g0-httpx-numpy-public-artifacts.json)。この公開metadata evidenceを追加しても、35 wheel実archive通知監査0/35、local execution許諾0/35、redistribution許諾0/35、実選択閉包未検証、G0 formal acceptance falseは不変。sidecar宣言欠測をwheel内ライセンス文書の欠如と推定しない。
