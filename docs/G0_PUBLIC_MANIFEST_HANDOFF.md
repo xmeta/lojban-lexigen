@@ -35,7 +35,7 @@ python -B -S tools/g0_manifest_census.py --ledger docs/evidence/g0-manifest-cens
 python -B -S tools/g0_manifest_census.py --ledger docs/evidence/g0-manifest-census.json --sources PUBLIC_MANIFEST_DIRECTORY
 ```
 
-Python 3.11以上。CIは公開台帳SHA256と構造・負例を検査し、上流へのネットワーク取得をしない。固定原本からの再計算は第三のコマンドで別途実行する。対象ファイル以外を読む必要はない。未キャッシュの依存を取得したりCargoを起動したりしない。
+Python 3.11以上。CIは公開台帳SHA256と構造・負例を検査し、上流へのネットワーク取得をしない。固定原本からの再計算は第三のコマンドで別途実行する。固定台帳だけを docs/evidence/.gitattributes の text eol=lf で保持し、core.autocrlf=true の checkout-index でも同一SHA256を確認する。任意入力のCRLFを正規化して許可することはない。上流manifestは固定Git blobの生バイトを使用する。対象ファイル以外を読む必要はない。未キャッシュの依存を取得したりCargoを起動したりしない。
 
 ## G0外部証拠の受け渡し
 
