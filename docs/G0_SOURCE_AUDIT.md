@@ -293,3 +293,5 @@ G0 remains NOT ACCEPTED: actual archive/RECORD/NOTICE audit 0/35, local executio
 ### CI wheel-execution safety
 
 The existing Rust CI workflow contained a step that created a venv, downloaded/installed NumPy 2.3.5, and ran the Bekko/OpenVINO reference self-tests. Because per-wheel execution authorization remains 0/35, that step is now fail-closed with an explicit false condition. The workflow still compiles the new metadata-only collector and fixed-license verifier. The NumPy reference self-tests are intentionally skipped; a green CI job with that skip is not evidence of NumPy runtime acceptance or G0 completion. Do not re-enable the step until the exact wheel has a traceable local-execution approval and an explicit authorized attempt.
+
+The existing native_runtime_wheelhouse.py --self-test uses temporary synthetic wheel files only; it does not open the fixed wheelhouse and is not actual archive evidence. The CI NumPy install/reference-test step is separately fail-closed.
