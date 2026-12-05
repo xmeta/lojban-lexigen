@@ -1,0 +1,180 @@
+# G0 基盤調査・権利・実行準備（#65）
+
+2026-12-05。状態: **blocked / 静的調査部分完了**。親 #1、対象 #2 #50 #51、戦略C。正式受入・依存追加・資産取得・配布の承認ではない。比較版は [jbotci a331d2de77b4346393243434b4f9cfe40fb16864](https://github.com/int19h/jbotci/tree/a331d2de77b4346393243434b4f9cfe40fb16864) と観測時の [lexigen main 0b9d19d4959ff8d5b4de21143168a5fb4e7eb0d7](https://github.com/xmeta/lojban-lexigen/tree/0b9d19d4959ff8d5b4de21143168a5fb4e7eb0d7)。戦略Cの元比較版 dcadafa1155cdef3cd6986cd2093162852c888db は変更しない。
+
+## C01 / 固定ソース調査 (#50)
+
+以下のパスは全て上記jbotci commit相対。GitHub Contents APIによるUTF-8公開ソース取得、blob SHAを記録。Git blob SHAは配布物SHA-256ではない。
+
+| パス | blob SHA |
+|---|---|
+| Cargo.toml | 8ac0fb147510bccbcb6556d6448672fb499ff632 |
+| Cargo.lock | f56c905dd07440fd50fb411a4d1e590f556d1d1c |
+| rust-toolchain.toml | 02b6208685177843e1582d2ae7d6e3bfdd84770d |
+| LICENSE.md | b0c7ef8b981af27b07b67e1d7f3081728694a14c |
+| THIRD-PARTY-NOTICES.md | 9ec6bcbbd778793d9daedd64d1d610d9e61acb71 |
+| crates/jbotci-jvozba/Cargo.toml | 048a4171d3f4d5398ae399edce9398aac7ef9d85 |
+| crates/jbotci-jvozba/src/lib.rs | 0062b77a3a7ccff70fe3572913535df09dc0d01a |
+| crates/jbotci-morphology/Cargo.toml | c519bc74a396139f79670cb25c30ffff1c60feef |
+| crates/jbotci-morphology/src/lib.rs | e0e04174b974466b58591028f9a611d1c153c2de |
+| crates/jbotci-dictionary/Cargo.toml | 60bf995123c45451de0ad4c25d0281138a85baf1 |
+| crates/jbotci-dictionary/src/lib.rs | b3f5cf477342ced60b6084bbb5caf2af72b7c1a8 |
+| crates/jbotci-dictionary/src/import.rs | fbf321a011c5c44ab8a6fdb27d31ea356b59e19d |
+| crates/jbotci-dictionary-data/Cargo.toml | 815088d606e5ba765c07aecadec76b6f636c29a2 |
+| crates/jbotci-embeddings/Cargo.toml | e26cfbc95537546bc5b6371b3dd8f83572ed7459 |
+| crates/jbotci-embeddings/src/lib.rs | 0ac0b3276ea9b01cca99b6daa0bcae4702b24747 |
+| crates/jbotci-embedding-inputs/src/lib.rs | d794d3095a06975d253519fb707bfd622e1d1578 |
+| crates/jbotci-f2llm-core/Cargo.toml | a46c9dcdec202629e15b4aba0a9a83861e47dd2c |
+| crates/jbotci-f2llm-runtime/Cargo.toml | e816a4147a9f92b212df29d2190126dfb525e173 |
+
+workspace 0.3.0 / edition 2024 / rust-version 1.96、toolchain指定1.100.0。実際のコンパイラ取得可能性・MSRV・nativeビルド・ABIは未検証。lexigen固定版は edition 2021 / rusqlite 0.32 bundled / serde / serde_json / sha2 0.10。移行コストは未測定。
+
+### APIとfeature境界
+
+- jvozba: `build_best_jvozba_detailed_within(mode, dictionary, raw_inputs, limits, cancellation)` → Result<JvozbaBuildResult,JvozbaError>。Lujvo/Cmevla、Word/DictionaryWord/FixedRafsi、rafsi/hyphen segments、max_pieces/max_placements/max_spelling_letters。無制限版もあるがlexigenでは使用候補外。 `decompose_lujvo_like` は Result<Option<LujvoDecomposition>,JvozbaError>。現行gismu-only 2〜6成分・未知rafsi拒否・独立逆分解・衝突検査を外側で保持。外部結果は規範goldではない。
+- morphology: `lex_single_word`、`lex_single_word_shape`、`parse_lujvo_word_parts`、`analyze_valsi_with_options`、MorphologyOptions、方言/正規化/回復経路。native stacker、wasm別条件。回復解析を厳密合格として扱わない。
+- dictionary: 借用Dictionary/DictionaryEntry、DefinitionId(u64)、EntryIndex(usize)、WordType、RafsiClaimKind、RafsiSource、`build_owned_indexes`。import featureはserde_json。dictionary-dataは別crateで埋込データ・build-time生成を伴う。語義IDと一時配列indexを混同しない。
+- embeddings: default=[]、native-llamaはoptional llama-cpp-4 / llama-cpp-sys-4、metal/native-cpuは追加feature。デフォルトでもCLL/dictionary-data/embedding-inputs/f2llm-core/ureqを依存に含む。モデル・packの取得関数があるため、既存資産だけを利用するオフラインadapterに限定する必要がある。
+- f2llm-coreはwindow/pooling規則、f2llm-runtimeはdefault=[]、native featureでwgpu等を選択（Linux Vulkan/GLES、Windows DX12/Vulkan/GLES、macOS Metal/GLES、wasm WebGPU）。本製品のP2ブラウザarmとnative-llama armを混同しない。
+- rootにvendor版 annotate-snippets/llama-cpp-4/llama-cpp-sys-4 patch。llama.cppソース版 b8533、llama-cpp-4 0.3.0が固定ソースに記載。C/C++・build toolchain・native linkは別に監査する。
+
+### 依存グラフの静的観測
+
+Cargo.lock v4の878個のpackage tableを読み、各dependency文字列をname / version / sourceで一意解決し、指定rootから到達集合を計算（root自身を含む）。以下は各rootの**lock上の保守的到達集合**。feature/target/dev/buildの別をlockだけで解決できない。dictionary-data ↔ jvozbaのdev/build循環も含まれる。全行解決不能辺0。最小実行閉包や実リンク済みSBOMではない。
+
+| root | 全 | registry | source未記載（workspace/vendor） |
+|---|---:|---:|---:|
+| jbotci-jvozba | 98 | 83 | 15 |
+| jbotci-morphology | 76 | 66 | 10 |
+| jbotci-dictionary | 80 | 67 | 13 |
+| jbotci-dictionary-data | 98 | 83 | 15 |
+| jbotci-embeddings | 312 | 282 | 30 |
+| jbotci-f2llm-core | 34 | 30 | 4 |
+| jbotci-f2llm-runtime | 182 | 177 | 5 |
+| jbotci (CLI) | 434 | 399 | 35 |
+
+再現: 固定Cargo.lockのGit blobを検証し、Python 3.11+標準tomllibでpackage配列を読む。各packageのdependenciesを上記3形式で照合し、DFS/BFSで訪問済みpackageを一度だけ数える。欠落/多重解決は失敗。次の段階では権利・資源成立後に対象targetとfeatureを固定し、隔離環境でcargo metadata --locked --offline / cargo tree --locked --offlineを取得、normal/build/devを分離し、実ビルドのSBOM・通知へ結合する。現在は実行していない。
+
+### モデルpin（ソース宣言、原本未取得）
+
+F2LLM-v2 upstreamはcodefuse-ai、GGUFはmradermacher。すべてQ4_K_M。出典はembeddings/src/lib.rsとembedding-inputs/src/lib.rs。
+
+| モデル | upstream revision | GGUF revision | 次元 | 宣言bytes |
+|---|---|---|---:|---:|
+| 80M | f4a16a11c9f5c8c7e22694653de6ce75430f4538 | f39be191bbbd6d6f13894d53d63c8291d7b31182 | 320 | 79111968 |
+| 160M | 60229594f9498ae44c553f1f8cebf32559bc8577 | a1f45469b2b9b3a2d0df7150fad56f65a37b8937 | 640 | 151808704 |
+| 330M | e76f54804b54782f5bed93c09f63201e38a1a99b | 03158c3a78ea1c7a7eea2d6829c49e3f1d63f85f | 896 | 286198400 |
+| 0.6B | 2b4159091278275a3b00d2c39095754d59d7d7de | 641cb8859b59035469cb7d93fbd96f61cd5be4a7 | 1024 | 396706560 |
+
+宣言SHA256順: 46e6279206856868adf680ce25f23f6d4846610d0f54f6c527647ab48478a813 / 19db6aebaacc6d4f496cfa6226c31fca84e8f72935ee6444a3e25dc1dcc90645 / 7f3c03769de1436ad1f9014cb2872d2f7b5d8aa5f2322796c5070867c84dc254 / 6f106cf54671f2aadf32c5f0da600c5a7ac430404b6ccda097cb7c7a45021f4b。native vector space jbotci-native-f2llm-q4-k-m-windowed-2048-v3、最大window 2048、辞書文書コーパス vlacku-en と cukta-cll を区別。英語ベースの入力テンプレートは日本語armの品質証拠ではない。model/tokenizer/pooling/window/dtype/input format/辞書・文書hashを分離し、Bekko空間に混ぜない。
+
+### 権利台帳・採否候補
+
+| 資産 | 観測 | 判定・残件 |
+|---|---|---|
+| jbotci本体 | LICENSE.md MIT | 通知保持。第三者部分を自動MIT扱いしない |
+| CLL | notices: colojban 1.3.7、UnCLL 1.2.16、公式1.1の系譜 | 公式CLL 1.1をlexigen規範維持。本文派生条件、PEG camxes MIT、付録の別権利を区別。方言差は#53で裁定 |
+| Lensisku/Jbovlaste | noticesのpublic-domain宣言 | snapshot版/生成条件/全フィールドの適用範囲と個人情報除外が未確認 |
+| フォント | notices SIL OFL 1.1 | 形態比較には不要、取り込まない |
+| vendor native | notices MIT/Apache-2.0、llama.cpp/ggml等別通知 | 実選択feature、C++依存、組込み範囲、通知を別監査 |
+| Rust推移依存 | lockのversion/checksum、noticesに配布用ライセンス一覧 | 対象閉包ごとの全件原本・選択式・通知・実リンク検証未達。noticesのみで許諾認定しない |
+| F2LLM 80M upstream/GGUF | [upstream固定版](https://huggingface.co/codefuse-ai/F2LLM-v2-80M/tree/f4a16a11c9f5c8c7e22694653de6ce75430f4538)、[GGUF固定版](https://huggingface.co/mradermacher/F2LLM-v2-80M-GGUF/tree/f39be191bbbd6d6f13894d53d63c8291d7b31182) とも表示Apache-2.0 | 宣言確認のみ。実ファイル・変換来歴・通知・配布判断未達 |
+| F2LLM 160M/330M/0.6B upstream/GGUF | GGUF固定版 [160M](https://huggingface.co/mradermacher/F2LLM-v2-160M-GGUF/tree/a1f45469b2b9b3a2d0df7150fad56f65a37b8937)、[330M](https://huggingface.co/mradermacher/F2LLM-v2-330M-GGUF/tree/03158c3a78ea1c7a7eea2d6829c49e3f1d63f85f)、[0.6B](https://huggingface.co/mradermacher/F2LLM-v2-0.6B-GGUF/tree/641cb8859b59035469cb7d93fbd96f61cd5be4a7) のカードはApache-2.0表示 | 3件の固定upstreamページは今回閲覧不可。実原本・変換来歴・通知・配布判断未達 |
+
+採否候補（ADR 0002に従う）: まず現行独自実装を基準線に維持。CLI比較はプロセス隔離が容易だが、全依存・辞書の同梱/入出力・起動費用が大きくなり得る。jvozbaライブラリ比較は狭いAPIでキャンセル/上限を指定できるが、borrowed dictionary構築・方言・依存/ABIの整合が必要。独自維持は軽量・制約/来歴の管理が容易だが規則保守と独立照合が必要。価格・性能は未測定。#53で公開fixtureを用いる比較を設計し、#54の試作前ADRと実測後の採否を別に決める。F2LLMは#55/#56の独立候補、現時点で依存導入なし。候補を無条件に必須化しない。
+
+## C02 / 辞書差分監査契約 (#51)
+
+jbotci dictionary/src/import.rsはLensiskuRowを厳格deserializeし、公式rafsi/experimental_rafsiを区別する一方、null notes→空文字、規則的universal short rafsiを列から除く、wiki行除外、投稿者構造を保持する。したがってimport後構造だけで原フィールドの完全可逆性は得られない。lexigen src/store.rs（blob 30c27039c2b355726fb66e9bc4e9cd1e65d55d15）はRowとUNIQUE(source_id,sense_id)、snapshots/snapshot_sensesで出典を分離する。現辞書を変更しない。#52で移行判断を行う。
+
+| Lensisku field | 現行/候補対応 | 方針 |
+|---|---|---|
+| definition_id | (source_id, sense_id) の出典ID対応 | u64を10進文字列として保持。配列EntryIndexやwordだけを主キーにしない |
+| word / word_type | word / kind | 原値を保持し正規化語形と区別。brivla以外・experimental/obsoleteを明示 |
+| definition / language | gloss / language | definition原文と派生glossを区別、言語はsnapshot manifestから付与 |
+| notes | 別メタデータ候補 | null/欠落/空文字を区別。権利・個人情報を検査してから採用 |
+| score | 別メタデータ候補 | 有限数、元の値を保持。意味信頼度へ読み替えない |
+| gloss_keywords / place_keywords | 順序つき語・meaningの候補 | place番号は別根拠がなければunknown。欠落/null/空配列を区別 |
+| etymology / jargon / selmaho | 別メタデータ候補 | 根拠つきの補助情報。索引への採否は#52 |
+| rafsi / experimental_rafsi | (form, owner, standing, source) | 公式LLGとLensiskuを別比較、派生universal formsは規則由来と区別。両列・異所有者の衝突を報告 |
+| user / username / realname | なし | 除外。原個人情報・識別hashを保存、ログ、索引、公開しない |
+| wiki/未知field | 非語彙または未確認 | 集計/隔離。暗黙採用しない |
+
+可逆性は許諾された非個人情報の投影に限定する。原本manifest (source_id, language, revision, raw_sha256, schema)、行ID、field presence、原値、変換版、除外理由を別に保持し、原値の復元は投影内のみ可能。元のJSON全体/投稿者情報は復元対象外。原本と比較対象のsnapshot SHAが同じ場合だけ実差分集計を行う。
+
+公開合成ケースの仕様（実データではない）: source=fixture-ja, snapshot=fixture-A、definition_id 1/2は同じwordを持つ別語義、3は別word。比較側で1のdefinition同一、2欠落、3のdefinition異なる、4のみ存在、5は出典未確認。期待: 一致1、比較側欠落1、内容衝突1、比較側のみ1、出典不明1（出典不明は照合対象外、各行一分類）。rafsi fixtureでは同一owner/standing 1、片側欠落1、同一form異owner 1、同一form両standing 1を別集計。この合成ケースを tools/g0_dictionary_fixture.py に実装し、固定blob c7e48e558a33525b93bd77b6122cad09eed92884 と一致する隔離コピーで python -B -S g0-public-check-f14142c.py -v を実行、5/5成功（SHA256 11a11abac1797f7749f7d1b147d04773a296cd6a39672da05d0c8d2a76a1b5a2）。リポジトリでは python -B -S tools/g0_dictionary_fixture.py -v で再現する。実snapshot未照合につき、これらの数を実集計に使わない。
+
+## G0の未達・安全な次工程
+
+既存 [SOURCES](SOURCES.md)、[RELEASE_READINESS](RELEASE_READINESS.md)、[SLICE_S](SLICE_S.md) の証拠を正本とする。追加確認: GitHub repository metadata上、lojban_peg_rs / lojban-verified-logic はprivate、lexigenはpublic。非公開ソース/APIを今回読まず、所有者の再利用・公開範囲確定待ち。lexigenの固定mainにはroot LICENSEがなく、所有者のライセンス決定が必要。LLG公式宣言とmelnau/na'u回帰の既存確認は保持。
+
+| 終了条件 | 現状・次の必要証拠 |
+|---|---|
+| #2 | LLG/CLL/歴史的取得hashあり。Lensisku全フィールド・英語dump権利、モデル実ファイルとの許諾結合、非公開Rust資産所有者の許可/API、所有者ライセンス、実依存監査未達。Cargo 48中46の既存監査、欠測2、通知候補欠落を保持 |
+| #50 | 上記公開固定ソース、宣言モデルpin、API/保守的グラフ、採否候補。固定lock到達434件の機械可読台帳あり。全選択依存の権利・最小feature閉包・独立査読未達 |
+| #51 | 対応契約と合成ケース仕様。許諾済み同一snapshot原本、実差分、合成fixture 5/5成功、独立査読未達 |
+| 資源・真正実行 | 歴史的S host RAM 1406349312 Bで拒否、Q build/監査の3 GiB条件、native推論host/WSL最低6120513720 Bを保持。現在値は未測定。35 wheel/241117600 Bの実RECORD/通知/SBOM・外部権利35件全未判定。独立資源回復・原本固定後に既存audit入口→外部権利SHA→現Q専用導入→ABI、別資源gate後に推論 |
+| 管理・受入 | #65/#2/#50/#51はOPEN。#72は観測時点未マージ・レビュー0件、関連文書の統合と最新HEADの独立査読/CIを要する。親Epic #1の正式条件不変 |
+
+現在のlocal checkoutはGitコミットなし・多数の未追跡ファイルがあったため編集しない。公開GitHub固定版からの調査に限定した。実資産取得、依存導入、WSL起動、再probe、モデル実行、私有データ読取、権利承認代行を行っていない。実機証拠なし、gold0、freeze=false、正式gate=false。G0の完了には上記の真正証拠と独立査読/CI、ロードマップ・#1への同期が必要。
+
+### 追加: lock到達集合と通知の照合
+
+[evidence/g0-jbotci-lock-audit.json](evidence/g0-jbotci-lock-audit.json) に8 rootの到達和集合434件のversion/source/checksum/依存辺/上流通知のライセンス分類を保存した。固定THIRD-PARTY-NOTICESの生成付録635種類のname/versionを照合し、registry到達件数に対する通知掲載数はjvozba 71/83、morphology 55/66、dictionary 56/67、dictionary-data 71/83、embeddings 203/282、f2llm-core 26/30、f2llm-runtime 128/177、CLI 313/399。付録は配布物向けであり、dev/optional/別targetを含むlock到達集合との不足差は権利違反の証明ではない。全434件の実archive/権利は未確認。実選択閉包を確定してから通知・適用式・実原本を照合する。
+
+F2LLMの固定ソース内のモデルpinは確認済みだが、実GGUFのSHA照合および変換・再配布権利は未達。モデルカードの宣言を正式な原本検証・許諾判断に算入しない。
+
+## G0追加検証と実データ受入手順（2026-12-05）
+
+### 公開lock台帳の再現
+
+Python 3.11以上の標準ライブラリのみで [g0_lock_audit.py](../tools/g0_lock_audit.py) を実行する。固定jbotciの公開Cargo.lockとTHIRD-PARTY-NOTICES.md、既存JSONの3件を隔離コピーし、Git blobをそれぞれ f56c905dd07440fd50fb411a4d1e590f556d1d1c / 9ec6bcbbd778793d9daedd64d1d610d9e61acb71 / 72454b0d4792b879a2e38c2565df956b6ed95b51 と実照合した。Python 3.13.12で全878 lock項目・635通知名/version・8 root・434到達項目（全項目・全辺・通知分類・checksum）のJSON再計算が既存台帳と完全一致し、self-test 5/5成功。実archive/権利はfalseのまま。
+
+```sh
+python -B -S tools/g0_lock_audit.py --self-test
+python -B -S tools/g0_lock_audit.py --ledger docs/evidence/g0-jbotci-lock-audit.json
+# 固定commitの公開テキスト2ファイルを別途取得した場合のみ
+python -B -S tools/g0_lock_audit.py --ledger docs/evidence/g0-jbotci-lock-audit.json --lock PATH_TO_PUBLIC_CARGO_LOCK --notices PATH_TO_PUBLIC_NOTICES
+```
+
+CIは固定JSONのGit blob、構造・到達数・権利未確認フラグを検証する。ネットワークで外部sourceを取得せず、原本との照合は上記別手順。lockは保守的上限であり最小実行閉包とは異なる。固定manifestの直接依存からjvozbaの実行候補はbityzba/dictionary/interrupt/morphology/serde/thiserror、dictionary-dataはdevのみ、bityzba contract_scannerはbuild依存。jvozbaを最初の狭い比較候補とし、dictionary-dataの埋込取得は必須にしない。morphologyにはnative stacker、dictionaryにはphoneticとoptional serde_json(import)がある。embeddingsはnative-llamaを外してもureq・CLL・dictionary-data等をnormal依存に含む。f2llm-core単体はdevice実行を行わないため、独自EmbeddingProviderと固定runtimeの候補を別に比較する。CLI全体434件・embeddings312件・jvozba98件のlock上限は導入費用の指標に限る。時間・RAM・性能は未測定。
+
+実際の選択閉包は許可済み環境の隔離wrapper（固定commit/lock/target/feature）で記録する。まずx86_64-unknown-linux-gnu、jvozbaのdefault feature無し・辞書入力を外部で構成するarmと、CLI armを分離する。cargo metadata --locked --offline --format-version 1 --filter-platform x86_64-unknown-linux-gnu と cargo tree --locked --offline -e normal,build --target x86_64-unknown-linux-gnu を用い、実際に選んだroot/feature、normal/buildの区別、dev除外、workspace feature統合、vendor/native linkを確認する。metadata/treeの解決グラフと実buildのSBOMを別記する。未キャッシュ依存・権利・資源不足の場合は拒否して欠測を記録し、自動取得しない。#54の試作範囲ADR・#53の差分と比較後の採否ADRへ接続する。現時点で採用・ビルド成功は主張しない。
+
+### 許諾済み共通snapshot比較入口
+
+[g0_snapshot_audit.py](../tools/g0_snapshot_audit.py) は独立に作成・検査した二つの非個人情報投影を、各投影SHA256、各producer Git revision、共通source ID/言語/原本SHA256、真正な権利receipt参照SHA256、外部固定原本行数で照合し、集計JSONだけをstdoutへ返す。原辞書・DB・ネットワークを自動探索せず、出力ファイルも作成しない。入力は32MiB/100,000行上限。公開合成self-test 7/7成功。別途合成ファイルで実CLI正常集計1件、明示確認欠落/投影SHA不一致の拒否2件、入力byte同一と語彙非出力を確認。既存fixture 5/5を保持しCIに追加する。
+
+投影schema 2: top-level keysは schema, arm (lexigen/jbotci), projection_stage (raw-import / selected-definition), producer_revision, source_id, language, snapshot_sha256, rights_receipt_sha256, source_row_count, excluded_counts, unknown_count, rows。各rowは正のu64のcanonical十進文字列 definition_id、word、word_type、definitionを必須とし、上表の許可された補助fieldのみを受ける。keywordsはword必須、meaningは欠落/null/文字列を区別し、その他のキーを拒否する。rafsi列は文字列配列、scoreは有限数（数値同値で比較）、欠落/null/空は別。未知field・nested contributor field・重複ID・異なるarm/原本/版/権利pin・不正censusを拒否。excluded_countsは non_word / unsupported_kind / malformed / rights_excluded の正整数集計のみ（selected-definition 段階に限り undefined / not_selected を追加し、未定義除外と順位選択除外を分離）で、known + unknown + excluded = 外部固定原本行数。両armの既知ID和集合も外部固定原本行数を超えた場合は拒否する。known ID unionで一致/欠落/衝突、unknownは照合対象外。provenance_unknown は両armの観測件数の和であり、原本の一意なunknown行数ではない。rafsiは同一word/form/standingの重複を集合化し、所有語とstandingの両方が衝突する場合はboth_conflict。欠落列/nullを別集計し、known行に列があることを原本全体の完全性とみなさない。除外・unknownの件数照合は個別の対応の真正性を証明しない。自由記述からの個人情報自動除去は行わないため、許諾済み・個人情報検査済みの投影以外は入力不可。
+
+lexigenの既存normalize_community.pyは (source_id, sense_id=language:definition_id) とgloss=definition.strip()を生成し、補助fieldを省略する。固定原本のsource/languageとIDを対応させ、欠落した補助fieldは欠落のまま報告する。jbotci parse_lensisku_jsonはuser構造を要求するため、権利者の許可済み環境でのみ真正な原本を入力し、投影では投稿者情報を除く。許可がない場合、ダミーuserで真正実験の代替をせずBLOCKED。規則的rafsi除外・null notes変換などは実差分として観測し、仕様による差と不具合を別途裁定する。
+
+```sh
+python -B -S tools/g0_snapshot_audit.py --self-test
+# 下記は独立した権利・プライバシー確認と2 armの真正投影作成後のみ
+python -B -S tools/g0_snapshot_audit.py --confirm-authorized-local-projections \
+  --left LEFT_PROJECTION --right RIGHT_PROJECTION \
+  --left-sha256 LEFT_SHA --right-sha256 RIGHT_SHA \
+  --left-revision LEXIGEN_COMMIT --right-revision JBOTCI_COMMIT \
+  --source SOURCE_ID --language LANGUAGE --snapshot-sha256 RAW_SHA \
+  --source-row-count ORIGINAL_ROW_COUNT --rights-receipt-sha256 EXTERNAL_RIGHTS_SHA \
+  --stage raw-import
+```
+
+schema 2は両投影・CLIの比較段階を固定し、出力にstage・source ID・language・schema・既知ID和集合件数を含める。選択後比較は `--stage selected-definition` とする。schema 1は受け付けない。開発側の追加合成検証: 旧HEADでは同一原本census 4に対し相異なる既知ID 8を受理できることを再現。修正後self-test 9/9（既存7件、和集合上限・段階/選択除外の追加2件）、メモリ上の合成投影でCLI main呼出の出力bindingも確認。独立技術査読の再現指摘3件に対し、jbotci固定版のWordType 16種のみを両段階で許可し（wiki/未知種別拒否）、selected-definitionでは空定義および同一の正確な語形の重複を拒否する。raw-importでは空定義と同一語形の別IDを許容する。undefined / not_selectedを別集計し、keyword meaningの欠落と明示nullを区別する。上流ImportedKeyword.meaningはOption<String>で欠落とnullを同一化するため、取込後の投影からその違いを復元したとはみなさない。追加合成テスト3件で境界を検証する。段階と除外理由、順位選択勝者、原本でのfield presenceの真正性は外部custodianの証拠を要する。
+
+このCLIは原本・権利receipt本体を読み込まず、外部の担当者が認証済みのハッシュを受け取る。合成receiptやハッシュの一致を許諾・真正性・G0受入としない。実データについては現在両armの適法な同一原本由来投影未提出、実差分欠測。原本取得・私有データへのアクセス・実行/配布承認を行っていない。
+
+独立正式査読 #6201598428 の追加指摘への対応: 固定jbotci importerの語種別rafsi standing上限に従い、experimental/obsolete/nalvlaの公式列を拒否する。同一jbotci行における公式・実験列の重複は、両段階で拒否する。照合用キーは固定上流のLatin lookupで確認した範囲（ASCII、対応するアクセント、apostrophe alias、comma/period/空白）に限定し、両列がある場合の未対応表記は拒否してcustodian確認に戻す。原文を改変せず、別行・別armの衝突は従来どおり集計する。Cyrillic/Zbalermorna等の全上流converter互換性や実原本のrafsi整合性は未証明。投影は上流のderived rafsi除外後のstructured列を要求する。固定lock台帳だけにtext eol=lfを指定し、core.autocrlf=trueでcheckout-indexしたbytesも固定Git blobで照合する。入力bytesの一律改行正規化は行わない。開発側合成self-test 13/13、旧CLI受理から修正CLI拒否への回帰6/6、隔離Git checkoutでの台帳byte同一性と固定hash検証を確認した。修正後の正式独立再査読は別途必要である。
+
+### 外部証拠と既存監査の引継ぎ
+
+[evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。独立査読未完・main統合未完につき全対象IssueはOPEN。
+
+追加の公開metadata照会ではF2LLM 160M/330M/0.6BおよびBekko a8m/a25mの各固定版tree/READMEを閲覧できなかった。既知のカード宣言を実ファイルの権利確認へ昇格させない。Bekko固定版はa8m c721113d59a1d91b447450324f51c4b3332c924a、a25m 44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c（BEKKO_REFERENCE.md）。
+
+### 共通英語snapshotの具体的候補（公開メタデータのみ）
+
+固定jbotci commitの `crates/jbotci-dictionary-data/data/dictionary-en.metadata.toml` (blob 5aeae07a05ac629808fe9e1a31a4b2904510db50) と同README (blob ce172ceda02ae4acfd2384a7570f4573b720b4a6)、build.rs (blob 3429d658d1bd2d7bb43ab71418c0d880f58d06d3) を照合した。原本JSONは取得していない。GitHub directory metadata上の原本blob c6987ba676a9b081456dc842806c667ff84588c0、19,116,612 bytes。上流manifestの宣言: Lensisku 2026-10-30T17:00:44Z、en / source jbo / positive_scores_only=false、SHA256 dbc9f4955001c4f42b2dd8258f1e9c6e2d0a789026fb50b7dd9ef3f90d605a8c、34,316定義→31,504埋込語。従来LL-EN 17,056行・SHA861e71...とは別原本であり、現行lexigen原本を置換しない。上流の取得経路は認証が必要で、匿名cached経路は同一exportを提供しないとのREADME説明。既存vendored原本を権利・個人情報処理の許可が得られたときのみ候補として扱う。
+
+jbotci build.rs は全行のstructured rafsiを収集後、wiki/未定義行を除外し、score最大・definition_id最小の選択規則で1語1定義に縮約し、別来歴の抽出rafsiを合流する。upstream宣言差2,812は除外理由別の実測値ではない。比較前に同じ原本を両armに供給し、全行import段階とbest-definition選択後を別々に監査する。既存投影集計器は単一段階ずつ適用し、選択・未定義・非語彙・権利除外の理由別対応表をcustodianが外部提出する。抽出・規則導出rafsiは原本structured列に混入させず別来歴で監査する。上流manifestは真正な公開固定ソース観測であるが、原本bytes、実import、配布許諾、個人情報除外、lexigenとの実差分は未検証。G0受入はBLOCKEDのまま。
