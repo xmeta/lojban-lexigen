@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "scope": "G0 external evidence blockers; not an approval or acceptance receipt",
+  "observed_main": "0b9d19d4959ff8d5b4de21143168a5fb4e7eb0d7",
+  "issues": [
+    2,
+    50,
+    51,
+    65
+  ],
+  "formal_g0_accepted": false,
+  "rights_authorized": false,
+  "actual_snapshot_comparison_completed": false,
+  "resource_recovery_verified": false,
+  "blockers": [
+    {
+      "id": "project-license",
+      "issue": 2,
+      "status": "blocked",
+      "provider": "repository owner",
+      "required": [
+        "explicit license choice and scope for lexigen source",
+        "copyright and third-party notices; publication authorization"
+      ],
+      "evidence": "docs/RELEASE_READINESS.md"
+    },
+    {
+      "id": "private-rust-assets",
+      "issue": 2,
+      "status": "blocked",
+      "provider": "asset owner",
+      "required": [
+        "explicit local inspection/reuse permission and permissible public disclosure scope for both private Rust repositories",
+        "fixed API, tests, dependency versions and validation limits reviewed in authorized environment",
+        "reuse or non-adoption ADR"
+      ],
+      "evidence": "docs/adr/0001-private-validation-boundary.md"
+    },
+    {
+      "id": "dictionary-rights",
+      "issues": [
+        2,
+        51
+      ],
+      "status": "blocked",
+      "provider": "data rights reviewer and custodian",
+      "required": [
+        "snapshot-specific permitted local use and separately redistribution scope for each retained field",
+        "canonical origin, retrieval version/date, raw SHA256, attribution and privacy-screened projection policy",
+        "authorized common snapshot to both arms"
+      ],
+      "historical_sources": [
+        {
+          "source_id": "LS-JA",
+          "language": "ja",
+          "sha256": "9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5",
+          "row_count": 2493
+        },
+        {
+          "source_id": "LL-EN",
+          "language": "en",
+          "sha256": "861e71f66173b383298f6b1823e3ee1ed76db4b9c3fb97e7177de1fd7b667d35",
+          "row_count": 17056
+        }
+      ],
+      "evidence": "docs/SOURCES.md"
+    },
+    {
+      "id": "model-rights",
+      "issues": [
+        2,
+        50
+      ],
+      "status": "blocked",
+      "provider": "model rights reviewer and authorized operator",
+      "required": [
+        "upstream fixed weights/tokenizer/config/LICENSE, actual file SHA256 and notice census",
+        "GGUF conversion provenance and version; local use and redistribution scope separately"
+      ],
+      "evidence": "docs/G0_SOURCE_AUDIT.md"
+    },
+    {
+      "id": "native-wheel-rights",
+      "issue": 2,
+      "status": "blocked",
+      "provider": "authorized runtime operator and independent rights reviewer",
+      "wheel_count": 35,
+      "total_bytes": 241117600,
+      "pending_rights_count": 35,
+      "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+      "supply_sha256": "93f6df2e6fc98e13df7344ab763e997db77b35a24217b561e02504623add226a",
+      "acquire_sha256": "b69f59f73b3692aafe43a76ce6c957dedccb1e33964ee47f292fc410206e61db",
+      "required": [
+        "actual audit-v5/v2 success with external outcome SHA; full closure/RECORD/archive notices/SBOM",
+        "independently authenticated local-install-only receipt for every wheel with exact filename, SHA, source URL, license expression, approval reference and separate redistribution decision"
+      ],
+      "existing_tools": [
+        "tools/native_runtime_audit_resume.py",
+        "tools/native_runtime_rights_handoff.py",
+        "tools/native_runtime_current_q_install.py"
+      ]
+    },
+    {
+      "id": "selected-dependency-closure",
+      "issue": 50,
+      "status": "blocked",
+      "provider": "authorized build operator",
+      "required": [
+        "fixed target and features, isolated wrapper metadata/tree normal/build closure",
+        "actual archive/license/notice and build/native SBOM for selected candidate",
+        "rights and resource approval before execution; no automatic downloads"
+      ],
+      "static_ledger": "docs/evidence/g0-jbotci-lock-audit.json",
+      "actual_runtime_closure_verified": false
+    },
+    {
+      "id": "common-snapshot-diff",
+      "issue": 51,
+      "status": "blocked",
+      "provider": "authorized data custodian and independent producer",
+      "required": [
+        "independently authenticated rights and common raw source/language/SHA/census",
+        "both producer revisions and projection SHA256, reasoned exclusion/census ledgers",
+        "aggregate comparison and review of actual differences; no contributor data"
+      ],
+      "existing_tool": "tools/g0_snapshot_audit.py",
+      "actual_comparison": null
+    },
+    {
+      "id": "runtime-resources",
+      "issues": [
+        2,
+        65
+      ],
+      "status": "blocked",
+      "provider": "authorized host operator",
+      "historical_host_available_ram_bytes": 1406349312,
+      "build_audit_min_ram_bytes": 3221225472,
+      "native_inference_min_ram_bytes": 6120513720,
+      "required": [
+        "independent new resource recovery evidence before existing preflight and new attempt",
+        "do not reuse historical refusal or synthetic success"
+      ],
+      "evidence": "docs/SLICE_S.md"
+    },
+    {
+      "id": "independent-integration",
+      "issue": 65,
+      "status": "blocked",
+      "provider": "independent reviewer metasquare-jp then developer xmeta",
+      "required": [
+        "latest HEAD independent formal approval and all required CI",
+        "merge and main regression; checklist, roadmap, parent Epic sync"
+      ],
+      "prs": [
+        72,
+        73
+      ]
+    }
+  ]
+}
