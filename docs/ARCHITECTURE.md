@@ -80,3 +80,6 @@ Rust 製の形態エンジンが CLL に基づいて rafsi を組み合わせ、
 無制限のリトライ、プロンプト内に埋め込まれた命令による外部処理の実行、無断での辞書更新、および暗黙の外部通信はいずれも禁止する。
 * **再現性と監査記録**
 実行に用いたモデル・辞書・生成規則の各バージョンと設定を保存し、決定論的なコンポーネントについては結果を再現可能とする。一方で、LLM 推論のビット単位の再現性は保証しないものとし、実行条件と出力結果を記録する運用とする。
+
+## 戦略Cの拡張境界（2026-12-05）
+[ADR 0002](adr/0002-selective-jbotci-reuse.md) と [STRATEGY_C](STRATEGY_C.md) に従う。現行Lexicon/SQLite/BM25/RRF/意味判断は基準backendとして維持する。Morphology adapter (#54) は入力語義ID・順序・固定辞書/規範版、候補語形/rafsi/スコア/適用範囲/失敗を返し、独立逆分解・衝突検査を迂回しない。EmbeddingProvider (#55) はF2LLMを交換候補に追加し、model/tokenizer/prefix/window/pooling/dimension/dtype/vector-space identityを固定する。索引 (#57/#58) はsnapshot整合性・stale拒否・原子的切替を保持。構文/項検証 (#60) と生成LLM (#59) は別adapterとし、unknown・候補ID制約を維持。CLI操作層 (#61) は承認/原本連鎖を緩和せず手続を簡素化する。いずれも現時点の実装済み宣言ではない。
