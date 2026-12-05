@@ -21,8 +21,8 @@ def normalize_project(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
-def get_bytes(url: str, timeout: int = 30) -> tuple[int, bytes, dict[str, str]]:
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+def get_bytes(url: str, timeout: int = 30, accept: str = "application/json") -> tuple[int, bytes, dict[str, str]]:
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
     try:
         with urlopen(req, timeout=timeout) as response:
             return response.status, response.read(), {k.lower(): v for k, v in response.headers.items()}
@@ -218,7 +218,7 @@ def main() -> int:
         else:
             row["pypi_json_error_body_sha256"] = sha256(body)
         integrity_url = f"https://pypi.org/integrity/{quote(project, safe='')}/{quote(wheel['version'], safe='')}/{quote(wheel['filename'], safe='')}/provenance"
-        istatus, ibody, iheaders = get_bytes(integrity_url)
+        istatus, ibody, iheaders = get_bytes(integrity_url, accept="application/vnd.pypi.integrity.v1+json")
         row["pypi_integrity_url"] = integrity_url
         row["pypi_integrity_http_status"] = istatus
         if istatus == 200:
