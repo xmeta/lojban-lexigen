@@ -3567,5 +3567,16 @@
       "bytes": 431099,
       "sha256": "7e678403d179944941ba691e25a51db5db34ad7b0b830da507b7fb7b4e6a540f"
     }
+  },
+  "ci_policy": {
+    "workflow": ".github/workflows/rust.yml",
+    "numpy_reference_step": "NumPy reference self-tests (G0 wheel-rights gate)",
+    "condition": "if: ${{ false }}",
+    "reason": "Per-wheel local-execution authorization remains 0/35; the PR workflow must not download/install/execute the NumPy wheel without permission.",
+    "new_audit_tools_py_compile": [
+      "tools/verify_public_license_sources.py",
+      "tools/collect_pypi_public_provenance.py"
+    ],
+    "interpretation": "The skipped NumPy self-test is not a pass and is not runtime acceptance. Re-enable only after exact per-wheel rights receipt and explicit per-attempt operator authorization."
   }
 }
