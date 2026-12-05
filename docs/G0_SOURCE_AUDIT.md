@@ -185,7 +185,7 @@ jbotci build.rs は全行のstructured rafsiを収集後、wiki/未定義行を�
 ### PR統合状態
 
 - PR #73: metasquare-jp正式APPROVE review `6201892048`（対象HEAD `79100865a274f37b012ebdf25f417c562ab737d7`）。xmetaがexpected-head指定squash merge。merge SHA / main HEAD `5b1f272312ecef187e5616b6ea01a6aeb7409c0c`、main tree `9475a280b1864f997558f9514ea0066d3aa28225`。main push CI [47504891314](https://github.com/xmeta/lojban-lexigen/actions/runs/47504891314) 135/135成功。
-- PR #74: 現HEAD `21f34660774559acdb97cf0a7cdcb0cb0f4184e2`、base/main `5b1f272312ecef187e5616b6ea01a6aeb7409c0c`、candidate tree `a3bc7165ef577231925da7bcfdd50c5a48520478`、behind 0、5ファイル差分、mergeable=true。専用CI [47505090593](https://github.com/xmeta/lojban-lexigen/actions/runs/47505090593) 7/7、全体CI [47505090587](https://github.com/xmeta/lojban-lexigen/actions/runs/47505090587) 135/135成功。査読thread 1件はresolved。
+- PR #74: #73統合後のmain `5b1f272312ecef187e5616b6ea01a6aeb7409c0c` をbaseとする。最初の統合候補HEAD `21f34660774559acdb97cf0a7cdcb0cb0f4184e2`（5ファイル差分）はCI成功後、PR #74の管理文書・G0証拠台帳を同一ブランチ上で追加同期した。現在の正確なHEAD/tree、最終差分件数、CI run、thread状態はPR #74の最新本文・GitHub checksを正本とする。最新HEADへの独立正式APPROVE成立前に統合しない。
 - PR #74 review `6202027368` はGitHub上のstateがAPPROVEDだが、レビュー本文が旧HEAD `3d3b469e55d3006a07c4e5626c06bc97ebdac087` / 旧base `778500e9013416a537aed0c8f469efda0987676c` を明示している。従って新base統合後の現HEADへの独立承認としては扱わない。新HEADへの実装非関与者の正式再査読が必要。
 - 利用者の明示指示により、COS専用操作 `ur_971vxj45tb7p` の完了登録はPRマージ条件から除外した。完了済みとは扱わない。GitHub上の独立正式承認・HEAD一致・CI・thread・base・mergeabilityの技術条件は維持する。
 
