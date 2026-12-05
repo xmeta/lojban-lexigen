@@ -106,7 +106,7 @@ jbotci dictionary/src/import.rsはLensiskuRowを厳格deserializeし、公式raf
 
 ## G0の未達・安全な次工程
 
-既存 [SOURCES](SOURCES.md)、[RELEASE_READINESS](RELEASE_READINESS.md)、[SLICE_S](SLICE_S.md) の証拠を正本とする。追加確認: GitHub repository metadata上、lojban_peg_rs / lojban-verified-logic はprivate、lexigenはpublic。非公開ソース/APIを今回読まず、所有者の再利用・公開範囲確定待ち。lexigenの固定mainにはroot LICENSEがなく、所有者のライセンス決定が必要。LLG公式宣言とmelnau/na'u回帰の既存確認は保持。
+既存 [SOURCES](SOURCES.md)、[RELEASE_READINESS](RELEASE_READINESS.md)、[SLICE_S](SLICE_S.md) の証拠を正本とする。GitHub repository metadata上、`xmeta/lojban_peg_rs` と `xmeta/lojban-verified-logic` はprivate、`xmeta/lojban-lexigen` はpublic。非公開ソース/APIは未閲覧。private資産の提供主体は各repo owner/maintainer（現行所有者xmeta）であり、再利用・実行・改変・統合・公開範囲を個別に書面許可する必要がある。lexigenの固定mainにはroot LICENSEがなく、project owner xmetaのライセンス選択・範囲・通知・公開許可が必要。LLG公式宣言とmelnau/na'u回帰の既存確認は保持。
 
 | 終了条件 | 現状・次の必要証拠 |
 |---|---|
@@ -199,7 +199,7 @@ GitHub MCPで固定upstream `int19h/jbotci@a331d2de77b4346393243434b4f9cfe40fb16
 
 ### 現在のG0判定
 
-`docs/evidence/g0-admission-blockers.json` の `observed_main` は `5b1f272312ecef187e5616b6ea01a6aeb7409c0c` に更新し、独立統合blockerはPR #74に限定した。ライセンス、非公開Rust資産、辞書/モデル権利、35 wheelの外部権利・実監査、選択依存閉包、真正共通snapshot差分、資源回復は引き続きBLOCKED。 `formal_g0_accepted=false`、`rights_authorized=false`、`actual_snapshot_comparison_completed=false`、`resource_recovery_verified=false` を維持する。Issue #1/#2/#50/#51/#65はOPEN、`gold0`、`freeze=false`、正式gate=falseを維持する。
+この段落はPR #74時点の履歴観測である。後続PR #75までの現行統合・main観測点と独立統合記録は本書後段の「PR #75統合後の補足」および最新の `docs/evidence/g0-admission-blockers.json` を正本とする。G0の外部権利、実archive、実選択依存閉包、真正共通snapshot差分、資源回復はBLOCKEDのまま。
 
 
 ### wheel上流ライセンス原文の固定照合（2026-12-05）
