@@ -144,7 +144,6 @@
       "version": "0.28.1",
       "filename": "httpx-0.28.1-py3-none-any.whl",
       "target": "py3-none-any",
-      "size_bytes": 73517,
       "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
       "lock_sha256_match": true,
       "pypi_upload_date": "2024-12-06",
@@ -156,14 +155,15 @@
       "archive_member_record_notice_audit": false,
       "local_execution_authorized": false,
       "redistribution_authorized": false,
-      "url": "https://pypi.org/project/httpx/0.28.1/"
+      "url": "https://pypi.org/project/httpx/0.28.1/",
+      "lock_size_bytes": 73517,
+      "pypi_display_size": "73.5 kB (rounded display)"
     },
     {
       "package": "numpy",
       "version": "2.3.5",
       "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
       "target": "CPython 3.12; Linux glibc 2.27+/2.28+ x86_64",
-      "size_bytes": 16606086,
       "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
       "lock_sha256_match": true,
       "pypi_upload_date": "2025-11-16",
@@ -192,7 +192,9 @@
       "redistribution_authorized": false,
       "url": "https://pypi.org/project/numpy/2.3.5/",
       "trusted_publishing": true,
-      "uploaded_via": "twine/6.1.0 CPython/3.12.9"
+      "uploaded_via": "twine/6.1.0 CPython/3.12.9",
+      "lock_size_bytes": 16606086,
+      "pypi_display_size": "16.6 MB (rounded display)"
     }
   ],
   "numpy_linux_build_observations": {
@@ -256,7 +258,8 @@
     "HTTPX 0.28.1 has no PyPI provenance metadata; its public digest is available but the upload has no Trusted Publishing provenance.",
     "Upstream source LICENSE/NOTICE files and build recipe files are distinct evidence types from the actual wheel archive, its RECORD, included notices, shared libraries, dependency closure, and permissions.",
     "No rights count, archive audit count, runtime closure, or performance result is advanced by this metadata evidence.",
-    "PyPI marks the exact NumPy wheel as Trusted Publishing and shows a PyPI Publish Attestation; this confirms the publishing identity/subject claim as displayed by PyPI, but not an independently verified SLSA build statement or resolved NumPy source commit. The workflow has a check_version job that requires a tag for PyPI publishing, but the run log was not inspected and the resolved tag/commit remains unverified."
+    "PyPI marks the exact NumPy wheel as Trusted Publishing and shows a PyPI Publish Attestation; this confirms the publishing identity/subject claim as displayed by PyPI, but not an independently verified SLSA build statement or resolved NumPy source commit. The workflow has a check_version job that requires a tag for PyPI publishing, but the run log was not inspected and the resolved tag/commit remains unverified.",
+    "The exact byte counts in this record come from the existing lock rows; PyPI's public page displays rounded sizes (73.5 kB and 16.6 MB). The exact PyPI byte sizes were not independently retrieved."
   ],
   "source_urls": [
     "https://pypi.org/project/httpx/0.28.1/",
