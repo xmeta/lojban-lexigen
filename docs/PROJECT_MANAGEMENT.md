@@ -70,3 +70,5 @@ The provenance survey does not grant rights or complete actual archive review. K
 Current resource observation: host available RAM 4.116 GiB passes the build/audit sub-gate but fails native inference RAM by 1,700,462,776 bytes; WSL resource data is unavailable. No build/model was run and no execution permission was assumed.
 
 Role separation remains mandatory: xmeta implements and owns development writes; metasquare-jp independently reviews and alone posts formal reviews. G0 Issue #65 and parent Epic #1 stay OPEN/BLOCKED until all external rights, real artifacts, authorized tests, independent quality evaluation, and release conditions are satisfied. The user-only operation ur_971vxj45tb7p is not a merge prerequisite and must not be proxy-completed.
+
+CI safety change: the prior automated NumPy wheel download/install and reference self-tests are now fail-closed until exact per-wheel execution permission and explicit attempt authorization exist. The new audit scripts are compiled by CI. A skipped NumPy step must remain visible as skipped and must not be counted as a completed runtime gate.
