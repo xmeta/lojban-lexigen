@@ -166,7 +166,9 @@
       "tokenizers"
     ],
     "nonempty_legacy_license_string_mismatches": [],
-    "finding": "PyPI release info is not a substitute for the per-wheel PEP 658 sidecar. hf_xet has an Apache-2.0 sidecar expression while the PyPI release info fields are blank. The five sidecars already known to have both license fields blank remain unresolved; four sidecars lack License-File declarations per the existing rights worksheet."
+    "finding": "PyPI release info is not a substitute for the per-wheel PEP 658 sidecar. hf_xet has an Apache-2.0 sidecar expression while the PyPI release info fields are blank. The five sidecars already known to have both license fields blank remain unresolved; four sidecars lack License-File declarations per the existing rights worksheet.",
+    "nonempty_license_expression_mismatches": [],
+    "nonempty_license_expression_mismatch_count": 0
   },
   "resource_snapshot": {
     "observed_at_utc": "2026-12-05T14:50:00.4887418Z",
