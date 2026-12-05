@@ -133,13 +133,33 @@
       "required": [
         "independently authenticated rights and common raw source/language/SHA/census",
         "both producer revisions and projection SHA256, reasoned exclusion/census ledgers",
-        "aggregate comparison and review of actual differences; no contributor data"
+        "aggregate comparison and review of actual differences; no contributor data",
+        "separate raw import and selected-definition stages; custodian exclusion ledger and separate structured/derived/extracted rafsi provenance"
       ],
       "existing_tool": "tools/g0_snapshot_audit.py",
       "actual_comparison": null,
       "issues": [
         51
-      ]
+      ],
+      "candidate_manifest": {
+        "upstream_commit": "a331d2de77b4346393243434b4f9cfe40fb16864",
+        "metadata_path": "crates/jbotci-dictionary-data/data/dictionary-en.metadata.toml",
+        "metadata_blob": "5aeae07a05ac629808fe9e1a31a4b2904510db50",
+        "readme_blob": "ce172ceda02ae4acfd2384a7570f4573b720b4a6",
+        "build_blob": "3429d658d1bd2d7bb43ab71418c0d880f58d06d3",
+        "raw_blob_declared": "c6987ba676a9b081456dc842806c667ff84588c0",
+        "raw_bytes_directory_metadata": 19116612,
+        "language": "en",
+        "source_language": "jbo",
+        "created_at": "2026-10-30T17:00:44Z",
+        "positive_scores_only": false,
+        "raw_sha256_declared": "dbc9f4955001c4f42b2dd8258f1e9c6e2d0a789026fb50b7dd9ef3f90d605a8c",
+        "source_row_count_declared": 34316,
+        "embedded_entry_count_declared": 31504,
+        "raw_acquired": false,
+        "raw_verified": false,
+        "rights_verified": false
+      }
     },
     {
       "id": "runtime-resources",
