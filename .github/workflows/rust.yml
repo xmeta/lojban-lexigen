@@ -151,6 +151,8 @@ jobs:
       - run: bash -n tools/native_lexical_resident.sh
       - name: Compile Python audit tools
         run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py
+      - name: Test Fulcio OID claim normalization (synthetic fixture only)
+        run: python3 -B -S tools/test_collect_pypi_public_provenance.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}

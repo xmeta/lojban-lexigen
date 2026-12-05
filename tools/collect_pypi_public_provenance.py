@@ -39,6 +39,43 @@ def save_raw(root: Path, name: str, body: bytes) -> dict:
     return {"path": str(path), "bytes": len(body), "sha256": sha256(body)}
 
 
+def normalize_fulcio_claims(custom: dict[str, str]) -> dict:
+    """Normalize Fulcio OIDs without conflating signer, build config, or source repository."""
+    root = "1.3.6.1.4.1.57264.1."
+
+    def claim(suffix: int) -> str | None:
+        return custom.get(root + str(suffix))
+
+    build_config_uri = claim(18)
+    build_config_digest = claim(19)
+    return {
+        "oidc_issuer": claim(8) or claim(1),
+        "build_signer_uri": claim(9),
+        "build_signer_digest": claim(10),
+        "runner_environment": claim(11),
+        "source_repository_uri": claim(12),
+        # OID .3 is the deprecated GitHub "sha" claim; it maps to source repository digest,
+        # not to the top-level Build Config Digest.
+        "source_repository_digest_claimed": claim(13) or claim(3),
+        "source_repository_ref": claim(14) or claim(6),
+        "source_repository_identifier": claim(15),
+        "source_repository_owner_uri": claim(16),
+        "source_repository_owner_identifier": claim(17),
+        "build_config_uri": build_config_uri,
+        "build_config_digest": build_config_digest,
+        "build_trigger": claim(20) or claim(2),
+        "run_invocation_uri": claim(21),
+        "source_repository_visibility": claim(22),
+        "deployment_environment": claim(23),
+        "token_subject": claim(24),
+        "legacy_github_workflow_name": claim(4),
+        "legacy_github_workflow_repository": claim(5),
+        # Compatibility aliases now intentionally refer to top-level Build Config OIDs.
+        "workflow_ref": build_config_uri,
+        "workflow_commit": build_config_digest,
+    }
+
+
 def cert_claims(cert_b64: str | None) -> dict:
     if not cert_b64:
         return {}
@@ -72,13 +109,11 @@ def cert_claims(cert_b64: str | None) -> dict:
                         raw = raw[offset:offset+n]
                     custom[oid] = raw.decode("utf-8", "replace")
         result["fulcio_oidc_extensions"] = custom
-        result["workflow_run_url"] = custom.get("1.3.6.1.4.1.57264.1.21")
+        result.update(normalize_fulcio_claims(custom))
+        result["workflow_run_url"] = result["run_invocation_uri"]
         match = re.search(r"/runs/(\d+)(?:/attempts/(\d+))?", result.get("workflow_run_url") or "")
         result["workflow_run_id"] = match.group(1) if match else None
         result["workflow_run_attempt"] = int(match.group(2)) if match and match.group(2) else None
-        result["workflow_ref"] = custom.get("1.3.6.1.4.1.57264.1.9") or (result["subject_alt_names"][0] if result["subject_alt_names"] else None)
-        result["workflow_commit"] = custom.get("1.3.6.1.4.1.57264.1.10") or custom.get("1.3.6.1.4.1.57264.1.3")
-        result["source_revision_claimed"] = None
         return result
     except Exception as exc:
         return {"certificate_parse_error": type(exc).__name__ + ": " + str(exc)}
