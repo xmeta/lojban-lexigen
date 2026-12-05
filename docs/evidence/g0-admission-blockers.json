@@ -16,7 +16,7 @@
     {
       "id": "project-license",
       "status": "blocked",
-      "provider": "repository owner",
+      "provider": "xmeta repository owner (GitHub account xmeta)",
       "required": [
         "explicit license choice and scope for lexigen source",
         "copyright and third-party notices; publication authorization"
@@ -27,12 +27,13 @@
       ],
       "block_reason": "The repository owner has not provided an explicit license selection/scope or publication authorization for the lexigen source.",
       "acceptance_threshold": "A fixed owner-approved license file and explicit scope for local use, modification, redistribution and publication, plus complete copyright/third-party notices; independent review confirms the declared scope matches repository contents.",
-      "resume_when": "The repository owner supplies the signed/traceable decision and the license/notice files at a fixed commit; verify raw bytes, hashes and scope before reconsidering."
+      "resume_when": "The repository owner supplies the signed/traceable decision and the license/notice files at a fixed commit; verify raw bytes, hashes and scope before reconsidering.",
+      "owner_scope": "Public repository xmeta/lojban-lexigen; root LICENSE is absent from the fixed main snapshot."
     },
     {
       "id": "private-rust-assets",
       "status": "blocked",
-      "provider": "asset owner",
+      "provider": "xmeta owners/maintainers of xmeta/lojban_peg_rs and xmeta/lojban-verified-logic",
       "required": [
         "explicit local inspection/reuse permission and permissible public disclosure scope for both private Rust repositories",
         "fixed API, tests, dependency versions and validation limits reviewed in authorized environment",
@@ -44,7 +45,8 @@
       ],
       "block_reason": "Both referenced Rust repositories are private and no authorized inspection/reuse/disclosure grant has been supplied; they have not been accessed.",
       "acceptance_threshold": "Each owner separately authorizes the exact local inspection, execution, modification, integration and disclosure scope; fixed commits, API/tests/dependencies and validation limitations are independently recorded; adoption or non-adoption ADR is completed.",
-      "resume_when": "Both owners provide least-privilege written permissions and immutable source references; conduct only the authorized inspection and keep any non-disclosable material private."
+      "resume_when": "Both owners provide least-privilege written permissions and immutable source references; conduct only the authorized inspection and keep any non-disclosable material private.",
+      "owner_scope": "Both repositories are identified as private by the existing G0 source audit; no private contents were accessed."
     },
     {
       "id": "dictionary-rights",
@@ -53,7 +55,7 @@
         51
       ],
       "status": "blocked",
-      "provider": "data rights reviewer and custodian",
+      "provider": "Logical Language Group (LLG wordlists/CLL rights holder); Lensisku maintainer/custodian; xmeta project data custodian; independent rights reviewer",
       "required": [
         "snapshot-specific permitted local use and separately redistribution scope for each retained field",
         "canonical origin, retrieval version/date, raw SHA256, attribution and privacy-screened projection policy",
@@ -76,7 +78,8 @@
       "evidence": "docs/SOURCES.md",
       "block_reason": "No rights-reviewed fixed common snapshot with local-use and field-specific redistribution permissions is available to both comparison arms.",
       "acceptance_threshold": "A custodian-approved raw snapshot with immutable revision and SHA256, language/row census, attribution and privacy-screened projection; separate rights for each retained field; both arms use the identical authorized raw snapshot; every discrepancy is classified.",
-      "resume_when": "The data custodian and rights reviewer provide the same fixed raw snapshot and traceable field-level permission receipt for both producers."
+      "resume_when": "The data custodian and rights reviewer provide the same fixed raw snapshot and traceable field-level permission receipt for both producers.",
+      "owner_scope": "LLG-G/LLG-R/LLG-PD and CLL v1.1 are separate from Lensisku ja/en snapshots and from La-Lojban English dump; each snapshot/field needs its own scope."
     },
     {
       "id": "model-rights",
@@ -85,7 +88,7 @@
         50
       ],
       "status": "blocked",
-      "provider": "model rights reviewer and authorized operator",
+      "provider": "hotchpotch model publisher for Bekko candidates; Qwen model publisher for Qwen candidates; xmeta authorized operator; independent model rights reviewer",
       "required": [
         "upstream fixed weights/tokenizer/config/LICENSE, actual file SHA256 and notice census",
         "GGUF conversion provenance and version; local use and redistribution scope separately"
@@ -98,12 +101,13 @@
       },
       "block_reason": "The actual model/tokenizer/config files, conversion lineage and separately scoped local-use/redistribution rights have not been received and approved.",
       "acceptance_threshold": "Every selected model file has fixed upstream revision and SHA256, tokenizer/config and notices; GGUF conversion tool/version/source lineage is fixed; rights reviewer explicitly approves local execution and separately any redistribution.",
-      "resume_when": "The model owner supplies the exact files or authorized download references and rights scope; only then perform isolated hash/notice verification."
+      "resume_when": "The model owner supplies the exact files or authorized download references and rights scope; only then perform isolated hash/notice verification.",
+      "owner_scope": "Bekko model-card MIT declaration is not a verified grant for actual weights/dependencies or redistribution; Qwen 0.6B/1.7B public LICENSE blobs are separate from actual local weights and GGUF conversion."
     },
     {
       "id": "native-wheel-rights",
       "status": "blocked",
-      "provider": "authorized runtime operator and independent rights reviewer",
+      "provider": "Each of the 35 PyPI distribution maintainers/rightsholders; xmeta authorized runtime operator; independent rights reviewer",
       "wheel_count": 35,
       "total_bytes": 241117600,
       "pending_rights_count": 35,
@@ -240,12 +244,13 @@
       },
       "block_reason": "The 35-wheel archive/member/NOTICE/SBOM audit and per-wheel rights receipts are absent. PyPI metadata now confirms two lock digests and NumPy publishing identity only; it does not verify wheel contents or grant permission.",
       "acceptance_threshold": "35/35 exact archive SHA256s match lock; all members and RECORD are verified; per-wheel notices/attributions and native dependencies are inventoried; each wheel has an authenticated local-execution decision and a separate redistribution decision; no unresolved component or rights row remains.",
-      "resume_when": "An authorized operator provides the exact locked archives and permission to inspect them; an independent rights reviewer authenticates the per-wheel license/notice and use/redistribution decisions. Do not infer permission from PyPI metadata."
+      "resume_when": "An authorized operator provides the exact locked archives and permission to inspect them; an independent rights reviewer authenticates the per-wheel license/notice and use/redistribution decisions. Do not infer permission from PyPI metadata.",
+      "owner_scope": "Package-specific license/NOTICE and any bundled third-party component are evaluated per exact filename and SHA; no aggregate license assumption."
     },
     {
       "id": "selected-dependency-closure",
       "status": "blocked",
-      "provider": "authorized build operator",
+      "provider": "xmeta authorized build operator and authorized host administrator",
       "required": [
         "fixed target and features, isolated wrapper metadata/tree normal/build closure",
         "actual archive/license/notice and build/native SBOM for selected candidate",
@@ -258,12 +263,13 @@
       ],
       "block_reason": "No authorized fixed target/features execution has produced the actual selected normal/build dependency closure and linked native SBOM; the static lock graph is not that closure.",
       "acceptance_threshold": "For each selected product profile, fixed target/features and locked offline metadata/tree identify all normal/build dependencies with no unresolved edges; archive rights/notices and native linked SBOM are complete and match the installed build.",
-      "resume_when": "The authorized build operator fixes the intended profile and receives resource and rights authorization; then produce the isolated --locked --offline closure and native link evidence."
+      "resume_when": "The authorized build operator fixes the intended profile and receives resource and rights authorization; then produce the isolated --locked --offline closure and native link evidence.",
+      "owner_scope": "The operator fixes target/features and runs only after separate rights and resource admission."
     },
     {
       "id": "common-snapshot-diff",
       "status": "blocked",
-      "provider": "authorized data custodian and independent producer",
+      "provider": "LLG/Lensisku source custodians as applicable; xmeta data custodian; independent producer/reviewer",
       "required": [
         "independently authenticated rights and common raw source/language/SHA/census",
         "both producer revisions and projection SHA256, reasoned exclusion/census ledgers",
@@ -317,7 +323,8 @@
       },
       "block_reason": "The raw source remains unacquired/unverified or not rights-cleared, so neither arm can produce an authorized common-snapshot projection.",
       "acceptance_threshold": "Both independent producers use the same rights-cleared source ID/language/revision/raw SHA256 and row census; projection hashes and producer commits are fixed; all row/field/rafsi mismatches, exclusions and unknowns are categorized with no contributor data.",
-      "resume_when": "The custodian supplies a rights-cleared fixed raw snapshot and both producers independently create privacy-screened projections under the agreed schema."
+      "resume_when": "The custodian supplies a rights-cleared fixed raw snapshot and both producers independently create privacy-screened projections under the agreed schema.",
+      "owner_scope": "Both arms must use the same separately authorized raw snapshot; public metadata/old snapshot hashes are not a common-snapshot receipt."
     },
     {
       "id": "runtime-resources",
@@ -326,7 +333,7 @@
         65
       ],
       "status": "blocked",
-      "provider": "authorized host operator",
+      "provider": "Authorized operator/admin of the user-controlled Windows/WSL host",
       "historical_host_available_ram_bytes": 1406349312,
       "build_audit_min_ram_bytes": 3221225472,
       "native_inference_min_ram_bytes": 6120513720,
@@ -337,7 +344,8 @@
       "evidence": "docs/SLICE_S.md",
       "block_reason": "Historical available RAM was below the build/audit and native inference gates; no new independent resource recovery receipt or execution authorization exists.",
       "acceptance_threshold": "A new resource snapshot passes the existing >=3 GiB build/audit gate; native inference separately passes >=6,120,513,720 bytes RAM plus applicable CPU/GPU/runtime checks; operator explicitly authorizes each attempt.",
-      "resume_when": "The host operator documents a new resource recovery event and grants permission; rerun the existing preflight once under the new snapshot, without reusing historical refusal or synthetic success."
+      "resume_when": "The host operator documents a new resource recovery event and grants permission; rerun the existing preflight once under the new snapshot, without reusing historical refusal or synthetic success.",
+      "owner_scope": "A fresh resource recovery observation and explicit execution authorization are required; historical or synthetic evidence is not reusable."
     },
     {
       "id": "independent-integration",
