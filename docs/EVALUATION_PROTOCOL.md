@@ -81,3 +81,16 @@ corpus manifest、model manifest、run manifest、gold 凍結ハッシュ、実�
 
 ## 戦略Cの追加比較arm（#53 #56 #57 #59、2026-12-05）
 F2LLM-v2 80M/160M/330M/0.6B（GGUF Q4_K_M候補）を既存armに追加検討し、各モデルのID/revision/hash/権利/入力形式/量子化/実行条件を事前登録する。同一語義集合・同一goldでモデル効果と文書形式効果を分離し、jbotci native設定は別arm。既存候補の黙示削除禁止。#53の共通形態正負例は独立規範/裁定と照合し、jbotciをgoldにしない。#57の高速化は順位・整合性・資源実測を対にする。#59のGGUF生成比較は検索armと混同しない。既存dev96/test144、専門家条件、閾値、cold20/warm3反復、freeze/漏洩防止、正式欠測条件は不変。新規armの採用をtest観測後に決めない。実行不可は根拠と欠測を報告し、合成試験・過去測定を正式分母へ入れない。
+
+## Additional G0 artifact provenance acceptance rules (2026-12-05)
+
+Evaluate these as separate evidence layers for every locked distribution:
+
+1. Lock identity: exact filename, version, target tags, SHA256, size, and source URL.
+2. Index identity: release-specific index metadata filename/digest/size comparison. Project-level license fields must not replace per-wheel PEP 658 metadata.
+3. Publisher identity: record the exact attestation subject, publisher repository/workflow, workflow commit/ref, run ID/attempt, certificate, signature and transparency material.
+4. Source/build identity: record the actual source repository checkout commit separately from the publisher workflow commit. A PyPI Publish Attestation is not SLSA Build Provenance. Mutable branch refs and workflow_dispatch input refs are not source pins unless the exact resolved input/checkout SHA is independently bound to the artifact.
+5. Archive composition: actual wheel members, RECORD, NOTICE/license files, linked native libraries and SBOM require authorized inspection of the exact archive. Index metadata, build templates, sidecars, fixtures and attestations are not archive-content proof.
+6. Rights: local execution and redistribution permissions are separate per-artifact decisions with a traceable owner approval. A public license string, publisher identity, or successful upload does not grant the project's permission to use or redistribute the artifact.
+
+Do not download, open, unpack, install, or execute wheel payloads without the required permission. Record absent attestations as absent only from the queried index endpoint, not as proof that no attestation exists elsewhere. Record independent cryptographic verification as not performed unless the signature, certificate trust chain, transparency proof, and subject digest are actually verified. Preserve actual archive audit, execution authorization, redistribution authorization, and formal G0 acceptance as separate counters.
