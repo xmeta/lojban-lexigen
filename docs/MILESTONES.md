@@ -55,3 +55,13 @@ flowchart TD
 - HTTPX 0.28.1とNumPy 2.3.5の対象wheelについてPyPI公開digestと既存lock SHA256の一致を確認。NumPyの対象wheelはTrusted PublishingありのPyPI Publish AttestationとしてPyPIが検証した表示（SLSA build provenanceではない）。HTTPXはprovenanceなし。NumPyのbuild recipeは固定release commitで照合したが、可変 `maintenance/2.3.x` とcheck_version run log未取得のためsource tag/commitは未確定。実archive内容・同梱/リンク・許諾は未達。[G0補助証拠台帳](evidence/g0-httpx-numpy-public-artifacts.json)と[外部証拠blocker台帳](evidence/g0-admission-blockers.json)を参照。
 - これは公開metadataと統合証拠の追加であり、wheel payload/RECORD/NOTICE監査、利用・再配布許諾、実依存閉包、真正辞書差分、資源回復・実性能の代替ではない。35 wheel実archive監査0/35、実行許諾0/35、再配布許諾0/35を維持する。
 - #65/#2/#50/#51/#1の複合受入チェックは未達。Issue OPEN、gold0、freeze=false、正式gate=false。G0〜G6の終了基準、主所属、予定日方針は変更しない。
+
+## G0観測更新 — 2026-12-05
+
+G0 (#65) remains OPEN/BLOCKED. New evidence:
+- HTTPX/NumPy raw license/notice sources are present 4/4 in the COS workspace; two newly missing originals were SHA256/Git-blob verified.
+- Public artifact survey covers all 35 locked wheels: 34 PyPI-hosted artifacts match filename+digest; 15/34 have PyPI Publish Attestations and 19/34 have no PyPI provenance; one torch artifact is indexed by PyTorch outside PyPI.
+- NumPy's publisher workflow commit is identified, but exact source checkout remains unverified; Linux component notices are templates, and the release README states SBOM shipping is not implemented.
+- Read-only host snapshot passes build/audit RAM but fails native-inference RAM; no model/build ran and no execution authorization exists.
+
+These results improve public evidence and owner targeting only. They do not satisfy rights, actual archive/RECORD/NOTICE audit, dependency closure, common dictionary comparison, native inference, genuine performance, or release acceptance. Keep #1 and #65 OPEN, all existing G0 external blockers, gold0, freeze=false, and formal gate=false. The tracker remains Issue-based; no native GitHub Milestone API operation is claimed.
