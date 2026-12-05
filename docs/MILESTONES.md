@@ -65,3 +65,5 @@ G0 (#65) remains OPEN/BLOCKED. New evidence:
 - Read-only host snapshot passes build/audit RAM but fails native-inference RAM; no model/build ran and no execution authorization exists.
 
 These results improve public evidence and owner targeting only. They do not satisfy rights, actual archive/RECORD/NOTICE audit, dependency closure, common dictionary comparison, native inference, genuine performance, or release acceptance. Keep #1 and #65 OPEN, all existing G0 external blockers, gold0, freeze=false, and formal gate=false. The tracker remains Issue-based; no native GitHub Milestone API operation is claimed.
+
+CI安全措置: Rust baseline workflowのNumPy wheel download/install/reference-test stepを権利ゲート未達の間fail-closedでskipし、新しい監査ツール2本をpy_compile対象に追加した。CI成功時もNumPy runtime self-testのskipを明示し、実行受入に数えない。
