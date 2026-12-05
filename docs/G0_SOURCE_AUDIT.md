@@ -195,6 +195,7 @@ GitHub MCPで固定upstream `int19h/jbotci@a331d2de77b4346393243434b4f9cfe40fb16
 - jbotci自身の `LICENSE.md` はblob `b0c7ef8b981af27b07b67e1d7f3081728694a14c` でMITを明示。
 - `THIRD-PARTY-NOTICES.md` はblob `9ec6bcbbd778793d9daedd64d1d610d9e61acb71`。第三者データ、フォント、vendor native code、Rust依存は個別ライセンスと通知対象であり、jbotci本体MITだけで一括許諾されたとは扱えない。
 - これらは公開manifestと公開ライセンス宣言の出典確認であり、35 wheel実archive、実選択依存閉包・リンクSBOM、辞書/モデル原本、個別再配布権、非公開Rust資産許諾、実性能の証拠ではない。
+- 固定10 manifestを正確なupstream/comparison revisionから一時ディレクトリに再配置し、Python 3.13.12で `--self-test` 4/4成功、`--derive --sources` を実行。生成JSONのSHA256 `d9ff92d77a0cd692f0d6f5904d3b6020c5d5a82eadc3439656f78a036991737e` が固定台帳と完全一致した。再現用一時ファイルは検証後に削除し、Cargo・ネットワーク依存取得・private資産・payloadは使用していない。
 
 ### 現在のG0判定
 
