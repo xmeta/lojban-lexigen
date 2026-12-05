@@ -34,6 +34,16 @@ JBOTCI_WORD_TYPES = {
     "fu'ivla", "obsolete fu'ivla", "cmevla", "obsolete cmevla",
     "bu-letteral", "phrase", "nalvla",
 }
+JBOTCI_PROVISIONAL_WORD_TYPES = {
+    "experimental gismu", "experimental cmavo", "obsolete zei-lujvo",
+    "obsolete cmavo", "obsolete fu'ivla", "obsolete cmevla", "nalvla",
+}
+# Pinned dictionary lookup's documented Latin cases. The full upstream
+# converter includes other scripts; do not guess their equivalence.
+LATIN_LOOKUP_FOLD = str.maketrans({
+    **dict(zip("áéíóúýÁÉÍÓÚÝ", "aeiouyaeiouy")),
+    **dict.fromkeys("hH\u2019\u02bc\ua78b\ua78c\u02bb\u02bf\u02b0\u02d2", "'"),
+})
 LIMIT = 32 * 1024 * 1024
 MAX_ROWS = 100_000
 
@@ -103,6 +113,29 @@ def validate_row(row):
     return identifier
 
 
+def jbotci_latin_rafsi_key(form):
+    folded = form.translate(LATIN_LOOKUP_FOLD)
+    require(bool(re.fullmatch(r"[a-pr-vx-zA-PR-VX-Z0-9',. \t\r\n]+", folded)),
+            "unsupported jbotci lookup spelling; custodian verification required")
+    parts = re.split(r"[. \t\r\n]+", folded.lower())
+    key = " ".join(part.replace(",", "") for part in parts if part.replace(",", ""))
+    require(bool(key), "empty jbotci lookup key")
+    return key
+
+
+def validate_jbotci_rafsi(row):
+    official = row.get("rafsi") or []
+    experimental = row.get("experimental_rafsi") or []
+    require(not official or row["word_type"] not in JBOTCI_PROVISIONAL_WORD_TYPES,
+            "jbotci rafsi standing mismatch")
+    # This is a row-local importer invariant, not a cross-row conflict rule.
+    if official and experimental:
+        require(not (set(official) & set(experimental)), "jbotci rafsi listed twice")
+        require(not ({jbotci_latin_rafsi_key(x) for x in official} &
+                     {jbotci_latin_rafsi_key(x) for x in experimental}),
+                "jbotci rafsi listed twice after lookup normalization")
+
+
 def parse_projection(raw, digest, arm, revision, source, language, snapshot, rights,
                      source_count, stage):
     require(len(raw) <= LIMIT and hex_pin(digest) and sha(raw) == digest,
@@ -138,6 +171,7 @@ def parse_projection(raw, digest, arm, revision, source, language, snapshot, rig
         require(identifier not in indexed, "duplicate definition ID")
         if arm == "jbotci":
             require(row["word_type"] in JBOTCI_WORD_TYPES, "invalid jbotci word type")
+            validate_jbotci_rafsi(row)
             if stage == "selected-definition":
                 require(bool(row["definition"]), "undefined selected jbotci row")
                 require(row["word"] not in selected_words, "duplicate selected jbotci word")
@@ -381,6 +415,36 @@ class Tests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.parse(self.projection("jbotci", [
                         self.row(1, **{key: [invalid]})]), "jbotci")
+
+    def test_jbotci_rafsi_standing_and_row_local_overlap(self):
+        for stage in STAGES:
+            def parse(rows, arm="jbotci"):
+                return self.parse(self.projection(arm, rows, projection_stage=stage),
+                                  arm, stage=stage)
+            for kind in JBOTCI_PROVISIONAL_WORD_TYPES:
+                row = self.row(1, rafsi=["bad"])
+                row["word_type"] = kind
+                with self.assertRaisesRegex(ValueError, "standing mismatch"):
+                    parse([row])
+                parse([row], "lexigen")
+                row["experimental_rafsi"] = row.pop("rafsi")
+                parse([row])
+            for a, b in (("bad", "bad"), ("ma'z", "mahz"),
+                         ("ma'z", "ma’z"), ("maz", "ma,z"),
+                         ("maz", "MÁZ")):
+                with self.assertRaisesRegex(ValueError, "listed twice"):
+                    parse([self.row(1, rafsi=[a], experimental_rafsi=[b])])
+            for alias in "hH\u2019\u02bc\ua78b\ua78c\u02bb\u02bf\u02b0\u02d2":
+                with self.assertRaisesRegex(ValueError, "listed twice"):
+                    parse([self.row(1, rafsi=["ma'z"], experimental_rafsi=["ma"+alias+"z"])])
+            parse([self.row(1, rafsi=["bad"], experimental_rafsi=["baz"])])
+            with self.assertRaisesRegex(ValueError, "unsupported jbotci lookup"):
+                parse([self.row(1, rafsi=["bad"], experimental_rafsi=["бад"])])
+            # Keep cross-row conflict observations; the importer checks per row.
+            rows = [self.row(1, "broda", rafsi=["bad"]),
+                    self.row(2, "brode", experimental_rafsi=["bad"])]
+            parsed = parse(rows)
+            self.assertEqual(compare(parsed, parsed, 4)["rafsi_counts"]["both_conflict"], 1)
 
 
 def main():

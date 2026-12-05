@@ -172,7 +172,10 @@
         "jbotci_stage_invariants": {
           "word_types": "pinned WordType serde names; reject wiki and unknown",
           "selected_exact_word_unique": true,
-          "selected_definition_nonempty": true
+          "selected_definition_nonempty": true,
+          "official_rafsi_for_provisional_word_types_rejected": true,
+          "same_row_cross_standing_overlap_rejected": true,
+          "lookup_overlap_scope": "documented Latin lookup subset; unsupported dual-column spelling fails closed"
         },
         "keyword_meaning_presence": "optional; missing, null and text distinct when preserved by producer",
         "unknown_count_unit": "arm-observations",

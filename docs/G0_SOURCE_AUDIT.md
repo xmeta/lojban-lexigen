@@ -165,6 +165,8 @@ schema 2は両投影・CLIの比較段階を固定し、出力にstage・source 
 
 このCLIは原本・権利receipt本体を読み込まず、外部の担当者が認証済みのハッシュを受け取る。合成receiptやハッシュの一致を許諾・真正性・G0受入としない。実データについては現在両armの適法な同一原本由来投影未提出、実差分欠測。原本取得・私有データへのアクセス・実行/配布承認を行っていない。
 
+独立正式査読 #6201598428 の追加指摘への対応: 固定jbotci importerの語種別rafsi standing上限に従い、experimental/obsolete/nalvlaの公式列を拒否する。同一jbotci行における公式・実験列の重複は、両段階で拒否する。照合用キーは固定上流のLatin lookupで確認した範囲（ASCII、対応するアクセント、apostrophe alias、comma/period/空白）に限定し、両列がある場合の未対応表記は拒否してcustodian確認に戻す。原文を改変せず、別行・別armの衝突は従来どおり集計する。Cyrillic/Zbalermorna等の全上流converter互換性や実原本のrafsi整合性は未証明。投影は上流のderived rafsi除外後のstructured列を要求する。固定lock台帳だけにtext eol=lfを指定し、core.autocrlf=trueでcheckout-indexしたbytesも固定Git blobで照合する。入力bytesの一律改行正規化は行わない。開発側合成self-test 13/13、旧CLI受理から修正CLI拒否への回帰6/6、隔離Git checkoutでの台帳byte同一性と固定hash検証を確認した。修正後の正式独立再査読は別途必要である。
+
 ### 外部証拠と既存監査の引継ぎ
 
 [evidence/g0-admission-blockers.json](evidence/g0-admission-blockers.json) は観測時点の未達・必要証拠・提供主体の台帳であり、権利receiptではない。既存native_runtime_rights_handoff.pyの35行権利worksheetやnative_runtime_audit_resume.pyの実監査入口を置換しない。権利判断者はwheel filename/SHA/source URLごとに実archive/通知とlicense_expression/approval_referenceを照合し、local_execution_authorizedとredistribution_authorizedを別判断する。既存のlocal-install-only receiptは局所的導入判断のみ。手続は [SLICE_S](SLICE_S.md)・[RELEASE_READINESS](RELEASE_READINESS.md) の資源・原本・失敗保持を維持する。プロジェクト所有者の本体ライセンス決定、非公開Rust API調査・公開可能範囲の許可、辞書/モデル/推移依存の真正な証拠は外部提出が必要。独立査読未完・main統合未完につき全対象IssueはOPEN。
