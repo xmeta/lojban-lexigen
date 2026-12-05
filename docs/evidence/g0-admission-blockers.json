@@ -168,7 +168,13 @@
         ],
         "same_stage_required": true,
         "known_id_union_census_required": true,
-        "selection_exclusion": "not_selected only in selected-definition",
+        "selection_exclusion": "undefined and not_selected only in selected-definition; distinct counts",
+        "jbotci_stage_invariants": {
+          "word_types": "pinned WordType serde names; reject wiki and unknown",
+          "selected_exact_word_unique": true,
+          "selected_definition_nonempty": true
+        },
+        "keyword_meaning_presence": "optional; missing, null and text distinct when preserved by producer",
         "unknown_count_unit": "arm-observations",
         "actual_provenance_verified": false
       }

@@ -26,6 +26,14 @@ HEADER = {"schema", "arm", "projection_stage", "producer_revision", "source_id",
           "excluded_counts", "unknown_count", "rows"}
 STAGES = {"raw-import", "selected-definition"}
 EXCLUSIONS = {"non_word", "unsupported_kind", "malformed", "rights_excluded"}
+SELECTED_EXCLUSIONS = {"undefined", "not_selected"}
+# Pinned jbotci WordType serde names (a331d2de, dictionary/src/lib.rs).
+JBOTCI_WORD_TYPES = {
+    "gismu", "experimental gismu", "lujvo", "zei-lujvo", "obsolete zei-lujvo",
+    "cmavo", "experimental cmavo", "obsolete cmavo", "cmavo-compound",
+    "fu'ivla", "obsolete fu'ivla", "cmevla", "obsolete cmevla",
+    "bu-letteral", "phrase", "nalvla",
+}
 LIMIT = 32 * 1024 * 1024
 MAX_ROWS = 100_000
 
@@ -83,9 +91,10 @@ def validate_row(row):
     for key in ("gloss_keywords", "place_keywords"):
         value = row.get(key)
         require(value is None or (isinstance(value, list) and len(value) <= 4096
-                and all(isinstance(x, dict) and set(x) == {"word", "meaning"}
+                and all(isinstance(x, dict) and "word" in x
+                        and x.keys() <= {"word", "meaning"}
                         and text_field(x["word"])
-                        and (x["meaning"] is None or text_field(x["meaning"]))
+                        and (x.get("meaning") is None or text_field(x["meaning"]))
                         for x in value)), "invalid keyword projection")
     for key in ("rafsi", "experimental_rafsi"):
         value = row.get(key)
@@ -114,7 +123,7 @@ def parse_projection(raw, digest, arm, revision, source, language, snapshot, rig
     require(type(source_count) is int and 0 < source_count <= MAX_ROWS
             and type(doc["source_row_count"]) is int
             and doc["source_row_count"] == source_count, "source census binding")
-    allowed_exclusions = EXCLUSIONS | ({"not_selected"} if stage == "selected-definition" else set())
+    allowed_exclusions = EXCLUSIONS | (SELECTED_EXCLUSIONS if stage == "selected-definition" else set())
     require(isinstance(excluded, dict) and excluded.keys() <= allowed_exclusions
             and all(type(n) is int and 0 < n <= source_count for n in excluded.values()),
             "invalid exclusion counts")
@@ -123,9 +132,16 @@ def parse_projection(raw, digest, arm, revision, source, language, snapshot, rig
             and len(rows) + unknown + sum(excluded.values()) == source_count,
             "projection census")
     indexed = {}
+    selected_words = set()
     for row in rows:
         identifier = validate_row(row)
         require(identifier not in indexed, "duplicate definition ID")
+        if arm == "jbotci":
+            require(row["word_type"] in JBOTCI_WORD_TYPES, "invalid jbotci word type")
+            if stage == "selected-definition":
+                require(bool(row["definition"]), "undefined selected jbotci row")
+                require(row["word"] not in selected_words, "duplicate selected jbotci word")
+                selected_words.add(row["word"])
         indexed[identifier] = row
     return indexed, unknown, excluded
 
@@ -318,6 +334,53 @@ class Tests(unittest.TestCase):
         self.assertEqual(accepted[2], {"not_selected": 3})
         with self.assertRaisesRegex(ValueError, "projection header"):
             self.parse(self.projection("lexigen", [self.row(1)], schema=1), "lexigen")
+    def test_jbotci_stage_invariants(self):
+        for kind in ("wiki", "invented"):
+            row = self.row(1)
+            row["word_type"] = kind
+            for stage in STAGES:
+                with self.assertRaisesRegex(ValueError, "invalid jbotci word type"):
+                    self.parse(self.projection("jbotci", [row], projection_stage=stage),
+                               "jbotci", stage=stage)
+        empty = self.row(1)
+        empty["definition"] = ""
+        self.parse(self.projection("jbotci", [empty]), "jbotci")
+        for rows, reason in (([empty], "undefined selected"),
+                             ([self.row(1), self.row(2)], "duplicate selected")):
+            with self.assertRaisesRegex(ValueError, reason):
+                self.parse(self.projection("jbotci", rows, projection_stage="selected-definition"),
+                           "jbotci", stage="selected-definition")
+        # Exact spellings, not lookup-normalized spellings, are compared.
+        rows = [self.row(1, "broda"), self.row(2, "Broda")]
+        self.parse(self.projection("jbotci", rows, projection_stage="selected-definition"),
+                   "jbotci", stage="selected-definition")
+        self.parse(self.projection("jbotci", [self.row(1), self.row(2)]), "jbotci")
+
+    def test_undefined_and_ranked_out_census(self):
+        exclusions = {"undefined": 1, "not_selected": 2}
+        for arm in ("lexigen", "jbotci"):
+            raw = self.projection(arm, [self.row(1)], excluded_counts=exclusions)
+            with self.assertRaisesRegex(ValueError, "invalid exclusion counts"):
+                self.parse(raw, arm)
+            selected = self.projection(arm, [self.row(1)],
+                                       projection_stage="selected-definition",
+                                       excluded_counts=exclusions)
+            self.assertEqual(self.parse(selected, arm, stage="selected-definition")[2],
+                             exclusions)
+
+    def test_keyword_meaning_presence(self):
+        for key in ("gloss_keywords", "place_keywords"):
+            left = self.parse(self.projection("lexigen", [
+                self.row(1, **{key: [{"word": "fixture"}]})]), "lexigen")
+            for meaning in (None, ""):
+                right = self.parse(self.projection("jbotci", [
+                    self.row(1, **{key: [{"word": "fixture", "meaning": meaning}]})]), "jbotci")
+                self.assertEqual(compare(left, right, 4)["field_difference_counts"], {key: 1})
+            for invalid in ({"meaning": None}, {"word": "x", "user": "x"},
+                            {"word": "x", "meaning": False}):
+                with self.assertRaises(ValueError):
+                    self.parse(self.projection("jbotci", [
+                        self.row(1, **{key: [invalid]})]), "jbotci")
 
 
 def main():
