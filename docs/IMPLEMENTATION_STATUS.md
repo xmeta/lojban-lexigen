@@ -116,3 +116,12 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 
 
 一般入力のresolve→別途承認→専用DB登録→限定編集/取消を、[PRODUCT_USER_QUERY](PRODUCT_USER_QUERY.md) の専用版付き経路で接続する。固定W/X/lifecycleを変更せず、その独立SQL/FTS/CLI validatorを再利用。非LLMで1件の未公開snapshot、step1 edit/revoke・step2 revokeのみ。真正資源・権利・人間承認・実Q/実性能・正式品質/配布は未達。
+
+
+### G0 runtime・依存・性能契約の実装（2026-12-06）
+
+- `tools/g0_selected_dependency_graph.py` はGitHub mainのCargo/Python公開manifestと固定lock projectionをpinして解析する。Rust 49 nodes/75 edges、Python 35 wheel candidates。target/features/selected closure/link/runtime/SBOMはunknownのまま。
+- `tools/verify_g0_runtime_acceptance.py` はrights supplement、依存グラフ、runtime selection、performance contract、resource snapshot、8-gate matrixをfail-closedで検証する。positive/negative 12 tests、evidence validation成功。
+- Qwen/Bekkoの実使用選択、tokenizer/embedding/weight identity、DB caller-supplied contract、LLG/community dictionary source hashesとrights boundaryを新規JSONに固定。payloadは未取得・未実行。
+- cold20/warm3、240群dev96/test144、paired bootstrap 10,000の性能契約を機械可読化。数値性能予算・正式測定は未承認/0件。
+- G0はOPEN/BLOCKED。実archive/実行/再配布0/35、正式独立暗号0、gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false。

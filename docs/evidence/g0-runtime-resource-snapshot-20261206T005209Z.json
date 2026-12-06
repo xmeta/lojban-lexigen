@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-06T00:52:09.8519393Z",
+  "scope": "Non-destructive host/WSL/GPU/disk observation only. No model, wheel, build, inference or benchmark was run; no process was stopped.",
+  "host": {
+    "os": "Windows 11",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "ram_total_bytes": 34282315776,
+    "ram_available_bytes": 4485341184,
+    "ram_free_physical_bytes": 5131808768,
+    "workspace_drive": "D:",
+    "workspace_drive_total_bytes": 1000200990720,
+    "workspace_drive_free_bytes": 22614851584
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 2070 SUPER",
+    "memory_total_mib": 8192,
+    "memory_used_mib": 3132,
+    "memory_free_mib": 5060,
+    "utilization_percent": 4,
+    "inference_used": false
+  },
+  "wsl": {
+    "distribution": "Ubuntu",
+    "ram_total_bytes": 6213738496,
+    "ram_used_bytes": 2249674752,
+    "ram_free_bytes": 800522240,
+    "ram_available_bytes": 3964063744,
+    "swap_total_bytes": 2147483648,
+    "swap_used_bytes": 278528,
+    "root_disk_total_bytes": 1081101176832,
+    "root_disk_free_bytes": 807094562816,
+    "observed_top_process_activity": [
+      {"command": "sh", "cpu_percent": 74.0},
+      {"command": "chrome-headless", "cpu_percent": 24.3},
+      {"command": "server", "cpu_percent": 11.1},
+      {"command": "chrome-headless", "cpu_percent": 10.7},
+      {"command": "chrome-headless", "cpu_percent": 5.9}
+    ]
+  },
+  "runtime_admission": {
+    "qwen_0_6b_cpu_fp32_required_available_ram_bytes": 6120513720,
+    "host_ram_admitted": false,
+    "host_ram_deficit_bytes": 1635172536,
+    "wsl_ram_admitted": false,
+    "wsl_ram_deficit_bytes": 2156449976,
+    "workspace_disk_minimum_bytes": 1073741824,
+    "host_disk_admitted": true,
+    "wsl_disk_admitted": true,
+    "cpu_admission_observation": "not measured as a host admission percentage in this snapshot",
+    "overall_inference_admitted": false
+  },
+  "process_safety": {
+    "running_processes_left_untouched": true,
+    "processes_stopped": 0,
+    "downloads_started": false,
+    "builds_started": false,
+    "model_inference_started": false
+  },
+  "acceptance": {
+    "formal_performance_measurement": false,
+    "formal_g0_accepted": false,
+    "freeze_allowed": false
+  }
+}

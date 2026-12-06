@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "observed_main": "e3570bf2991884792cea2e0818e702121c6193b7",
+  "scope": "Static public-source description of implemented runtime selection and dictionary inputs. No model, tokenizer, embedding, dictionary or private asset payload was opened, hashed, downloaded or executed.",
+  "source_pins": [
+    {"path":"Cargo.toml","git_blob_sha1":"4bf15c62c23ea84860e426ceee0dcd840c8962bd","raw_sha256":"eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61"},
+    {"path":"Cargo.lock","git_blob_sha1":"c1ddd32565162b2d52720429fbcf7e47bf6c24e2","raw_sha256":"07be4169a10fbdd164830f199e17913786130b7800a7626ca08e9b5bc6c42dde"},
+    {"path":"tools/local_semantic.py","git_blob_sha1":"ca02d72960266b93b66e19ab04487259b1b3d87d","raw_sha256":"3020bb26132370b5ee7e391810ea8eff2693c971282d5bfba83e818f1bc97da1"},
+    {"path":"tools/bekko_reference.py","git_blob_sha1":"f2384a27b275efda22cda94be0992b6c4882cdfa","raw_sha256":"8b75aec7c32e9a0ea66aa672708f6bcf6b0e773a1b7690efb7765379c492b081"},
+    {"path":"tools/sqlite_vectors.py","git_blob_sha1":"0bda9f86692695c64268f93eff9d04e7e10127e8","raw_sha256":"49b00bff56ba93b79c55c9bb71ab16ecb19078637d52c2ba0165f8fe42e836c8"},
+    {"path":"src/model_retrieval.rs","git_blob_sha1":"d6eceea2271bb82307130c70d90fafb59e600d47","raw_sha256":"161ded6d9bf95c73649c84c0ec0489207283891e572cad3a46be68743ae7c0dd"},
+    {"path":"src/store.rs","git_blob_sha1":"30c27039c2b355726fb66e9bc4e9cd1e65d55d15","raw_sha256":"da12afd6f1787939b396929c0efd426a5a75557e857ce8d7034eae33d7ef1270"},
+    {"path":"src/main.rs","git_blob_sha1":"ccb712890825dc85cee9052e051d326dad41300d","raw_sha256":"56b4ba887090a1dbd170e27d67382f9385bfcac2b97bfbd1ed55e227bf2b82e0"},
+    {"path":"tools/normalize_llg.py","git_blob_sha1":"5f899939a066962ac2631a55672692098382e0b3","raw_sha256":"8378f12d48332d42ee8bdda69c6ad811f1454a6c1d066cea68b4d2a0d1d057aa"},
+    {"path":"tools/normalize_community.py","git_blob_sha1":"aa739904298e1674a34881b75bc1b76236a2e19e","raw_sha256":"17578d1717f0c3aca739a1a2ac987549dacfa4988c0a7e952fc0f5521222ce0f"},
+    {"path":"docs/SOURCES.md","git_blob_sha1":"31f0736658a02ee37e4a35f0f3892f9555ad038c","raw_sha256":"2b61650fb901159f299dab41a7397cea3ed2c3225f029625bc78e87225151386"},
+    {"path":"docs/RELEASE_READINESS.md","git_blob_sha1":"9f948c3009f2ca44a310b0e3ca50c099aba73df6","raw_sha256":"9441c89f39237c637c8386d185b04cb8e4a0097c9f9cb0b566f1675cc34304a6"},
+    {"path":"docs/EVALUATION_PROTOCOL.md","git_blob_sha1":"ae45e8d7a15e2777f080ec990630d5af355e1236","raw_sha256":"17d2cd2ba10c8f6571d26e37f94d97598bce95a3a3a070cde05859d32f45b50e"},
+    {"path":"docs/adr/0001-private-validation-boundary.md","git_blob_sha1":"353f644feedece11c0a7bb01af381052a9bd185e","raw_sha256":"4e95ec78ddc85552646ed1a233093055e9171a34d5589cf12a633b4bfc803066"},
+    {"path":"docs/adr/0002-selective-jbotci-reuse.md","git_blob_sha1":"d7ae609a6526262490a7fed5bcd88aa030eaac17","raw_sha256":"c02a57b8d18492984b7feb39e09c3ceb73b1e22e5aa5b20adae70d294caab457"},
+    {"path":"tools/native_runtime_wheelhouse.py","git_blob_sha1":"69b39e31e65558a5af7dfb240648673681584811","raw_sha256":"33d1c946c07596260568e2c3a443f5f2fcc3ff2653e62f832cafcb51cb642d3e"},
+    {"path":"docs/evidence/g0-fixed-wheel-lock-projection.json","git_blob_sha1":"ad47128799ef401dd03431ccbf57529a9d7ee4b2","raw_sha256":"861c570fa84bfe2fd6100f8aeb376472ccc391f963c4df2403c629245484bf48"},
+    {"path":"docs/ARCHITECTURE.md","git_blob_sha1":"cadff1cf391b43ea0f317af8f55d17a7ffb6e2fc","raw_sha256":"9d763952b53401a40d016177e7cdd164c81c3d84e0cdc6f01e738f169d882db0"}
+  ],
+  "project_license": {
+    "root_license_file_http_status": 404,
+    "cargo_publish": false,
+    "cargo_license_field": null,
+    "owner_approved_project_license": false,
+    "copyright_notice_inventory_complete": false,
+    "distribution_or_publication_authorized": false
+  },
+  "runtime_selection": {
+    "default_profile": {
+      "profile_id": "lexical-only",
+      "entrypoint": "tools/local_semantic.py run",
+      "default_generation_model": "none",
+      "default_embedding_model": null,
+      "dictionary_argument": "--db (caller-supplied existing SQLite database)",
+      "network_during_run": false,
+      "description": "The CLI defaults to no generation model and no embedding model. It uses lexical retrieval unless optional model/index arguments are explicitly supplied."
+    },
+    "qwen_generation": {
+      "selection": "Explicit --model 0.6b|1.7b|4b; default remains none",
+      "entrypoint": "tools/local_semantic.py",
+      "runtime": {
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 4,
+        "seed": 20261204,
+        "offline_environment": ["HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1"],
+        "local_files_only": true,
+        "trust_remote_code": false,
+        "explicit_prepare_is_network_operation": true
+      },
+      "common_tokenizer_and_license_files": {
+        "LICENSE": {"bytes":11343,"git_blob_sha1":"6634c8cc3133b3848ec74b9f275acaaa1ea618ab","sha256":"832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e","declared_license":"Apache-2.0"},
+        "generation_config.json": {"bytes":239,"git_blob_sha1":"20a8a9156fc8c3f25295ca067f61fdf120d517c5"},
+        "merges.txt": {"bytes":1671853,"git_blob_sha1":"31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"},
+        "tokenizer.json": {"bytes":11422654,"sha256":"aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"},
+        "tokenizer_config.json": {"bytes":9732,"git_blob_sha1":"417d038a63fa3de29cfde265caedae14d1a58d92"},
+        "vocab.json": {"bytes":2776833,"git_blob_sha1":"4783fe10ac3adce15ac8f358ef5462739852c569"}
+      },
+      "candidates": [
+        {"key":"0.6b","repository":"Qwen/Qwen3-0.6B","revision":"c1899de289a04d12100db370d81485cdf75e47ca","files":{"config.json":{"bytes":726,"git_blob_sha1":"f5c3703b78ae2a478ae15b247e9f855e0ce2107b"},"model.safetensors":{"bytes":1503300328,"sha256":"f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"}},"implemented_profile":true,"estimated_required_ram_bytes":6120513720,"license_source_text_confirmed":true},
+        {"key":"1.7b","repository":"Qwen/Qwen3-1.7B","revision":"70d244cc86ccca08cf5af4e1e306ecf908b1ad5e","files":{"config.json":{"bytes":726,"git_blob_sha1":"044a86ecf7cb32238f3fae4184e55d354787edec"},"model-00001-of-00002.safetensors":{"bytes":3441185608,"sha256":"169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"},"model-00002-of-00002.safetensors":{"bytes":622329984,"sha256":"912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"},"model.safetensors.index.json":{"bytes":25605,"git_blob_sha1":"986d7db875b47d21f68530f6baac038f1b297b39"}},"implemented_profile":true,"estimated_required_ram_bytes":13801159512,"license_source_text_confirmed":true},
+        {"key":"4b","repository":"Qwen/Qwen3-4B","revision":"1cfa9a7208912126459214e8b04321603b3df60c","files":{"config.json":{"bytes":726,"git_blob_sha1":"e49eccdc32f36da9c09cfa0e737084f9e0105e5e"},"model-00001-of-00003.safetensors":{"bytes":3957900840,"sha256":"328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"},"model-00002-of-00003.safetensors":{"bytes":3987450520,"sha256":"6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"},"model-00003-of-00003.safetensors":{"bytes":99630640,"sha256":"e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"},"model.safetensors.index.json":{"bytes":32819,"git_blob_sha1":"95c0a0059df040d75dc6c396b174382cf61d2f91"}},"implemented_profile":true,"estimated_required_ram_bytes":25745558736,"license_source_text_confirmed":false}
+      ],
+      "memory_admission_formula": "3 * total_safetensors_bytes + 1.5 GiB; conservative admission estimate, not a measured or guaranteed peak RSS",
+      "qwen_0_6b_required_available_ram_bytes": 6120513720,
+      "model_weights_acquired": false,
+      "tokenizer_payload_acquired": false,
+      "inference_executed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false,
+      "rights_boundary": "Apache-2.0 source LICENSE is pinned for 0.6B/1.7B; this does not establish exact payload provenance, training-data rights, execution permission or redistribution permission. 4B license-source confirmation remains absent."
+    },
+    "bekko_embedding": {
+      "selection": "Explicit --embedding-model a8m|a25m; requires --index; default remains unset",
+      "entrypoints": ["tools/bekko_reference.py", "tools/sqlite_vectors.py", "tools/local_semantic.py"],
+      "runtime": {"provider":"CPUExecutionProvider","dimensions":384,"max_length":512,"batch_size":1,"intra_op_threads":2,"inter_op_threads":1,"input_template":"identity (no prefix)","pooling":"attention-mask mean then L2 normalization"},
+      "tokenizer": {"sha256":"8bd47075711f75a143d1b78e01a41cc65c1c591b00d3cfeffc23db07adce1392","bytes":34363442},
+      "candidates": [
+        {"key":"a8m","repository":"hotchpotch/bekko-embedding-v1-a8m","revision":"c721113d59a1d91b447450324f51c4b3332c924a","model_file":"onnx/model.onnx","model_sha256":"96d8cc6199e96357b21b2fb12f6d7ffd2d4abc7b182fe94b5468fbd6dc819af7","model_bytes":130099079,"card_readme_blob_sha1":"b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109","card_readme_sha256":"4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42","declared_license":"MIT","base_model":"hotchpotch/bekko-embedding-v1-a8m-pt","base_model_relation":"finetune"},
+        {"key":"a25m","repository":"hotchpotch/bekko-embedding-v1-a25m","revision":"44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c","model_file":"onnx/model.onnx","model_sha256":"d676a3d4f769e63de4bf6778068761eced1721f29b1b6909e94b3f9544e2edd3","model_bytes":199300251,"card_readme_blob_sha1":"2786749ee279b46777c59f39f23ac1c28275a47a","card_readme_sha256":"47a91c7acabd4a27c67f4e2a69638087d95301673f80a3276f54fef7e466470b","declared_license":"MIT","base_model":"hotchpotch/bekko-embedding-v1-a25m-pt","base_model_relation":"finetune"}
+      ],
+      "required_python_modules": ["onnxruntime", "numpy", "tokenizers", "psutil"],
+      "onnxruntime_in_fixed_35_wheel_lock": false,
+      "base_model_rights_verified": false,
+      "actual_model_files_verified": false,
+      "model_payload_acquired": false,
+      "inference_executed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false,
+      "rights_boundary": "The MIT value is a model-card declaration for the fine-tuned repository. It does not establish the base-model license chain, exact ONNX artifact inclusion, conversion lineage or project permission."
+    },
+    "not_implemented_or_not_selected": [
+      {"name":"multilingual-e5-small","status":"evaluation-protocol candidate; no current runtime adapter selection evidence"},
+      {"name":"Granite multilingual R2","status":"evaluation-protocol candidate; no current runtime adapter selection evidence"},
+      {"name":"Harrier OSS v1","status":"evaluation-protocol candidate; no current runtime adapter selection evidence"},
+      {"name":"F2LLM-v2 family","status":"strategy/evaluation candidate; not a selected current runtime backend"}
+    ]
+  },
+  "dictionary_selection": {
+    "product_database": {
+      "selection": "Caller-supplied --db path; import uses an explicit manifest and rows file; lookup opens an existing SQLite database read-only",
+      "schema_row_fields": ["source_id","sense_id","word","language","kind","gloss"],
+      "manifest_fields": ["schema_version","sha256","row_count","source_id","language","canonical_url","revision","license_status"],
+      "bundled_product_database": false,
+      "fixed_product_database_digest": null,
+      "actual_database_payload_inspected": false
+    },
+    "morphology_inputs": [
+      {"source_id":"LLG-G","field":"gismu list","url":"https://www.lojban.org/publications/wordlists/gismu.txt","raw_sha256":"f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7","revision_label":"1994-09-26 draft rebaseline","declared_grant":"pinned LLG public-domain declaration","workflow_use_status":"local_use_permitted by current normalizer","project_redistribution_admitted":false},
+      {"source_id":"LLG-R","field":"rafsi list","url":"https://www.lojban.org/publications/wordlists/rafsi.txt","raw_sha256":"31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24","revision_label":"source raw digest; no repository commit","declared_grant":"same pinned LLG public-domain declaration boundary","workflow_use_status":"local source input","project_redistribution_admitted":false},
+      {"source_id":"LLG-PD","field":"public-domain declaration","url":"https://www.lojban.org/publications/wordlists/public_domain.txt","raw_sha256":"9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55","workflow_use_status":"pinned declaration; attribution/provenance still retained","project_redistribution_admitted":false}
+    ],
+    "community_dictionary_inputs": [
+      {"source_id":"LS-JA","url":"https://lensisku.lojban.org/api/export/cached/ja/json","raw_bytes":1307968,"raw_sha256":"9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5","revision":null,"rights_status":"local-use-only workflow; cache revision and field-level export/redistribution scope unresolved"},
+      {"source_id":"LL-EN","repository":"La-Lojban/lojban","revision":"de47055c68141c283841b1035cd7425bb32bf6ca","path":"assets/dumps/en.json","git_blob_sha1":"6964a2db679ca439fd7302ac8a772316ef749988","raw_bytes":7259156,"raw_sha256":"861e71f66173b383298f6b1823e3ee1ed76db4b9c3fb97e7177de1fd7b667d35","rights_status":"local-use-only workflow; README reports Lensisku origin, but data license scope and export date unresolved"}
+    ],
+    "cll_reference": {"version":"1.1","generated":"2016-08-26","use":"normative rules reference only; no verbatim book or example text included","rights_boundary":"CLL §1.8 copyright/license conditions retained; do not treat the entire book as public domain"},
+    "community_fields_excluded": ["user","notes","gloss_keywords","place_keywords","score","rafsi","jargon","etymology","selmaho"],
+    "common_snapshot_comparison": {"actual_comparison": null,"status":"not performed; no single authorized identical raw source snapshot available for both arms"},
+    "raw_dictionary_accessed_in_this_task": false
+  },
+  "private_rust_assets": {
+    "public_boundary_document":"docs/adr/0001-private-validation-boundary.md",
+    "public_boundary_blob_sha1":"353f644feedece11c0a7bb01af381052a9bd185e",
+    "cargo_git_dependencies": false,
+    "private_repository_or_payload_accessed": false,
+    "reuse_authorized": false,
+    "decision": "No private assets are in the current public Cargo dependency graph. ADR 0001 proposes an optional adapter boundary; any private reuse remains unauthorized and must not be imported into the public core."
+  },
+  "unchanged_g0_admission": {
+    "archive_notice_audit": "0/35",
+    "execution_permission": "0/35",
+    "redistribution_permission": "0/35",
+    "formal_independent_crypto_verification": 0,
+    "conditional_sigstore_mathematical_checks": "15/15",
+    "gold0": true,
+    "gold_set_count": 0,
+    "freeze": false,
+    "freeze_allowed": false,
+    "formal_gate": false,
+    "formal_g0_accepted": false
+  }
+}

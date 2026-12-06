@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "record_date_utc": "2026-12-06",
+  "base_main_commit": "e3570bf2991884792cea2e0818e702121c6193b7",
+  "scope": "Public-only source-rights evidence supplement. Reuses PR78 fixed 35 primary + 33 additional source records; not a repeated audit of 35 wheels and not an admission or permission receipt.",
+  "baseline": {
+    "path": "docs/evidence/g0-wheel-source-rights.json",
+    "git_blob_sha1": "4ae93f762f473cfdb9d91a40a5a763356f73a455",
+    "primary_records": 35,
+    "additional_records": 33,
+    "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+    "secondary_source": "docs/evidence/g0-httpx-numpy-public-artifacts.json",
+    "secondary_source_blob_sha1": "1b9cf2cb9428a7045b55d6afc3c01472ea414d6a",
+    "local_git_head_status": "unresolved in worker workspace; public base read by exact commit, no checkout or fetch of repository objects"
+  },
+  "new_public_evidence": {
+    "sympy_authors": {
+      "name": "sympy",
+      "version": "1.14.0",
+      "repository": "sympy/sympy",
+      "release_tag": "sympy-1.14.0",
+      "tag_object_sha1": "2f9c274d2021b5a43de627f703d3a8f8955a1038",
+      "revision": "16fa855354eb7bcabd3fe10993841e03b1382692",
+      "path": "AUTHORS",
+      "url": "https://raw.githubusercontent.com/sympy/sympy/16fa855354eb7bcabd3fe10993841e03b1382692/AUTHORS",
+      "bytes": 55779,
+      "git_blob_sha1": "1062f3bf743c0a37bcde05b1afc1ba5e98a95822",
+      "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+      "raw_bytes_fetched_in_memory": true,
+      "raw_persisted_separately": false,
+      "classification": "Attribution roster, not a standalone license grant",
+      "base_license_blob_sha1": "0744f229d697ca3ed1b1b257bfdb70e3eecf0b9e",
+      "alternate_release_tag": {
+        "tag": "1.14.0",
+        "revision": "fe935ceb303891d1f8bea4c03b19fd9ec9464b02",
+        "authors_same_raw_bytes": true,
+        "used_as_artifact_binding": false
+      },
+      "remaining": "Wheel inclusion and source-to-artifact linkage not established; no reproduction of contributor roster in this supplement."
+    },
+    "historical_cpython_cnri": {
+      "regex_source": {
+        "repository": "mrabarnett/mrab-regex",
+        "revision": "df2d5ac9983af6febc0c2f32aff396a06142f8cb",
+        "path": "LICENSE.txt",
+        "git_blob_sha1": "99c19cf844141395a87c34325da3a537f1e95815",
+        "bytes": 11584,
+        "classification": "Apache-2.0 additions/alterations; CNRI Python 1.6 heritage explicitly stated."
+      },
+      "release_date": "2000-09-05",
+      "release_page": {
+        "url": "https://www.python.org/download/releases/1.6/",
+        "bytes": 46366,
+        "sha256": "af2db111ba546be4c03e7950accde3ea39374f068106ef6b34e5a485cf44f532",
+        "finding": "Identifies final Python 1.6 release and links final license handle 1895.22/1012; beta handle 1895.22/1011 differs. Notes changed copyright and derivative change-summary scope."
+      },
+      "official_final_license": {
+        "persistent_identifier": "1895.22/1012",
+        "resolver_url": "https://hdl.handle.net/1895.22/1012",
+        "resolved_url": "https://www.handle.net/python_licenses/python1.6_9-5-00.html",
+        "http_status": 200,
+        "content_type": "text/html",
+        "bytes": 4339,
+        "sha256": "abc40470f410dbf1c1fced102dcea160d203c21e8d6501e6d83a5dd65b95eff7",
+        "git_blob_sha1": null,
+        "raw_bytes_fetched_in_memory": true,
+        "raw_persisted_separately": false,
+        "classification": "CNRI Open Source License Agreement, final Python 1.6, September 5 2000; not silently equated to SPDX beta or 1.6.1 text",
+        "clause_findings": [
+          "Clause 2: conditional use, modification and distribution grant; retain CNRI copyright and agreement or specified handle-based alternative text.",
+          "Clause 3: derivative works made available to others require a brief summary of changes.",
+          "Clauses 4–8: disclaimer, liability, termination, Virginia law and trademark limits, acceptance."
+        ],
+        "source_revision_verified": false
+      },
+      "git_resolution": {
+        "repository": "python/cpython",
+        "method": "git ls-remote tags/heads matching 1.6 and release aliases",
+        "exact_final_tag_or_branch_resolved": false,
+        "observed_alpha_tags": [
+          {
+            "tag": "v1.6a1",
+            "revision": "c0605ad952b4dc16c89785d471adcfab5ad56e94"
+          },
+          {
+            "tag": "v1.6a2",
+            "revision": "080daa04f1636224f2b0aeb34de80482a6d2496b"
+          }
+        ],
+        "failures": [
+          "No exact final v1.6 or 1.6 release ref returned by the bounded public ref query; alpha refs are not substitutes.",
+          "Raw LICENSE at v1.6a2 returned HTTP 404; no inference about other historical source paths.",
+          "python.org /download/releases/1.6/license/ and license_faq with/without trailing slash returned HTTP 404; official release page linked the working final license handle."
+        ],
+        "scope": "Not proof that no historical source revision exists anywhere; source archive not downloaded."
+      },
+      "remaining": "Exact historical CPython 1.6 code revision and regex inherited code/attribution mapping remain unverified. Final public grant text is now located, but neither artifact notice inclusion nor compliance is established."
+    },
+    "canonical_spdx_references": {
+      "repository": "spdx/license-list-data",
+      "tag": "v3.26.0",
+      "tag_object_sha1": "558c64b2e0a93fa86aab8a6dcbd84a565846a48e",
+      "revision": "8a04f0303d95c4f932210b118588c662665bd383",
+      "records": [
+        {
+          "spdx_id": "CNRI-Python",
+          "path": "text/CNRI-Python.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/spdx-v3.26.0-CNRI-Python.txt.raw",
+          "bytes": 3381,
+          "git_blob_sha1": "64f1298e9597af7b4f6f7b21753c533e97b67209",
+          "sha256": "69b5d7d41a6ece3b20c6a77774f567948766d8643f7646e3f65474692cce5c15",
+          "local_bytes_rehashed_and_fixed_public_blob_matched": true,
+          "finding": "Text expressly references Python 1.6 beta 1, not the final 1.6 grant."
+        },
+        {
+          "spdx_id": "MPL-2.0",
+          "path": "text/MPL-2.0.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/spdx-v3.26.0-MPL-2.0.txt.raw",
+          "bytes": 16727,
+          "git_blob_sha1": "ee6256cdb62a765749a71aae3abea32884301cd1",
+          "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+          "local_bytes_rehashed_and_fixed_public_blob_matched": true,
+          "finding": "Canonical MPL text available; certifi/tqdm root source notices do not thereby prove archive notice or source-offer compliance."
+        }
+      ],
+      "comparison": {
+        "revision": "d46e94e2c78ceede1cfc63cfa0396472d2798d4c",
+        "tag": "v3.27.0",
+        "cnri_gpl_compatible": {
+          "path": "text/CNRI-Python-GPL-Compatible.txt",
+          "bytes": 4004,
+          "git_blob_sha1": "2754c70e891715003786f5170aa431eab57ea56a",
+          "sha256": "8e1f50d9b3c33a6a58559a27042475a6267c7ebc745be85f2eaa2ffb04878dc8",
+          "finding": "Text references Python 1.6.1; not final Python 1.6."
+        },
+        "cnri_and_mpl_raw_blobs_match_v3_26_local": true
+      }
+    }
+  },
+  "native_build_boundaries": {
+    "numpy": {
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "locked_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "candidate_source_revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "publisher_repository": "numpy/numpy-release",
+      "publisher_revision": "6003b1fd946d18026b4811d97478e02c70208c52",
+      "workflow_run_id": 19411238591,
+      "workflow_attempt": 2,
+      "source_ref_to_build": "maintenance/2.3.x",
+      "source_ref_immutable": false,
+      "resolved_source_revision_for_artifact_verified": false,
+      "workflow_log_retrieved": false,
+      "source_tag_check_present_in_recipe": true,
+      "publisher_claim_is_build_provenance": false,
+      "build_config_refs": [
+        {
+          "path": ".github/workflows/wheels.yml",
+          "git_blob_sha1": "e097f07ee3574b77cc069c6f5cbcc6d76be87c58"
+        },
+        {
+          "path": "requirements/openblas_requirements.txt",
+          "git_blob_sha1": "c470bfa8f6add25129abe328dd5ab66e76e46c6e"
+        },
+        {
+          "path": "tools/wheels/cibw_before_build.sh",
+          "git_blob_sha1": "9a53282714bcbb562577e42e31d8e3efe8cb5205"
+        }
+      ],
+      "openblas_candidate": {
+        "repository": "MacPython/openblas-libs",
+        "revision": "2f333bd4a797eb3fbf1aff77668318ff126d351b",
+        "version": "0.3.30.0.7",
+        "gitmodules_blob_sha1": "7b8f5ca3d40afa777a5e3c6eff29934c8c00a479",
+        "gitlinks": [
+          {
+            "path": "OpenBLAS",
+            "repository": "xianyi/OpenBLAS",
+            "revision": "b5456c1b41ea88d4e0041778aa8ec09ee2a111a0"
+          },
+          {
+            "path": "gfortran-install",
+            "repository": "MacPython/gfortran-install",
+            "revision": "3dd38d9ce78b3890598cb0eff18a7bec50c06f5e"
+          }
+        ],
+        "gitlink_metadata_observed": true,
+        "actual_built_dependency_wheel_digest_verified": false,
+        "submodule_license_census_verified": false
+      },
+      "notice_refs": {
+        "numpy_linux": {
+          "path": "tools/wheels/LICENSE_linux.txt",
+          "git_blob_sha1": "db488c6cff47c30c2504069251d554963e27dfbd",
+          "bytes": 45244
+        },
+        "openblas_linux": {
+          "path": "tools/LICENSE_linux.txt",
+          "git_blob_sha1": "a7fa0721dddb2800fbb72ca2feb6f58ef95f0b73",
+          "bytes": 45243
+        },
+        "gcc_candidate": {
+          "repository": "gcc-mirror/gcc",
+          "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+          "paths": [
+            "COPYING.LIB",
+            "COPYING.RUNTIME",
+            "COPYING3"
+          ],
+          "actual_compiler_or_runtime_revision_verified": false
+        }
+      },
+      "remaining": [
+        "Prove exact source checkout and actual dependency/build image/material digests for locked NumPy artifact, including OpenBLAS package and toolchain.",
+        "Linux notices list OpenBLAS, LAPACK, GCC runtime, libquadmath but templates differ in BSD labels. Actual linked components, versions, attribution and corresponding source/relinking obligations remain unknown.",
+        "GCC LGPL-2.1 full text exists in retained source ledger but the libquadmath entry in Linux notice templates references the LGPL rather than carrying its full text; actual archive notice coverage unverified."
+      ]
+    },
+    "torch": {
+      "filename": "torch-2.11.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "locked_sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338",
+      "repository": "pytorch/pytorch",
+      "candidate_source_revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "source_tree": "0d76530f7677c77a95e99ffd1d479ec0a09f0ea7",
+      "external_cpu_index_artifact_source_verified": false,
+      "build_sources": [
+        {
+          "path": "setup.py",
+          "git_blob_sha1": "0decaf66ed625ad9e5cd1a4b7f0d85f3591a6d1c",
+          "lines": "1398-1442",
+          "finding": "Custom wheel command dynamically appends collected license texts into root LICENSE."
+        },
+        {
+          "path": "third_party/build_bundled.py",
+          "git_blob_sha1": "069f4d16a8a15b5872b7f3854844fc016d61c81f",
+          "lines": "7-69",
+          "finding": "Recursively scans only LICENSE, LICENSE.txt, LICENSE.rst, COPYING.BSD; one matching filename per directory; heuristic classification."
+        },
+        {
+          "path": ".github/workflows/_binary-build-linux.yml",
+          "git_blob_sha1": "c7d55a2e929b86db432913469aa80305b3101624",
+          "lines": "179-190,214-264",
+          "finding": "Recursive submodule checkout, clean checkout; release/2.11 test-infra actions calculate and pull Docker image; actual binary build runs package-specific script inside image with architecture/config environment. Actual run/image digest/checkout not verified."
+        }
+      ],
+      "retained_miniz": {
+        "path": "third_party/miniz-3.0.2/LICENSE",
+        "git_blob_sha1": "1982f4bb8f4afa3dcbe803887fb4af7573430e51",
+        "bytes": 1184,
+        "source_record_already_in_pr78": true
+      },
+      "tracked_bundled_notice": {
+        "path": "third_party/LICENSES_BUNDLED.txt",
+        "git_blob_sha1": "aa3887f702e5fd50ccb76c8d21b76dbd1715aa9e",
+        "bytes": 219,
+        "miniz_only": true,
+        "actual_generated_list_verified": false
+      },
+      "remaining": [
+        "Exact external CPU wheel producer run, checkout, submodule resolution, build container immutable digest, compiler/configuration and materials not authenticated to lock digest.",
+        "Dynamic aggregator omits arbitrary NOTICE names, general COPYING and multiple candidate licenses in a directory; root NOTICE and miniz source license do not establish generated aggregate or archive inclusion.",
+        "Selected CPU component and linked native library/notice census is not available from a generic source tree. No assertion that any specific native dependency is shipped."
+      ]
+    }
+  },
+  "unattested_pypi_source_linkage": {
+    "count": 19,
+    "external_torch_count_separate": 1,
+    "source_rows": [
+      {
+        "name": "fsspec",
+        "version": "2026.2.0",
+        "filename": "fsspec-2026.2.0-py3-none-any.whl",
+        "locked_sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+        "locked_size_bytes": 202505,
+        "repository": "fsspec/filesystem_spec",
+        "candidate_revision": "e6668a146cd07b9f50530c49ea3916d8ab13e169",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "67590a5e5be5a5a2dde3fe53a7512e404a896c22",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "filename": "h11-0.16.0-py3-none-any.whl",
+        "locked_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "locked_size_bytes": 37515,
+        "repository": "python-hyper/h11",
+        "candidate_revision": "1c5b07581f058886c8bdd87adababd7d959dc7ca",
+        "source_license_path": "LICENSE.txt",
+        "source_license_blob_sha1": "8f080eae848f759c9173bfc0c79506357ebe5090",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "hf_xet",
+        "version": "1.5.0",
+        "filename": "hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "locked_sha256": "3531b1823a0e6d77d80f9ed15ca0e00f0d115094f8ac033d5cae88f4564cc949",
+        "locked_size_bytes": 4465986,
+        "repository": "huggingface/xet-core",
+        "candidate_revision": "6ed5a00c8a087a2ade0667f08928cd8f72e98ada",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Rust extension: exact source revision, selected Cargo target/features and dependency closure, native linkage and notices remain unverified."
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9",
+        "filename": "httpcore-1.0.9-py3-none-any.whl",
+        "locked_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+        "locked_size_bytes": 78784,
+        "repository": "encode/httpcore",
+        "candidate_revision": "98209758cc14e1a5f966fe1dfdc1064b94055d8c",
+        "source_license_path": "LICENSE.md",
+        "source_license_blob_sha1": "311b2b56c53f678ab95fc0def708c675d521a807",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1",
+        "filename": "httpx-0.28.1-py3-none-any.whl",
+        "locked_sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+        "locked_size_bytes": 73517,
+        "repository": "encode/httpx",
+        "candidate_revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+        "source_license_path": "LICENSE.md",
+        "source_license_blob_sha1": "ab79d16a3f4c6c894c028d1f7431811e8711b42b",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Public PyPI digest matches fixed lock; retained metadata reports no provenance or trusted publishing. Exact upload/build source mapping absent."
+      },
+      {
+        "name": "huggingface_hub",
+        "version": "1.14.0",
+        "filename": "huggingface_hub-1.14.0-py3-none-any.whl",
+        "locked_sha256": "efe075535c62e130b30e836b138e13785f6f043d1f0539e0a39aa411a99e90b8",
+        "locked_size_bytes": 661479,
+        "repository": "huggingface/huggingface_hub",
+        "candidate_revision": "2ea0c839b8d5ea09a73292e755bf529700a734b9",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "markdown_it_py",
+        "version": "4.0.0",
+        "filename": "markdown_it_py-4.0.0-py3-none-any.whl",
+        "locked_sha256": "87327c59b172c5011896038353a81343b6754500a08cd7a4973bb48c6d578147",
+        "locked_size_bytes": 87321,
+        "repository": "executablebooks/markdown-it-py",
+        "candidate_revision": "c62983f1554124391b47170180e6c62df4d476ca",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "582ddf59e08277fe6e78cee924d2c84805fe36fe",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2",
+        "filename": "mdurl-0.1.2-py3-none-any.whl",
+        "locked_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "locked_size_bytes": 9979,
+        "repository": "executablebooks/mdurl",
+        "candidate_revision": "596bf1c8752de45fa576a52c315d6d8cc5bb1a4e",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "2a920c59d8abdd485a774087915986448495fd7c",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0",
+        "filename": "mpmath-1.3.0-py3-none-any.whl",
+        "locked_sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+        "locked_size_bytes": 536198,
+        "repository": "mpmath/mpmath",
+        "candidate_revision": "b5c04506ef0cd4a1f1213f8389ee21c9c3551582",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "9ecdc7586d08805bc984539f6672476e86e538b6",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "psutil",
+        "version": "7.2.2",
+        "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "locked_sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+        "locked_size_bytes": 155560,
+        "repository": "giampaolo/psutil",
+        "candidate_revision": "9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "cff5eb74e1badd1c5237ed2654b349530179ad1d",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Native extension: exact source, compiler/platform configuration and linked component/notice census unverified."
+      },
+      {
+        "name": "pygments",
+        "version": "2.19.2",
+        "filename": "pygments-2.19.2-py3-none-any.whl",
+        "locked_sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+        "locked_size_bytes": 1225217,
+        "repository": "pygments/pygments",
+        "candidate_revision": "cfca62e6e95136e48a255e8cbffb0bbe1d98456c",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "446a1a805c8a949579fb8a9799f2bec7777349dc",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "AUTHORS and license source evidence retained; source-to-exact-wheel build and attribution inclusion unverified."
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.3",
+        "filename": "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "locked_sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+        "locked_size_bytes": 807870,
+        "repository": "yaml/pyyaml",
+        "candidate_revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "2f1b8e15e5627d92f0521605c9870bc8e5505cb4",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Native extension: exact source and build configuration, including whether and how LibYAML is linked, and notices unverified."
+      },
+      {
+        "name": "regex",
+        "version": "2026.2.28",
+        "filename": "regex-2026.2.28-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "locked_sha256": "d6b08a06976ff4fb0d83077022fde3eca06c55432bb997d8c0495b9a4e9872f4",
+        "locked_size_bytes": 802037,
+        "repository": "mrabarnett/mrab-regex",
+        "candidate_revision": "df2d5ac9983af6febc0c2f32aff396a06142f8cb",
+        "source_license_path": "LICENSE.txt",
+        "source_license_blob_sha1": "99c19cf844141395a87c34325da3a537f1e95815",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Native extension: exact source and build configuration, linked component notices and historical CNRI-derived code/notice mapping unverified."
+      },
+      {
+        "name": "rich",
+        "version": "14.3.3",
+        "filename": "rich-14.3.3-py3-none-any.whl",
+        "locked_sha256": "793431c1f8619afa7d3b52b2cdec859562b950ea0d4b6b505397612db8d5362d",
+        "locked_size_bytes": 310458,
+        "repository": "Textualize/rich",
+        "candidate_revision": "ce0118819d172d134507bcf5982d3faf82bbc43e",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "4415505566f261c802b671426be529a31f914137",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "safetensors",
+        "version": "0.7.0",
+        "filename": "safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "locked_sha256": "dac7252938f0696ddea46f5e855dd3138444e82236e3be475f54929f0c510d48",
+        "locked_size_bytes": 507152,
+        "repository": "safetensors/safetensors",
+        "candidate_revision": "fa27fa835a466cb50d07696ec20b94f46aed0e31",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Rust extension: exact source revision, selected Cargo target/features and dependency closure, native linkage and notices remain unverified."
+      },
+      {
+        "name": "setuptools",
+        "version": "80.10.2",
+        "filename": "setuptools-80.10.2-py3-none-any.whl",
+        "locked_sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+        "locked_size_bytes": 1064234,
+        "repository": "pypa/setuptools",
+        "candidate_revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "1bb5a44356f00884a71ceeefd24ded6caaba2418",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Public source packaging rules intend 14 vendor license files and two NOTICE files; actual wheel build revision, inclusion and vendor obligation completeness unverified."
+      },
+      {
+        "name": "shellingham",
+        "version": "1.5.4",
+        "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+        "locked_sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+        "locked_size_bytes": 9755,
+        "repository": "sarugaku/shellingham",
+        "candidate_revision": "cba059e7f29f731c2fdf9c8c3ea7921182b7d6c3",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "b9077766e9b9bdcae49ea5c8fced750ed13ec8f7",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      },
+      {
+        "name": "tokenizers",
+        "version": "0.22.2",
+        "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "locked_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "locked_size_bytes": 3274982,
+        "repository": "huggingface/tokenizers",
+        "candidate_revision": "f383101a26663708484cac0727792aad74f78234",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Rust extension: exact source revision, selected Cargo target/features and dependency closure, native linkage and notices remain unverified."
+      },
+      {
+        "name": "typer",
+        "version": "0.21.2",
+        "filename": "typer-0.21.2-py3-none-any.whl",
+        "locked_sha256": "c3d8de54d00347ef90b82131ca946274f017cffb46683ae3883c360fa958f55c",
+        "locked_size_bytes": 56728,
+        "repository": "fastapi/typer",
+        "candidate_revision": "d9b46c3404a8e46f79d3ba924146b0c3fd933199",
+        "source_license_path": "LICENSE",
+        "source_license_blob_sha1": "a7694736cf37716aafec14b24aa8d6316ebe07a3",
+        "source_binding_status": "public_release_source_candidate_not_build_provenance",
+        "actual_build_source_verified": false,
+        "actual_archive_notice_verified": false,
+        "execution_permission": false,
+        "redistribution_permission": false,
+        "missing": "Exact source checkout, build inputs/run or equivalent authenticated source-to-artifact evidence binding the locked filename and digest; actual archive notices unverified."
+      }
+    ],
+    "scope": "Reused exact PR78 source candidates and lock identifiers only; no additional package or archive retrieval. A release tag and source license are not the actual build revision or proof of source-to-wheel linkage."
+  },
+  "unchanged_admission": {
+    "formal_gate_passed": false,
+    "freeze_allowed": false,
+    "gold_set_count": 0,
+    "complete_third_party_notice_census": 0,
+    "actual_archive_notice_verified": 0,
+    "execution_permission": 0,
+    "redistribution_permission": 0,
+    "formal_independent_crypto_verified": 0,
+    "rights_promotion": false
+  },
+  "limitations": [
+    "Only the new JSON is written. Actual fetched public source bytes were handled in memory; no extra raw source files created.",
+    "No wheel/archive, model, dictionary, private payload, prohibited directory access or enumeration, rights-holder contact, GitHub writes, builds or runtime execution.",
+    "Source evidence and artifact acceptance remain separate. No claim of actual wheel contents, build identity or permission."
+  ]
+}

@@ -29,6 +29,14 @@ jobs:
       - run: python3 -B -S tools/g0_snapshot_audit.py --self-test
       - name: Verify public G0 evidence without payloads or new dependencies
         run: python3 -B -S tools/verify_g0_public_evidence.py --self-test
+      - name: Verify bounded public dependency graph and fixed evidence
+        run: |
+          python3 -B -S tools/g0_selected_dependency_graph.py --self-test
+          python3 -B -S tools/g0_selected_dependency_graph.py --check-evidence
+      - name: Verify G0 rights, runtime and performance admission contracts
+        run: |
+          python3 -B -S tools/verify_g0_runtime_acceptance.py --self-test
+          python3 -B -S tools/verify_g0_runtime_acceptance.py --evidence
       - run: python3 tools/normalize_llg.py --self-test
       - run: python3 tools/normalize_community.py --self-test
       - run: python3 tools/sqlite_vectors.py --self-test
@@ -152,7 +160,7 @@ jobs:
       - run: bash -n tools/native_runtime_audit_resume.sh
       - run: bash -n tools/native_lexical_resident.sh
       - name: Compile Python audit tools
-        run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py
+        run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py tools/g0_selected_dependency_graph.py tools/verify_g0_runtime_acceptance.py
       - name: Test Fulcio OID claim normalization (synthetic fixture only)
         run: python3 -B -S tools/test_collect_pypi_public_provenance.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)

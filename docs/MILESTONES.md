@@ -67,3 +67,12 @@ G0 (#65) remains OPEN/BLOCKED. New evidence:
 These results improve public evidence and owner targeting only. They do not satisfy rights, actual archive/RECORD/NOTICE audit, dependency closure, common dictionary comparison, native inference, genuine performance, or release acceptance. Keep #1 and #65 OPEN, all existing G0 external blockers, gold0, freeze=false, and formal gate=false. The tracker remains Issue-based; no native GitHub Milestone API operation is claimed.
 
 CI安全措置: Rust baseline workflowのNumPy wheel download/install/reference-test stepを権利ゲート未達の間fail-closedでskipし、新しい監査ツール2本をpy_compile対象に追加した。CI成功時もNumPy runtime self-testのskipを明示し、実行受入に数えない。
+
+
+### G0観測更新（2026-12-06）
+
+- #65の8ゲートを `docs/evidence/g0-residual-gates-20261206.json` に機械可読で整理。権利・Project License・private Rust・辞書・モデル・依存/SBOM・common snapshot・runtime/performanceを全てBLOCKEDとして保持。
+- 新規権利補完はSymPy AUTHORS、CPython final 1.6 CNRI原文、NumPy/Torch native build/notice境界。source evidenceとwheel artifact inclusion/rightsを分離。
+- 静的依存グラフと実使用runtime profiles、性能測定契約を追加。CIで正負テストとevidence/source pin照合を行う。実build/link/runtime/SBOM/性能測定は未実施。
+- 権利者への問い合わせは行わない。公開証拠で確定できない権利は未確定のまま残す。
+- #1/#65 OPEN/BLOCKED、35 wheel archive/execution/redistribution各0/35、formal crypto0、gold0=true/0 rows、freeze=false、formal gate=falseを維持。ネイティブGitHub Milestone作成済みとは主張しない。
