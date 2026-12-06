@@ -141,3 +141,10 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 ### 2026-12-06: fixed synthetic workflow / custodian v4 / isolated stage / partial dependency
 
 PR #101 integrated at `3458b930a76e57ceedb91f0014adee37045c528e`; main push CI 47655424484 succeeded (147 steps, 1 intentional rights skip). New work adds a fixed Japanese public-synthetic receipt/consent/execute workflow with real disposable SQLite, custodian-held restart leases, transaction-only three-file smoke stage and partial Bekko declaration semantics. See [source pins, tests and limitations](evidence/g0-v2-synthetic-workflow-custodian-stage-20261206.md). The new change's independent review and CI are not claimed here. No general morphology/search, real DB, production authorization, global old-entrypoint blocking or complete dependency closure. G0 0/8; gold_set_count=0; freeze=false; freeze_allowed=false; formal_gate=false; formal_g0_accepted=false. #1/#65 remain open.
+
+
+### 2026-12-07 — bounded synthetic product and G0 lineage
+
+PR #105 integrated at `c1b12072f5029a69d450a9b18fd32d266be44552`; independent approval 6211609226, PR/main CI 47667931766 / 47669032847 both 156 successful steps, one intentional rights skip, zero failures. Main indexed workflow 8/8 (16.939s); [evidence](evidence/g0-synthetic-indexed-workflow-v4-20261206.md). PR #106 independently approved (6212071817), PR CI 47678217978: 157 successful steps, one rights skip, zero failures, new lineage 9/9 (1.511s); merged at `6c25b087a3158e9c972742481ab088fa5df48bc8`, [evidence](evidence/g0-synthetic-projection-content-lineage-v2-20261207.md). Main push CI 47678863730 was started; no success claimed at authorship. New fixed pure community normalizer lineage: 7/7 local (0.878s), [evidence](evidence/g0-synthetic-normalization-lineage-v1-20261207.md). This new change's independent review/CI not claimed. G0 0/8, all formal authority/freeze flags false, gold_set_count=0; #1/#65/#61 stay open.
+
+G0/#51 progression is synthetic content and normalization evidence only. No completion/closure, deadline, milestone assignment or acceptance criterion changes.

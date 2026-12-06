@@ -389,6 +389,13 @@ jobs:
           printf '%s\n' '525c097ba7c81c8d50f5a2f197447368da537117ca7be04851add6b2929307d0  tools/g0_synthetic_projection_content_lineage_v2.py' '85e724c70c0fc6cdb8a77645f772d24ca48d2790e33de97f82f3a49cc55cde3c  tools/test_g0_synthetic_projection_content_lineage_v2.py' | sha256sum -c -
           python3 -I -B -S tools/test_g0_synthetic_projection_content_lineage_v2.py
           python3 -I -B -S tools/g0_synthetic_projection_content_lineage_v2.py --fixture
+      - name: G0 fixed synthetic community normalization lineage v1
+        run: |
+          set -euo pipefail
+          printf '%s\n' '3ef415a2fe3aadc99fd0678df777dacab3da5e0897401eed414d5e20c73300c7  tools/g0_synthetic_normalization_lineage_v1.py' '79b4310eda9684749d5fcf508c411183a171766da7d60a23faffc01d2fe6f2fa  tools/test_g0_synthetic_normalization_lineage_v1.py' | sha256sum -c -
+          python3 -I -B -S tools/test_g0_synthetic_normalization_lineage_v1.py
+          python3 -I -B -S tools/g0_synthetic_normalization_lineage_v1.py --fixture ja
+          python3 -I -B -S tools/g0_synthetic_normalization_lineage_v1.py --fixture en
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
