@@ -470,6 +470,13 @@ jobs:
           python3 -I -B -S tools/test_product_external_quality_plan_claim_intake_v1.py
           python3 -I -B -S tools/test_product_external_sbom_runtime_claim_intake_v1.py
           python3 -I -B -S tools/test_product_managed_entry_v6.py
+      - name: Fixed complete external authorization subject and SQLite statement rollback
+        run: |
+          set -euo pipefail
+          printf '%s\n' '77a01b3e3290aa5a230509d62f1167eb7abcd568f0a50961e80a2849827d718a  tools/product_complete_external_request_v1.py' '7d291b7f8a95ccdb2be7de6b507b4c9f36a5c238e9b696d344470724f99e95b7  tools/run_product_managed_entry_v7.py' '171b5a3c027df3f0d928201161b7d8c5027f1d25f2df6304909d3d316c7f3daa  tools/test_product_complete_external_request_v1.py' '43a3b76a1420e3f2d269fa71c70214691c9b2c007c276382be284fff330b67f7  tools/test_product_complete_external_operations_v1.py' '9128297581d47b53f59efc5ede804a28aee8e7a9b957ee401d5486a4fb2d3ef2  tools/test_product_sqlite_statement_abort_v1.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_complete_external_request_v1.py
+          python3 -I -B -S tools/test_product_complete_external_operations_v1.py
+          python3 -I -B -S tools/test_product_sqlite_statement_abort_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
