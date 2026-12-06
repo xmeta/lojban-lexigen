@@ -101,6 +101,11 @@ jobs:
               "tools/run_product_synthetic_lexical_v3.py": "c9f011ce21532a9aca111020e1898fa39eb927ee87400ea154233fce46a5970d",
               "tools/test_product_synthetic_lexical_v3.py": "68131e43836d5144d62083b2659f47614411d92adb28b629b4d8db56152f2a50",
               "tools/test_product_synthetic_custodian_loss_v5.py": "e16e2da52d4553f2931cbbe9c2cf9314d28e1869570bfdacebeecd2596bb071c",
+              "tools/product_synthetic_fts_snapshot_v4.py": "860d9a7d205f0d6a431d3c7e7feeb0443f4396e81963ae5dc894996e38b70287",
+              "tools/product_synthetic_readonly_stage_launcher_v3.py": "375a56a3ec1e053e416b5cd05ef8a9c0010639bf16de26512579325c92cb7c38",
+              "tools/run_product_synthetic_readonly_stage_v3.py": "ab5b3fa7b5b97b096f91e0b7963a9857e20918da3f4847fc6d48a11b35f5f957",
+              "tools/test_product_synthetic_fts_snapshot_v4.py": "997c45be95fad18566736b412302da3519c2764e2b5d7d65888af0ba39ecff97",
+              "tools/test_product_synthetic_readonly_stage_v3.py": "c9038a3b30b1f4e70e99a14933a75e33beae8e6d9172a38f54946b5a6a8259e0",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -367,6 +372,10 @@ jobs:
           python3 -I -B -S tools/run_product_synthetic_lexical_v3.py --help
       - name: Synthetic custodian process loss denial v5
         run: python3 -I -B -S tools/test_product_synthetic_custodian_loss_v5.py -v
+      - name: Fixed public synthetic FTS5 snapshot v4
+        run: python3 -I -B -S tools/test_product_synthetic_fts_snapshot_v4.py
+      - name: Isolated public synthetic lexical read-only stage
+        run: python3 -I -B -S tools/test_product_synthetic_readonly_stage_v3.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
