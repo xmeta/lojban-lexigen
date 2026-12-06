@@ -417,6 +417,11 @@ jobs:
           set -euo pipefail
           printf '%s\n' '8fa11bcef31b0e3072e1e9bb0ee4ae1e701964953118b1926b5076837ee63bab  tools/product_g0_input_preflight_v3.py' 'e43507531ad872ead0612be83a921e457a816788b7b8ddcb2ca792707a764716  tools/test_product_g0_input_preflight_v3.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_g0_input_preflight_v3.py
+      - name: Fixed synthetic operation boundary v5 with G0 preflight
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'a5f5f8ba75b44a7a77bfad6a7a4eb1500cb7838d1ea45e61a8741d5d5c874f02  tools/product_synthetic_indexed_core_v5.py' 'ad0ee4652427c8350e56ef22af7f8804ece0f677e74b9ee598f83f1ef91e5f1d  tools/run_product_synthetic_operation_boundary_v5.py' '55e6f4ea9e25f4d0e8d24590e77446dbf744d904e2ed0b9fa1a2659ceef645d6  tools/test_product_synthetic_operation_boundary_v5.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_synthetic_operation_boundary_v5.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
