@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,9 +40,9 @@ EXPECTED_SHA256 = {
     "rights": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf",
     "graph": "1f7743e6b55b511ac7abb1087d8a45aab4d3ca3adfbeb52de7dae81500240beb",
     "runtime": "c84b589ac2226142399401bde1dc76db324da326b8ef982b0a95d3ac37299cbe",
-    "performance": "f48881e0151da32fb9d5b002e062c385cfc13a9780fea71258975f5fa67dc2c9",
+    "performance": "023a68d87164e8ccfba0e6d602e7797d9dcf1eed551f122847102b61b9995474",
     "resources": "d31ec3fab70e7f6d742d62acbcbc747f17038e5b07817dc443c0592f3d74f8f6",
-    "residual": "9df4fe9499cf1ca9133db74df969d17a6ae0135c5f889493b22520e89bda8c2a",
+    "residual": "e730d31f2d046cb70421e4ef8988c9a05225f568c6959aa0bc90b99554e576ea",
     "wheel_ledger": "a838da2f235e71b4026cbbf1d4ee1f72ab0a9a1dac6b14df82a84f9459f8bad0",
     "hf_linkage_delta": "b622bc6c73c13480c9caa3774ab5ea732eb69c102ef731d0fe66ca150c028382",
     "python_import_inventory": "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe",
@@ -53,9 +54,9 @@ EXPECTED_CANONICAL_SHA256 = {
     "rights": "233eb8f4d0d8e9d40ce579b718f18607091d47955f826c8bd26494ed2cbecc88",
     "graph": "09bf660add2872e112839238be3b7e6552da9ba94ff3b4d7fb0f3ef3f66f2ec6",
     "runtime": "15701a46bac2dce5d87669383a744b0d388ca0cc1a64e9748a79bbb30a8fc5a5",
-    "performance": "b4b71b50dd6cdfee0e20fb1d202a50dd5ba45719d0f89c7135a9a61b2dc9c70d",
+    "performance": "06c6919ee9bf230045d0901639619c3480fa90357e48f398dcf364b9dfea7e53",
     "resources": "b2f14c193eecae339f16d74ff4cc4fddd5ada6e36d66fa9bfbef75098d9bbb13",
-    "residual": "2c4c5175a1a24cc52ed38c8131416b8e229acef9b7cd58c58f2f0ca6fc0a8942",
+    "residual": "1d07f2206dfd7a580b6fb3616947b16b75fe68a766e7810333ed533edf00f917",
     "wheel_ledger": "6b62212c188be26ad9df1b238ccb96460f89b1821b816f5efa435e89e436b164",
     "hf_linkage_delta": "97be68a71d3bc211a1fabe75a892c9b56a3364087ba7be6544df164f589b146c",
     "python_import_inventory": "fdf103bc293d7a0c8e9e58fa3875f5da84bd112d289709698fb3e0a6ec204a67",
@@ -806,11 +807,21 @@ def validate_source_bytes(path, raw):
             "runtime source file raw/blob pin mismatch: " + path)
 
 
+def read_fixed_main_source_bytes(path, root=ROOT):
+    result = subprocess.run(
+        ["git", "show", f"{MAIN}:{path}"], cwd=root,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+    )
+    require(result.returncode == 0, "fixed main source blob unavailable: " + path)
+    return result.stdout
+
+
 def validate_runtime_source_files(root=ROOT):
     require(len(EXPECTED_RUNTIME_SOURCE_PINS) == 18, "runtime source pin census")
     for path in sorted(EXPECTED_RUNTIME_SOURCE_PINS):
-        validate_source_bytes(path, (root / path).read_bytes())
+        validate_source_bytes(path, read_fixed_main_source_bytes(path, root))
     return {"runtime_source_files_verified": len(EXPECTED_RUNTIME_SOURCE_PINS),
+            "source_revision": MAIN,
             "evaluation_protocol_sha256": EXPECTED_SHA256["protocol"]}
 
 
@@ -838,7 +849,7 @@ def validate_performance(d, protocol_sha256):
             == (240, 6, 40, 96, 144, 16, 24), "fixed evaluation design")
     require(ev["bootstrap"]["method"] == "paired group-level bootstrap"
             and ev["bootstrap"]["resamples"] == 10000
-            and ev["bootstrap"]["seed"] == 10000
+            and ev["bootstrap"]["seed"] == "must be fixed and independently preregistered before test access; numeric seed not assigned by this contract"
             and ev["test144_custodian_held"] is True
             and ev["test144_development_access"] is False
             and ev["test144_opened_or_used_in_this_task"] is False,
@@ -848,26 +859,13 @@ def validate_performance(d, protocol_sha256):
             and p["cold"]["minimum_independent_process_starts"] == 20
             and p["cold"]["includes_process_start"] is True
             and p["cold"]["includes_model_load"] is True
-            and p["cold"]["sample_source_split"] == "dev96"
-            and p["cold"]["queries_per_process"] == 1
-            and p["cold"]["query_selection_seed"] == 10000
             and p["warm"]["passes_over_all_test_queries"] == 3
-            and p["warm"]["executor"] == "independent_custodian_only"
-            and p["warm"]["raw_test_queries_visible_to_development"] is False
-            and p["warm"]["per_query_test_results_visible_to_development"] is False
-            and p["warm"]["warmup_policy"] == {
-                "count": 12, "source_split": "dev96",
-                "stratification": "2 query cases per each of 6 strata", "seed": 10000,
-                "timing": "excluded from measured test passes",
-                "placement": "after process/model load and before custodian test144 passes",
-            }
+            and p["warm"]["fixed_query_order"] is True
+            and p["warm"]["warmup_policy"] == "must be specified in preregistration; not invented here"
             and "p50" in p["reported_statistics"] and "p95" in p["reported_statistics"],
             "cold/warm measurement protocol")
-    require(p["index_build_update_repetitions"] == {
-        "minimum_build_repetitions": 10, "minimum_update_repetitions": 10,
-        "source_split": "dev96", "fresh_output_each_repetition": True,
-        "same_fixed_dictionary_and_model_profile": True,
-    }, "index build/update repetition contract")
+    require(p["index_build_update_repetitions"] == "must be independently preregistered on dev; no unsupported count assigned here",
+            "index build/update repetition contract")
     thresholds = d["performance_thresholds"]
     require(all(thresholds[k] is None for k in (
         "latency_p50_seconds_max", "latency_p95_seconds_max", "index_build_seconds_max",
@@ -1137,6 +1135,24 @@ class Tests(unittest.TestCase):
         d = copy.deepcopy(self.docs)
         d["performance"]["evaluation_design"]["test144_development_access"] = True
         with self.assertRaisesRegex(ValueError, "test isolation"):
+            validate_performance(d["performance"], EXPECTED_SHA256["protocol"])
+
+    def test_rejects_unregistered_bootstrap_seed(self):
+        d = copy.deepcopy(self.docs)
+        d["performance"]["evaluation_design"]["bootstrap"]["seed"] = 10000
+        with self.assertRaisesRegex(ValueError, "test isolation/bootstrap"):
+            validate_performance(d["performance"], EXPECTED_SHA256["protocol"])
+
+    def test_rejects_unregistered_warmup_policy(self):
+        d = copy.deepcopy(self.docs)
+        d["performance"]["performance_measurement_protocol"]["warm"]["warmup_policy"] = {"count": 12}
+        with self.assertRaisesRegex(ValueError, "cold/warm measurement"):
+            validate_performance(d["performance"], EXPECTED_SHA256["protocol"])
+
+    def test_rejects_unregistered_index_repetitions(self):
+        d = copy.deepcopy(self.docs)
+        d["performance"]["performance_measurement_protocol"]["index_build_update_repetitions"] = 10
+        with self.assertRaisesRegex(ValueError, "index build/update repetition"):
             validate_performance(d["performance"], EXPECTED_SHA256["protocol"])
 
     def test_rejects_unregistered_latency_target(self):

@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Independent black-box regression tests for the G0 runtime evidence validator."""
 import copy
+import json
 from pathlib import Path
+import shutil
+import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import verify_g0_runtime_acceptance as g0
 
@@ -84,6 +89,23 @@ class IndependentAcceptanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             g0.validate_residual(d["residual"], d)
 
+    def test_12_unregistered_bootstrap_seed(self):
+        d = self.mutated(lambda x: x["performance"]["evaluation_design"]["bootstrap"].update(seed=10000))
+        with self.assertRaises(ValueError):
+            g0.validate_performance(d["performance"], g0.EXPECTED_SHA256["protocol"])
+
+    def test_13_unregistered_warmup_policy(self):
+        d = self.mutated(lambda x: x["performance"]["performance_measurement_protocol"]["warm"].update(
+            warmup_policy={"count": 12}))
+        with self.assertRaises(ValueError):
+            g0.validate_performance(d["performance"], g0.EXPECTED_SHA256["protocol"])
+
+    def test_14_unregistered_index_repetitions(self):
+        d = self.mutated(lambda x: x["performance"]["performance_measurement_protocol"].update(
+            index_build_update_repetitions=10))
+        with self.assertRaises(ValueError):
+            g0.validate_performance(d["performance"], g0.EXPECTED_SHA256["protocol"])
+
     def test_duplicate_json_keys_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             g0.parse_json(b'{"a":1,"a":2}')
@@ -93,9 +115,24 @@ class IndependentAcceptanceTests(unittest.TestCase):
             g0.parse_json(b'{"a":Infinity}')
 
     def test_unknown_document_field_is_rejected(self):
-        d = self.mutated(lambda x: x["graph"].update(unexpected="field"))
-        with self.assertRaisesRegex(ValueError, "canonical evidence document mutated"):
-            g0.validate_all(d)
+        for key in g0.FILES:
+            d = self.mutated(lambda x: x[key].update(unexpected="field"))
+            with self.subTest(document=key):
+                with self.assertRaisesRegex(ValueError, "canonical evidence document mutated"):
+                    g0.validate_all(d)
+
+    def test_semantically_equivalent_json_reserialization_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in g0.FILES.values():
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(g0.ROOT / relative, target)
+            path = root / g0.FILES["graph"]
+            parsed = json.loads(path.read_text(encoding="utf-8"))
+            path.write_text(json.dumps(parsed, sort_keys=False, indent=4) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "fixed evidence/source SHA-256 pin mismatch"):
+                g0.read_documents(root)
 
     def test_git_tree_root_is_reconstructed(self):
         self.assertEqual(g0.validate_manifest_tree(self.docs["manifest_tree"]),
@@ -112,6 +149,14 @@ class IndependentAcceptanceTests(unittest.TestCase):
         raw = (g0.ROOT / path).read_bytes()
         with self.assertRaisesRegex(ValueError, "raw/blob pin mismatch"):
             g0.validate_source_bytes(path, raw + b"\n")
+
+    def test_runtime_source_reader_uses_fixed_main_revision(self):
+        with patch.object(g0.subprocess, "run",
+                          return_value=SimpleNamespace(returncode=0, stdout=b"fixed-main-bytes")) as run:
+            self.assertEqual(g0.read_fixed_main_source_bytes("docs/RELEASE_READINESS.md"),
+                             b"fixed-main-bytes")
+        self.assertEqual(run.call_args.args[0], [
+            "git", "show", f"{g0.MAIN}:docs/RELEASE_READINESS.md"])
 
 
 if __name__ == "__main__":

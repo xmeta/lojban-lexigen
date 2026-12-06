@@ -7,7 +7,7 @@
     },
     "performance_contract": {
       "path": "docs/evidence/g0-performance-acceptance-contract-20261206.json",
-      "sha256": "f48881e0151da32fb9d5b002e062c385cfc13a9780fea71258975f5fa67dc2c9"
+      "sha256": "023a68d87164e8ccfba0e6d602e7797d9dcf1eed551f122847102b61b9995474"
     },
     "python_import_inventory": {
       "git_blob_sha1": "9b41a7b2b3fc8259b1f5bc52d79b770be29dd1f7",
