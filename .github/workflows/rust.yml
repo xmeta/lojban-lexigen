@@ -97,6 +97,10 @@ jobs:
               "tools/test_product_synthetic_stage_v2.py": "d7589b1c1d221c5f8a0b059fd24ea5c7f0a947ea4ef04214bbf61a5dd19ee09f",
               "tools/g0_partial_selected_closure_semantics.py": "61b8b1945a73963123272d9fd5cd044963b033fd10bce0745129f743e4796674",
               "tools/test_g0_partial_selected_closure_semantics.py": "5fc4a983726440604dbaa5332be777f357b781737c64ec6ec425d9157739231b",
+              "tools/product_synthetic_lexicon_v3.py": "486caaea114a73e67fec67accc5a9a62f115085c7107f94c9c3168fefd179799",
+              "tools/run_product_synthetic_lexical_v3.py": "c9f011ce21532a9aca111020e1898fa39eb927ee87400ea154233fce46a5970d",
+              "tools/test_product_synthetic_lexical_v3.py": "68131e43836d5144d62083b2659f47614411d92adb28b629b4d8db56152f2a50",
+              "tools/test_product_synthetic_custodian_loss_v5.py": "e16e2da52d4553f2931cbbe9c2cf9314d28e1869570bfdacebeecd2596bb071c",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -356,6 +360,13 @@ jobs:
         run: python3 -I -B -S tools/test_product_synthetic_stage_v2.py -v
       - name: G0 partial selected closure semantics
         run: python3 -B -S tools/test_g0_partial_selected_closure_semantics.py -v
+      - name: Dynamic Japanese synthetic lexical v3 workflow
+        run: |
+          set -euo pipefail
+          python3 -I -B -S tools/run_product_synthetic_lexical_v3.py self-test
+          python3 -I -B -S tools/run_product_synthetic_lexical_v3.py --help
+      - name: Synthetic custodian process loss denial v5
+        run: python3 -I -B -S tools/test_product_synthetic_custodian_loss_v5.py -v
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
