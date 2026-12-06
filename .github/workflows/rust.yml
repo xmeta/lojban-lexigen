@@ -106,6 +106,8 @@ jobs:
               "tools/run_product_synthetic_readonly_stage_v3.py": "ab5b3fa7b5b97b096f91e0b7963a9857e20918da3f4847fc6d48a11b35f5f957",
               "tools/test_product_synthetic_fts_snapshot_v4.py": "997c45be95fad18566736b412302da3519c2764e2b5d7d65888af0ba39ecff97",
               "tools/test_product_synthetic_readonly_stage_v3.py": "c9038a3b30b1f4e70e99a14933a75e33beae8e6d9172a38f54946b5a6a8259e0",
+              "tools/run_product_synthetic_indexed_workflow_v4.py": "fa7dd4a2e15449c405bc8febc9a84effbc98fd564b4e57a195f624f1ec933c3d",
+              "tools/test_product_synthetic_indexed_workflow_v4.py": "73aa27cdd22f0f90139200a9f17ea4d720f05e128719c64733a8ff21bcfa78e2",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -376,6 +378,11 @@ jobs:
         run: python3 -I -B -S tools/test_product_synthetic_fts_snapshot_v4.py
       - name: Isolated public synthetic lexical read-only stage
         run: python3 -I -B -S tools/test_product_synthetic_readonly_stage_v3.py
+      - name: Fixed public synthetic indexed lexical workflow v4
+        run: |
+          set -euo pipefail
+          python3 -I -B -S tools/run_product_synthetic_indexed_workflow_v4.py self-test
+          python3 -I -B -S tools/run_product_synthetic_indexed_workflow_v4.py --help
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
