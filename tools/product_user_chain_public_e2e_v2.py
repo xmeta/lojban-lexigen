@@ -9,7 +9,8 @@ not passed to any operational packet/host/verify_completed entrypoint.
 """
 import argparse
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import sys
 import tempfile
@@ -274,19 +275,54 @@ def run(binary,harness,folder):
         formal_performance_gate=False)).decode("utf-8"))
 
 
+def valid_ci_harness(debug, harness):
+    """Accept only the standard Cargo layout or observed runner build layout."""
+    try:
+        parts=harness.relative_to(debug).parts
+    except ValueError:
+        return False
+    if len(parts)==2 and parts[0]=="deps":
+        return re.fullmatch(r"product_public_fixture-[0-9a-f]{16}",parts[1]) is not None
+    if len(parts)==5 and parts[:2]==("build","lexigen") and parts[3]=="out":
+        h=parts[2]
+        return re.fullmatch(r"[0-9a-f]{16}",h) is not None and parts[4]=="product_public_fixture-"+h
+    return False
+
+
+def namespace_self_test():
+    debug=PurePosixPath("/fixture/target/debug")
+    h="95065b6a2ffb9f0e"
+    for path in (debug/"deps"/("product_public_fixture-"+h),
+                 debug/"build"/"lexigen"/h/"out"/("product_public_fixture-"+h)):
+        require(valid_ci_harness(debug,path),"valid fixture layout rejected")
+    for path in (debug/"deps"/("lexigen-"+h),debug/"deps"/"product_public_fixture-other",
+                 debug/"build"/"other"/h/"out"/("product_public_fixture-"+h),
+                 debug/"build"/"lexigen"/h/"out"/("product_public_fixture-"+"a"*16),
+                 debug.parent/"release"/"deps"/("product_public_fixture-"+h),
+                 PurePosixPath("/operational/Q/product_public_fixture-"+h)):
+        require(not valid_ci_harness(debug,path),"invalid fixture layout accepted")
+    return {"valid_layouts":2,"invalid_layouts":6}
+
+
 def main():
     p=argparse.ArgumentParser(allow_abbrev=False,description=__doc__)
-    p.add_argument("--binary",type=Path,required=True)
-    p.add_argument("--fixture-harness",type=Path,required=True)
+    p.add_argument("--binary",type=Path)
+    p.add_argument("--fixture-harness",type=Path)
+    p.add_argument("--self-test",action="store_true")
     args=p.parse_args()
+    checks=namespace_self_test()
+    if args.self_test:
+        require(args.binary is None and args.fixture_harness is None,"self-test accepts no executable")
+        print(raw.wire(checks).decode("utf-8"));return
+    require(args.binary is not None and args.fixture_harness is not None,"both CI executables required")
     binary=args.binary.resolve(strict=True);harness=args.fixture_harness.resolve(strict=True)
     require(sys.platform=="linux" and binary.is_file() and harness.is_file() and binary!=harness
             and os.access(binary,os.X_OK) and os.access(harness,os.X_OK),"explicit_distinct_ci_executables")
     # Reject accidental use of the operational Q executable or arbitrary
     # executables outside the same CI-built target/debug tree.
     expected=(a.ROOT/"target/debug/lexigen").resolve()
-    require(binary==expected and harness.parent==expected.parent/"deps"
-            and harness.name.startswith("product_public_fixture-"),"ci_executable_namespace")
+    require(binary==expected and valid_ci_harness(expected.parent,harness),
+            "ci_executable_namespace: "+str(binary)+" / "+str(harness))
     with tempfile.TemporaryDirectory(prefix="lexigen-public-v2-chain-") as tmp:
         run(binary,harness,Path(tmp).resolve())
 
