@@ -71,6 +71,13 @@ jobs:
               "tools/product_v2_execution_boundary.py": "30f1a9572b6485e10feebf2e2311a63e04b33ef9b862dff08d8ebb3b63cf0bd5",
               "tools/test_product_v2_execution_boundary.py": "6d85b14124afa4d48c5e736e024132ccd36d76c4fa7827b28ca9a5f51b20f9a9",
               "tools/run_product_v2_boundary.py": "a86f8f00a0a57bb769bfdb6958dabfb5ecf55bb480ef2d9cd1656512191e10c3",
+              "tools/product_synthetic_transaction_v2.py": "722f824f02cc12905d4218ef7eb9d5d0c352527a85e9932b2e2a42f25abf1856",
+              "tools/test_product_synthetic_transaction_v2.py": "7ddcd852e573d36266bdf9835115ac5cbd0e1ffba3d345b98103e23529b82e9f",
+              "tools/product_v2_route_gate.py": "4fe5d9eae88494dd75e7720a2b0dfaefcec8e00e18703d7e4ec9a9a69b84db53",
+              "tools/test_product_v2_route_gate.py": "2a378f764507b9ccfb21f13b09dcd6c69c0565951a69f8a6fc6051b2f25a38ae",
+              "tools/product_v2_authorized_service.py": "7aeb0d4725cae6341c1595d99e1ff193bb421d8fb5a417e245aa7e9fa85d6f51",
+              "tools/test_product_v2_authorized_service.py": "2c74e2633788aeecafd717cc9a7030f44d03a118bafd83ed47c335f0c695a5ab",
+              "tools/run_product_v2_service.py": "b6b763413dea03919ff8880681aeb2dbff771866103132f0e0c3825b48a1ff21",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -301,6 +308,11 @@ jobs:
           python3 -B -S tools/preflight_approval_trust_v2.py --help
           python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_lifecycle_v2 as v; assert len(v.sources()) == 28'
           bash -n tools/product_user_lifecycle_v2.sh
+      - name: Product v2 authorized service and atomic SQLite (public synthetic only)
+        run: |
+          set -euo pipefail
+          python3 -I -B -S tools/run_product_v2_service.py --self-test
+          python3 -I -B -S tools/run_product_v2_service.py --help
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
