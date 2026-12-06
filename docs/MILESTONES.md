@@ -108,3 +108,9 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 
 - 基準main `bda2675a1f63341d378ea9e8c2f60e98bec27938`。PR #94 共通原本lineage: 独立APPROVE 6210208953、merge `ebedab101072dca54c63a01bba759c8d797fc6ec`、PR CI 47641175220 / main CI 47641574160 SUCCESS。PR #95 限定PEP 440/508意味検証: 独立APPROVE 6210252396、merge `bda2675a1f63341d378ea9e8c2f60e98bec27938`、PR CI 47642283900 / main CI 47642655604 SUCCESS。34合成選択node、706 marker判定、43 active、未対応意味論は拒否。CPython 1.6歴史タグと現行Git refは区別。
 - 新規結合・日本語閲覧・回帰保護の実装とローカル試験は [統合証拠追補](evidence/g0-v01-integration-20261206.md) を参照。正式G0受入、運用承認、実環境選択・実測を意味しない。全8 gate BLOCKED、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。#1/#65はOPEN。既存正式受入条件・固定原本・v1/v2変更経路は不変。
+
+## v2 実行前admission・承認セッション統合（2026-12-06）
+
+- #96統合済み main `82ad917bc333bdf61896d5aa47ee3baf7eb525ec`、独立APPROVE 6210443404、PR/main CI 47644836889 / 47645269528 SUCCESS。新規の実行前境界、承認セッション、固定ソースランチャーと合成試験の内容・source pinは [証拠追補](evidence/g0-v2-admission-session-20261206.md) を参照。
+- 実既存G0/モデル/依存/Provenance検証器を接続し、操作要求と準備済み承認の整合性を判定。既存品質・測定・trustは完了済み合成履歴の別途検証に限定。76 source pins、14/14 local synthetic PASS。日本語対話CLIは閲覧・選択・別途同意の準備まで、実行・DB変更・承認ファイル発行なし。旧v1/v2 byte不変、旧入口の全体置換・真正な実行admissionは未完。
+- 全8 G0 gate BLOCKED、archive/execute/redistribute 0/35、formal quality/performance 0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。#1/#65/#61 OPEN。正式数値予算・seed・反復契約変更なし。

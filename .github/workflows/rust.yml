@@ -64,6 +64,13 @@ jobs:
               "tools/run_pinned_public_quality_v2.py": "12bfd8099b1dc2262fe7327e8a5a4c82a0d5b2e9190218e43143a637bf633b1f",
               "tools/product_user_review_view_v2.py": "54dd2a1953a2e880319c1f97faf540a38a8952ffacd707c8b542197c5c76d321",
               "tools/test_product_user_review_view_v2.py": "d34be77db619678ce26d7baddf058ff313832faa9a688ac9a8fe71439d75bb2f",
+              "tools/product_runtime_admission_v2.py": "6a951423f993063213c620281f5e4f0964db1b09f77fe4560e9d7e8ba8a547bc",
+              "tools/test_product_runtime_admission_v2.py": "2a8f7af0a81a80fb2a01286d42f97fd65b5ac3b9b646b0f372d6651be25fe9bb",
+              "tools/product_user_session_v2.py": "c1c51fb692b3c133779f5811460776dbfddd002437682e677d9de9111974dd15",
+              "tools/test_product_user_session_v2.py": "01a4a213699adfee7b0d8876aa34de971642da472c5e7199e9d98a5815bdad43",
+              "tools/product_v2_execution_boundary.py": "30f1a9572b6485e10feebf2e2311a63e04b33ef9b862dff08d8ebb3b63cf0bd5",
+              "tools/test_product_v2_execution_boundary.py": "6d85b14124afa4d48c5e736e024132ccd36d76c4fa7827b28ca9a5f51b20f9a9",
+              "tools/run_product_v2_boundary.py": "a86f8f00a0a57bb769bfdb6958dabfb5ecf55bb480ef2d9cd1656512191e10c3",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -289,6 +296,8 @@ jobs:
           python3 -I -B -S tools/run_pinned_public_quality_v2.py --self-test
           python3 -I -B -S tools/run_pinned_public_quality_v2.py --quality-help
           python3 -I -B -S tools/run_pinned_public_quality_v2.py --review-self-test
+          python3 -I -B -S tools/run_product_v2_boundary.py --self-test
+          python3 -I -B -S tools/run_product_v2_boundary.py --help
           python3 -B -S tools/preflight_approval_trust_v2.py --help
           python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_lifecycle_v2 as v; assert len(v.sources()) == 28'
           bash -n tools/product_user_lifecycle_v2.sh
