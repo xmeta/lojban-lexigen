@@ -52,3 +52,9 @@ v1のsource/receipt/adoption/lifecycle契約は変更しない。v2は、v1 insp
 `--inspect` でattempt、step、operation、edit時の新定義、必要な外部SHAを指定し、`.local-user-lifecycle-v2/review-vN/packet.json`（step2は`review-revoke-vN`）を排他生成する。別途canonical approvalを同baseの`approval-vN.json`（step2は`approval-revoke-vN.json`）に用意する。approvalはscope、attempt、step、packet_sha256、prior_evidence_sha256、base_db_sha256、operation、current、history_prefix、dismissed_existing_ids、existing_candidates、new_definition、confirm_local_lifecycle=trueを結合する。`--apply` はoperationや新定義を再指定せず、外部SHAとpacket/approvalのSHAを要求する。
 
 採用DB・前段編集DBは不変。前段receiptと原本・全既存候補棄却証拠を再検証し、排他候補コピー上で独立SQLite/FTS/history/lookup/export検証、承認撤回・stale状態の拒否、失敗隔離を行う。合成試験5件、採用→編集→取消の合成連鎖1件がPR #85で成功（実SQLiteは一時合成fixture、実Q/host資源・native captureはmock）。実行には別途真正な資源・権利・利用者承認が必要で、本番Q/DB/本人認証・時刻ベースの有効期限・正式評価・配布は未検証。v1固定契約および全G0ゲートは変更しない。
+
+## v2: 受入済み選択snapshotの読取専用再検証
+
+`python -B -S tools/verify_product_user_chain_v2.py --help` で全pin引数を確認する。`--attempt N --step 0|1|2`、共通5外部SHA、採用packet/approval/evidenceの3 SHA、step1ではさらにstep1 packet/approval/evidenceの3 SHA、step2ではさらにstep2の3 SHAを外部から指定する（8/11/14 pin）。指定した履歴末端のみを検証する。step0は採用、step1は編集または直接取消、step2は編集後取消。重複引数・欠落・未知pinや前段不一致を拒否する。
+
+既存採用・lifecycleの `validate` 本体と独立SQL/FTS/history/lookup/export検証を再利用し、全前段receiptと承認を再検証する。現在の実行許可ゲート（GPU probeを含む）は呼ばず、Windows上の既存3 GiB RAM/4 GiB diskの読取用床条件と記録済み資源・隔離条件を確認する。CLIはPython audit hookで書込・subprocess・network・非immutable SQLite接続を拒否（OS sandbox/VFSではない）。結果はstdout JSONのみ、対象snapshotの履歴・状態・完全一致対象語・FTS term・export対象・capture SHAを返す。選択snapshotの証拠であり、全体最新性、時刻失効、本人認証、現在の実行許可、正式評価を証明しない。合成試験5件（4履歴末端、実一時SQLite、mockされたhost/native capture）、原本不変。v1/v2変異操作と固定契約は変更しない。

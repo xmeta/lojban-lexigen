@@ -336,3 +336,7 @@ Torch候補固定source treeの直下35 gitlinks・ideep内1 nested gitlink・12
 ### G0 補足証拠とWindows資源観測の台帳結合（2026-12-06）
 
 PyYAML候補の固定revisionとLibYAML 0.2.5候補（unsigned tag）の公開source 7件をblob/SHA256で固定。静的リンクのrecipe intentと実際のwheel build/cache inputs・native inclusion・生成noticeを区別する。Windowsのみ08:15:09 UTCに空きRAM 1744121856 bytesを観測し、既存3 GiB非LLM条件・Qwen 0.6B CPU見積条件とも未達。WSL未観測、実推論・正式性能測定なし。残存ゲート台帳にTorch vendor、model metadata、PyYAML source、host observationの4件を追加し、実ファイルSHA256/Git blob照合を必須化。stdlib試験13+12、runtime 42、mutation 25を追加・維持。全8 gate BLOCKED、archive/execution/redistribution 0/35、formal independent crypto 0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。新しい性能予算・実行・配布権限を設定しない。
+
+### v2選択snapshot再検証・G0共通原本receipt preflight（2026-12-06）
+
+v2受入済み採用/限定編集/取消の選択履歴末端を外部8/11/14 SHAで読取専用再検証するCLI、既存SQL/FTS/history/lookup/exportと全前段承認の再検証、5合成試験（4末端）を追加。現在の実行許可や全体最新性、本人/時刻認証は主張しない。Common snapshotの外部pin bundle、同一原本revision/digest/census、13 fieldsのcounts-only purpose/権利claim、2 producer/artifact、stageのmetadata preflight、3固定公開sourceの実バイト検証、31合成試験を追加。既存比較器・変異操作・残存台帳は不変。実原本・実artifact・真正権利receipt・本番DB未検証、全8 gate BLOCKED、archive/execution/redistribution 0/35、正式独立暗号検証0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。

@@ -35,6 +35,10 @@ jobs:
               "tools/test_g0_project_private_boundary.py": "29627e248781ba0e45de4d5c30c6eb158535261ac4718c7fbbf8baac036c46c2",
               "tools/verify_g0_pyyaml_libyaml_source_pins.py": "8a17b7ef84481bff14facd62aabc7dc5989b34d1dc2b5c5f1a70915bf5394879",
               "tools/verify_g0_host_resource_observation.py": "9dbd15e23a11e5f17a8791c4d8cb851175a7d19b5b1c942b5935bf4269629191",
+              "tools/g0_common_snapshot_receipt.py": "93125d598a82ab15eb345e27e5e09aaa74d319c0a9f21f7497576a243ef26cb9",
+              "tools/test_g0_common_snapshot_receipt.py": "239a4776ee158a70371064ccde8183737f7a13bdab58cb3e23cde212e0e94e80",
+              "tools/verify_product_user_chain_v2.py": "6e84f0ed0ba2c8df7e95bcda2bf947aad81763db16501b11e89934c026c3b98e",
+              "tools/test_verify_product_user_chain_v2.py": "337b66865bb2994b341556b0b790554d6babcd8f6888500532b33aa9a3ffda43",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -218,6 +222,8 @@ jobs:
           python3 -B -S tools/verify_g0_pyyaml_libyaml_source_pins.py --self-test
           python3 -B -S tools/verify_g0_host_resource_observation.py
           python3 -B -S tools/verify_g0_host_resource_observation.py --self-test
+          python3 -B -S tools/g0_common_snapshot_receipt.py --check-source-pins
+          python3 -B -S tools/test_g0_common_snapshot_receipt.py
       - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
         run: |
           set -euo pipefail
@@ -235,6 +241,8 @@ jobs:
           set -euo pipefail
           python3 -B -S tools/product_user_lifecycle_v2.py --self-test
           python3 -B -S tools/test_product_user_lifecycle_v2.py
+          python3 -B -S tools/test_verify_product_user_chain_v2.py
+          python3 -B -S tools/verify_product_user_chain_v2.py --help
           python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_lifecycle_v2 as v; assert len(v.sources()) == 28'
           bash -n tools/product_user_lifecycle_v2.sh
       - name: NumPy reference self-tests (G0 wheel-rights gate)
