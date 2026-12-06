@@ -8,7 +8,7 @@
 
 v1 SHA `3d6c18c768600eef2d779881443996562dc9004b4813a44b9cf460b5c24d23b8`、v2で旧原本固定・crate前後checksum・LLG/Qwen宣言照合を追加。v2 SHA `6f02cb2497b1220e331c9ee1bd4a91192c6b6f48ef34eeee5268dcf5407fa90e`、runner `a9e36242431d25eca323978eccecedecc8dc0da3b9c3a785de8ad1b120c3ad0a`。local-only、self-test1/1。アーカイブ・辞書・モデル本体を公開しない。
 
-LLG public_domain宣言は固定SHA一致。Qwen 0.6B/1.7B LICENSE固定git blob一致（両SHA256 `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e`）。4B未取得。Bekko a8m/a25mのローカルruntimeディレクトリにはLICENSE/READMEなし、モデルカードの宣言と実際の再配布条件の結合が必要。コミュニティ辞書の取得条件・帰属・個人情報除外、参照実装・CLLの版/範囲を公開証拠だけで確認する。権利者への問い合わせは行わず、不明な権利は未確定のまま残す。main Lツリーにproject LICENSEなし、Cargo publish=false。所有者によるコードライセンス決定なしに配布しない。許諾を推定して付与しない。
+LLG public_domain宣言は固定SHA一致。Qwen 0.6B/1.7B LICENSE固定git blob一致（両SHA256 `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e`）。4Bの公開LICENSE原文は追加証拠で確認（実weights未取得）。Bekko a8m/a25mのローカルruntimeディレクトリにはLICENSE/READMEなし、モデルカードの宣言と実際の再配布条件の結合が必要。コミュニティ辞書の取得条件・帰属・個人情報除外、参照実装・CLLの版/範囲を公開証拠だけで確認する。権利者への問い合わせは行わず、不明な権利は未確定のまま残す。main Lツリーにproject LICENSEなし、Cargo publish=false。所有者によるコードライセンス決定なしに配布しない。許諾を推定して付与しない。
 
 ## オフライン実行候補の準備
 
@@ -133,3 +133,11 @@ The five-package source-linkage delta fixes 25 public source path pins across fi
 Local stdlib results: import inventory 8/8, dependency graph 7/7, runtime validator 42/42, independent semantic mutation tests 23/23, integrated evidence PASS. CI run 47608633959 completed with 139 successful steps and 1 intentional skip (NumPy reference install/self-tests; rights gate). CI fetches fixed main commit `e3570bf2991884792cea2e0818e702121c6193b7` and verifies all 18 runtime source blob/SHA256 pins from that immutable revision via `git show`; modified PR checkout docs are not compared against historical source pins. Local snapshot has no resolvable Git HEAD and is not used as source-pin acceptance evidence.
 
 No new runtime, model, dictionary, wheel or private asset was acquired or executed. No rights-holder was contacted. Keep all eight G0 gates blocked until their separate evidence is complete; wheel archive notice/execution/redistribution remain 0/35, formal independent crypto 0, formal performance measurements 0, gold_set_count=0 and freeze/formal acceptance false.
+
+## G0 公開権利境界の追加証拠（2026-12-06）
+
+PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasquare-jp 独立承認 `6208608454`、未解決査読スレッド0、PR CI `47608853880` / main push CI `47611186943` は各139成功＋NumPy権利ゲート1件意図的skip。
+
+- `docs/evidence/g0-model-rights-public-source-delta-20261206.json`（SHA256 `25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b`）: Qwen3-4B/4B-Baseの公開README/LICENSEとBekko/mmBERTの7 model cardを固定。Qwen4BのLICENSE原文確認を反映。MITはカード宣言のみ。実weight、Tokenizer、ONNX、学習データ、実使用base checkpoint、変換来歴、実行・再配布許諾は未確認。専用stdlib validatorのローカル44件成功。
+- `docs/evidence/g0-project-private-boundary-20261206.json`（SHA256 `e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3`）: 固定base229 entries/221 blobsとPR #79統合後242 entries/234 blobsのGit treeを再構成し、18変更を照合。指定license/notice/authorファイル名0、Cargoのgit/private依存宣言0、公開ADRは任意adapter方針のみ。全著作権表示・実際のprivateコード再利用・使用権は未確認。専用stdlib検証器のローカル17件成功。
+- 既存runtime validator 42/42、独立mutation 23/23を維持。全8ゲートはBLOCKED。gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。禁止payloadアクセス、実推論、正式benchmark、権利者問い合わせなし。公開証拠の同一性は法的許諾・正式品質・実物検証を代替しない。

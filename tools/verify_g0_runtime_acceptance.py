@@ -39,10 +39,10 @@ FILES = {
 EXPECTED_SHA256 = {
     "rights": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf",
     "graph": "1f7743e6b55b511ac7abb1087d8a45aab4d3ca3adfbeb52de7dae81500240beb",
-    "runtime": "c84b589ac2226142399401bde1dc76db324da326b8ef982b0a95d3ac37299cbe",
+    "runtime": "7adb3dc9c5882d1d4283b10d824313b2cb484e79bc561a548643672d7f0c75c8",
     "performance": "023a68d87164e8ccfba0e6d602e7797d9dcf1eed551f122847102b61b9995474",
     "resources": "d31ec3fab70e7f6d742d62acbcbc747f17038e5b07817dc443c0592f3d74f8f6",
-    "residual": "e730d31f2d046cb70421e4ef8988c9a05225f568c6959aa0bc90b99554e576ea",
+    "residual": "a8e0d8db9acd8e4abde5b4d3301bc4e0882bcc66f453981c460896c95deae89e",
     "wheel_ledger": "a838da2f235e71b4026cbbf1d4ee1f72ab0a9a1dac6b14df82a84f9459f8bad0",
     "hf_linkage_delta": "b622bc6c73c13480c9caa3774ab5ea732eb69c102ef731d0fe66ca150c028382",
     "python_import_inventory": "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe",
@@ -53,10 +53,10 @@ EXPECTED_SHA256 = {
 EXPECTED_CANONICAL_SHA256 = {
     "rights": "233eb8f4d0d8e9d40ce579b718f18607091d47955f826c8bd26494ed2cbecc88",
     "graph": "09bf660add2872e112839238be3b7e6552da9ba94ff3b4d7fb0f3ef3f66f2ec6",
-    "runtime": "15701a46bac2dce5d87669383a744b0d388ca0cc1a64e9748a79bbb30a8fc5a5",
+    "runtime": "67e2b8cb1b5d46aaedda3da062817d436378b8b6a50a7942ffb15ade9632a4cb",
     "performance": "06c6919ee9bf230045d0901639619c3480fa90357e48f398dcf364b9dfea7e53",
     "resources": "b2f14c193eecae339f16d74ff4cc4fddd5ada6e36d66fa9bfbef75098d9bbb13",
-    "residual": "1d07f2206dfd7a580b6fb3616947b16b75fe68a766e7810333ed533edf00f917",
+    "residual": "50278f660ae043b0b5ce639effcb34274b17b9039d8cf0c758eb57532f4e8b74",
     "wheel_ledger": "6b62212c188be26ad9df1b238ccb96460f89b1821b816f5efa435e89e436b164",
     "hf_linkage_delta": "97be68a71d3bc211a1fabe75a892c9b56a3364087ba7be6544df164f589b146c",
     "python_import_inventory": "fdf103bc293d7a0c8e9e58fa3875f5da84bd112d289709698fb3e0a6ec204a67",
@@ -659,8 +659,20 @@ def validate_runtime(d):
             "Qwen revisions")
     require(qwen["common_tokenizer_and_license_files"]["LICENSE"]["sha256"]
             == "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
-            and models["4b"]["license_source_text_confirmed"] is False,
+            and models["4b"]["license_source_text_confirmed"] is True,
             "Qwen license source scope")
+    require(models["4b"]["model_card"] == {
+        "path": "README.md", "bytes": 16857,
+        "sha256": "71add1cd091c309b1cb1a6b943f2476eb2b004124b3bd1d32dcd0b24cc1abc47",
+        "git_blob_sha1": "2de5ee7eee214bb55ea33ec7505c5838a7adf7f6",
+    } and models["4b"]["license_source"] == {
+        "path": "LICENSE", "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+        "declared_license": "Apache-2.0",
+    } and models["4b"]["base_model_repository"] == "Qwen/Qwen3-4B-Base"
+            and models["4b"]["base_model_relation"] is None,
+            "Qwen3-4B model-card/LICENSE/base-model source pins")
     expected_qwen_files = {
         "0.6b": {"config.json": (726, "f5c3703b78ae2a478ae15b247e9f855e0ce2107b"),
                  "model.safetensors": (1503300328, "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b")},
@@ -686,6 +698,9 @@ def validate_runtime(d):
     common = qwen["common_tokenizer_and_license_files"]
     require(common["LICENSE"]["bytes"] == 11343
             and common["LICENSE"]["git_blob_sha1"] == "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+            and common["LICENSE"]["repository"] == "Qwen/Qwen3-4B"
+            and common["LICENSE"]["revision"] == "1cfa9a7208912126459214e8b04321603b3df60c"
+            and common["LICENSE"]["path"] == "LICENSE"
             and common["generation_config.json"] == {"bytes": 239, "git_blob_sha1": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"}
             and common["merges.txt"] == {"bytes": 1671853, "git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"}
             and common["tokenizer.json"] == {"bytes": 11422654, "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"}
@@ -708,7 +723,7 @@ def validate_runtime(d):
     } and bekko["artifact_classification"] == {
         "model": "ONNX embedding model declared by each pinned model card; actual file not acquired or verified",
         "tokenizer": "separate tokenizer.json declared by the public adapter; actual file not acquired or verified",
-        "base_model": "fine-tuned relation declared by model card; base-model rights chain unresolved",
+        "base_model": "repository-level base-model license chain documented; exact consumed checkpoint and rights remain unresolved",
         "conversion": "ONNX conversion lineage not independently attested",
         "quantization": "ONNX internal weight precision/quantization not established; runtime verifies FP32 hidden output only when strict FP32 mode is requested",
         "training_data": "not identified or independently rights-verified by the pinned public model-card evidence",
@@ -728,6 +743,7 @@ def validate_runtime(d):
     require({m["key"] for m in bekko["candidates"]} == {"a8m", "a25m"}
             and bekko["onnxruntime_in_fixed_35_wheel_lock"] is False
             and bekko["base_model_rights_verified"] is False
+            and bekko["public_base_model_license_chain_documented"] is True
             and bekko["actual_model_files_verified"] is False
             and bekko["model_payload_acquired"] is False
             and bekko["inference_executed"] is False
@@ -946,6 +962,8 @@ def validate_residual(d, docs):
         "python_manifest_tree": (FILES["manifest_tree"], docs["_sha256"]["manifest_tree"], "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec"),
         "selected_dependency_graph": ("docs/evidence/g0-selected-dependency-graph-20261206.json", docs["_sha256"]["graph"], None),
         "runtime_configuration": ("docs/evidence/g0-runtime-configuration-20261206.json", docs["_sha256"]["runtime"], None),
+        "model_rights_public_source_delta": ("docs/evidence/g0-model-rights-public-source-delta-20261206.json", "25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b", "b12997fea339114242b8379f9621c7fe1d53e815"),
+        "project_private_boundary": ("docs/evidence/g0-project-private-boundary-20261206.json", "e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3", "5f29da0443945051c8e25416bd43c48249378ca8"),
         "performance_contract": ("docs/evidence/g0-performance-acceptance-contract-20261206.json", docs["_sha256"]["performance"], None),
         "resource_snapshot": ("docs/evidence/g0-runtime-resource-snapshot-20261206T005209Z.json", docs["_sha256"]["resources"], None),
     }
@@ -1009,6 +1027,7 @@ def validate_residual(d, docs):
         "qwen_profiles": [m["key"] for m in qwen["candidates"]],
         "bekko_profiles": [m["key"] for m in bekko["candidates"]],
         "bekko_model_card_license": "MIT (declared)",
+        "bekko_public_base_model_license_chain_documented": bekko["public_base_model_license_chain_documented"],
         "qwen_license_source_confirmed": [m["key"] for m in qwen["candidates"] if m["license_source_text_confirmed"]],
         "qwen_4b_license_source_confirmed": qwen["candidates"][2]["license_source_text_confirmed"],
     }, "residual model selection/rights evidence")

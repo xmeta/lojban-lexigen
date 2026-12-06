@@ -19,10 +19,14 @@ jobs:
           from pathlib import Path
 
           pins = {
-              "tools/verify_g0_runtime_acceptance.py": "85095dba45a72df929ffc9d1e8596ac6cfe55e4b07ac35156553f4640f55bf43",
+              "tools/verify_g0_runtime_acceptance.py": "1a124f1dc9cd0c8fd467606ab4d390643ee88629cf660e3d8c784fbc32170a18",
               "tools/g0_selected_dependency_graph.py": "4921e4e7e8e117374ea16aef533b861b1ed0e34237e4d1742a2ff452b78b7a1d",
               "tools/g0_python_import_inventory.py": "8ba1dd7d8cbc08bf82bd61c5fc93ae35e95fbb87e5b42c63c3965b318dcdb54b",
               "tools/test_g0_runtime_acceptance.py": "8aa0eb5c4f1756d65fd35f4299fb7cef2e8f8e3af05f3d3d16033247c8127ae8",
+              "tools/verify_g0_model_rights_public_source.py": "158b651b3aef09e357f6214f50355935bc1233ec7c0365a0044d047899339818",
+              "tools/test_g0_model_rights_public_source.py": "4afafb653d03ffa988b7b9025d59c35ac03b69525f9708769c982d70c6bb8f4a",
+              "tools/verify_g0_project_private_boundary.py": "549267f1b7e949e3737ef9425673a294f016bb97404fc0634acfa3cd9b0f6c8e",
+              "tools/test_g0_project_private_boundary.py": "29627e248781ba0e45de4d5c30c6eb158535261ac4718c7fbbf8baac036c46c2",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -172,7 +176,7 @@ jobs:
       - run: bash -n tools/native_runtime_audit_resume.sh
       - run: bash -n tools/native_lexical_resident.sh
       - name: Compile Python audit tools
-        run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py tools/g0_selected_dependency_graph.py tools/verify_g0_runtime_acceptance.py
+        run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py tools/g0_selected_dependency_graph.py tools/verify_g0_runtime_acceptance.py tools/verify_g0_model_rights_public_source.py tools/test_g0_model_rights_public_source.py
       - name: Test Fulcio OID claim normalization (synthetic fixture only)
         run: python3 -B -S tools/test_collect_pypi_public_provenance.py
       - name: Verify fixed public G0 dependency and runtime evidence
@@ -186,6 +190,10 @@ jobs:
           python3 -B -S tools/test_g0_runtime_acceptance.py
           python3 -B -S tools/verify_g0_runtime_acceptance.py --evidence
           python3 -B -S tools/verify_g0_runtime_acceptance.py --check-source-files
+          python3 -B -S tools/verify_g0_model_rights_public_source.py --evidence
+          python3 -B -S tools/test_g0_model_rights_public_source.py
+          python3 -B -S tools/verify_g0_project_private_boundary.py
+          python3 -B -S tools/test_g0_project_private_boundary.py -v
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
