@@ -1,0 +1,35 @@
+# v2 synthetic consent and atomic SQLite service — 2026-12-06
+
+PR #98, exact head `47fd5c016114b1f9a578a380df97c4c40055a1af`, base `f749afc6ba5cea68fec8e1740ad8bebedb773c26`, tree `78e2c5e65512621565164355ba6cc00de6d16013`. Independent formal APPROVE by metasquare-jp (review 6210685509, 0 unresolved threads), exact expected-head merge by xmeta `d5427ce511a985367e0a6e186b3c6d09fbaaf84f`. Main push CI run 47651013641 job 146086840911 SUCCESS, 143 successful steps, one intentional rights skip, zero failures, 82 captured sources, 15/15 PASS (5.044 s), help PASS. Actual job logs checked. Ten related issue comments posted and verified individually as xmeta, one each (#1/#2/#50/#51/#65/#61/#8/#9/#69/#70).
+
+| New source | Git blob | SHA256 |
+|---|---|---|
+| `tools/product_synthetic_transaction_v2.py` | `cae6d54e822d07426e1c0f2cee98ccdf06263717` | `722f824f02cc12905d4218ef7eb9d5d0c352527a85e9932b2e2a42f25abf1856` |
+| `tools/test_product_synthetic_transaction_v2.py` | `dd78bf171cfdeab8274fece5e91520e5b74fa623` | `7ddcd852e573d36266bdf9835115ac5cbd0e1ffba3d345b98103e23529b82e9f` |
+| `tools/product_v2_route_gate.py` | `1475cde634e4b6f12548629967f3c323f0ddb1c9` | `4fe5d9eae88494dd75e7720a2b0dfaefcec8e00e18703d7e4ec9a9a69b84db53` |
+| `tools/test_product_v2_route_gate.py` | `f2d9ddbc1058d16e36aa7535674c037470ec5732` | `2a378f764507b9ccfb21f13b09dcd6c69c0565951a69f8a6fc6051b2f25a38ae` |
+| `tools/product_v2_authorized_service.py` | `b4a30e92279898bc2c1fa634be97ced184eb1490` | `7aeb0d4725cae6341c1595d99e1ff193bb421d8fb5a417e245aa7e9fa85d6f51` |
+| `tools/test_product_v2_authorized_service.py` | `6cbeea7c7a4334401646a673c453041fb6de55a2` | `2c74e2633788aeecafd717cc9a7030f44d03a118bafd83ed47c335f0c695a5ab` |
+| `tools/run_product_v2_service.py` | `c5f127ca9803c676f2842acb8b2aa782d25b5621` | `b6b763413dea03919ff8880681aeb2dbff771866103132f0e0c3825b48a1ff21` |
+
+## Scope and validation
+
+- Seven new Python sources; existing Python, shell and Rust sources unchanged. Additive `.github/workflows/rust.yml` blob `853823077149d301289f16bda727d41fb1ede4ae`. No new dependency acquisition or removal of old CI steps.
+- `python -I -B -S tools/run_product_v2_service.py --self-test` captures 82 fixed public Python sources. Local exact isolated suite 15/15 PASS (53.968 s, inherited result with final source pins rechecked). PR CI run 47650555914 job 146085382783 completed SUCCESS: 143 success, one intentional NumPy rights skip, zero failures; actual log shows 59 fixed G0 verifier/test source pins, 82 captured sources, 15/15 PASS (7.630 s), help PASS.
+- Four named production routes deny. Resolve uses #97 actual runtime boundary; mutation routes validate prepared approval, packet/action lineage, external trust assertions and runtime metadata before denial. No authenticated identity, independent trust anchor, cryptographic operation signature, trusted live clock/revocation or production dispatch. Historical synthetic quality is separately verified, not a prospective capability.
+- Synthetic adapter requires a separately consented process-local prepared session matching exact packet and approval bytes. It projects validated operation, selected candidate, definition, expected revision, nonce, approval/packet/action/runtime pins to a separate temporary SQLite sandbox. A sandbox-local HMAC binds exact command and scope; it is not external authentication. The synthetic DB is not the exact historical DB or operational receipt successor; there is no exact historical predecessor DB hash binding to its state.
+- Dedicated new SQLite application/schema, no arbitrary DB path; `BEGIN IMMEDIATE`, unique command/nonce/approval/packet/action/permit, current revision/definition/selected candidate checks, atomic history/live/evidence/FTS changes, rollback and retry, contention and concurrent stale rejection. Real fresh connections within the same sandbox demonstrate replay rejection; sandbox/key lifetime remains process-local, so full service/process restart and global nonce enforcement are not yet proven. SQLite unicode61 fixture tokenizer is not equivalent to the native product tokenizer or morphology.
+- Japanese `--synthetic-demo` is a fixed public fixture with separate explicit consent for each additional operation, refusal returns nonzero, no production DB. Existing direct Python/shell/Rust entrypoints remain reachable and are not retroactively protected by the new launcher. No product-wide bypass prevention or hostile in-process sandbox claim.
+
+## Additive supervised worker recovery probe (next increment)
+
+| New source | Git blob | SHA256 |
+|---|---|---|
+| `tools/product_synthetic_recovery_probe_v2.py` | `dd0a8029d604411457901eeac98a666ae724a714` | `14fb06c4d081137a622f01c8f89a462c8bebd38da30024e18e0e3c8cf363e80f` |
+| `tools/test_product_synthetic_recovery_probe_v2.py` | `289ccbff063131ff5b6407ea4583222b075ec1ae` | `446b9562bf11cd655d886d03d3f0f1e599fd1142731613f80f3de3385d21ac65` |
+
+Local exact public scratch Windows test `python -B -S tools/test_product_synthetic_recovery_probe_v2.py -v`: 6/6 PASS (22.838 s). Supervisor retains frozen PR98 sandbox and ephemeral key. New isolated Python OS subprocess per operation, private pipe, exact parent/sandbox/cwd/temp-root/DB identities and application/schema header, capture/hash before child execution and frozen prior source blob+SHA256 verification before compile. Reuses frozen transaction implementation via a private same-sandbox handle; no public reopen-by-path API. Fixed worker self-exit before commit and after commit before response, actual recovery via new subprocess and lookup/history, rollback retry, committed replay refusal, stale concurrent revision and writer contention. Mutated path/scope/identity/parent/MAC rejected. HMAC/captured source pins derive from trusted supervisor, not independent authentication or adversarial OS isolation. This is **worker-process restart only**, not full service/supervisor restart or durable external authorization/replay across service lifetimes. No production route, no old source changes. This entry records local tests only; its own PR/review/main CI are not preasserted.
+
+## Formal gate residuals
+
+All eight G0 gates remain BLOCKED: owner Project License decision; private Rust asset rights; authorized dictionary snapshot and field rights; model/tokenizer payload, conversion/training rights; actual selected environment/native linkage/SBOM; authorized actual common snapshot; live resource and independent dev/preregistration/performance; per-wheel archive notices, independent cryptography, execution and redistribution rights. Public metadata/source pins are not proof of inclusion or permission. 35 wheel archive/execution/redistribution remains 0/35; formal independent crypto 0. No prohibited payload/private/dictionary/test144 access, new dependency download, local Cargo, actual inference/benchmark or rights contact. `gold_set_count=0`, `freeze=false`, `freeze_allowed=false`, `formal_gate=false`, `formal_g0_accepted=false`. No formal quality metrics claimed. #1/#65/#61 remain OPEN.
