@@ -8,3 +8,5 @@ docs/evidence/g0-numpy-native-source-pins-20261206.json text eol=lf
 docs/evidence/g0-torch-rc-public-metadata-20261206.json text eol=lf
 docs/evidence/g0-torch-native-vendor-pins-20261206.json text eol=lf
 docs/evidence/g0-model-artifact-metadata-20261206.json text eol=lf
+docs/evidence/g0-pyyaml-libyaml-source-pins-20261206.json text eol=lf
+docs/evidence/g0-host-resource-observation-20261206T081509Z.json text eol=lf

@@ -19,7 +19,7 @@ jobs:
           from pathlib import Path
 
           pins = {
-              "tools/verify_g0_runtime_acceptance.py": "6b1e1eaf7ae9b7a4c0ae8eacd26c33d70c1071896c89793e14c8ade47c281e3f",
+              "tools/verify_g0_runtime_acceptance.py": "68de208c10a402ef6b7389d8971ec0d6e8bb12c7e874148bad8376c04758ad16",
               "tools/g0_pep658_dependency_evidence.py": "c56c1ce69d3a718ac5cd00a71522e99e91e3efc80736c5f6364622710f25076f",
               "tools/test_g0_pep658_dependency_evidence.py": "4f65da56c869f2ad450010a315b9bd50881c5b558de48b64a13aaf8e64b66422",
               "tools/verify_g0_numpy_native_source_pins.py": "edae3500f1d627c914df0d62aa1d7eeb72175a31d1638530b3794a20ed7254c0",
@@ -28,11 +28,13 @@ jobs:
               "tools/verify_g0_dictionary_field_rights_boundary.py": "91c91b7e8ba42eb5a4c2030cc56f79db7dfa7729db05ee72de3a81429495fc25",
               "tools/g0_selected_dependency_graph.py": "4921e4e7e8e117374ea16aef533b861b1ed0e34237e4d1742a2ff452b78b7a1d",
               "tools/g0_python_import_inventory.py": "8ba1dd7d8cbc08bf82bd61c5fc93ae35e95fbb87e5b42c63c3965b318dcdb54b",
-              "tools/test_g0_runtime_acceptance.py": "8aa0eb5c4f1756d65fd35f4299fb7cef2e8f8e3af05f3d3d16033247c8127ae8",
+              "tools/test_g0_runtime_acceptance.py": "5391ec5be009fe73eb859c209e70de096cfdb030a53b104d5a2deae230624c52",
               "tools/verify_g0_model_rights_public_source.py": "158b651b3aef09e357f6214f50355935bc1233ec7c0365a0044d047899339818",
               "tools/test_g0_model_rights_public_source.py": "4afafb653d03ffa988b7b9025d59c35ac03b69525f9708769c982d70c6bb8f4a",
               "tools/verify_g0_project_private_boundary.py": "549267f1b7e949e3737ef9425673a294f016bb97404fc0634acfa3cd9b0f6c8e",
               "tools/test_g0_project_private_boundary.py": "29627e248781ba0e45de4d5c30c6eb158535261ac4718c7fbbf8baac036c46c2",
+              "tools/verify_g0_pyyaml_libyaml_source_pins.py": "8a17b7ef84481bff14facd62aabc7dc5989b34d1dc2b5c5f1a70915bf5394879",
+              "tools/verify_g0_host_resource_observation.py": "9dbd15e23a11e5f17a8791c4d8cb851175a7d19b5b1c942b5935bf4269629191",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -212,6 +214,10 @@ jobs:
           python3 -B -S tools/verify_g0_torch_native_vendor_pins.py --self-test
           python3 -B -S tools/verify_g0_model_artifact_metadata.py
           python3 -B -S tools/verify_g0_model_artifact_metadata.py --self-test
+          python3 -B -S tools/verify_g0_pyyaml_libyaml_source_pins.py
+          python3 -B -S tools/verify_g0_pyyaml_libyaml_source_pins.py --self-test
+          python3 -B -S tools/verify_g0_host_resource_observation.py
+          python3 -B -S tools/verify_g0_host_resource_observation.py --self-test
       - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
         run: |
           set -euo pipefail

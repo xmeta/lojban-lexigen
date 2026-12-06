@@ -42,7 +42,7 @@ EXPECTED_SHA256 = {
     "runtime": "7adb3dc9c5882d1d4283b10d824313b2cb484e79bc561a548643672d7f0c75c8",
     "performance": "023a68d87164e8ccfba0e6d602e7797d9dcf1eed551f122847102b61b9995474",
     "resources": "d31ec3fab70e7f6d742d62acbcbc747f17038e5b07817dc443c0592f3d74f8f6",
-    "residual": "0358d8911c7168e4904e49518e649b5fed6b889c706948f1ef489258e7ebf517",
+    "residual": "76d912649fb09b2234d9b97a0940d211c5c8996aa22e568c019b615d2aca5902",
     "wheel_ledger": "a838da2f235e71b4026cbbf1d4ee1f72ab0a9a1dac6b14df82a84f9459f8bad0",
     "hf_linkage_delta": "b622bc6c73c13480c9caa3774ab5ea732eb69c102ef731d0fe66ca150c028382",
     "python_import_inventory": "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe",
@@ -56,11 +56,18 @@ EXPECTED_CANONICAL_SHA256 = {
     "runtime": "67e2b8cb1b5d46aaedda3da062817d436378b8b6a50a7942ffb15ade9632a4cb",
     "performance": "06c6919ee9bf230045d0901639619c3480fa90357e48f398dcf364b9dfea7e53",
     "resources": "b2f14c193eecae339f16d74ff4cc4fddd5ada6e36d66fa9bfbef75098d9bbb13",
-    "residual": "74881fce2922121e340a5fac786e372d34f7c3cc052b007134c7ce61c16349cf",
+    "residual": "6891905d56b2b3cf17d73c2486e2c55199ecf1b31badffa8915310103f2c4907",
     "wheel_ledger": "6b62212c188be26ad9df1b238ccb96460f89b1821b816f5efa435e89e436b164",
     "hf_linkage_delta": "97be68a71d3bc211a1fabe75a892c9b56a3364087ba7be6544df164f589b146c",
     "python_import_inventory": "fdf103bc293d7a0c8e9e58fa3875f5da84bd112d289709698fb3e0a6ec204a67",
     "manifest_tree": "464fd10f562842c6b8f0e696c9b7dc0abdeeb8f7496431581438b667d851055f",
+}
+
+EXTRA_RESIDUAL_REFS = {
+    "torch_native_vendor_pins": ("docs/evidence/g0-torch-native-vendor-pins-20261206.json", "5d9fd50da7701c7908b810b19c8a972a4c482310bb0a235476dd3300fc746e70", "6f19555ac19ab047739bee7bd650044e25536911"),
+    "model_artifact_metadata": ("docs/evidence/g0-model-artifact-metadata-20261206.json", "eb5a5ff5c605eab2f6366578b582ca3ae7ff6233b7b7fe0531772d849d0bfaee", "dbcbe1f45497cdb7a51d19a4c371434e6aaf407c"),
+    "pyyaml_libyaml_source_pins": ("docs/evidence/g0-pyyaml-libyaml-source-pins-20261206.json", "c0d3362a9c19dee27718f95cce2791efb65c5c37c5890cc1bcf0b46db3b9fb7a", "bd9c8e243a3d01c8fd79ec371411a908631382c1"),
+    "host_resource_observation": ("docs/evidence/g0-host-resource-observation-20261206T081509Z.json", "26ca90c11fc78c9e3452c296e0dd81bd8ca23617929cd5876fcc096d24acc759", "27b638fd22eb7e0a2d5d53dda7a8cdb3a07dddc7"),
 }
 
 EXPECTED_RUNTIME_SOURCE_PINS = {
@@ -971,6 +978,9 @@ def validate_residual(d, docs):
         "performance_contract": ("docs/evidence/g0-performance-acceptance-contract-20261206.json", docs["_sha256"]["performance"], None),
         "resource_snapshot": ("docs/evidence/g0-runtime-resource-snapshot-20261206T005209Z.json", docs["_sha256"]["resources"], None),
     }
+    expected_refs.update(EXTRA_RESIDUAL_REFS)
+    require(set(refs) == set(expected_refs) | {"wheel_source_rights_baseline"},
+            "residual evidence reference census")
     for key, (path, digest, blob) in expected_refs.items():
         ref = refs[key]
         require(ref["path"] == path and ref["sha256"] == digest,
@@ -1079,6 +1089,22 @@ def validate_residual(d, docs):
             and admission["redistribution_permission"] == "0/35"
             and admission["formal_independent_crypto_verified"] == 0,
             "residual acceptance must remain blocked")
+
+
+def validate_supplemental_files(d, root=ROOT):
+    """Verify the four additional fixed text documents, not their external claims."""
+    for key, (relative, digest, blob) in EXTRA_RESIDUAL_REFS.items():
+        require(d["evidence_files"].get(key) == {
+            "path": relative, "sha256": digest, "git_blob_sha1": blob,
+        }, "supplemental evidence reference: " + key)
+        path = root / relative
+        require(path.resolve() == root.resolve() / relative and not path.is_symlink() and path.is_file()
+                and path.stat().st_size <= 512 * 1024,
+                "supplemental evidence file missing or invalid: " + key)
+        raw = path.read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == digest
+                and git_blob_sha1(raw) == blob, "supplemental evidence bytes: " + key)
+    return len(EXTRA_RESIDUAL_REFS)
 
 
 def validate_all(docs):
@@ -1378,7 +1404,10 @@ def main():
     if args.check_source_files:
         print(json.dumps(validate_runtime_source_files(), sort_keys=True))
         return 0
-    print(json.dumps(validate_all(read_documents()), sort_keys=True))
+    docs = read_documents()
+    result = validate_all(docs)
+    result["supplemental_evidence_files_verified"] = validate_supplemental_files(docs["residual"])
+    print(json.dumps(result, sort_keys=True))
     return 0
 
 

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "captured_at_utc": "2026-12-06T08:15:09.5249041Z",
+  "scope": "Windows host read-only instantaneous observation; no WSL, inference or benchmark",
+  "host": {
+    "physical_total_bytes": 34282315776,
+    "physical_available_bytes": 1744121856,
+    "cpu_load_percent": [71],
+    "workspace_disk_available_bytes": 16844541952,
+    "workspace_disk_total_bytes": 1000200990720
+  },
+  "gpu": [
+    {
+      "total_mib": 8192,
+      "free_mib": 5083,
+      "utilization_percent": 33
+    }
+  ],
+  "collection": {
+    "host": "Get-CimInstance Win32_OperatingSystem; Get-CimInstance Win32_Processor; System.IO.DriveInfo.AvailableFreeSpace/TotalSize",
+    "gpu": "nvidia-smi --query-gpu=memory.total,memory.free,utilization.gpu --format=csv,noheader,nounits",
+    "wsl_observed": false,
+    "process_stopped": false,
+    "inference_executed": false,
+    "benchmark_executed": false
+  },
+  "comparison": {
+    "existing_non_llm_host_minimum_ram_bytes": 3221225472,
+    "existing_qwen_0_6b_cpu_admission_ram_bytes": 6120513720,
+    "non_llm_host_ram_minimum_met": false,
+    "qwen_host_ram_minimum_met": false,
+    "full_runtime_admission_verified": false,
+    "formal_performance_measurements": 0,
+    "formal_g0_accepted": false
+  }
+}

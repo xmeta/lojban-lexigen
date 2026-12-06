@@ -70,6 +70,26 @@
       "git_blob_sha1": "4ae93f762f473cfdb9d91a40a5a763356f73a455",
       "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
       "path": "docs/evidence/g0-wheel-source-rights.json"
+    },
+    "torch_native_vendor_pins": {
+      "path": "docs/evidence/g0-torch-native-vendor-pins-20261206.json",
+      "sha256": "5d9fd50da7701c7908b810b19c8a972a4c482310bb0a235476dd3300fc746e70",
+      "git_blob_sha1": "6f19555ac19ab047739bee7bd650044e25536911"
+    },
+    "model_artifact_metadata": {
+      "path": "docs/evidence/g0-model-artifact-metadata-20261206.json",
+      "sha256": "eb5a5ff5c605eab2f6366578b582ca3ae7ff6233b7b7fe0531772d849d0bfaee",
+      "git_blob_sha1": "dbcbe1f45497cdb7a51d19a4c371434e6aaf407c"
+    },
+    "pyyaml_libyaml_source_pins": {
+      "path": "docs/evidence/g0-pyyaml-libyaml-source-pins-20261206.json",
+      "sha256": "c0d3362a9c19dee27718f95cce2791efb65c5c37c5890cc1bcf0b46db3b9fb7a",
+      "git_blob_sha1": "bd9c8e243a3d01c8fd79ec371411a908631382c1"
+    },
+    "host_resource_observation": {
+      "path": "docs/evidence/g0-host-resource-observation-20261206T081509Z.json",
+      "sha256": "26ca90c11fc78c9e3452c296e0dd81bd8ca23617929cd5876fcc096d24acc759",
+      "git_blob_sha1": "27b638fd22eb7e0a2d5d53dda7a8cdb3a07dddc7"
     }
   },
   "gates": {
@@ -128,7 +148,8 @@
         "No model, tokenizer, embedding or quantized payload was acquired or executed.",
         "Bekko public model-card base-model license chain is documented, but exact base checkpoint revisions used during fine-tuning, ONNX artifact inclusion and conversion lineage remain unresolved.",
         "Qwen3-4B and Qwen3-4B-Base public model-card/LICENSE sources are pinned; exact weight/tokenizer artifact provenance, training-data rights and consumed base checkpoint revision remain unverified.",
-        "Bekko ONNX Runtime dependency is absent from the fixed 35-wheel candidate lock."
+        "Bekko ONNX Runtime dependency is absent from the fixed 35-wheel candidate lock.",
+        "Five exact public model tree responses and 33 configured file/license metadata references are pinned; local bytes, selected profile, conversion/training provenance and permissions remain unverified."
       ],
       "status": "blocked"
     },
@@ -172,10 +193,11 @@
         "wsl_root_disk_free_bytes": 807094562816
       },
       "remaining": [
-        "Current host and WSL RAM both fail the Qwen 0.6B CPU FP32 admission threshold.",
+        "At the paired 00:52 UTC snapshot, host and WSL RAM both failed the Qwen 0.6B CPU FP32 admission threshold.",
         "No model inference or formal performance measurement was run.",
         "Numeric p50/p95/index build/update budgets remain unapproved pending dev baseline and independent preregistration.",
-        "Test144 remains custodian-held and was not accessed."
+        "Test144 remains custodian-held and was not accessed.",
+        "At 08:15:09 UTC a separate Windows-only observation found available RAM 1744121856 bytes, below both the existing 3 GiB non-LLM host minimum and Qwen 0.6B 6120513720-byte estimate. WSL was not observed; no full admission or measurement credit."
       ],
       "status": "blocked"
     },
@@ -239,7 +261,8 @@
         "NumPy and Torch native third-party inclusion/link/notice census remains unverified.",
         "Eleven NumPy/OpenBLAS/LAPACK/GCC candidate public text pins add source-license and recipe evidence, not actual native inclusion or toolchain identity.",
         "Torch RC run 23370825618 has successful Python 3.12 CPU build/test/upload jobs; two publisher S3 HEAD checksum metadata values match the locked digest, and RC object time falls within the upload job. Job steps, authenticated artifact transfer, exact checkout/materials and actual payload digest remain unverified.",
-        "SymPy AUTHORS is attribution evidence, not a standalone license grant; CPython final license source revision and inherited-code mapping remain unresolved."
+        "SymPy AUTHORS is attribution evidence, not a standalone license grant; CPython final license source revision and inherited-code mapping remain unresolved.",
+        "Torch candidate 35 direct gitlinks, one nested gitlink and 12 public source pins, and PyYAML/LibYAML seven candidate source pins, do not establish actual build/cache inputs, native inclusion, generated notices or rights."
       ],
       "status": "blocked"
     }
