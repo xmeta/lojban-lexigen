@@ -49,6 +49,10 @@ jobs:
               "tools/g0_selected_answer_preflight.py": "f13117658e8efddc86ca7b4e0a1fd0acef54304d56434fcf0513cd0162a94368",
               "tools/test_g0_selected_answer_preflight.py": "d315627daa98731bf47d4afd9081f53b788cfdc674e6d9948307672ba09688bb",
               "tools/test_full_receipt_approval_trust_v2.py": "01259b74c212c767e379a8ff55725a0681b4710f014c90d435c38ef3ab6abdac",
+              "tools/verify_product_user_trusted_chain_v2.py": "33d18fdb153f04ee7dd0fc3ce1cb468e241147c4e07c2f08add9454ec24c64a5",
+              "tools/test_verify_product_user_trusted_chain_v2.py": "223b02919870ae2fbcecb12f8e991b9cd63bd59bd6c1f7337962a9d7124473f8",
+              "tools/verify_product_quality_chain_v2.py": "1dbe3658799e580679efe0e718ff748349baac0a72f7d3af7531908dc105dde3",
+              "tools/test_verify_product_quality_chain_v2.py": "0741b6d80bcb081d11e5d1a8bd18b93f2a944613b8af69653c9582b4291746c0",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -262,6 +266,10 @@ jobs:
           python3 -B -S tools/verify_product_user_chain_v2.py --help
           python3 -B -S tools/test_preflight_approval_trust_v2.py
           python3 -B -S tools/test_full_receipt_approval_trust_v2.py
+          python3 -B -S tools/test_verify_product_user_trusted_chain_v2.py
+          python3 -B -S tools/verify_product_user_trusted_chain_v2.py --help
+          python3 -B -S tools/test_verify_product_quality_chain_v2.py
+          python3 -B -S tools/verify_product_quality_chain_v2.py --help
           python3 -B -S tools/preflight_approval_trust_v2.py --help
           python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_lifecycle_v2 as v; assert len(v.sources()) == 28'
           bash -n tools/product_user_lifecycle_v2.sh
