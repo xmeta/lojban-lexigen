@@ -463,6 +463,13 @@ jobs:
           printf '%s\n' '4f5caf5f37d90d0cc1858277daa7af7828334c0d467e0c5c73aafd6f74fb2dd1  tools/product_external_dependency_claim_intake_v1.py' 'e20e424fac0ca6f8e3af964f37323d98d2ce884abef44d21d3c41bd626fafdda  tools/test_product_external_dependency_claim_intake_v1.py' '1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac  tools/product_joint_external_request_v1.py' 'e10f4efa9c3b730f0a4c235bcb0cfa63e0e79228b4839399cae13eb294432037  tools/run_product_managed_entry_v5.py' '3f1e185c19eb5cb0ff5e6fd81f530559e0f20417bad355c2ad5096535b73c6f3  tools/test_product_joint_external_request_v1.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_external_dependency_claim_intake_v1.py
           python3 -I -B -S tools/test_product_joint_external_request_v1.py
+      - name: Fixed prospective quality and selected wheel SBOM runtime claims
+        run: |
+          set -euo pipefail
+          printf '%s\n' '9ea7e4c85674de3dcf0b9e92bbb48efe84bda3f526d29236ab72596f55413aba  tools/product_external_quality_plan_claim_intake_v1.py' 'df7d171091078fc8a217e23e6274c8fd4b07c94c00b8ae4a799c5b564291e059  tools/test_product_external_quality_plan_claim_intake_v1.py' 'd4a52ee7a9bcb29a52765f9d910f7f49dd19bda029792a130d87df1fffa58759  tools/product_external_sbom_runtime_claim_intake_v1.py' 'b010955251f154e0ea7c5c4bd80b72f0bd78c008f57ff9c9ca51a339233096e4  tools/test_product_external_sbom_runtime_claim_intake_v1.py' '0f5d4b7f1779ebbda7f6b3ce6e4fe65cbc6c3594153d2638856695f050215b39  tools/run_product_managed_entry_v6.py' '9c62306ab09b19a3a93a20a9d0d1b05929b43b0ce6e1e14f4fc8446be25283f3  tools/test_product_managed_entry_v6.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_external_quality_plan_claim_intake_v1.py
+          python3 -I -B -S tools/test_product_external_sbom_runtime_claim_intake_v1.py
+          python3 -I -B -S tools/test_product_managed_entry_v6.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
