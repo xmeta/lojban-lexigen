@@ -58,3 +58,7 @@ v1のsource/receipt/adoption/lifecycle契約は変更しない。v2は、v1 insp
 `python -B -S tools/verify_product_user_chain_v2.py --help` で全pin引数を確認する。`--attempt N --step 0|1|2`、共通5外部SHA、採用packet/approval/evidenceの3 SHA、step1ではさらにstep1 packet/approval/evidenceの3 SHA、step2ではさらにstep2の3 SHAを外部から指定する（8/11/14 pin）。指定した履歴末端のみを検証する。step0は採用、step1は編集または直接取消、step2は編集後取消。重複引数・欠落・未知pinや前段不一致を拒否する。
 
 既存採用・lifecycleの `validate` 本体と独立SQL/FTS/history/lookup/export検証を再利用し、全前段receiptと承認を再検証する。現在の実行許可ゲート（GPU probeを含む）は呼ばず、Windows上の既存3 GiB RAM/4 GiB diskの読取用床条件と記録済み資源・隔離条件を確認する。CLIはPython audit hookで書込・subprocess・network・非immutable SQLite接続を拒否（OS sandbox/VFSではない）。結果はstdout JSONのみ、対象snapshotの履歴・状態・完全一致対象語・FTS term・export対象・capture SHAを返す。選択snapshotの証拠であり、全体最新性、時刻失効、本人認証、現在の実行許可、正式評価を証明しない。合成試験5件（4履歴末端、実一時SQLite、mockされたhost/native capture）、原本不変。v1/v2変異操作と固定契約は変更しない。
+
+### v2 mixed nonexact path — 公開実CLI回帰
+
+`tools/product_user_chain_public_e2e_v2.py` はCI内の既存locked/offline build済み公開CLIと分離されたRust test-only morphology bridgeを使用する。一時合成原本3行から非完全一致既存2語義を全件明示棄却→fresh baseline/replay→合法候補→別途v2明示承認→登録→編集→取消を結合し、実SQLiteの4 immutable snapshots、lookup/history/export/FTS差分、既存v2のpure decision/approval/SQL validator、旧・改変・欠落・完全一致棄却拒否、production morphology pin拒否を検証する。fixture digest/packet projectionは真正なoperational R/Q receiptに渡さない。既存のfull receipt合成試験と補完関係にあり、本番Q/DB、本人認証、時刻失効、正式品質・性能・権利・配布の証明ではない。G0全8ゲート、既存v1/v2製品sourceと固定証拠は不変。
