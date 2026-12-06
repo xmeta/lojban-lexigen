@@ -445,6 +445,12 @@ jobs:
           python3 -I -B -S tools/test_product_external_model_claim_intake_v1.py
           python3 -I -B -S tools/test_product_managed_entry_v2.py
           python3 -I -B -S tools/test_product_synthetic_competing_proofs_v1.py
+      - name: Fixed owned edit/revoke request preparation and managed entry v3
+        run: |
+          set -euo pipefail
+          printf '%s\n' '6119a9e9863355c8ec97438f2977205496755df3ce09b0e0dabbd54f422c02e0  tools/product_external_request_prepare_v2.py' '4e64cc7a7aef6d4bd175b963c38be0debcc15f0c4cfe1bf385470ee5a2581c96  tools/test_product_external_request_prepare_v2.py' 'cfee55ee4a38924729289fbe0c6f213d43d74a1ab6ccaac27755e057d4fd420a  tools/run_product_managed_entry_v3.py' 'e0aafa748f3e5df6458151afb1e7e970c1f2c909128b0f2b1630f21c91f548c5  tools/test_product_managed_entry_v3.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_external_request_prepare_v2.py
+          python3 -I -B -S tools/test_product_managed_entry_v3.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
