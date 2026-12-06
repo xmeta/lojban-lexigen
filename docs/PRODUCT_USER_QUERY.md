@@ -62,3 +62,9 @@ v1のsource/receipt/adoption/lifecycle契約は変更しない。v2は、v1 insp
 ### v2 mixed nonexact path — 公開実CLI回帰
 
 `tools/product_user_chain_public_e2e_v2.py` はCI内の既存locked/offline build済み公開CLIと分離されたRust test-only morphology bridgeを使用する。一時合成原本3行から非完全一致既存2語義を全件明示棄却→fresh baseline/replay→合法候補→別途v2明示承認→登録→編集→取消を結合し、実SQLiteの4 immutable snapshots、lookup/history/export/FTS差分、既存v2のpure decision/approval/SQL validator、旧・改変・欠落・完全一致棄却拒否、production morphology pin拒否を検証する。fixture digest/packet projectionは真正なoperational R/Q receiptに渡さない。既存のfull receipt合成試験と補完関係にあり、本番Q/DB、本人認証、時刻失効、正式品質・性能・権利・配布の証明ではない。G0全8ゲート、既存v1/v2製品sourceと固定証拠は不変。
+
+### v2外部承認の信頼・鮮度preflight（2026-12-06）
+
+`tools/preflight_approval_trust_v2.py` は独立に固定した6 canonical JSON文書 policy/context/subject/result/packet/approval を各SHA256で束縛し、既存v2 adoption/lifecycleのpure approval validatorと外部pin censusを再利用する。4 operation/step（adopt、step1 edit/direct revoke、step2 revoke）、attempt/sense/DB/lineage、subject/issuer/key ID+fingerprint/algorithm、verifier/time/revocation/replay source identity、外部署名検証結果・signature digest、失効/nonce status、外部時刻とpolicy指定の半開区間・最大有効期間・結果ageを照合。自己verifier label、未知/重複/不一致・期限切れ/未来/古い結果・撤回/nonce使用済み・改変/不正前任を拒否する。10合成試験、28固定継承source+自身（29）。
+
+CLI `python -B -S tools/preflight_approval_trust_v2.py --help`。各6 nameについて `--document NAME=JSON_PATH --pin NAME=EXTERNAL_SHA256` を一度ずつ与える。対象は事前screen済みmetadataのみ。出力は supplied evidence の整合性であり、実署名検証、trust anchor、本人/独立発行主体認証、信頼時刻の取得、ライブ失効確認、nonce予約/消費、実DB/前任receipt検証、再生防止強制、本番変更許可ではない。全てfalse。syntheticとexternal_assertionのmodeは混在拒否するが、external-labelled合成claimの真正性は判定できない。外部policy・信頼アンカー・独立検証器・時刻/失効/replay状態と別の運用enforcementが必要。既存v1/v2変異経路・G0証拠・正式品質/性能基準は不変。
