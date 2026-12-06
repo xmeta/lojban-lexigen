@@ -383,6 +383,12 @@ jobs:
           set -euo pipefail
           python3 -I -B -S tools/run_product_synthetic_indexed_workflow_v4.py self-test
           python3 -I -B -S tools/run_product_synthetic_indexed_workflow_v4.py --help
+      - name: G0 fixed synthetic projection content lineage v2
+        run: |
+          set -euo pipefail
+          printf '%s\n' '525c097ba7c81c8d50f5a2f197447368da537117ca7be04851add6b2929307d0  tools/g0_synthetic_projection_content_lineage_v2.py' '85e724c70c0fc6cdb8a77645f772d24ca48d2790e33de97f82f3a49cc55cde3c  tools/test_g0_synthetic_projection_content_lineage_v2.py' | sha256sum -c -
+          python3 -I -B -S tools/test_g0_synthetic_projection_content_lineage_v2.py
+          python3 -I -B -S tools/g0_synthetic_projection_content_lineage_v2.py --fixture
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
