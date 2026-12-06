@@ -269,10 +269,10 @@ def main(argv=None):
     parser.add_argument('--bundle-sha256',action='append',help='admission only: bounded joint metadata on stdin, always denied')
     args=parser.parse_args(argv)
     try:
-        require((args.mode=='admission' and args.bundle_sha256 is not None and len(args.bundle_sha256)==1)
-            or (args.mode!='admission' and args.bundle_sha256 is None),'mode/pin mismatch')
         if args.mode!='self-test':
             sys.stdin.reconfigure(encoding='utf-8',errors='strict');sys.stdout.reconfigure(encoding='utf-8',errors='strict')
+        require((args.mode=='admission' and args.bundle_sha256 is not None and len(args.bundle_sha256)==1)
+            or (args.mode!='admission' and args.bundle_sha256 is None),'mode/pin mismatch')
         require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,'use python -I -B -S')
         o=pinned_official();j=o.load_joint();prev=j.load_prior();prior=prev.fixed_prior();g=prior.load_guard()
         pins=dict(g.PINS,**g.REVIEW_PINS,**prior.NEW,**prev.NEW)

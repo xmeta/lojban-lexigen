@@ -88,7 +88,7 @@ jobs:
               "tools/test_product_v2_official.py": "2946799a9f40346e3d7b4984b79b8706d1e4adc9b5586b2e0d40f7bc88a44bd2",
               "tools/run_product_v2_official_admission.py": "a3fe13780186187fb5eac2a7c62fed1526263433f87db3d25397684ebee0ae20",
               "tools/test_product_v2_official_admission.py": "699e2d153d333ffe333b7cd4fd415abab5eeb79c0047c5b8e2c95fb534339468",
-              "tools/run_product_v2_synthetic_workflow.py": "6d4b365e78d3c9dc0aee378af45195aee8ad8373e5c8c54c9589b1ecf7e5f1d3",
+              "tools/run_product_v2_synthetic_workflow.py": "dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae",
               "tools/test_product_v2_synthetic_workflow.py": "043e030f1a0864652f78b9e9a02ef02acd22e03967ccda38286685ef455540d3",
               "tools/product_synthetic_custodian_restart_probe_v4.py": "ded6a133313ed959ca6ce0fcd6f9223b96059a5a8c6cdb21cbc76fa5bd0de3",
               "tools/test_product_synthetic_custodian_restart_probe_v4.py": "0a7903c1405abcf6a55cd262b5210e8cc94d8d123cee72a7d446680c04e24b62",

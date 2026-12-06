@@ -6,7 +6,7 @@ Base main: `3458b930a76e57ceedb91f0014adee37045c528e`, tree `67d582e9efcbd77367e
 
 | Path under tools/ | Git blob | SHA256 |
 |---|---|---|
-| run_product_v2_synthetic_workflow.py | `b5501a53c9d266a056a2af9442e1dc138ed5b629` | `6d4b365e78d3c9dc0aee378af45195aee8ad8373e5c8c54c9589b1ecf7e5f1d3` |
+| run_product_v2_synthetic_workflow.py | `89519f278eba2377cae9abbe3f4fe27c4d061f7b` | `dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae` |
 | test_product_v2_synthetic_workflow.py | `bf8f5d25dae834852ad97804358575117937e4b0` | `043e030f1a0864652f78b9e9a02ef02acd22e03967ccda38286685ef455540d3` |
 | product_synthetic_custodian_restart_probe_v4.py | `610079cdfe5615028eeef4d7ca75c2307a52a5b3` | `ded6a133313ed959ca6ce0fcd6f9223b96059a5a8c6cdb21cbc76fa5bd0de3` |
 | test_product_synthetic_custodian_restart_probe_v4.py | `9a1af9b8ef98e91e6890c9c406b3a1acb0279b5f` | `0a7903c1405abcf6a55cd262b5210e8cc94d8d123cee72a7d446680c04e24b62` |
@@ -28,3 +28,5 @@ Base main: `3458b930a76e57ceedb91f0014adee37045c528e`, tree `67d582e9efcbd77367e
 ## G0
 
 Fixed residual ledger blob `8f6b753a357ff41afa156a68508bbaf4e5143999` unchanged. All 8 gates blocked; gold_set_count=0, freeze=false, freeze_allowed=false, formal_gate=false, formal_g0_accepted=false; execution and redistribution 0/35, no real artifacts or actual inference or formal evaluation. No protected payload access, dependency download or local Cargo build. No legal permission asserted. See existing residual ledger for gate-specific blockers. #1 and #65 remain OPEN.
+
+Final integration local attempt: 8/9 passed, including actual partial admission. Windows malformed CLI rejection emitted before UTF-8 setup, causing one decoding error. Fixed ordering and rerun required; no success inferred.
