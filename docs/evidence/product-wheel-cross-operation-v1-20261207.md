@@ -1,0 +1,11 @@
+# Actual wheel cross-operation subject separation (2026-12-07 JST)
+
+Additive test-only follow-up in PR #122, initial exact HEAD `13b98c03f1a90c358e7ab3239c2fce887b6fca5e`, tree `e514ab4a13681ea109a2ad01ef748633edd24c10`. Existing five sources and prior versions unchanged. The new test uses fixed public synthetic fixtures, no real assets, authenticated external trust or actual rights.
+
+- New test: `tools/test_product_wheel_cross_operation_v1.py`, 7,286 bytes, Git blob `3cb58b664875f86046c51f99f95b2c39091d2932`, SHA256 `ff7f8135d498cfa0ba28a5eefe5a78cb673df94c44e0a4c1d73819c5043abd2f`.
+- Windows isolated `python -I -B -S tools/test_product_wheel_cross_operation_v1.py`: 1/1 PASS, exit 0, 416.739 seconds. Exact public scratch census 192 blobs. Initial scratch omitted `docs/EVALUATION_PROTOCOL.md` and rejected at the entry boundary; copying the exact fixed public blob fixed the fixture, without changing source.
+- Actual managed revoke preparation and separately consented synthetic setup adoption; target revoke remains undispatched, DB bytes unchanged. Complete and wheel prepare/intake deny revision 1. Separately constructed adopt proof at revision 0 and actual complete/wheel validators also deny. Distinct proof, nonce, complete and wheel subjects verified.
+- Valid independently obtained adopt claims with correct digest fail against revoke complete evidence. Coherently reattached prospective claims can obtain a new denied subject but cannot reuse the old wheel subject. The old complete subject cannot stand in for the wheel-domain subject even with a coherently recomputed digest. Structure is not signature authentication or persistent replay protection.
+- Existing edit, source swap, malformed JSON, actual offline socket denial, prior capture swap, statement abort and OS-lock tests remain fixed. The OS lock test verifies byte identity, six logical tables and absence of journal; persisted schema identity follows byte identity. No multi-custodian, live recovery, real archive or formal acceptance claim.
+
+Mandatory CI adds a separate source-pin and test step; previous CI steps, the rights-gated skip and all existing product sources are unchanged. G0 0/8, wheel archive/execute/redistribution 0/35, freeze and formal flags false, gold=0.
