@@ -8,7 +8,7 @@ Base main: `3458b930a76e57ceedb91f0014adee37045c528e`, tree `67d582e9efcbd77367e
 |---|---|---|
 | run_product_v2_synthetic_workflow.py | `89519f278eba2377cae9abbe3f4fe27c4d061f7b` | `dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae` |
 | test_product_v2_synthetic_workflow.py | `bf8f5d25dae834852ad97804358575117937e4b0` | `043e030f1a0864652f78b9e9a02ef02acd22e03967ccda38286685ef455540d3` |
-| product_synthetic_custodian_restart_probe_v4.py | `610079cdfe5615028eeef4d7ca75c2307a52a5b3` | `ded6a133313ed959ca6ce0fcd6f9223b96059a5a8c6cdb21cbc76fa5bd0de3` |
+| product_synthetic_custodian_restart_probe_v4.py | `610079cdfe5615028eeef4d7ca75c2307a52a5b3` | `ded6a133313ed959ca6ce0fcd6f9223b96059a5a8c6cdb21cbcbc76fa5bd0de3` |
 | test_product_synthetic_custodian_restart_probe_v4.py | `9a1af9b8ef98e91e6890c9c406b3a1acb0279b5f` | `0a7903c1405abcf6a55cd262b5210e8cc94d8d123cee72a7d446680c04e24b62` |
 | build_product_synthetic_stage_v2.py | `d4b0fed9d8cfcbac8f4ea3d2658d0cd4e91bc33d` | `18713d1152234ae5cb2b8eab85ec0086c99288e56a464c5561cf58ed1c3cd41b` |
 | product_synthetic_stage_launcher_v2.py | `a4e24c11a06dbb6748607640c19416ab22c5ca52` | `4fa80a0af606f00989019ddfb41b582ae68d4431c6f21171efdcae768119edf2` |
@@ -30,3 +30,5 @@ Base main: `3458b930a76e57ceedb91f0014adee37045c528e`, tree `67d582e9efcbd77367e
 Fixed residual ledger blob `8f6b753a357ff41afa156a68508bbaf4e5143999` unchanged. All 8 gates blocked; gold_set_count=0, freeze=false, freeze_allowed=false, formal_gate=false, formal_g0_accepted=false; execution and redistribution 0/35, no real artifacts or actual inference or formal evaluation. No protected payload access, dependency download or local Cargo build. No legal permission asserted. See existing residual ledger for gate-specific blockers. #1 and #65 remain OPEN.
 
 Final integration local attempt: 8/9 passed, including actual partial admission. Windows malformed CLI rejection emitted before UTF-8 setup, causing one decoding error. Fixed ordering and rerun required; no success inferred.
+
+Initial PR CI failed at source pin verification (v4 digest transcription omitted two hex characters); corrected using recomputed all-nine local hashes, with new exact-head review/CI required.

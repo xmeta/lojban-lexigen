@@ -90,7 +90,7 @@ jobs:
               "tools/test_product_v2_official_admission.py": "699e2d153d333ffe333b7cd4fd415abab5eeb79c0047c5b8e2c95fb534339468",
               "tools/run_product_v2_synthetic_workflow.py": "dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae",
               "tools/test_product_v2_synthetic_workflow.py": "043e030f1a0864652f78b9e9a02ef02acd22e03967ccda38286685ef455540d3",
-              "tools/product_synthetic_custodian_restart_probe_v4.py": "ded6a133313ed959ca6ce0fcd6f9223b96059a5a8c6cdb21cbc76fa5bd0de3",
+              "tools/product_synthetic_custodian_restart_probe_v4.py": "ded6a133313ed959ca6ce0fcd6f9223b96059a5a8c6cdb21cbcbc76fa5bd0de3",
               "tools/test_product_synthetic_custodian_restart_probe_v4.py": "0a7903c1405abcf6a55cd262b5210e8cc94d8d123cee72a7d446680c04e24b62",
               "tools/build_product_synthetic_stage_v2.py": "18713d1152234ae5cb2b8eab85ec0086c99288e56a464c5561cf58ed1c3cd41b",
               "tools/product_synthetic_stage_launcher_v2.py": "4fa80a0af606f00989019ddfb41b582ae68d4431c6f21171efdcae768119edf2",
