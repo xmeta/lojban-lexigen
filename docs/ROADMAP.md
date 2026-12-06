@@ -379,3 +379,11 @@ CLI `python -B -S tools/preflight_approval_trust_v2.py --help`。各6 nameにつ
 - #96統合済み main `82ad917bc333bdf61896d5aa47ee3baf7eb525ec`、独立APPROVE 6210443404、PR/main CI 47644836889 / 47645269528 SUCCESS。新規の実行前境界、承認セッション、固定ソースランチャーと合成試験の内容・source pinは [証拠追補](evidence/g0-v2-admission-session-20261206.md) を参照。
 - 実既存G0/モデル/依存/Provenance検証器を接続し、操作要求と準備済み承認の整合性を判定。既存品質・測定・trustは完了済み合成履歴の別途検証に限定。76 source pins、14/14 local synthetic PASS。日本語対話CLIは閲覧・選択・別途同意の準備まで、実行・DB変更・承認ファイル発行なし。旧v1/v2 byte不変、旧入口の全体置換・真正な実行admissionは未完。
 - 全8 G0 gate BLOCKED、archive/execute/redistribute 0/35、formal quality/performance 0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。#1/#65/#61 OPEN。正式数値予算・seed・反復契約変更なし。
+
+
+## v2 明示同意・原子的SQLiteと子プロセス復旧（2026-12-06）
+
+- #98統合済み main `d5427ce511a985367e0a6e186b3c6d09fbaaf84f`、独立APPROVE 6210685509、PR/main CI 47650555914 / 47651013641 SUCCESS（143成功・1意図的skip・0失敗）、82 source pins、新規15/15 PASS（7.630s / 5.044s）。[固定証拠追補](evidence/g0-v2-synthetic-authorized-service-20261206.md)。10関連Issueに各1コメント同期済み。
+- 公開合成専用の明示同意→実#97 runtime/trust metadata検証→sandbox HMAC permit→BEGIN IMMEDIATE→履歴/FTS/lookup、revision・nonce replay拒否・rollback/競合。全4操作の新規本番入口はfail-closed。旧入口、真正な外部認可、歴史的DBとの厳密な前任hash結合、本番DBは未達。
+- 新規監督プロセス存続下の合成復旧probe（local 6/6 PASS、22.838s）：独立OS子プロセスでcommit前crash、commit後ACK喪失、再起動後同一DBのreplay拒否を検証。監督プロセス自体の再起動・鍵/nonceの全サービス永続性・本人認証・OS sandboxは未証明。新規probe自身のCI/独立査読/統合はこの記録では先取りしない。
+- 次の優先：全サービス再起動/耐久nonce、真正な認証と実行許可、旧直接経路の全体強制、実DB前任bindingとnative形態/FTS互換、G0残証拠。合成fixtureから正式品質/性能/権利へ昇格しない。
