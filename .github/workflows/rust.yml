@@ -427,6 +427,11 @@ jobs:
           set -euo pipefail
           printf '%s\n' '39e20bc6e51d928b4c2a5b96485988150ed6523ac1e081251394dc5b89a390e0  tools/product_synthetic_operation_witness_v1.py' '6e1cecf1cc41ac288dc8c7a3ad760c5e6ee117992a60ee268fa2fbfd28434cae  tools/run_product_synthetic_operation_boundary_v6.py' '381cdac279441482c107af109a4fe2e70fa9d9c20cd66a6d03777d77ad69a7d9  tools/test_product_synthetic_operation_witness_v1.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_synthetic_operation_witness_v1.py
+      - name: Fixed synthetic service-internal witness v2
+        run: |
+          set -euo pipefail
+          printf '%s\n' '5e0de8b18c58f43570bf315ac0cddacd0ba331eb73d1c0dc4b1d3a05761d9bb6  tools/product_synthetic_service_witness_v2.py' '90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9  tools/run_product_synthetic_operation_boundary_v7.py' 'e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d  tools/test_product_synthetic_service_witness_v2.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_synthetic_service_witness_v2.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
