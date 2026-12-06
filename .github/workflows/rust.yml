@@ -80,6 +80,10 @@ jobs:
               "tools/run_product_v2_service.py": "b6b763413dea03919ff8880681aeb2dbff771866103132f0e0c3825b48a1ff21",
               "tools/product_synthetic_recovery_probe_v2.py": "14fb06c4d081137a622f01c8f89a462c8bebd38da30024e18e0e3c8cf363e80f",
               "tools/test_product_synthetic_recovery_probe_v2.py": "446b9562bf11cd655d886d03d3f0f1e599fd1142731613f80f3de3385d21ac65",
+              "tools/run_product_v2_joint_admission.py": "f0607ed23a6ac15bfe30ee1674d1ef337d5ff85867049da2651b85fdf4cbca21",
+              "tools/test_product_v2_joint_admission.py": "3d74f3183a363e00f7965f487cffb8b78ba6031770027819eb3d43540fc341db",
+              "tools/product_synthetic_durable_restart_probe_v3.py": "309aebf3638ae010b6d92dcc065744aaa70999d575d68ca02d752be9fdea0490",
+              "tools/test_product_synthetic_durable_restart_probe_v3.py": "604acc74552d3caec9b504356700f8a70a329e7c920d8776f2e67d63746bfe5c",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -317,6 +321,13 @@ jobs:
           python3 -I -B -S tools/run_product_v2_service.py --help
       - name: Public synthetic supervised subprocess recovery probe
         run: python3 -B -S tools/test_product_synthetic_recovery_probe_v2.py -v
+      - name: Product v2 dual-role candidate admission (public synthetic only)
+        run: |
+          set -euo pipefail
+          python3 -I -B -S tools/run_product_v2_joint_admission.py --self-test
+          python3 -I -B -S tools/run_product_v2_joint_admission.py --help
+      - name: Public synthetic complete service-process restart probe
+        run: python3 -B -S tools/test_product_synthetic_durable_restart_probe_v3.py -v
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
