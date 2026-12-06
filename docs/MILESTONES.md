@@ -130,3 +130,10 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 - 生成Qwenと埋め込みBekkoを併用する明示的経路向け結合admission。実#97/#98検証、共通target/environment/evidence kind、操作別trust、供給済みwheel metadataの固定35台帳照合。ONNX Runtime欠落により結合依存受入は不可。本番全操作拒否、既存source pin不変。8/8 local synthetic PASS（32.418s）。
 - v3公開合成サービス再起動probeは外部試験ハーネスだけが限定capability/鍵/観測済みjournal prefixを保持し、全サービスOSプロセスの終了・再生成、同一DBでのcommit前crashと再試行、commit後ACK喪失/replay拒否、全journal・履歴・FTS・schema/FK検証を実証。10/10 local PASS（29.046s）。ハーネス消失・未観測commitの巻戻し・電源喪失・本番認可の保証なし。
 - この記録は新規差分のローカル結果であり、その正式査読・CI・統合を先取りしない。旧直接入口の全体封鎖、実DB・真正外部認可、G0 8/8 BLOCKED、実archive/execute/redistribute 0/35、正式独立暗号検証0、正式品質/性能/配布未成立。`gold_set_count=0`, `freeze=false`, `freeze_allowed=false`, `formal_gate=false`, `formal_g0_accepted=false`。#1/#65/#61 OPEN維持。
+
+
+## v2 公式入口の固定source censusと結合admission（2026-12-06）
+
+- #100統合済み main `98eb696561451f0be5fe34a1437995b4eb4ef3da`、独立APPROVE 6210823538、PR/main CI 47653640751 / 47654134479 SUCCESS（各146成功・1意図的skip・0失敗、main 8/8結合admission・10/10耐久復旧）。10関連Issue同期済み。[固定証拠追補](evidence/g0-v2-official-joint-route-20261206.md)。
+- 新公式入口は既知25公開ソースのblob/SHA256固定censusを検証→実#100/#97/#98結合admission→census再検証。対応resolve/adopt/edit/revokeのみ、本番すべて拒否。旧直接Python/shell/Rust入口・lookup/history・binary/distributionの全体強制は未保証。10/10 local PASS（22.509s、85捕捉Python）、実stdin正常合成bundleはexit2 BLOCKED（Bekko missing_profile_roots）、不正bundleはexit2 REJECTED。
+- この記録は新規差分のローカル検証であり、自身の正式査読・統合・CIを先取りしない。G0全8ゲートBLOCKED、実archive/execute/redistribute 0/35、正式独立暗号検証0、正式品質/性能/配布未成立。`gold_set_count=0`, `freeze=false`, `freeze_allowed=false`, `formal_gate=false`, `formal_g0_accepted=false`。#1/#65/#61 OPEN維持。

@@ -84,6 +84,10 @@ jobs:
               "tools/test_product_v2_joint_admission.py": "3d74f3183a363e00f7965f487cffb8b78ba6031770027819eb3d43540fc341db",
               "tools/product_synthetic_durable_restart_probe_v3.py": "309aebf3638ae010b6d92dcc065744aaa70999d575d68ca02d752be9fdea0490",
               "tools/test_product_synthetic_durable_restart_probe_v3.py": "604acc74552d3caec9b504356700f8a70a329e7c920d8776f2e67d63746bfe5c",
+              "tools/run_product_v2_official.py": "1a632fb20b2cb3cc578c58b407e077771b8d7eb53c05a08f7cc35a876c391344",
+              "tools/test_product_v2_official.py": "2946799a9f40346e3d7b4984b79b8706d1e4adc9b5586b2e0d40f7bc88a44bd2",
+              "tools/run_product_v2_official_admission.py": "a3fe13780186187fb5eac2a7c62fed1526263433f87db3d25397684ebee0ae20",
+              "tools/test_product_v2_official_admission.py": "699e2d153d333ffe333b7cd4fd415abab5eeb79c0047c5b8e2c95fb534339468",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -328,6 +332,11 @@ jobs:
           python3 -I -B -S tools/run_product_v2_joint_admission.py --help
       - name: Public synthetic complete service-process restart probe
         run: python3 -B -S tools/test_product_synthetic_durable_restart_probe_v3.py -v
+      - name: Official v2 fixed route inventory and joint admission (public synthetic only)
+        run: |
+          set -euo pipefail
+          python3 -I -B -S tools/run_product_v2_official_admission.py --self-test
+          python3 -I -B -S tools/run_product_v2_official_admission.py --help
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
