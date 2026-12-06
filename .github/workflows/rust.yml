@@ -407,6 +407,11 @@ jobs:
           set -euo pipefail
           printf '%s\n' 'abde77315cb8e23f3bff331d8f9afd84a126867bcb97519de0f2c67b109846be  tools/run_product_synthetic_stage_bridge_v1.py' 'cae25580a45439536e1220f57079c4cb5d438dd71b9fdb2ef841309e2a9127b8  tools/test_product_synthetic_stage_bridge_v1.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_synthetic_stage_bridge_v1.py
+      - name: Fixed Bekko known-root partial metadata projection v1
+        run: |
+          set -euo pipefail
+          printf '%s\n' '1b110cfebbc70dd0ded293b608dc9ae44d598596204897c41f90edfa069c5005  tools/g0_bekko_known_root_projection_v1.py' '2359a2abe41ab388a5da43d300a90f6d6243de32835d9e67023fdcd11cc7e289  tools/test_g0_bekko_known_root_projection_v1.py' | sha256sum -c -
+          python3 -I -B -S tools/test_g0_bekko_known_root_projection_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
