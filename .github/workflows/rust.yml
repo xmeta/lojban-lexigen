@@ -484,6 +484,11 @@ jobs:
           python3 -I -B -S tools/test_product_wheel_claim_subject_v1.py
           python3 -I -B -S tools/test_product_managed_entry_v8.py
           python3 -I -B -S tools/test_product_synthetic_os_lock_contention_v1.py
+      - name: Fixed actual wheel cross-operation subject separation
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'ff7f8135d498cfa0ba28a5eefe5a78cb673df94c44e0a4c1d73819c5043abd2f  tools/test_product_wheel_cross_operation_v1.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_wheel_cross_operation_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
