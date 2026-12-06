@@ -159,3 +159,7 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 ### v2別途明示承認・限定登録（2026-12-06）
 
 別scope・外部approval pin、全候補棄却証拠保持、fresh baseline/replay、原本不変、独立SQLite/FTS/履歴/lookup/export検証、quarantineを実装。合成試験11/11成功、実Q/本番DB/正式品質・性能・権利は未検証。v2編集取消と時刻ベースの有効期限契約は別追補。既存v1固定証拠、G0全8 gate BLOCKED、gold0、freeze=falseを維持。
+
+### v2限定編集・取消・履歴（2026-12-06）
+
+`tools/product_user_lifecycle_v2.py` / `.sh` は別途明示承認、採用receiptと原本DBの固定、編集後の別receiptに基づく取消、原本・前段候補の不変性、独立SQLite/FTS/履歴/lookup/export検証と失敗隔離を結合する。対象は採用後の1回の編集または直接取消、および編集後の1回の取消に限定。合成試験5件と採用→編集→取消の合成連鎖1件を追加。時刻ベース失効、利用者本人認証、実Q/WSL/本番DB、正式品質・性能・権利・配布は未検証。v1固定ソースと全G0 gate BLOCKEDを維持。
