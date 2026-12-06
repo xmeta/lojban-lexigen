@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-06",
+  "purpose": "Public model-card and license-source provenance only; not an execution or redistribution authorization",
+  "access_boundary": {
+    "public_metadata_and_text_only": true,
+    "model_weight_payload_accessed": false,
+    "tokenizer_payload_accessed": false,
+    "onnx_payload_accessed": false,
+    "inference_executed": false,
+    "dependency_or_model_weight_downloaded": false,
+    "rights_holder_contacted": false
+  },
+  "qwen3_4b": {
+    "repository": "Qwen/Qwen3-4B",
+    "fixed_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "declared_license": "apache-2.0",
+    "base_model_repository": "Qwen/Qwen3-4B-Base",
+    "base_model_relation": null,
+    "metadata_api_url": "https://huggingface.co/api/models/Qwen/Qwen3-4B/revision/1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_card": {
+      "path": "README.md",
+      "bytes": 16857,
+      "sha256": "71add1cd091c309b1cb1a6b943f2476eb2b004124b3bd1d32dcd0b24cc1abc47",
+      "git_blob_sha1": "2de5ee7eee214bb55ea33ec7505c5838a7adf7f6",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/README.md"
+    },
+    "license_file": {
+      "path": "LICENSE",
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/LICENSE",
+      "matches_existing_runtime_common_license_pin": true
+    },
+    "base_model_card": {
+      "repository": "Qwen/Qwen3-4B-Base",
+      "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+      "declared_license": "apache-2.0",
+      "base_model_relation": null,
+      "metadata_api_url": "https://huggingface.co/api/models/Qwen/Qwen3-4B-Base/revision/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+      "model_card": {
+        "path": "README.md",
+        "bytes": 2937,
+        "sha256": "9fd20ab531a1dc75ae18fcde658dd69d04173fdb93311091c38a7098e3d4b4a1",
+        "git_blob_sha1": "83a7f3264b60636c4c59377ac2024165f33bbb8f",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Base/blob/906bfd4b4dc7f14ee4320094d8b41684abff8539/README.md"
+      },
+      "license_file": {
+        "path": "LICENSE",
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Base/blob/906bfd4b4dc7f14ee4320094d8b41684abff8539/LICENSE",
+        "matches_qwen3_4b_license_blob": true
+      },
+      "artifact_association": "Qwen3-4B model-card metadata declares this base repository; the observed base repository card and license are pinned independently. The exact base checkpoint revision consumed by the Qwen3-4B training run is not declared."
+    },
+    "artifact_association": "The model card and LICENSE are pinned at the same exact repository revision as the configured Qwen3-4B candidate. Its base_model field names Qwen/Qwen3-4B-Base, but base_model_relation is null and the exact checkpoint revision consumed is unknown. This is repository-level source evidence, not verification that any local weight or tokenizer payload matches the repository files.",
+    "permissions": {
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    },
+    "unresolved": [
+      "model weight payload and exact artifact inclusion were not accessed or verified",
+      "tokenizer payload and exact artifact association remain unverified",
+      "training-data rights and provenance remain unverified",
+      "the exact Qwen3-4B-Base checkpoint revision consumed by the training run is not declared",
+      "conversion and quantization lineage remain unverified",
+      "project-specific execution and redistribution authorization remain false"
+    ]
+  },
+  "qwen_scope": {
+    "included_runtime_candidate": "Qwen/Qwen3-4B",
+    "excluded_runtime_candidates": [
+      "Qwen/Qwen3-0.6B",
+      "Qwen/Qwen3-1.7B"
+    ],
+    "scope_note": "This delta adds the Qwen3-4B and Qwen3-4B-Base public sources only. It does not extend or replace the previously retained Qwen3-0.6B/1.7B source-rights evidence or imply that those candidates were re-audited here."
+  },
+  "bekko_model_card_chain": {
+    "runtime_candidates": [
+      {
+        "key": "a25m",
+        "repository": "hotchpotch/bekko-embedding-v1-a25m",
+        "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+        "path": "README.md",
+        "url": "https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m/blob/44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/hotchpotch/bekko-embedding-v1-a25m/revision/44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+        "bytes": 33488,
+        "sha256": "47a91c7acabd4a27c67f4e2a69638087d95301673f80a3276f54fef7e466470b",
+        "git_blob_sha1": "2786749ee279b46777c59f39f23ac1c28275a47a",
+        "declared_license": "mit",
+        "base_model_repository": "hotchpotch/bekko-embedding-v1-a25m-pt",
+        "base_model_relation": "finetune"
+      },
+      {
+        "key": "a8m",
+        "repository": "hotchpotch/bekko-embedding-v1-a8m",
+        "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+        "path": "README.md",
+        "url": "https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m/blob/c721113d59a1d91b447450324f51c4b3332c924a/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/hotchpotch/bekko-embedding-v1-a8m/revision/c721113d59a1d91b447450324f51c4b3332c924a",
+        "bytes": 37112,
+        "sha256": "4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42",
+        "git_blob_sha1": "b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109",
+        "declared_license": "mit",
+        "base_model_repository": "hotchpotch/bekko-embedding-v1-a8m-pt",
+        "base_model_relation": "finetune"
+      }
+    ],
+    "base_model_cards": [
+      {
+        "repository": "hotchpotch/bekko-embedding-v1-a25m-pt",
+        "revision": "0b3eaa10c451b72453739bcf264fa2e2380a8881",
+        "path": "README.md",
+        "url": "https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m-pt/blob/0b3eaa10c451b72453739bcf264fa2e2380a8881/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/hotchpotch/bekko-embedding-v1-a25m-pt/revision/0b3eaa10c451b72453739bcf264fa2e2380a8881",
+        "bytes": 2361,
+        "sha256": "148cd48beb34e1fb29d77e41ffecb1130420cf5d5d37594f620d8fe433f8bf00",
+        "git_blob_sha1": "72466239268e07444947ac04c0c5e999997df5c8",
+        "declared_license": "mit",
+        "base_model_repository": "hotchpotch/mmBERT-L13H384-pruned",
+        "base_model_relation": "finetune",
+        "use_note": "Model card describes this pretrained checkpoint as a starting point for downstream fine-tuning, not intended for direct use.",
+        "pretraining_merge_note": "The model card describes an equal-weight linear merge of final and intermediate pretraining checkpoints; exact constituent checkpoint IDs/revisions are not stated."
+      },
+      {
+        "repository": "hotchpotch/bekko-embedding-v1-a8m-pt",
+        "revision": "bc16cdeee5aa19d8e297cfece5965d1fed1e60bb",
+        "path": "README.md",
+        "url": "https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m-pt/blob/bc16cdeee5aa19d8e297cfece5965d1fed1e60bb/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/hotchpotch/bekko-embedding-v1-a8m-pt/revision/bc16cdeee5aa19d8e297cfece5965d1fed1e60bb",
+        "bytes": 2185,
+        "sha256": "00ad44c2026fbc0a6905cba9d8a3d09281f3affdd7bb31560638b7a3bcb13eda",
+        "git_blob_sha1": "e752f57fa2f11ff83c3b638839925c78dd860c84",
+        "declared_license": "mit",
+        "base_model_repository": "hotchpotch/mmBERT-L4H384-pruned",
+        "base_model_relation": "finetune",
+        "use_note": "Model card describes this pretrained checkpoint as a starting point for downstream fine-tuning, not intended for direct use."
+      },
+      {
+        "repository": "hotchpotch/mmBERT-L13H384-pruned",
+        "revision": "4ff284eb8f99fd8e1e46b211b40520bbe9f408c8",
+        "path": "README.md",
+        "url": "https://huggingface.co/hotchpotch/mmBERT-L13H384-pruned/blob/4ff284eb8f99fd8e1e46b211b40520bbe9f408c8/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/hotchpotch/mmBERT-L13H384-pruned/revision/4ff284eb8f99fd8e1e46b211b40520bbe9f408c8",
+        "bytes": 8841,
+        "sha256": "168d4eee77159a31a57c25e104aa1d3cb221d72a94d53116a9e1ddedf2a6ccee",
+        "git_blob_sha1": "8af151d201c658e0816ba996186f2ba1c9ec832b",
+        "declared_license": "mit",
+        "base_model_repository": "jhu-clsp/mmBERT-small",
+        "base_model_relation": null
+      },
+      {
+        "repository": "hotchpotch/mmBERT-L4H384-pruned",
+        "revision": "e1fb6ee0dc28ad4e57c87692b1d9e94d9c9f2945",
+        "path": "README.md",
+        "url": "https://huggingface.co/hotchpotch/mmBERT-L4H384-pruned/blob/e1fb6ee0dc28ad4e57c87692b1d9e94d9c9f2945/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/hotchpotch/mmBERT-L4H384-pruned/revision/e1fb6ee0dc28ad4e57c87692b1d9e94d9c9f2945",
+        "bytes": 8841,
+        "sha256": "168d4eee77159a31a57c25e104aa1d3cb221d72a94d53116a9e1ddedf2a6ccee",
+        "git_blob_sha1": "8af151d201c658e0816ba996186f2ba1c9ec832b",
+        "declared_license": "mit",
+        "base_model_repository": "jhu-clsp/mmBERT-small",
+        "base_model_relation": null
+      },
+      {
+        "repository": "jhu-clsp/mmBERT-small",
+        "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+        "path": "README.md",
+        "url": "https://huggingface.co/jhu-clsp/mmBERT-small/blob/abc32620dd4f6ab06f5fbe905dc25f310618e09f/README.md",
+        "metadata_api_url": "https://huggingface.co/api/models/jhu-clsp/mmBERT-small/revision/abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+        "bytes": 29646,
+        "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353",
+        "git_blob_sha1": "acfc4ee66f54e9144dae5b529d7053d2a936ba18",
+        "declared_license": "mit",
+        "base_model_repository": null,
+        "base_model_relation": null,
+        "declared_datasets": [
+          "jhu-clsp/mmbert-decay",
+          "jhu-clsp/mmbert-midtraining",
+          "jhu-clsp/mmbert-pretrain-p1-fineweb2-langs",
+          "jhu-clsp/mmbert-pretrain-p2-fineweb2-remaining",
+          "jhu-clsp/mmbert-pretrain-p3-others"
+        ]
+      }
+    ],
+    "license_source_scope": "The public API file inventory listed README.md but no standalone LICENSE, NOTICE or COPYING file for the seven Bekko/mmBERT repositories in this chain at the inspected revisions; MIT is a model-card metadata/front-matter declaration, not a separately pinned license text file.",
+    "artifact_association": "The model-card files and repository-level base_model identifiers are pinned at observed revisions. The exact base checkpoint revisions consumed during fine-tuning are not declared; the pinned current base-model card revisions are not asserted to be the training-time checkpoint revisions. These records do not prove that the configured ONNX payload is the declared artifact.",
+    "public_license_chain_documented": true,
+    "base_model_rights_verified": false,
+    "permissions": {
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    },
+    "unresolved": [
+      "exact base checkpoint commit used during fine-tuning is not declared",
+      "a25m-pt equal-weight pretraining merge constituent checkpoint IDs/revisions are not declared",
+      "training datasets and their rights/provenance have not been audited",
+      "ONNX payloads and tokenizer payload were not acquired or verified",
+      "conversion and quantization lineage remain unverified",
+      "model-card license declarations do not grant project-specific execution or redistribution authorization"
+    ]
+  },
+  "formal_gate_accepted": false,
+  "execution_authorized": false,
+  "redistribution_authorized": false
+}
