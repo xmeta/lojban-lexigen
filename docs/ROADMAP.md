@@ -298,3 +298,11 @@ G0は依然OPEN/BLOCKED。実archive通知監査・実行許諾・再配布許�
 - hf-xet/huggingface-hub/safetensors/tokenizers/torchの25 public source path pinsを、5つの固定revisionの完全Git treeと照合し全件一致。これはsource tree identityであり、wheel build-source・archive inclusion・実行/再配布権の証明ではない。
 
 この増分によってG0の正式受入状態は変更しない。8ゲート全てBLOCKED、archive notice/execution/redistribution 0/35、formal independent crypto 0、formal performance 0、gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false。test144・payload・権利者問い合わせなし。
+
+## G0 公開権利境界の追加証拠（2026-12-06）
+
+PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasquare-jp 独立承認 `6208608454`、未解決査読スレッド0、PR CI `47608853880` / main push CI `47611186943` は各139成功＋NumPy権利ゲート1件意図的skip。
+
+- `docs/evidence/g0-model-rights-public-source-delta-20261206.json`（SHA256 `25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b`）: Qwen3-4B/4B-Baseの公開README/LICENSEとBekko/mmBERTの7 model cardを固定。Qwen4BのLICENSE原文確認を反映。MITはカード宣言のみ。実weight、Tokenizer、ONNX、学習データ、実使用base checkpoint、変換来歴、実行・再配布許諾は未確認。専用stdlib validatorのローカル44件成功。
+- `docs/evidence/g0-project-private-boundary-20261206.json`（SHA256 `e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3`）: 固定base229 entries/221 blobsとPR #79統合後242 entries/234 blobsのGit treeを再構成し、18変更を照合。指定license/notice/authorファイル名0、Cargoのgit/private依存宣言0、公開ADRは任意adapter方針のみ。全著作権表示・実際のprivateコード再利用・使用権は未確認。専用stdlib検証器のローカル17件成功。
+- 既存runtime validator 42/42、独立mutation 23/23を維持。全8ゲートはBLOCKED。gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。禁止payloadアクセス、実推論、正式benchmark、権利者問い合わせなし。公開証拠の同一性は法的許諾・正式品質・実物検証を代替しない。

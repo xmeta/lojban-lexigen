@@ -32,6 +32,11 @@
       "sha256": "25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b",
       "git_blob_sha1": "b12997fea339114242b8379f9621c7fe1d53e815"
     },
+    "project_private_boundary": {
+      "path": "docs/evidence/g0-project-private-boundary-20261206.json",
+      "sha256": "e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3",
+      "git_blob_sha1": "5f29da0443945051c8e25416bd43c48249378ca8"
+    },
     "selected_dependency_graph": {
       "path": "docs/evidence/g0-selected-dependency-graph-20261206.json",
       "sha256": "1f7743e6b55b511ac7abb1087d8a45aab4d3ca3adfbeb52de7dae81500240beb"
@@ -115,7 +120,7 @@
       "remaining": [
         "Private parser/logic repositories, exact required code and commit ranges were not accessed.",
         "Usage and redistribution rights remain unknown; no private reuse is authorized.",
-        "Public optional adapter remains a proposal, not an accepted integration."
+        "Public optional adapter remains a proposal, not an accepted integration. The exact base and PR #79 merged public trees, manifests and ADR bytes are pinned by the separate project/private boundary verifier. No private source, API or actual reuse was verified."
       ],
       "status": "blocked"
     },
@@ -128,7 +133,7 @@
       },
       "remaining": [
         "Project owner has not selected an explicit code license.",
-        "Complete copyright/third-party authorship inventory is not established.",
+        "The exact base and PR #79 merged trees have zero matching license/notice/author filename paths under the declared pattern; this is not a complete copyright/third-party authorship inventory.",
         "No distribution/publication authorization is claimed."
       ],
       "status": "blocked"
