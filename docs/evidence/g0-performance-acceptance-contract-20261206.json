@@ -24,20 +24,20 @@
     "test_groups": 144,
     "dev_per_stratum": 16,
     "test_per_stratum": 24,
-    "bootstrap": {"method":"paired group-level bootstrap","resamples":10000,"seed":10000,"seed_policy":"fixed before test144 access and included in the independently held preregistration"},
+    "bootstrap": {"method":"paired group-level bootstrap","resamples":10000,"seed":"must be fixed and independently preregistered before test access; numeric seed not assigned by this contract"},
     "test144_custodian_held": true,
     "test144_development_access": false,
     "test144_opened_or_used_in_this_task": false
   },
   "performance_measurement_protocol": {
     "query_batch_size": 1,
-    "cold": {"minimum_independent_process_starts":20,"includes_process_start":true,"includes_model_load":true,"sample_source_split":"dev96","queries_per_process":1,"query_selection_seed":10000},
-    "warm": {"passes_over_all_test_queries":3,"fixed_query_order":true,"executor":"independent_custodian_only","raw_test_queries_visible_to_development":false,"per_query_test_results_visible_to_development":false,"warmup_policy":{"count":12,"source_split":"dev96","stratification":"2 query cases per each of 6 strata","seed":10000,"timing":"excluded from measured test passes","placement":"after process/model load and before custodian test144 passes"}},
+    "cold": {"minimum_independent_process_starts":20,"includes_process_start":true,"includes_model_load":true},
+    "warm": {"passes_over_all_test_queries":3,"fixed_query_order":true,"warmup_policy":"must be specified in preregistration; not invented here"},
     "reported_statistics": ["sample_count","p50","p95","missing_count","failure_count"],
     "timed_stages": ["tokenization","embedding","retrieval","fusion","end_to_end"],
     "separate_measurements": ["model_prepare_or_download_time","index_build_time","index_update_time","index_capacity_bytes","model_artifact_bytes","process_peak_ram_bytes","process_peak_vram_bytes","disk_usage_bytes","batch_throughput"],
     "measurement_units": {"latency_and_build_update":"seconds","memory_and_artifacts":"bytes","index_capacity":"bytes","throughput":"queries_per_second","counts":"integer_samples_or_rows"},
-    "index_build_update_repetitions": {"minimum_build_repetitions":10,"minimum_update_repetitions":10,"source_split":"dev96","fresh_output_each_repetition":true,"same_fixed_dictionary_and_model_profile":true},
+    "index_build_update_repetitions": "must be independently preregistered on dev; no unsupported count assigned here",
     "environment_fields": ["cpu_model","ram_total_bytes","gpu_model","vram_bytes","os_and_kernel","python_version","rust_toolchain","runtime_versions","dependency_lock_digests","thread_count","dtype","quantization","input_length_distribution","dictionary_row_count","dictionary_snapshot_digest","model_revision_and_artifact_digests","index_digest"],
     "comparison": "Only quality-gate-passing candidates enter the Pareto comparison. Compare accuracy against p95 latency, peak RAM/VRAM and index capacity. Search-only, generation-only and hybrid configurations remain distinct arms."
   },
@@ -65,7 +65,7 @@
     "references": ["docs/SLICE_N.md","docs/SLICE_O.md"],
     "formal_measurement_count": 0,
     "counted_as_formal_baseline": false,
-    "reason": "Historical limited-query, single-process, partial-stage and resource-refusal evidence does not satisfy cold20 on dev96 plus custodian-only warm-all-test144 three-pass protocol."
+    "reason": "Historical limited-query, single-process, partial-stage and resource-refusal evidence does not satisfy the fixed cold20/warm-all-test3 protocol."
   },
   "current_execution": {
     "model_inference_executed": false,
