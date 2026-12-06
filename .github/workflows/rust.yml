@@ -40,6 +40,10 @@ jobs:
               "tools/verify_product_user_chain_v2.py": "6e84f0ed0ba2c8df7e95bcda2bf947aad81763db16501b11e89934c026c3b98e",
               "tools/test_verify_product_user_chain_v2.py": "337b66865bb2994b341556b0b790554d6babcd8f6888500532b33aa9a3ffda43",
               "tools/product_user_chain_public_e2e_v2.py": "cec255eb1f273b50b6993b53ab0fb9e7dc1aecc96190ed215f307cf024de3df6",
+              "tools/g0_measurement_plan_preflight.py": "365b49f2bc469fbb8dbb83b26f4c07f5d0b4063ba34ad0306eab6c7e4f7950a2",
+              "tools/test_g0_measurement_plan_preflight.py": "26cdf260b8aef8a9c12b566bc4b41eec4e9f7e3609cf55211d282e2fd90da24e",
+              "tools/g0_selected_closure_receipt.py": "d25e1558a23c504f48da5fe6a5ff951fc13a51235a588411c6c969b3cef54347",
+              "tools/test_g0_selected_closure_receipt.py": "67c3bbe8eb5985e431ff6248598de20e05527afbb707579e7dc1f4a149047cb9",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -227,6 +231,10 @@ jobs:
           python3 -B -S tools/verify_g0_host_resource_observation.py --self-test
           python3 -B -S tools/g0_common_snapshot_receipt.py --check-source-pins
           python3 -B -S tools/test_g0_common_snapshot_receipt.py
+          python3 -B -S tools/g0_measurement_plan_preflight.py --check-source-pins
+          python3 -B -S tools/test_g0_measurement_plan_preflight.py
+          python3 -B -S tools/g0_selected_closure_receipt.py --check-source-pins
+          python3 -B -S tools/test_g0_selected_closure_receipt.py
       - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
         run: |
           set -euo pipefail
