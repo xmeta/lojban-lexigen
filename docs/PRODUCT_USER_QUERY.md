@@ -33,6 +33,14 @@ v1のsource/receipt/adoption/lifecycle契約は変更しない。v2は、v1 insp
 
 1. v1 inspect成功receiptを利用者が確認する。`.local-user-query-dismissal-v2/selection-vN.json` をcanonical JSONで明示作成する。scope=`current-Q explicit user query nonexact dismissal v2; no adoption`、request_sha256、baseline_evidence_sha256、baseline_request_sha256、baseline_stdout_sha256、mode=`compose`、dismissed_existing_ids（全既存候補ID）、ids（2〜6の許可根ID）、relation、definition。
 2. `python -B -S tools/product_user_query_resolve_v2.py --resolve --attempt N --request-sha256 REQUEST --r-build-sha256 BUILD --baseline-evidence-sha256 BASELINE --selection-sha256 SELECTION`。実行はv1と同じ外部資源・権利の独立承認が前提であり、ここでは実行しない。v1 inspect receiptを再検証し、fresh baselineのprocess receiptと全raw bytes同一性をreplay前後で照合。新候補は空でなく、既存候補との語形衝突を拒否。既存候補全件と構成根拠を保持しoutcome=`ambiguous`、全意味/項構造/構文軸unknown。
-3. 別namespace `.local-user-query-dismissal-v2/resolve-vN/` のreceiptはapproval=false、adoption_eligible=false、auto_published=false。v1採用・lifecycleに渡せない。v2採用・編集・取消・FTS再検索の一般化は別途未実装。v1固定ピンを緩めない。
+3. 別namespace `.local-user-query-dismissal-v2/resolve-vN/` のreceiptはapproval=false、adoption_eligible=false、auto_published=false。v1採用・lifecycleに渡せない。v2採用は下記の別承認経路で扱う。v2編集・取消は別追補。v1固定ピンを緩めない。
 
 合成policy 15試験、合成resolve receipt 17試験。実Q/WSL/DB/モデル/権利/正式評価の証明ではない。G0全ゲート、gold、freezeの状態は不変。
+
+## v2: 別途明示承認による限定ローカル登録
+
+`tools/product_user_adoption_v2.py` / `.sh` はv2 resolveを検証し、非完全一致候補全件の棄却証拠と新候補・構成根拠を保持する。resolve receipt自体の `adoption_eligible=false` は変更しない。v1の登録・ライフサイクルを変更せず、別scope `current-Q nonexact dismissal local adoption v2; unpublished candidate snapshot` を使用する。
+
+- `--inspect --attempt N` と5外部SHA（request、R build、baseline evidence、selection、resolve evidence）で `.local-user-adoption-v2/review-vN/packet.json` を排他作成する。利用者本人が別途canonical JSON `approval-vN.json` を同base直下に作成する。承認はscope、packet_sha256、resolve_evidence_sha256、base_db_sha256、完全なcandidate object、definition、sense_id、confirm_local_adoption=trueを含む。候補棄却は承認ではない。
+- `--apply` は上記5外部SHAに `--packet-sha256` と `--approval-sha256` を要求する。23固定source pin、全raw baseline/replay SHA、原本/ELF/形態、同一attempt、非完全一致全件、fresh replay・一意逆分解、承認直前再検証、排他コピー、DB hash chain、独立SQL/FTS/history/lookup/exportを結合する。原本を変更せず、失敗snapshotはquarantine。非LLM資源条件・初期4 GiB disk・コピー用余裕、ネットnamespaceを検証する。意味・項構造・構文はunknown、本人性や権利は外部確認事項、自動公開なし。
+- 合成試験11/11成功（実SQLiteは一時合成fixtureのみ、CLI/hostはmock）。既存固定source/receipt不変。実Q、実辞書・本番DB、モデル、正式性能・品質・G0の実証ではない。v2編集・取消は別追補。hash/attempt/fresh replayによる失効・改変拒否は実装するが、独立した時刻認証や壁時計ベースの有効期限契約は未実装。正式gate=false、freeze=false、gold0、Issue OPEN維持。
