@@ -201,6 +201,13 @@ jobs:
           python3 -B -S tools/test_g0_pep658_dependency_evidence.py
           python3 -B -S tools/verify_g0_dictionary_field_rights_boundary.py
           python3 -B -S tools/verify_g0_dictionary_field_rights_boundary.py --self-test
+      - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
+        run: |
+          set -euo pipefail
+          python3 -B -S tools/test_product_user_query_dismissal_v2.py
+          python3 -B -S tools/test_product_user_query_resolve_v2.py
+          python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_query_resolve_v2 as v; assert len(v.sources()) == 11'
+          bash -n tools/product_user_query_resolve_v2.sh
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
