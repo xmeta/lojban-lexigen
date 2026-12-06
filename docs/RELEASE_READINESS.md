@@ -121,3 +121,15 @@ Status remains BLOCKED; this is not a G0 or v0.1 acceptance.
 - Current resource snapshot (2026-12-06 00:52:09 UTC): Windows available RAM 4,485,341,184 B; WSL 3,964,063,744 B; Qwen 0.6B admission requirement 6,120,513,720 B. No inference/benchmark ran and no process was stopped.
 
 No rights-holder, publisher or maintainer was contacted; no email or permission-request materials were prepared. Unknown rights remain unknown. Wheel archive audit, execution and redistribution remain 0/35; formal independent crypto verification remains 0 (conditional mathematical checks 15/15).
+
+## G0 validator hardening and Python source census (2026-12-06)
+
+The PR #79 remediation adds a second, canonical JSON identity layer to the raw SHA-256 pins for ten fixed evidence documents. Duplicate JSON keys and non-finite values are rejected. The validator recomputes canonical hashes after parsing, so unknown-field insertion and in-memory evidence mutation fail closed. The workflow pins the exact SHA-256 of the validator, dependency analyzer, AST inventory generator and independent test harness.
+
+The complete GitHub main tree at `e3570bf2991884792cea2e0818e702121c6193b7` is retained as `g0-python-manifest-tree-20261206.json`. Its 229 entries / 221 blobs reconstruct root tree SHA `0e023ec10b521805838957179a24d9f02b72f4f5`; the recursive API result was not truncated. None of the 21 bounded Python manifest patterns matched. The inventory generator parses exactly three pinned public Python files and reproduces 87 AST import rows. This does not establish a selected Python dependency closure.
+
+The five-package source-linkage delta fixes 25 public source path pins across five exact upstream revisions; all 25 matched the corresponding complete, non-truncated upstream Git trees. PyPI filename/digest/size metadata is separately bound to the fixed wheel ledger for four packages; torch retains its official CPU-index metadata boundary. These observations do not attest the wheel's actual build checkout, source material, archive notices, execution permission or redistribution permission.
+
+Local stdlib results: import inventory 8/8, dependency graph 7/7, runtime validator 39/39, independent semantic mutation tests 18/18, integrated evidence PASS. The CI workflow reruns these checks and verifies all 18 runtime source pins against the checked-out source. Local snapshot source mismatches are not treated as source-pin success; GitHub CI remains the acceptance evidence for that step.
+
+No new runtime, model, dictionary, wheel or private asset was acquired or executed. No rights-holder was contacted. Keep all eight G0 gates blocked until their separate evidence is complete; wheel archive notice/execution/redistribution remain 0/35, formal independent crypto 0, formal performance measurements 0, gold_set_count=0 and freeze/formal acceptance false.

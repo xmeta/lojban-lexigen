@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "parent": {
+    "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
+    "sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf",
+    "git_blob_sha1": "7737e84e2653cd99af8a53fc10c86bd42aa4b520"
+  },
+  "scope": "Five-package public source linkage delta only. No wheel bytes or artifact authorization.",
+  "rows": [
+    {
+      "name": "hf_xet",
+      "version": "1.5.0",
+      "repository": "huggingface/xet-core",
+      "candidate_revision": "6ed5a00c8a087a2ade0667f08928cd8f72e98ada",
+      "root_license": {
+        "path": "LICENSE",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "bytes": 11357,
+        "classification": "Apache-2.0",
+        "prior_source_evidence": true
+      },
+      "additional_source_pins": [
+        {
+          "path": "hf_xet/LICENSE",
+          "git_blob_sha1": "ea5b60640b01f74e295037aa8a6b7d4ea278a739",
+          "bytes": 10,
+          "finding": "120000 symlink ../LICENSE"
+        },
+        {
+          "path": "hf_xet/pyproject.toml",
+          "git_blob_sha1": "3624d38f9ade5addb1df738317dd6e8eb4420630",
+          "bytes": 1934,
+          "finding": "L1-3,18-19: maturin backend, Apache-2.0 and LICENSE declaration"
+        },
+        {
+          "path": "hf_xet/Cargo.lock",
+          "git_blob_sha1": "706c3b7943566696de8ab0ce008a5c4b854bcf90",
+          "bytes": 107522,
+          "finding": "public tree metadata only"
+        },
+        {
+          "path": "hf_xet/Cargo.toml",
+          "git_blob_sha1": "08bb041a9115aeb469fdf63ac40c61738137f1b1",
+          "bytes": 1991,
+          "finding": "public tree metadata only"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "git_blob_sha1": "a592d88574eed97ae9ed61981ae8b035aeb55e53",
+          "bytes": 16015,
+          "finding": "L40-67 checkout, version rewrite, maturin build; L376-399 release and attestation subject glob; L425 creates release tag at github.sha"
+        }
+      ],
+      "artifact_metadata": {
+        "url": "https://pypi.org/pypi/hf_xet/1.5.0/json",
+        "filename": "hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "3531b1823a0e6d77d80f9ed15ca0e00f0d115094f8ac033d5cae88f4564cc949",
+        "bytes": 4465986,
+        "upload_time_iso_8601": "2026-05-06T06:17:44.886482Z",
+        "exact_lock_metadata_match": true
+      },
+      "actual_build_source_verified": false,
+      "actual_archive_notice_verified": false,
+      "complete_third_party_notice_census": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "blocker": "Recipe modifies version and processes binaries; exact release execution, tag/build material identity, selected Cargo closure and attestation subject binding not established."
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "1.14.0",
+      "repository": "huggingface/huggingface_hub",
+      "candidate_revision": "2ea0c839b8d5ea09a73292e755bf529700a734b9",
+      "root_license": {
+        "path": "LICENSE",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "bytes": 11357,
+        "classification": "Apache-2.0",
+        "prior_source_evidence": true
+      },
+      "additional_source_pins": [
+        {
+          "path": ".github/workflows/python-release.yml",
+          "git_blob_sha1": "743b527180c9d3cecefb6b646edbe255391560f7",
+          "bytes": 679,
+          "finding": "L5,13,21-33 tag trigger, checkout, setuptools wheel build and twine upload"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_blob_sha1": "9fd8f55e1e53117683dec31bcc2c12e07aa7f639",
+          "bytes": 2141,
+          "finding": "public tree metadata only"
+        }
+      ],
+      "artifact_metadata": {
+        "url": "https://pypi.org/pypi/huggingface_hub/1.14.0/json",
+        "filename": "huggingface_hub-1.14.0-py3-none-any.whl",
+        "sha256": "efe075535c62e130b30e836b138e13785f6f043d1f0539e0a39aa411a99e90b8",
+        "bytes": 661479,
+        "upload_time_iso_8601": "2026-05-06T14:14:32.029996Z",
+        "exact_lock_metadata_match": true
+      },
+      "actual_build_source_verified": false,
+      "actual_archive_notice_verified": false,
+      "complete_third_party_notice_census": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "blocker": "Actual run checkout and upload digest association not authenticated; separate python-release-hf.yml builds utils/hf, not evidence for huggingface_hub."
+    },
+    {
+      "name": "safetensors",
+      "version": "0.7.0",
+      "repository": "safetensors/safetensors",
+      "candidate_revision": "fa27fa835a466cb50d07696ec20b94f46aed0e31",
+      "root_license": {
+        "path": "LICENSE",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "bytes": 11357,
+        "classification": "Apache-2.0",
+        "prior_source_evidence": true
+      },
+      "additional_source_pins": [
+        {
+          "path": "bindings/python/LICENSE",
+          "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "finding": "full Apache-2.0 identical root bytes"
+        },
+        {
+          "path": "safetensors/LICENSE",
+          "git_blob_sha1": "ea5b60640b01f74e295037aa8a6b7d4ea278a739",
+          "bytes": 10,
+          "finding": "120000 symlink ../LICENSE"
+        },
+        {
+          "path": "bindings/python/pyproject.toml",
+          "git_blob_sha1": "6146bbcebdba6b1d9e069caf032bc3ad611bf10e",
+          "bytes": 2594,
+          "finding": "L22,98-102 license file and maturin backend"
+        },
+        {
+          "path": "bindings/python/Cargo.lock",
+          "git_blob_sha1": "6ca283edc7041075787a483f8b3a4979affa27bf",
+          "bytes": 7281,
+          "finding": "public tree metadata only"
+        },
+        {
+          "path": "bindings/python/Cargo.toml",
+          "git_blob_sha1": "c39040ab913cec3de5847bef9a0873e06aa3c185",
+          "bytes": 417,
+          "finding": "public tree metadata only"
+        },
+        {
+          "path": ".github/workflows/python-release.yml",
+          "git_blob_sha1": "524d7b50efdd10cd764e8afde4888315ef698650",
+          "bytes": 5040,
+          "finding": "L40-54 checkout and maturin manifest, L159-181 release/attestation/upload"
+        }
+      ],
+      "artifact_metadata": {
+        "url": "https://pypi.org/pypi/safetensors/0.7.0/json",
+        "filename": "safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "dac7252938f0696ddea46f5e855dd3138444e82236e3be475f54929f0c510d48",
+        "bytes": 507152,
+        "upload_time_iso_8601": "2025-11-19T15:18:33.023915Z",
+        "exact_lock_metadata_match": true
+      },
+      "actual_build_source_verified": false,
+      "actual_archive_notice_verified": false,
+      "complete_third_party_notice_census": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "blocker": "Exact run and attestation subject not established; selected dependency closure and native notices unknown."
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.22.2",
+      "repository": "huggingface/tokenizers",
+      "candidate_revision": "f383101a26663708484cac0727792aad74f78234",
+      "root_license": {
+        "path": "LICENSE",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "bytes": 11357,
+        "classification": "Apache-2.0",
+        "prior_source_evidence": true
+      },
+      "additional_source_pins": [
+        {
+          "path": "tokenizers/LICENSE",
+          "git_blob_sha1": "ea5b60640b01f74e295037aa8a6b7d4ea278a739",
+          "bytes": 10,
+          "finding": "120000 symlink; Contents API dereferences to root Apache text, raw URL returned 404"
+        },
+        {
+          "path": "bindings/python/pyproject.toml",
+          "git_blob_sha1": "b10806929e5400a3eeea0b629f9ae5b3aef8e16c",
+          "bytes": 1925,
+          "finding": "Contents API bytes: dynamic license, maturin backend; raw URL 404"
+        },
+        {
+          "path": "bindings/python/Cargo.lock",
+          "git_blob_sha1": "6e50ecb0ac62993ad41f1fc8eec00b52ddaac86f",
+          "bytes": 35133,
+          "finding": "public tree metadata only"
+        },
+        {
+          "path": "bindings/python/Cargo.toml",
+          "git_blob_sha1": "b5ef01adf704631c4913bee38e3d886196788970",
+          "bytes": 876,
+          "finding": "public tree metadata only"
+        },
+        {
+          "path": ".github/workflows/python-release.yml",
+          "git_blob_sha1": "88a81ff02257fc4650e34c64881db9ee1685bea7",
+          "bytes": 5456,
+          "finding": "Contents API bytes: lock check, checkout, maturin build and twine check; raw URL 404. No actual upload inferred."
+        }
+      ],
+      "artifact_metadata": {
+        "url": "https://pypi.org/pypi/tokenizers/0.22.2/json",
+        "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "bytes": 3274982,
+        "upload_time_iso_8601": "2026-01-05T10:40:58.331328Z",
+        "exact_lock_metadata_match": true
+      },
+      "actual_build_source_verified": false,
+      "actual_archive_notice_verified": false,
+      "complete_third_party_notice_census": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "blocker": "Exact checkout/build/upload association and Cargo closure unverified. Node/example licenses observed in tree not assumed included in Python artifact."
+    },
+    {
+      "name": "torch",
+      "version": "2.11.0+cpu",
+      "repository": "pytorch/pytorch",
+      "candidate_revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "root_license": {
+        "path": "LICENSE",
+        "git_blob_sha1": "c23172f7aff0254e4f0f163fb2e6e355cbaec5f4",
+        "bytes": 3464,
+        "classification": "BSD-3-Clause style and third-party notices",
+        "prior_source_evidence": true
+      },
+      "additional_source_pins": [
+        {
+          "path": "NOTICE",
+          "git_blob_sha1": "6effb8b5d70709f90835f2f5d646352fd77b6943",
+          "bytes": 23632,
+          "finding": "retained PR78 source record"
+        },
+        {
+          "path": "third_party/miniz-3.0.2/LICENSE",
+          "git_blob_sha1": "1982f4bb8f4afa3dcbe803887fb4af7573430e51",
+          "bytes": 1184,
+          "finding": "retained PR78 source record"
+        }
+      ],
+      "artifact_metadata": {
+        "filename": "torch-2.11.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338",
+        "bytes": 190312281,
+        "association": "retained official CPU index metadata; no new retrieval",
+        "exact_lock_metadata_match": null
+      },
+      "actual_build_source_verified": false,
+      "actual_archive_notice_verified": false,
+      "complete_third_party_notice_census": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "blocker": "PR79 native_build_boundaries.torch already pins dynamic license aggregation and container recipe. Exact external CPU build run, checkout, image and materials digest, actual generated notices and native closure remain unauthenticated. No new source pin needed."
+    }
+  ],
+  "unchanged_admission": {
+    "formal_gate_passed": false,
+    "rights_promotion": false,
+    "freeze_allowed": false,
+    "gold_set_count": 0,
+    "actual_archive_notice_verified": 0,
+    "execution_permission": 0,
+    "redistribution_permission": 0
+  },
+  "limitations": [
+    "Public tree paths are candidate source material, not actual selected dependency or archive census.",
+    "Workflow presence (including attestation steps) is not proof of attestation for a locked file.",
+    "No source-to-wheel binding inferred from version, tag or PyPI metadata digest equality.",
+    "No archive, payload, private assets, contact or GitHub writes."
+  ]
+}

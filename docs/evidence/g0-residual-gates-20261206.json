@@ -1,81 +1,239 @@
 {
-  "schema_version": 1,
-  "observed_main": "e3570bf2991884792cea2e0818e702121c6193b7",
-  "status": "BLOCKED",
-  "scope": "Consolidated G0 acceptance matrix after the PR78 baseline. This records public-source evidence and remaining acceptance blockers; it is not an acceptance receipt.",
   "evidence_files": {
-    "wheel_source_rights_baseline": {"path":"docs/evidence/g0-wheel-source-rights.json","git_blob_sha1":"4ae93f762f473cfdb9d91a40a5a763356f73a455","lock_sha256":"22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab"},
-    "source_rights_supplement": {"path":"docs/evidence/g0-source-rights-supplement-20261206.json","sha256":"db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf","git_blob_sha1":"7737e84e2653cd99af8a53fc10c86bd42aa4b520"},
-    "selected_dependency_graph": {"path":"docs/evidence/g0-selected-dependency-graph-20261206.json","sha256":"ce37061706b3a8244489440a445b4aeab8fbe5c1b01f35321011090e50b171e8"},
-    "runtime_configuration": {"path":"docs/evidence/g0-runtime-configuration-20261206.json"},
-    "performance_contract": {"path":"docs/evidence/g0-performance-acceptance-contract-20261206.json"},
-    "resource_snapshot": {"path":"docs/evidence/g0-runtime-resource-snapshot-20261206T005209Z.json","sha256":"d31ec3fab70e7f6d742d62acbcbc747f17038e5b07817dc443c0592f3d74f8f6"}
+    "hf_torch_source_linkage_delta": {
+      "git_blob_sha1": "2a95e866959ebded0ba71b2c937eeefaf2eedbd5",
+      "path": "docs/evidence/g0-hf-torch-source-linkage-delta-20261206.json",
+      "sha256": "b622bc6c73c13480c9caa3774ab5ea732eb69c102ef731d0fe66ca150c028382"
+    },
+    "performance_contract": {
+      "path": "docs/evidence/g0-performance-acceptance-contract-20261206.json",
+      "sha256": "f48881e0151da32fb9d5b002e062c385cfc13a9780fea71258975f5fa67dc2c9"
+    },
+    "python_import_inventory": {
+      "git_blob_sha1": "9b41a7b2b3fc8259b1f5bc52d79b770be29dd1f7",
+      "path": "docs/evidence/g0-python-import-inventory-20261206.json",
+      "sha256": "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe"
+    },
+    "python_manifest_tree": {
+      "git_blob_sha1": "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec",
+      "path": "docs/evidence/g0-python-manifest-tree-20261206.json",
+      "sha256": "0e0e373767efb6808f67eeb347414978f71be00c0b8b873cadfd83a3c183e07a"
+    },
+    "resource_snapshot": {
+      "path": "docs/evidence/g0-runtime-resource-snapshot-20261206T005209Z.json",
+      "sha256": "d31ec3fab70e7f6d742d62acbcbc747f17038e5b07817dc443c0592f3d74f8f6"
+    },
+    "runtime_configuration": {
+      "path": "docs/evidence/g0-runtime-configuration-20261206.json",
+      "sha256": "c84b589ac2226142399401bde1dc76db324da326b8ef982b0a95d3ac37299cbe"
+    },
+    "selected_dependency_graph": {
+      "path": "docs/evidence/g0-selected-dependency-graph-20261206.json",
+      "sha256": "1f7743e6b55b511ac7abb1087d8a45aab4d3ca3adfbeb52de7dae81500240beb"
+    },
+    "source_rights_supplement": {
+      "git_blob_sha1": "7737e84e2653cd99af8a53fc10c86bd42aa4b520",
+      "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
+      "sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf"
+    },
+    "wheel_source_rights_baseline": {
+      "git_blob_sha1": "4ae93f762f473cfdb9d91a40a5a763356f73a455",
+      "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+      "path": "docs/evidence/g0-wheel-source-rights.json"
+    }
   },
   "gates": {
-    "wheel_rights_and_provenance": {
-      "status": "blocked",
-      "evidence": {"primary_source_records":35,"additional_records":33,"pypi_unattested":19,"external_torch_artifacts":1,"conditional_sigstore_checks":"15/15","formal_independent_crypto_verified":0},
-      "acceptance": {"archive_notice_audit":"0/35","execution_permission":"0/35","redistribution_permission":"0/35"},
-      "remaining": ["Initial Sigstore trust root lacks an independently authenticated out-of-band pin.","Attestation/source candidates do not establish exact build source, archive member notices or permissions.","NumPy and Torch native third-party inclusion/link/notice census remains unverified.","SymPy AUTHORS is attribution evidence, not a standalone license grant; CPython final license source revision and inherited-code mapping remain unresolved."]
-    },
-    "project_license": {
-      "status": "blocked",
-      "evidence": {"root_license_http_status":404,"cargo_publish":false,"cargo_license_field":null,"owner_approved_license":false},
-      "remaining": ["Project owner has not selected an explicit code license.","Complete copyright/third-party authorship inventory is not established.","No distribution/publication authorization is claimed." ]
-    },
-    "private_rust_assets": {
-      "status": "blocked",
-      "evidence": {"public_cargo_git_dependencies":false,"private_payload_accessed":false,"adr":"docs/adr/0001-private-validation-boundary.md","adr_status":"proposal"},
-      "remaining": ["Private parser/logic repositories, exact required code and commit ranges were not accessed.","Usage and redistribution rights remain unknown; no private reuse is authorized.","Public optional adapter remains a proposal, not an accepted integration." ]
+    "common_snapshot_diff": {
+      "evidence": {
+        "actual_comparison": null,
+        "synthetic_fixture_counted": false
+      },
+      "remaining": [
+        "No single authorized identical raw dictionary snapshot is available for both independent projection arms.",
+        "Missing/conflicting/unattributed entries and notation/definition differences remain unclassified."
+      ],
+      "status": "blocked"
     },
     "dictionary_rights": {
-      "status": "blocked",
-      "evidence": {"llg_gismu_sha256":"f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7","llg_rafsi_sha256":"31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24","llg_public_domain_declaration_sha256":"9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55","ls_ja_sha256":"9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5","ll_en_sha256":"861e71f66173b383298f6b1823e3ee1ed76db4b9c3fb97e7177de1fd7b667d35"},
-      "remaining": ["Product DB is caller-supplied; no fixed approved product snapshot/digest is present.","Community dictionary workflow is local-use-only and does not authorize publication/redistribution; Lensisku JA cache revision and LL-EN data license/export scope remain unresolved.","No common same-source authorized raw snapshot was compared; actual_comparison=null.","No dictionary payload was opened in this task." ]
+      "evidence": {
+        "ll_en_sha256": "861e71f66173b383298f6b1823e3ee1ed76db4b9c3fb97e7177de1fd7b667d35",
+        "llg_gismu_sha256": "f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7",
+        "llg_public_domain_declaration_sha256": "9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55",
+        "llg_rafsi_sha256": "31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24",
+        "ls_ja_sha256": "9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5"
+      },
+      "remaining": [
+        "Product DB is caller-supplied; no fixed approved product snapshot/digest is present.",
+        "Community dictionary workflow is local-use-only and does not authorize publication/redistribution; Lensisku JA cache revision and LL-EN data license/export scope remain unresolved.",
+        "No common same-source authorized raw snapshot was compared; actual_comparison=null.",
+        "No dictionary payload was opened in this task."
+      ],
+      "status": "blocked"
     },
     "model_rights_and_selection": {
-      "status": "blocked",
-      "evidence": {"default_generation_model":"none","default_embedding_model":null,"qwen_profiles":["0.6b","1.7b","4b"],"bekko_profiles":["a8m","a25m"],"bekko_model_card_license":"MIT (declared)","qwen_license_source_confirmed":["0.6b","1.7b"],"qwen_4b_license_source_confirmed":false},
-      "remaining": ["No model, tokenizer, embedding or quantized payload was acquired or executed.","Bekko base-model rights and conversion lineage are unresolved.","Qwen artifact source-to-weight provenance and training-data rights are not established.","Bekko ONNX Runtime dependency is absent from the fixed 35-wheel candidate lock." ]
+      "evidence": {
+        "bekko_model_card_license": "MIT (declared)",
+        "bekko_profiles": [
+          "a8m",
+          "a25m"
+        ],
+        "default_embedding_model": null,
+        "default_generation_model": "none",
+        "qwen_4b_license_source_confirmed": false,
+        "qwen_license_source_confirmed": [
+          "0.6b",
+          "1.7b"
+        ],
+        "qwen_profiles": [
+          "0.6b",
+          "1.7b",
+          "4b"
+        ]
+      },
+      "remaining": [
+        "No model, tokenizer, embedding or quantized payload was acquired or executed.",
+        "Bekko base-model rights and conversion lineage are unresolved.",
+        "Qwen artifact source-to-weight provenance and training-data rights are not established.",
+        "Bekko ONNX Runtime dependency is absent from the fixed 35-wheel candidate lock."
+      ],
+      "status": "blocked"
     },
-    "selected_dependency_and_sbom": {
-      "status": "blocked",
-      "evidence": {"rust_lock_nodes":49,"rust_lock_edges":75,"rust_direct_dependencies":4,"python_wheel_candidates":35,"python_required_candidate_missing":["charset_normalizer","requests","urllib3"],"sqlite_bundled_feature_requested":true},
-      "remaining": ["Target/feature-resolved dependency closure remains unknown.","Python Requires-Dist edges and selected profile closure are not established by lock projection alone.","SQLite amalgamation/compiler/link result and Python native link/runtime components are unknown.","No actual build, link, runtime import or SBOM verification was performed." ]
+    "private_rust_assets": {
+      "evidence": {
+        "adr": "docs/adr/0001-private-validation-boundary.md",
+        "adr_status": "proposal",
+        "private_payload_accessed": false,
+        "public_cargo_git_dependencies": false
+      },
+      "remaining": [
+        "Private parser/logic repositories, exact required code and commit ranges were not accessed.",
+        "Usage and redistribution rights remain unknown; no private reuse is authorized.",
+        "Public optional adapter remains a proposal, not an accepted integration."
+      ],
+      "status": "blocked"
     },
-    "common_snapshot_diff": {
-      "status": "blocked",
-      "evidence": {"actual_comparison":null,"synthetic_fixture_counted":false},
-      "remaining": ["No single authorized identical raw dictionary snapshot is available for both independent projection arms.","Missing/conflicting/unattributed entries and notation/definition differences remain unclassified." ]
+    "project_license": {
+      "evidence": {
+        "cargo_license_field": null,
+        "cargo_publish": false,
+        "owner_approved_license": false,
+        "root_license_http_status": 404
+      },
+      "remaining": [
+        "Project owner has not selected an explicit code license.",
+        "Complete copyright/third-party authorship inventory is not established.",
+        "No distribution/publication authorization is claimed."
+      ],
+      "status": "blocked"
     },
     "runtime_resources_and_performance": {
-      "status": "blocked",
-      "evidence": {"captured_at_utc":"2026-12-06T00:52:09.8519393Z","windows_available_ram_bytes":4485341184,"wsl_available_ram_bytes":3964063744,"qwen_0_6b_required_ram_bytes":6120513720,"gpu_free_mib":5060,"windows_workspace_disk_free_bytes":22614851584,"wsl_root_disk_free_bytes":807094562816,"formal_performance_measurements":0},
-      "remaining": ["Current host and WSL RAM both fail the Qwen 0.6B CPU FP32 admission threshold.","No model inference or formal performance measurement was run.","Numeric p50/p95/index build/update budgets remain unapproved pending dev baseline and independent preregistration.","Test144 remains custodian-held and was not accessed." ]
+      "evidence": {
+        "captured_at_utc": "2026-12-06T00:52:09.8519393Z",
+        "formal_performance_measurements": 0,
+        "gpu_free_mib": 5060,
+        "qwen_0_6b_required_ram_bytes": 6120513720,
+        "windows_available_ram_bytes": 4485341184,
+        "windows_workspace_disk_free_bytes": 22614851584,
+        "wsl_available_ram_bytes": 3964063744,
+        "wsl_root_disk_free_bytes": 807094562816
+      },
+      "remaining": [
+        "Current host and WSL RAM both fail the Qwen 0.6B CPU FP32 admission threshold.",
+        "No model inference or formal performance measurement was run.",
+        "Numeric p50/p95/index build/update budgets remain unapproved pending dev baseline and independent preregistration.",
+        "Test144 remains custodian-held and was not accessed."
+      ],
+      "status": "blocked"
+    },
+    "selected_dependency_and_sbom": {
+      "evidence": {
+        "python_external_import_roots": [
+          "huggingface_hub",
+          "lmformatenforcer",
+          "numpy",
+          "onnxruntime",
+          "psutil",
+          "tokenizers",
+          "torch",
+          "transformers"
+        ],
+        "python_import_source_files": 3,
+        "python_manifest_tree_blob_count": 221,
+        "python_manifest_tree_entry_count": 229,
+        "python_manifest_tree_evidence_blob_sha1": "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec",
+        "python_manifest_tree_reconstructed_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+        "python_manifest_tree_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+        "python_packaging_manifests_found": 0,
+        "python_required_candidate_missing": [
+          "charset_normalizer",
+          "requests",
+          "urllib3"
+        ],
+        "python_selected_runtime_closure": "unknown",
+        "python_wheel_candidates": 35,
+        "rust_direct_dependencies": 4,
+        "rust_lock_edges": 75,
+        "rust_lock_nodes": 49,
+        "sqlite_bundled_feature_requested": true
+      },
+      "remaining": [
+        "Target/feature-resolved dependency closure remains unknown.",
+        "Python Requires-Dist edges and selected profile closure are not established by lock projection alone.",
+        "SQLite amalgamation/compiler/link result and Python native link/runtime components are unknown.",
+        "No actual build, link, runtime import or SBOM verification was performed."
+      ],
+      "status": "blocked"
+    },
+    "wheel_rights_and_provenance": {
+      "acceptance": {
+        "archive_notice_audit": "0/35",
+        "execution_permission": "0/35",
+        "redistribution_permission": "0/35"
+      },
+      "evidence": {
+        "additional_records": 33,
+        "conditional_sigstore_checks": "15/15",
+        "external_torch_artifacts": 1,
+        "formal_independent_crypto_verified": 0,
+        "primary_source_records": 35,
+        "pypi_unattested": 19,
+        "source_linkage_delta_packages": 5
+      },
+      "remaining": [
+        "Initial Sigstore trust root lacks an independently authenticated out-of-band pin.",
+        "Attestation/source candidates do not establish exact build source, archive member notices or permissions.",
+        "NumPy and Torch native third-party inclusion/link/notice census remains unverified.",
+        "SymPy AUTHORS is attribution evidence, not a standalone license grant; CPython final license source revision and inherited-code mapping remain unresolved."
+      ],
+      "status": "blocked"
     }
   },
   "non_contact_and_safety": {
-    "rights_holder_publisher_maintainer_contacted": false,
-    "email_or_permission_request_prepared": false,
-    "wheel_payload_accessed": false,
-    "prohibited_archive_or_numpy_extracted_paths_accessed": false,
-    "private_rust_payload_accessed": false,
     "dictionary_payload_accessed": false,
+    "email_or_permission_request_prepared": false,
     "model_or_tokenizer_payload_accessed": false,
-    "test144_accessed": false
+    "private_rust_payload_accessed": false,
+    "prohibited_archive_or_numpy_extracted_paths_accessed": false,
+    "rights_holder_publisher_maintainer_contacted": false,
+    "test144_accessed": false,
+    "wheel_payload_accessed": false
   },
+  "observed_main": "e3570bf2991884792cea2e0818e702121c6193b7",
+  "schema_version": 1,
+  "scope": "Consolidated G0 acceptance matrix after the PR78 baseline. This records public-source evidence and remaining acceptance blockers; it is not an acceptance receipt.",
+  "status": "BLOCKED",
   "unchanged_acceptance": {
-    "issue_1": "OPEN/BLOCKED",
-    "issue_65": "OPEN/BLOCKED",
-    "gold0": true,
-    "gold_set_count": 0,
-    "freeze": false,
-    "freeze_allowed": false,
-    "formal_gate": false,
-    "formal_g0_accepted": false,
     "archive_notice_audit": "0/35",
     "execution_permission": "0/35",
-    "redistribution_permission": "0/35",
-    "formal_independent_crypto_verified": 0
+    "formal_g0_accepted": false,
+    "formal_gate": false,
+    "formal_independent_crypto_verified": 0,
+    "freeze": false,
+    "freeze_allowed": false,
+    "gold0": true,
+    "gold_set_count": 0,
+    "issue_1": "OPEN/BLOCKED",
+    "issue_65": "OPEN/BLOCKED",
+    "redistribution_permission": "0/35"
   }
 }

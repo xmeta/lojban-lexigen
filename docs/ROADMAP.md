@@ -288,3 +288,13 @@ PR #78統合後の正本 `e3570bf2991884792cea2e0818e702121c6193b7` を基準に
 以前の計画にある権利者・publisher・maintainerへの許諾問い合わせ手順は本改訂で置換する。今後も問い合わせ・メール・許諾依頼資料の準備は行わず、公開証拠だけで判定し、不明は未確定とする。未許諾wheel/model/dictionary/private資産の取得・展開・実行は禁止。
 
 G0は依然OPEN/BLOCKED。実archive通知監査・実行許諾・再配布許諾0/35、正式独立暗号検証0、gold0=true、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=falseを維持する。
+
+### G0 validator再強化・Python依存manifest census（2026-12-06）
+
+- PR #79の検証器に10固定JSONのraw/canonical SHA-256二重pin、duplicate key/NaN/Infinity拒否、unknown field・parse後mutation拒否を追加。workflowはvalidator・graph analyzer・AST inventory generator・独立test harnessのsource hashを固定する。
+- main固定tree `e3570bf2991884792cea2e0818e702121c6193b7` の完全証拠を追加。root tree SHA `0e023ec10b521805838957179a24d9f02b72f4f5`、229 entries/221 blobs、truncated=false。全entryからGit tree rootを再構築し、21種類のPython依存manifest patternの一致0件を検証。
+- 3つの固定公開Python sourceから87 AST import rowsを再生成。これは限定source import inventoryであり、実行時依存閉包ではない。35 wheel candidates、必須候補不足3件（charset_normalizer/requests/urllib3）、selected closure・native/link/runtime・SBOM unknownを維持。
+- ローカルstdlib検証はinventory 8/8、graph 7/7、validator 39/39、独立mutation tests 18/18、integrated evidence PASS。CIで再実行し、runtime source 18件のraw SHA/Git blobもcheckout実体と照合する。ローカルsnapshotのsource mismatchは成功扱いしない。
+- hf-xet/huggingface-hub/safetensors/tokenizers/torchの25 public source path pinsを、5つの固定revisionの完全Git treeと照合し全件一致。これはsource tree identityであり、wheel build-source・archive inclusion・実行/再配布権の証明ではない。
+
+この増分によってG0の正式受入状態は変更しない。8ゲート全てBLOCKED、archive notice/execution/redistribution 0/35、formal independent crypto 0、formal performance 0、gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false。test144・payload・権利者問い合わせなし。

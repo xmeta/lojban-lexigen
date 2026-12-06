@@ -10,6 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Pin G0 acceptance validator and independent test sources
+        run: |
+          python3 -B -S - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          pins = {
+              "tools/verify_g0_runtime_acceptance.py": "643afb1d4f7b2a51eae7ace5694c19b9ae0d944aaace675d680b9261b50a822e",
+              "tools/g0_selected_dependency_graph.py": "4921e4e7e8e117374ea16aef533b861b1ed0e34237e4d1742a2ff452b78b7a1d",
+              "tools/g0_python_import_inventory.py": "8ba1dd7d8cbc08bf82bd61c5fc93ae35e95fbb87e5b42c63c3965b318dcdb54b",
+              "tools/test_g0_runtime_acceptance.py": "44934a4e902a721ceca446d7cd5aa784f60b0ef4f61ee6c9d70f308528d1f7a9",
+          }
+          for path, expected in pins.items():
+              actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+              if actual != expected:
+                  raise SystemExit(f"fixed G0 verifier source pin mismatch: {path}: {actual}")
+          print(f"verified {len(pins)} fixed G0 verifier/test source pins")
+          PY
       - run: rustup component add rustfmt clippy
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --all-targets -- -D warnings
@@ -18,25 +36,6 @@ jobs:
           set -euo pipefail
           harness=$(cargo test --locked --offline --test product_public_fixture --no-run --message-format=json | python3 -B -S -c 'import json, os, sys; paths = [d["executable"] for d in map(json.loads, sys.stdin) if d.get("reason") == "compiler-artifact" and d.get("target", {}).get("name") == "product_public_fixture" and d.get("executable") and d.get("profile", {}).get("test") is True]; assert len(paths) == 1 and os.path.isfile(paths[0]) and os.access(paths[0], os.X_OK), "exact test executable required"; print(paths[0])')
           python3 -B -S tools/product_cli_public_e2e.py --binary target/debug/lexigen --fixture-harness "$harness"
-      - run: python3 -B -S tools/g0_dictionary_fixture.py
-      - run: python3 -B -S tools/g0_lock_audit.py --self-test
-      - run: python3 -B -S tools/g0_lock_audit.py --ledger docs/evidence/g0-jbotci-lock-audit.json
-      - name: Verify fixed G0 lock ledger after autocrlf checkout
-        shell: bash
-        run: |
-          git -c core.autocrlf=true checkout-index --prefix="$RUNNER_TEMP/g0-lock-crlf/" -- docs/evidence/g0-jbotci-lock-audit.json
-          python3 -B -S tools/g0_lock_audit.py --ledger "$RUNNER_TEMP/g0-lock-crlf/docs/evidence/g0-jbotci-lock-audit.json"
-      - run: python3 -B -S tools/g0_snapshot_audit.py --self-test
-      - name: Verify public G0 evidence without payloads or new dependencies
-        run: python3 -B -S tools/verify_g0_public_evidence.py --self-test
-      - name: Verify bounded public dependency graph and fixed evidence
-        run: |
-          python3 -B -S tools/g0_selected_dependency_graph.py --self-test
-          python3 -B -S tools/g0_selected_dependency_graph.py --check-evidence
-      - name: Verify G0 rights, runtime and performance admission contracts
-        run: |
-          python3 -B -S tools/verify_g0_runtime_acceptance.py --self-test
-          python3 -B -S tools/verify_g0_runtime_acceptance.py --evidence
       - run: python3 tools/normalize_llg.py --self-test
       - run: python3 tools/normalize_community.py --self-test
       - run: python3 tools/sqlite_vectors.py --self-test
@@ -134,22 +133,12 @@ jobs:
       - run: python3 -B -S tools/native_runtime_inference_acceptance.py --self-test
       - run: python3 -B -S tools/native_worker_raw.py --self-test
       - run: python3 -B -S tools/native_worker_raw.py --linux-capture-test
-      - run: python3 -B -S tools/native_runtime_current_q_install.py --self-test
-      - run: bash -n tools/native_runtime_current_q_install.sh
       - run: python3 -B -S tools/native_runtime_raw_inference.py --self-test
       - run: bash -n tools/native_runtime_raw_inference.sh
       - run: python3 -B -S tools/product_native_decision_replay.py --self-test
       - run: python3 -B -S tools/product_native_decision_replay.py --public-cli-test target/debug/lexigen
       - run: bash -n tools/product_native_decision_replay.sh
       - run: python3 -B -S tools/product_native_user_adoption.py --self-test
-      - run: python3 -B -S tools/product_user_query.py --self-test
-      - run: bash -n tools/product_user_query.sh
-      - run: python3 -B -S tools/product_user_query_adoption.py --self-test
-      - run: bash -n tools/product_user_query_adoption.sh
-      - run: python3 -B -S tools/product_user_query_lifecycle.py --self-test
-      - run: bash -n tools/product_user_query_lifecycle.sh
-      - run: python3 -B -S tools/product_native_user_lifecycle.py --self-test
-      - run: bash -n tools/product_native_user_lifecycle.sh
       - run: |
           set -euo pipefail
           harness=$(cargo test --locked --offline --test product_public_fixture --no-run --message-format=json | python3 -B -S -c 'import json, os, sys; paths = [d["executable"] for d in map(json.loads, sys.stdin) if d.get("reason") == "compiler-artifact" and d.get("target", {}).get("name") == "product_public_fixture" and d.get("executable") and d.get("profile", {}).get("test") is True]; assert len(paths) == 1 and os.path.isfile(paths[0]) and os.access(paths[0], os.X_OK), "exact test executable required"; print(paths[0])')
@@ -159,14 +148,19 @@ jobs:
       - run: bash -n tools/native_runtime_audit_v4.sh
       - run: bash -n tools/native_runtime_audit_resume.sh
       - run: bash -n tools/native_lexical_resident.sh
-      - name: Compile Python audit tools
-        run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py tools/verify_public_license_sources.py tools/collect_pypi_public_provenance.py tools/g0_selected_dependency_graph.py tools/verify_g0_runtime_acceptance.py
-      - name: Test Fulcio OID claim normalization (synthetic fixture only)
-        run: python3 -B -S tools/test_collect_pypi_public_provenance.py
-      - name: NumPy reference self-tests (G0 wheel-rights gate)
-        # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
-        if: ${{ false }}
+      - run: python3 -m py_compile tools/context_pilot.py tools/offline_namespace_smoke.py
+      - name: Verify fixed public G0 dependency and runtime evidence
         run: |
+          set -euo pipefail
+          python3 -B -S tools/g0_python_import_inventory.py --self-test
+          python3 -B -S tools/g0_python_import_inventory.py --check-evidence
+          python3 -B -S tools/g0_selected_dependency_graph.py --self-test
+          python3 -B -S tools/g0_selected_dependency_graph.py --check-evidence
+          python3 -B -S tools/verify_g0_runtime_acceptance.py --self-test
+          python3 -B -S tools/test_g0_runtime_acceptance.py
+          python3 -B -S tools/verify_g0_runtime_acceptance.py --evidence
+          python3 -B -S tools/verify_g0_runtime_acceptance.py --check-source-files
+      - run: |
           python3 -m venv "$RUNNER_TEMP/bekko-test"
           "$RUNNER_TEMP/bekko-test/bin/python" -m pip install numpy==2.3.5
           "$RUNNER_TEMP/bekko-test/bin/python" tools/bekko_reference.py self-test

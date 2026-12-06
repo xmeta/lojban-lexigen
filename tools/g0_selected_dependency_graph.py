@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded offline graph of pinned public manifests. No Cargo or payload access."""
+"""Bounded offline Rust manifest/lock graph plus Python wheelhouse config projection."""
 import argparse
 import ast
 import base64
@@ -11,6 +11,19 @@ import unittest
 from pathlib import Path
 
 COMMIT = "e3570bf2991884792cea2e0818e702121c6193b7"
+TREE_SHA = "0e023ec10b521805838957179a24d9f02b72f4f5"
+TREE_ENTRY_COUNT = 229
+TREE_BLOB_COUNT = 221
+TREE_EVIDENCE_PATH = "docs/evidence/g0-python-manifest-tree-20261206.json"
+TREE_EVIDENCE_SHA256 = "0e0e373767efb6808f67eeb347414978f71be00c0b8b873cadfd83a3c183e07a"
+TREE_EVIDENCE_BLOB = "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec"
+IMPORT_INVENTORY_PATH = "docs/evidence/g0-python-import-inventory-20261206.json"
+IMPORT_INVENTORY_SHA256 = "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe"
+IMPORT_INVENTORY_BLOB = "9b41a7b2b3fc8259b1f5bc52d79b770be29dd1f7"
+MANIFEST_PATTERNS = ["pyproject.toml", "setup.py", "setup.cfg", "requirements*.txt",
+    "requirements/*.txt", "requirements/**/*.txt", "constraints*.txt", "uv.lock", "Pipfile", "Pipfile.lock",
+    "poetry.lock", "pdm.lock", "environment*.yml", "environment*.yaml", "conda*.yml", "conda*.yaml",
+    "conda-lock.yml", "pixi.toml", "pixi.lock", "tox.ini", "noxfile.py"]
 # Exact GitHub MCP base64 responses at COMMIT; not local working-tree files.
 SOURCES = {
   "Cargo.toml": {
@@ -120,6 +133,46 @@ def unique(pairs):
         result[k]=v
     return result
 
+def strict_json(raw):
+    def reject(value):
+        raise ValueError("non-finite JSON constant: " + value)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=reject)
+
+def validate_python_inventory_bytes(inventory_raw, tree_raw):
+    require(sha(inventory_raw) == IMPORT_INVENTORY_SHA256
+            and hashlib.sha1(b"blob " + str(len(inventory_raw)).encode() + b"\0" + inventory_raw).hexdigest() == IMPORT_INVENTORY_BLOB,
+            "Python import inventory fixed pin")
+    require(sha(tree_raw) == TREE_EVIDENCE_SHA256
+            and hashlib.sha1(b"blob " + str(len(tree_raw)).encode() + b"\0" + tree_raw).hexdigest() == TREE_EVIDENCE_BLOB,
+            "Python manifest tree fixed pin")
+    inventory = strict_json(inventory_raw)
+    tree = strict_json(tree_raw)
+    census = inventory["repository_manifest_census"]
+    require(inventory["source_commit"] == COMMIT and census["tree_commit"] == COMMIT
+            and census["tree_sha"] == TREE_SHA and census["tree_entry_count"] == TREE_ENTRY_COUNT
+            and census["tree_blob_count"] == TREE_BLOB_COUNT and census["tree_truncated"] is False
+            and census["packaging_manifests_found"] == []
+            and census["tree_reconstructed_sha"] == TREE_SHA,
+            "Python manifest tree census binding")
+    require(census["tree_evidence"] == {"path": TREE_EVIDENCE_PATH,
+            "sha256": TREE_EVIDENCE_SHA256, "git_blob_sha1": TREE_EVIDENCE_BLOB},
+            "Python manifest tree evidence binding")
+    require(tree["tree_sha"] == TREE_SHA and tree["source_commit"] == COMMIT
+            and tree["entry_count"] == TREE_ENTRY_COUNT and tree["blob_count"] == TREE_BLOB_COUNT
+            and tree["truncated"] is False and tree["matched_manifest_paths"] == [],
+            "Python manifest tree evidence census")
+    require(set(inventory["source_imports"]) == {
+            "tools/bekko_reference.py", "tools/local_semantic.py", "tools/sqlite_vectors.py"}
+            and sum(len(row["imports"]) for row in inventory["source_imports"].values()) == 87,
+            "Python AST import inventory census")
+    return inventory, tree
+
+def verify_python_inventory_evidence(root=None):
+    root = root or Path(__file__).resolve().parent.parent
+    inventory_raw = (root / IMPORT_INVENTORY_PATH).read_bytes()
+    tree_raw = (root / TREE_EVIDENCE_PATH).read_bytes()
+    return validate_python_inventory_bytes(inventory_raw, tree_raw)
+
 def python_graph(projection, config, architecture):
     d = json.loads(projection, object_pairs_hook=unique)
     require(d["schema"] == 1 and d["wheel_count"] == 35 and d["total_size_bytes"] == 241117600, "projection census")
@@ -146,16 +199,24 @@ def python_graph(projection, config, architecture):
         "target":"linux-x86_64-cp312 (admission config); actual OS/ABI unknown",
         "historical_admission_required":sorted(required),"required_present":sorted(required & names),"required_missing":sorted(required-names),
         "candidate_not_in_historical_required":sorted(names-required),
+        "manifest_discovery":{"tree_commit":COMMIT,"tree_sha":TREE_SHA,"tree_source":"GitHub Git Trees API recursive=true",
+        "tree_entry_count":TREE_ENTRY_COUNT,"tree_blob_count":TREE_BLOB_COUNT,"tree_truncated":False,
+        "packaging_manifests_found":[],"patterns_checked":list(MANIFEST_PATTERNS),
+        "tree_evidence":{"path":TREE_EVIDENCE_PATH,"sha256":TREE_EVIDENCE_SHA256,"git_blob_sha1":TREE_EVIDENCE_BLOB},
+        "wheelhouse_config_is_package_manifest":False},
+        "import_inventory_evidence":{"path":IMPORT_INVENTORY_PATH,
+        "sha256":IMPORT_INVENTORY_SHA256,"git_blob_sha1":IMPORT_INVENTORY_BLOB},
         "profiles":[{"name":"Qwen3-0.6B CPU FP32","status":"historical configuration; selected execution not established","declared_admission_roots":sorted(required)},
         {"name":"Bekko a25m/a8m ONNX Runtime or OpenVINO","status":"architecture candidates; backend not selected","onnxruntime_present":"onnxruntime" in names,"openvino_present":"openvino" in names,"dependency_gap":"optional backend not in fixed projection; no ONNX closure inferred"}],
         "selected_runtime_closure":None,"native_linkage":"unknown","actual_install_or_import":"unknown"}
 
 def analyze(sources):
     r=load_sources(sources)
+    verify_python_inventory_evidence()
     return {"schema":1,"source_commit":COMMIT,"source_pins":[{"path":p,"git_blob_sha1":sources[p]["blob"],"sha256":sha(b),"bytes":len(b)} for p,b in sorted(r.items())],
       "rust":cargo_graph(r["Cargo.toml"],r["Cargo.lock"]),
       "python":python_graph(r["docs/evidence/g0-fixed-wheel-lock-projection.json"],r["tools/native_runtime_wheelhouse.py"],r["docs/ARCHITECTURE.md"]),
-      "scope":"bounded static public manifest/lock graph only",
+      "scope":"bounded static Rust manifest/lock graph plus Python wheelhouse config and fixed wheel projection; no Python packaging manifest or Requires-Dist edges available",
       "actual_selected_dependency_closure_verified":False,"actual_build_verified":False,"actual_runtime_verified":False,"actual_sbom_verified":False,"rights_authorized":False,"formal_g0_accepted":False}
 
 class Tests(unittest.TestCase):
@@ -163,6 +224,11 @@ class Tests(unittest.TestCase):
         r=analyze(SOURCES)
         self.assertEqual(len(r["rust"]["direct"]),4)
         self.assertEqual(r["python"]["candidate_count"],35)
+        self.assertEqual(r["python"]["manifest_discovery"]["packaging_manifests_found"],[])
+        self.assertEqual(r["python"]["manifest_discovery"]["tree_sha"],TREE_SHA)
+        self.assertEqual(r["python"]["manifest_discovery"]["tree_entry_count"],229)
+        self.assertEqual(r["python"]["manifest_discovery"]["tree_blob_count"],221)
+        self.assertFalse(r["python"]["manifest_discovery"]["tree_truncated"])
         self.assertFalse(r["actual_selected_dependency_closure_verified"])
     def test_pin(self):
         bad={k:dict(v) for k,v in SOURCES.items()}
@@ -182,18 +248,33 @@ class Tests(unittest.TestCase):
     def test_committed_evidence_matches_pinned_sources(self):
         expected=json.loads((Path(__file__).resolve().parent.parent/"docs/evidence/g0-selected-dependency-graph-20261206.json").read_text(encoding="utf-8"))
         self.assertEqual(analyze(SOURCES),expected)
+    def test_python_inventory_and_tree_pins(self):
+        inventory,tree=verify_python_inventory_evidence()
+        self.assertEqual(inventory["repository_manifest_census"]["tree_sha"],TREE_SHA)
+        self.assertEqual(len(tree["entries"]),TREE_ENTRY_COUNT)
+    def test_python_inventory_mutation_rejected(self):
+        root=Path(__file__).resolve().parent.parent
+        raw=(root/IMPORT_INVENTORY_PATH).read_bytes()
+        tree=(root/TREE_EVIDENCE_PATH).read_bytes()
+        changed=raw.replace(b'"selected_runtime_closure": "unknown"',b'"selected_runtime_closure": "verified"',1)
+        with self.assertRaisesRegex(ValueError,"fixed pin"):
+            validate_python_inventory_bytes(changed,tree)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test",action="store_true")
     parser.add_argument("--check-evidence",action="store_true")
+    parser.add_argument("--write-evidence",action="store_true")
     args=parser.parse_args()
     if args.self_test:
         unittest.main(argv=["self-test"])
     else:
         result=analyze(SOURCES)
-        if args.check_evidence:
-            path=Path(__file__).resolve().parent.parent/"docs/evidence/g0-selected-dependency-graph-20261206.json"
+        path=Path(__file__).resolve().parent.parent/"docs/evidence/g0-selected-dependency-graph-20261206.json"
+        if args.write_evidence:
+            path.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+            print(json.dumps({"written":str(path.relative_to(Path(__file__).resolve().parent.parent)),"rust_nodes":len(result["rust"]["nodes"]),"python_candidates":result["python"]["candidate_count"]},sort_keys=True))
+        elif args.check_evidence:
             expected=json.loads(path.read_text(encoding="utf-8"))
             if result!=expected:
                 raise SystemExit("committed dependency evidence differs from pinned public sources")

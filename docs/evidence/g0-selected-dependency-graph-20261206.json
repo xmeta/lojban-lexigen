@@ -333,6 +333,49 @@
       "typing_extensions",
       "urllib3"
     ],
+    "import_inventory_evidence": {
+      "git_blob_sha1": "9b41a7b2b3fc8259b1f5bc52d79b770be29dd1f7",
+      "path": "docs/evidence/g0-python-import-inventory-20261206.json",
+      "sha256": "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe"
+    },
+    "manifest_discovery": {
+      "packaging_manifests_found": [],
+      "patterns_checked": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements*.txt",
+        "requirements/*.txt",
+        "requirements/**/*.txt",
+        "constraints*.txt",
+        "uv.lock",
+        "Pipfile",
+        "Pipfile.lock",
+        "poetry.lock",
+        "pdm.lock",
+        "environment*.yml",
+        "environment*.yaml",
+        "conda*.yml",
+        "conda*.yaml",
+        "conda-lock.yml",
+        "pixi.toml",
+        "pixi.lock",
+        "tox.ini",
+        "noxfile.py"
+      ],
+      "tree_blob_count": 221,
+      "tree_commit": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "tree_entry_count": 229,
+      "tree_evidence": {
+        "git_blob_sha1": "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec",
+        "path": "docs/evidence/g0-python-manifest-tree-20261206.json",
+        "sha256": "0e0e373767efb6808f67eeb347414978f71be00c0b8b873cadfd83a3c183e07a"
+      },
+      "tree_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+      "tree_source": "GitHub Git Trees API recursive=true",
+      "tree_truncated": false,
+      "wheelhouse_config_is_package_manifest": false
+    },
     "native_linkage": "unknown",
     "profiles": [
       {
@@ -1092,7 +1135,7 @@
     "target_selection": "unknown"
   },
   "schema": 1,
-  "scope": "bounded static public manifest/lock graph only",
+  "scope": "bounded static Rust manifest/lock graph plus Python wheelhouse config and fixed wheel projection; no Python packaging manifest or Requires-Dist edges available",
   "source_commit": "e3570bf2991884792cea2e0818e702121c6193b7",
   "source_pins": [
     {
