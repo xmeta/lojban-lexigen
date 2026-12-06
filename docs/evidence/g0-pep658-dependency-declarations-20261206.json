@@ -1,0 +1,6117 @@
+{
+  "acceptance": {
+    "execution_permission": false,
+    "formal_g0_accepted": false,
+    "native_linkage_verified": false,
+    "redistribution_permission": false,
+    "sbom_verified": false,
+    "selected_closure_verified": false,
+    "wheel_payload_accessed": false
+  },
+  "census": {
+    "conditional_or_direct_reference_edges": [
+      {
+        "from": "anyio",
+        "in_candidate_lock": false,
+        "requirement": "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+        "to": "exceptiongroup"
+      },
+      {
+        "from": "anyio",
+        "in_candidate_lock": true,
+        "requirement": "typing_extensions>=4.5; python_version < \"3.13\"",
+        "to": "typing-extensions"
+      },
+      {
+        "from": "anyio",
+        "in_candidate_lock": false,
+        "requirement": "trio>=0.32.0; python_version >= \"3.10\" and extra == \"trio\"",
+        "to": "trio"
+      },
+      {
+        "from": "anyio",
+        "in_candidate_lock": false,
+        "requirement": "trio>=0.31.0; python_version < \"3.10\" and extra == \"trio\"",
+        "to": "trio"
+      },
+      {
+        "from": "click",
+        "in_candidate_lock": false,
+        "requirement": "colorama; platform_system == 'Windows'",
+        "to": "colorama"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "adlfs; extra == 'abfs'",
+        "to": "adlfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "adlfs; extra == 'adl'",
+        "to": "adlfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pyarrow>=1; extra == 'arrow'",
+        "to": "pyarrow"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dask; extra == 'dask'",
+        "to": "dask"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "distributed; extra == 'dask'",
+        "to": "distributed"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pre-commit; extra == 'dev'",
+        "to": "pre-commit"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "ruff>=0.5; extra == 'dev'",
+        "to": "ruff"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "numpydoc; extra == 'doc'",
+        "to": "numpydoc"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "sphinx; extra == 'doc'",
+        "to": "sphinx"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-design; extra == 'doc'",
+        "to": "sphinx-design"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-rtd-theme; extra == 'doc'",
+        "to": "sphinx-rtd-theme"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "yarl; extra == 'doc'",
+        "to": "yarl"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dropbox; extra == 'dropbox'",
+        "to": "dropbox"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dropboxdrivefs; extra == 'dropbox'",
+        "to": "dropboxdrivefs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == 'dropbox'",
+        "to": "requests"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "adlfs; extra == 'full'",
+        "to": "adlfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'full'",
+        "to": "aiohttp"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dask; extra == 'full'",
+        "to": "dask"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "distributed; extra == 'full'",
+        "to": "distributed"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dropbox; extra == 'full'",
+        "to": "dropbox"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dropboxdrivefs; extra == 'full'",
+        "to": "dropboxdrivefs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "fusepy; extra == 'full'",
+        "to": "fusepy"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "gcsfs>2024.2.0; extra == 'full'",
+        "to": "gcsfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "libarchive-c; extra == 'full'",
+        "to": "libarchive-c"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "ocifs; extra == 'full'",
+        "to": "ocifs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "panel; extra == 'full'",
+        "to": "panel"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "paramiko; extra == 'full'",
+        "to": "paramiko"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pyarrow>=1; extra == 'full'",
+        "to": "pyarrow"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pygit2; extra == 'full'",
+        "to": "pygit2"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == 'full'",
+        "to": "requests"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "s3fs>2024.2.0; extra == 'full'",
+        "to": "s3fs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "smbprotocol; extra == 'full'",
+        "to": "smbprotocol"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": true,
+        "requirement": "tqdm; extra == 'full'",
+        "to": "tqdm"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "fusepy; extra == 'fuse'",
+        "to": "fusepy"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "gcsfs>2024.2.0; extra == 'gcs'",
+        "to": "gcsfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pygit2; extra == 'git'",
+        "to": "pygit2"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == 'github'",
+        "to": "requests"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "gcsfs; extra == 'gs'",
+        "to": "gcsfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "panel; extra == 'gui'",
+        "to": "panel"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pyarrow>=1; extra == 'hdfs'",
+        "to": "pyarrow"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'http'",
+        "to": "aiohttp"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "libarchive-c; extra == 'libarchive'",
+        "to": "libarchive-c"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "ocifs; extra == 'oci'",
+        "to": "ocifs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "s3fs>2024.2.0; extra == 's3'",
+        "to": "s3fs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "paramiko; extra == 'sftp'",
+        "to": "paramiko"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "smbprotocol; extra == 'smb'",
+        "to": "smbprotocol"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "paramiko; extra == 'ssh'",
+        "to": "paramiko"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test'",
+        "to": "aiohttp"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": true,
+        "requirement": "numpy; extra == 'test'",
+        "to": "numpy"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest; extra == 'test'",
+        "to": "pytest"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio!=0.22.0; extra == 'test'",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-benchmark; extra == 'test'",
+        "to": "pytest-benchmark"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == 'test'",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mock; extra == 'test'",
+        "to": "pytest-mock"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-recording; extra == 'test'",
+        "to": "pytest-recording"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures; extra == 'test'",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == 'test'",
+        "to": "requests"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "aiobotocore<3.0.0,>=2.5.4; extra == 'test-downstream'",
+        "to": "aiobotocore"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dask[dataframe,test]; extra == 'test-downstream'",
+        "to": "dask"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "moto[server]<5,>4; extra == 'test-downstream'",
+        "to": "moto"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-timeout; extra == 'test-downstream'",
+        "to": "pytest-timeout"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "xarray; extra == 'test-downstream'",
+        "to": "xarray"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "adlfs; extra == 'test-full'",
+        "to": "adlfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test-full'",
+        "to": "aiohttp"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "backports-zstd; (python_version < '3.14') and extra == 'test-full'",
+        "to": "backports-zstd"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "cloudpickle; extra == 'test-full'",
+        "to": "cloudpickle"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dask; extra == 'test-full'",
+        "to": "dask"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "distributed; extra == 'test-full'",
+        "to": "distributed"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dropbox; extra == 'test-full'",
+        "to": "dropbox"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "dropboxdrivefs; extra == 'test-full'",
+        "to": "dropboxdrivefs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "fastparquet; extra == 'test-full'",
+        "to": "fastparquet"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "fusepy; extra == 'test-full'",
+        "to": "fusepy"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "gcsfs; extra == 'test-full'",
+        "to": "gcsfs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": true,
+        "requirement": "jinja2; extra == 'test-full'",
+        "to": "jinja2"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "kerchunk; extra == 'test-full'",
+        "to": "kerchunk"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "libarchive-c; extra == 'test-full'",
+        "to": "libarchive-c"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "lz4; extra == 'test-full'",
+        "to": "lz4"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "notebook; extra == 'test-full'",
+        "to": "notebook"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": true,
+        "requirement": "numpy; extra == 'test-full'",
+        "to": "numpy"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "ocifs; extra == 'test-full'",
+        "to": "ocifs"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pandas<3.0.0; extra == 'test-full'",
+        "to": "pandas"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "panel; extra == 'test-full'",
+        "to": "panel"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "paramiko; extra == 'test-full'",
+        "to": "paramiko"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pyarrow; extra == 'test-full'",
+        "to": "pyarrow"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pyarrow>=1; extra == 'test-full'",
+        "to": "pyarrow"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pyftpdlib; extra == 'test-full'",
+        "to": "pyftpdlib"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pygit2; extra == 'test-full'",
+        "to": "pygit2"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest; extra == 'test-full'",
+        "to": "pytest"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio!=0.22.0; extra == 'test-full'",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-benchmark; extra == 'test-full'",
+        "to": "pytest-benchmark"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == 'test-full'",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mock; extra == 'test-full'",
+        "to": "pytest-mock"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-recording; extra == 'test-full'",
+        "to": "pytest-recording"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures; extra == 'test-full'",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "python-snappy; extra == 'test-full'",
+        "to": "python-snappy"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == 'test-full'",
+        "to": "requests"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "smbprotocol; extra == 'test-full'",
+        "to": "smbprotocol"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": true,
+        "requirement": "tqdm; extra == 'test-full'",
+        "to": "tqdm"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "urllib3; extra == 'test-full'",
+        "to": "urllib3"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "zarr; extra == 'test-full'",
+        "to": "zarr"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": false,
+        "requirement": "zstandard; (python_version < '3.14') and extra == 'test-full'",
+        "to": "zstandard"
+      },
+      {
+        "from": "fsspec",
+        "in_candidate_lock": true,
+        "requirement": "tqdm; extra == 'tqdm'",
+        "to": "tqdm"
+      },
+      {
+        "from": "hf-xet",
+        "in_candidate_lock": false,
+        "requirement": "pytest ; extra == 'tests'",
+        "to": "pytest"
+      },
+      {
+        "from": "httpcore",
+        "in_candidate_lock": true,
+        "requirement": "anyio<5.0,>=4.0; extra == 'asyncio'",
+        "to": "anyio"
+      },
+      {
+        "from": "httpcore",
+        "in_candidate_lock": false,
+        "requirement": "h2<5,>=3; extra == 'http2'",
+        "to": "h2"
+      },
+      {
+        "from": "httpcore",
+        "in_candidate_lock": false,
+        "requirement": "socksio==1.*; extra == 'socks'",
+        "to": "socksio"
+      },
+      {
+        "from": "httpcore",
+        "in_candidate_lock": false,
+        "requirement": "trio<1.0,>=0.22.0; extra == 'trio'",
+        "to": "trio"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": false,
+        "requirement": "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "to": "brotli"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": false,
+        "requirement": "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "to": "brotlicffi"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "click==8.*; extra == 'cli'",
+        "to": "click"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "pygments==2.*; extra == 'cli'",
+        "to": "pygments"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "rich<14,>=10; extra == 'cli'",
+        "to": "rich"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": false,
+        "requirement": "h2<5,>=3; extra == 'http2'",
+        "to": "h2"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": false,
+        "requirement": "socksio==1.*; extra == 'socks'",
+        "to": "socksio"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": false,
+        "requirement": "zstandard>=0.18.0; extra == 'zstd'",
+        "to": "zstandard"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "hf-xet<2.0.0,>=1.4.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"",
+        "to": "hf-xet"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "authlib>=1.3.2; extra == \"oauth\"",
+        "to": "authlib"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"oauth\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "httpx; extra == \"oauth\"",
+        "to": "httpx"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "itsdangerous; extra == \"oauth\"",
+        "to": "itsdangerous"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "torch; extra == \"torch\"",
+        "to": "torch"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[torch]; extra == \"torch\"",
+        "to": "safetensors"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "toml; extra == \"fastai\"",
+        "to": "toml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastai>=2.4; extra == \"fastai\"",
+        "to": "fastai"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastcore>=1.3.27; extra == \"fastai\"",
+        "to": "fastcore"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "hf-xet<2.0.0,>=1.4.3; extra == \"hf-xet\"",
+        "to": "hf-xet"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "mcp>=1.8.0; extra == \"mcp\"",
+        "to": "mcp"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "authlib>=1.3.2; extra == \"testing\"",
+        "to": "authlib"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"testing\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "httpx; extra == \"testing\"",
+        "to": "httpx"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "itsdangerous; extra == \"testing\"",
+        "to": "itsdangerous"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "jedi; extra == \"testing\"",
+        "to": "jedi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "Jinja2; extra == \"testing\"",
+        "to": "jinja2"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=8.4.2; extra == \"testing\"",
+        "to": "pytest"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == \"testing\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-env; extra == \"testing\"",
+        "to": "pytest-env"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist; extra == \"testing\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-vcr; extra == \"testing\"",
+        "to": "pytest-vcr"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio; extra == \"testing\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures<16.0; extra == \"testing\"",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mock; extra == \"testing\"",
+        "to": "pytest-mock"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0; extra == \"testing\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "soundfile; extra == \"testing\"",
+        "to": "soundfile"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "Pillow; extra == \"testing\"",
+        "to": "pillow"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "numpy; extra == \"testing\"",
+        "to": "numpy"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "duckdb; extra == \"testing\"",
+        "to": "duckdb"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"testing\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "gradio>=5.0.0; extra == \"gradio\"",
+        "to": "gradio"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == \"gradio\"",
+        "to": "requests"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "typing-extensions>=4.8.0; extra == \"typing\"",
+        "to": "typing-extensions"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-PyYAML; extra == \"typing\"",
+        "to": "types-pyyaml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-simplejson; extra == \"typing\"",
+        "to": "types-simplejson"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-toml; extra == \"typing\"",
+        "to": "types-toml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-tqdm; extra == \"typing\"",
+        "to": "types-tqdm"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-urllib3; extra == \"typing\"",
+        "to": "types-urllib3"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "ruff>=0.9.0; extra == \"quality\"",
+        "to": "ruff"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "mypy==1.15.0; extra == \"quality\"",
+        "to": "mypy"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "libcst>=1.4.0; extra == \"quality\"",
+        "to": "libcst"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "ty; extra == \"quality\"",
+        "to": "ty"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "authlib>=1.3.2; extra == \"all\"",
+        "to": "authlib"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"all\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "httpx; extra == \"all\"",
+        "to": "httpx"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "itsdangerous; extra == \"all\"",
+        "to": "itsdangerous"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "jedi; extra == \"all\"",
+        "to": "jedi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "Jinja2; extra == \"all\"",
+        "to": "jinja2"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=8.4.2; extra == \"all\"",
+        "to": "pytest"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == \"all\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-env; extra == \"all\"",
+        "to": "pytest-env"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist; extra == \"all\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-vcr; extra == \"all\"",
+        "to": "pytest-vcr"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio; extra == \"all\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures<16.0; extra == \"all\"",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mock; extra == \"all\"",
+        "to": "pytest-mock"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0; extra == \"all\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "soundfile; extra == \"all\"",
+        "to": "soundfile"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "Pillow; extra == \"all\"",
+        "to": "pillow"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "numpy; extra == \"all\"",
+        "to": "numpy"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "duckdb; extra == \"all\"",
+        "to": "duckdb"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"all\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "ruff>=0.9.0; extra == \"all\"",
+        "to": "ruff"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "mypy==1.15.0; extra == \"all\"",
+        "to": "mypy"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "libcst>=1.4.0; extra == \"all\"",
+        "to": "libcst"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "ty; extra == \"all\"",
+        "to": "ty"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "typing-extensions>=4.8.0; extra == \"all\"",
+        "to": "typing-extensions"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-PyYAML; extra == \"all\"",
+        "to": "types-pyyaml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-simplejson; extra == \"all\"",
+        "to": "types-simplejson"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-toml; extra == \"all\"",
+        "to": "types-toml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-tqdm; extra == \"all\"",
+        "to": "types-tqdm"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-urllib3; extra == \"all\"",
+        "to": "types-urllib3"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "authlib>=1.3.2; extra == \"dev\"",
+        "to": "authlib"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"dev\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "httpx; extra == \"dev\"",
+        "to": "httpx"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "itsdangerous; extra == \"dev\"",
+        "to": "itsdangerous"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "jedi; extra == \"dev\"",
+        "to": "jedi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "Jinja2; extra == \"dev\"",
+        "to": "jinja2"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=8.4.2; extra == \"dev\"",
+        "to": "pytest"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == \"dev\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-env; extra == \"dev\"",
+        "to": "pytest-env"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist; extra == \"dev\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-vcr; extra == \"dev\"",
+        "to": "pytest-vcr"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio; extra == \"dev\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures<16.0; extra == \"dev\"",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mock; extra == \"dev\"",
+        "to": "pytest-mock"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0; extra == \"dev\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "soundfile; extra == \"dev\"",
+        "to": "soundfile"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "Pillow; extra == \"dev\"",
+        "to": "pillow"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "numpy; extra == \"dev\"",
+        "to": "numpy"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "duckdb; extra == \"dev\"",
+        "to": "duckdb"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"dev\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "ruff>=0.9.0; extra == \"dev\"",
+        "to": "ruff"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "mypy==1.15.0; extra == \"dev\"",
+        "to": "mypy"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "libcst>=1.4.0; extra == \"dev\"",
+        "to": "libcst"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "ty; extra == \"dev\"",
+        "to": "ty"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "typing-extensions>=4.8.0; extra == \"dev\"",
+        "to": "typing-extensions"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-PyYAML; extra == \"dev\"",
+        "to": "types-pyyaml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-simplejson; extra == \"dev\"",
+        "to": "types-simplejson"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-toml; extra == \"dev\"",
+        "to": "types-toml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-tqdm; extra == \"dev\"",
+        "to": "types-tqdm"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": false,
+        "requirement": "types-urllib3; extra == \"dev\"",
+        "to": "types-urllib3"
+      },
+      {
+        "from": "idna",
+        "in_candidate_lock": false,
+        "requirement": "ruff >= 0.6.2 ; extra == \"all\"",
+        "to": "ruff"
+      },
+      {
+        "from": "idna",
+        "in_candidate_lock": false,
+        "requirement": "mypy >= 1.11.2 ; extra == \"all\"",
+        "to": "mypy"
+      },
+      {
+        "from": "idna",
+        "in_candidate_lock": false,
+        "requirement": "pytest >= 8.3.2 ; extra == \"all\"",
+        "to": "pytest"
+      },
+      {
+        "from": "idna",
+        "in_candidate_lock": false,
+        "requirement": "flake8 >= 7.1.1 ; extra == \"all\"",
+        "to": "flake8"
+      },
+      {
+        "from": "jinja2",
+        "in_candidate_lock": false,
+        "requirement": "Babel>=2.7 ; extra == \"i18n\"",
+        "to": "babel"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": true,
+        "requirement": "psutil ; extra == \"benchmarking\"",
+        "to": "psutil"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "pytest ; extra == \"benchmarking\"",
+        "to": "pytest"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "pytest-benchmark ; extra == \"benchmarking\"",
+        "to": "pytest-benchmark"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "commonmark~=0.9 ; extra == \"compare\"",
+        "to": "commonmark"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "markdown~=3.4 ; extra == \"compare\"",
+        "to": "markdown"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "mistletoe~=1.0 ; extra == \"compare\"",
+        "to": "mistletoe"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "mistune~=3.0 ; extra == \"compare\"",
+        "to": "mistune"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "panflute~=2.3 ; extra == \"compare\"",
+        "to": "panflute"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "markdown-it-pyrs ; extra == \"compare\"",
+        "to": "markdown-it-pyrs"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "linkify-it-py>=1,<3 ; extra == \"linkify\"",
+        "to": "linkify-it-py"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "mdit-py-plugins>=0.5.0 ; extra == \"plugins\"",
+        "to": "mdit-py-plugins"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "gprof2dot ; extra == \"profiling\"",
+        "to": "gprof2dot"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "mdit-py-plugins>=0.5.0 ; extra == \"rtd\"",
+        "to": "mdit-py-plugins"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "myst-parser ; extra == \"rtd\"",
+        "to": "myst-parser"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": true,
+        "requirement": "pyyaml ; extra == \"rtd\"",
+        "to": "pyyaml"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "sphinx ; extra == \"rtd\"",
+        "to": "sphinx"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-copybutton ; extra == \"rtd\"",
+        "to": "sphinx-copybutton"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-design ; extra == \"rtd\"",
+        "to": "sphinx-design"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-book-theme~=1.0 ; extra == \"rtd\"",
+        "to": "sphinx-book-theme"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "jupyter_sphinx ; extra == \"rtd\"",
+        "to": "jupyter-sphinx"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "ipykernel ; extra == \"rtd\"",
+        "to": "ipykernel"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "coverage ; extra == \"testing\"",
+        "to": "coverage"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "pytest ; extra == \"testing\"",
+        "to": "pytest"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov ; extra == \"testing\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "pytest-regressions ; extra == \"testing\"",
+        "to": "pytest-regressions"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": false,
+        "requirement": "requests ; extra == \"testing\"",
+        "to": "requests"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "pytest (>=4.6) ; extra == 'develop'",
+        "to": "pytest"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "pycodestyle ; extra == 'develop'",
+        "to": "pycodestyle"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov ; extra == 'develop'",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "codecov ; extra == 'develop'",
+        "to": "codecov"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "wheel ; extra == 'develop'",
+        "to": "wheel"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "sphinx ; extra == 'docs'",
+        "to": "sphinx"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "gmpy2 (>=2.1.0a4) ; (platform_python_implementation != \"PyPy\") and extra == 'gmpy'",
+        "to": "gmpy2"
+      },
+      {
+        "from": "mpmath",
+        "in_candidate_lock": false,
+        "requirement": "pytest (>=4.6) ; extra == 'tests'",
+        "to": "pytest"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "asv; extra == \"benchmarking\"",
+        "to": "asv"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "virtualenv; extra == \"benchmarking\"",
+        "to": "virtualenv"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": true,
+        "requirement": "numpy>=1.25; extra == \"default\"",
+        "to": "numpy"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "scipy>=1.11.2; extra == \"default\"",
+        "to": "scipy"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "matplotlib>=3.8; extra == \"default\"",
+        "to": "matplotlib"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pandas>=2.0; extra == \"default\"",
+        "to": "pandas"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pre-commit>=4.1; extra == \"developer\"",
+        "to": "pre-commit"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "mypy>=1.15; extra == \"developer\"",
+        "to": "mypy"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "sphinx>=8.0; extra == \"doc\"",
+        "to": "sphinx"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pydata-sphinx-theme>=0.16; extra == \"doc\"",
+        "to": "pydata-sphinx-theme"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-gallery>=0.18; extra == \"doc\"",
+        "to": "sphinx-gallery"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "numpydoc>=1.8.0; extra == \"doc\"",
+        "to": "numpydoc"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pillow>=10; extra == \"doc\"",
+        "to": "pillow"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "texext>=0.6.7; extra == \"doc\"",
+        "to": "texext"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "myst-nb>=1.1; extra == \"doc\"",
+        "to": "myst-nb"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "intersphinx-registry; extra == \"doc\"",
+        "to": "intersphinx-registry"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "osmnx>=2.0.0; extra == \"example\"",
+        "to": "osmnx"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "momepy>=0.7.2; extra == \"example\"",
+        "to": "momepy"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "contextily>=1.6; extra == \"example\"",
+        "to": "contextily"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "seaborn>=0.13; extra == \"example\"",
+        "to": "seaborn"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "cairocffi>=1.7; extra == \"example\"",
+        "to": "cairocffi"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "igraph>=0.11; extra == \"example\"",
+        "to": "igraph"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "scikit-learn>=1.5; extra == \"example\"",
+        "to": "scikit-learn"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "iplotx>=0.9.0; extra == \"example\"",
+        "to": "iplotx"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "lxml>=4.6; extra == \"extra\"",
+        "to": "lxml"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pygraphviz>=1.14; extra == \"extra\"",
+        "to": "pygraphviz"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pydot>=3.0.1; extra == \"extra\"",
+        "to": "pydot"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": true,
+        "requirement": "sympy>=1.10; extra == \"extra\"",
+        "to": "sympy"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "build>=0.10; extra == \"release\"",
+        "to": "build"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "twine>=4.0; extra == \"release\"",
+        "to": "twine"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "wheel>=0.40; extra == \"release\"",
+        "to": "wheel"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "changelist==0.5; extra == \"release\"",
+        "to": "changelist"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=7.2; extra == \"test\"",
+        "to": "pytest"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov>=4.0; extra == \"test\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist>=3.0; extra == \"test\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mpl; extra == \"test-extras\"",
+        "to": "pytest-mpl"
+      },
+      {
+        "from": "networkx",
+        "in_candidate_lock": false,
+        "requirement": "pytest-randomly; extra == \"test-extras\"",
+        "to": "pytest-randomly"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "psleak ; extra == 'dev'",
+        "to": "psleak"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest ; extra == 'dev'",
+        "to": "pytest"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest-instafail ; extra == 'dev'",
+        "to": "pytest-instafail"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist ; extra == 'dev'",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": true,
+        "requirement": "setuptools ; extra == 'dev'",
+        "to": "setuptools"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "abi3audit ; extra == 'dev'",
+        "to": "abi3audit"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "black ; extra == 'dev'",
+        "to": "black"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "check-manifest ; extra == 'dev'",
+        "to": "check-manifest"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "coverage ; extra == 'dev'",
+        "to": "coverage"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": true,
+        "requirement": "packaging ; extra == 'dev'",
+        "to": "packaging"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pylint ; extra == 'dev'",
+        "to": "pylint"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pyperf ; extra == 'dev'",
+        "to": "pyperf"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pypinfo ; extra == 'dev'",
+        "to": "pypinfo"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov ; extra == 'dev'",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "requests ; extra == 'dev'",
+        "to": "requests"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "rstcheck ; extra == 'dev'",
+        "to": "rstcheck"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "ruff ; extra == 'dev'",
+        "to": "ruff"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "sphinx ; extra == 'dev'",
+        "to": "sphinx"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-rtd-theme ; extra == 'dev'",
+        "to": "sphinx-rtd-theme"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "toml-sort ; extra == 'dev'",
+        "to": "toml-sort"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "twine ; extra == 'dev'",
+        "to": "twine"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "validate-pyproject[all] ; extra == 'dev'",
+        "to": "validate-pyproject"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "virtualenv ; extra == 'dev'",
+        "to": "virtualenv"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "vulture ; extra == 'dev'",
+        "to": "vulture"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "wheel ; extra == 'dev'",
+        "to": "wheel"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "colorama ; (os_name == \"nt\") and extra == 'dev'",
+        "to": "colorama"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pyreadline3 ; (os_name == \"nt\") and extra == 'dev'",
+        "to": "pyreadline3"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+        "to": "pywin32"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+        "to": "wheel"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+        "to": "wmi"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "psleak ; extra == 'test'",
+        "to": "psleak"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest ; extra == 'test'",
+        "to": "pytest"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest-instafail ; extra == 'test'",
+        "to": "pytest-instafail"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist ; extra == 'test'",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": true,
+        "requirement": "setuptools ; extra == 'test'",
+        "to": "setuptools"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+        "to": "pywin32"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+        "to": "wheel"
+      },
+      {
+        "from": "psutil",
+        "in_candidate_lock": false,
+        "requirement": "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+        "to": "wmi"
+      },
+      {
+        "from": "pygments",
+        "in_candidate_lock": false,
+        "requirement": "colorama>=0.4.6; extra == 'windows-terminal'",
+        "to": "colorama"
+      },
+      {
+        "from": "rich",
+        "in_candidate_lock": false,
+        "requirement": "ipywidgets (>=7.5.1,<9) ; extra == \"jupyter\"",
+        "to": "ipywidgets"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "numpy>=1.21.6 ; extra == 'numpy'",
+        "to": "numpy"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "packaging ; extra == 'torch'",
+        "to": "packaging"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'torch'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "torch>=1.10 ; extra == 'torch'",
+        "to": "torch"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'tensorflow'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "tensorflow>=2.11.0 ; extra == 'tensorflow'",
+        "to": "tensorflow"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'pinned-tf'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "tensorflow==2.18.0 ; extra == 'pinned-tf'",
+        "to": "tensorflow"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'jax'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "flax>=0.6.3 ; extra == 'jax'",
+        "to": "flax"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "jax>=0.3.25 ; extra == 'jax'",
+        "to": "jax"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "jaxlib>=0.3.25 ; extra == 'jax'",
+        "to": "jaxlib"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "mlx>=0.0.9 ; extra == 'mlx'",
+        "to": "mlx"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'paddlepaddle'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "paddlepaddle>=2.4.1 ; extra == 'paddlepaddle'",
+        "to": "paddlepaddle"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "ruff ; extra == 'quality'",
+        "to": "ruff"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'testing'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "h5py>=3.7.0 ; extra == 'testing'",
+        "to": "h5py"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "huggingface-hub>=0.12.1 ; extra == 'testing'",
+        "to": "huggingface-hub"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "setuptools-rust>=1.5.2 ; extra == 'testing'",
+        "to": "setuptools-rust"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=7.2.0 ; extra == 'testing'",
+        "to": "pytest"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "pytest-benchmark>=4.0.0 ; extra == 'testing'",
+        "to": "pytest-benchmark"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "hypothesis>=6.70.2 ; extra == 'testing'",
+        "to": "hypothesis"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'testingfree'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "huggingface-hub>=0.12.1 ; extra == 'testingfree'",
+        "to": "huggingface-hub"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "setuptools-rust>=1.5.2 ; extra == 'testingfree'",
+        "to": "setuptools-rust"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=7.2.0 ; extra == 'testingfree'",
+        "to": "pytest"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "pytest-benchmark>=4.0.0 ; extra == 'testingfree'",
+        "to": "pytest-benchmark"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": false,
+        "requirement": "hypothesis>=6.70.2 ; extra == 'testingfree'",
+        "to": "hypothesis"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[torch] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[numpy] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[pinned-tf] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[jax] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[paddlepaddle] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[quality] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[testing] ; extra == 'all'",
+        "to": "safetensors"
+      },
+      {
+        "from": "safetensors",
+        "in_candidate_lock": true,
+        "requirement": "safetensors[all] ; extra == 'dev'",
+        "to": "safetensors"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest!=8.1.*,>=6; extra == \"test\"",
+        "to": "pytest"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "virtualenv>=13.0.0; extra == \"test\"",
+        "to": "virtualenv"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "wheel>=0.44.0; extra == \"test\"",
+        "to": "wheel"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pip>=19.1; extra == \"test\"",
+        "to": "pip"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": true,
+        "requirement": "packaging>=24.2; extra == \"test\"",
+        "to": "packaging"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.envs>=2.2; extra == \"test\"",
+        "to": "jaraco-envs"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist>=3; extra == \"test\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.path>=3.7.2; extra == \"test\"",
+        "to": "jaraco-path"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "build[virtualenv]>=1.0.3; extra == \"test\"",
+        "to": "build"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": true,
+        "requirement": "filelock>=3.4.0; extra == \"test\"",
+        "to": "filelock"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "ini2toml[lite]>=0.14; extra == \"test\"",
+        "to": "ini2toml"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "tomli-w>=1.0.0; extra == \"test\"",
+        "to": "tomli-w"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-timeout; extra == \"test\"",
+        "to": "pytest-timeout"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+        "to": "pytest-perf"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+        "to": "jaraco-develop"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-home>=0.5; extra == \"test\"",
+        "to": "pytest-home"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-subprocess; extra == \"test\"",
+        "to": "pytest-subprocess"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pyproject-hooks!=1.1; extra == \"test\"",
+        "to": "pyproject-hooks"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.test>=5.5; extra == \"test\"",
+        "to": "jaraco-test"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinx>=3.5; extra == \"doc\"",
+        "to": "sphinx"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.packaging>=9.3; extra == \"doc\"",
+        "to": "jaraco-packaging"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "rst.linker>=1.9; extra == \"doc\"",
+        "to": "rst-linker"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "furo; extra == \"doc\"",
+        "to": "furo"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-lint; extra == \"doc\"",
+        "to": "sphinx-lint"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.tidelift>=1.4; extra == \"doc\"",
+        "to": "jaraco-tidelift"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pygments-github-lexers==0.0.5; extra == \"doc\"",
+        "to": "pygments-github-lexers"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-favicon; extra == \"doc\"",
+        "to": "sphinx-favicon"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-inline-tabs; extra == \"doc\"",
+        "to": "sphinx-inline-tabs"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-reredirects; extra == \"doc\"",
+        "to": "sphinx-reredirects"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinxcontrib-towncrier; extra == \"doc\"",
+        "to": "sphinxcontrib-towncrier"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+        "to": "sphinx-notfound-page"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pyproject-hooks!=1.1; extra == \"doc\"",
+        "to": "pyproject-hooks"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "towncrier<24.7; extra == \"doc\"",
+        "to": "towncrier"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": true,
+        "requirement": "packaging>=24.2; extra == \"core\"",
+        "to": "packaging"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "more_itertools>=8.8; extra == \"core\"",
+        "to": "more-itertools"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.text>=3.7; extra == \"core\"",
+        "to": "jaraco-text"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+        "to": "importlib-metadata"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+        "to": "tomli"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "wheel>=0.43.0; extra == \"core\"",
+        "to": "wheel"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "platformdirs>=4.2.2; extra == \"core\"",
+        "to": "platformdirs"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.functools>=4; extra == \"core\"",
+        "to": "jaraco-functools"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "more_itertools; extra == \"core\"",
+        "to": "more-itertools"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-checkdocs>=2.4; extra == \"check\"",
+        "to": "pytest-checkdocs"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+        "to": "pytest-ruff"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "ruff>=0.8.0; sys_platform != \"cygwin\" and extra == \"check\"",
+        "to": "ruff"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == \"cover\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-enabler>=2.2; extra == \"enabler\"",
+        "to": "pytest-enabler"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "pytest-mypy; extra == \"type\"",
+        "to": "pytest-mypy"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "mypy==1.14.*; extra == \"type\"",
+        "to": "mypy"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+        "to": "importlib-metadata"
+      },
+      {
+        "from": "setuptools",
+        "in_candidate_lock": false,
+        "requirement": "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\"",
+        "to": "jaraco-develop"
+      },
+      {
+        "from": "sympy",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=7.1.0; extra == \"dev\"",
+        "to": "pytest"
+      },
+      {
+        "from": "sympy",
+        "in_candidate_lock": false,
+        "requirement": "hypothesis>=6.70.0; extra == \"dev\"",
+        "to": "hypothesis"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "pytest ; extra == 'testing'",
+        "to": "pytest"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio ; extra == 'testing'",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "requests ; extra == 'testing'",
+        "to": "requests"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": true,
+        "requirement": "numpy ; extra == 'testing'",
+        "to": "numpy"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "datasets ; extra == 'testing'",
+        "to": "datasets"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "ruff ; extra == 'testing'",
+        "to": "ruff"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "ty ; extra == 'testing'",
+        "to": "ty"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "sphinx ; extra == 'docs'",
+        "to": "sphinx"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "sphinx-rtd-theme ; extra == 'docs'",
+        "to": "sphinx-rtd-theme"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": false,
+        "requirement": "setuptools-rust ; extra == 'docs'",
+        "to": "setuptools-rust"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": true,
+        "requirement": "tokenizers[testing] ; extra == 'dev'",
+        "to": "tokenizers"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": false,
+        "requirement": "optree>=0.13.0; extra == \"optree\"",
+        "to": "optree"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": false,
+        "requirement": "opt-einsum>=3.3; extra == \"opt-einsum\"",
+        "to": "opt-einsum"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "pyyaml; extra == \"pyyaml\"",
+        "to": "pyyaml"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "colorama; platform_system == \"Windows\"",
+        "to": "colorama"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "importlib_metadata; python_version < \"3.8\"",
+        "to": "importlib-metadata"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "pytest>=6; extra == \"dev\"",
+        "to": "pytest"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "pytest-cov; extra == \"dev\"",
+        "to": "pytest-cov"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "pytest-timeout; extra == \"dev\"",
+        "to": "pytest-timeout"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio>=0.24; extra == \"dev\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "nbval; extra == \"dev\"",
+        "to": "nbval"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == \"discord\"",
+        "to": "requests"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "slack-sdk; extra == \"slack\"",
+        "to": "slack-sdk"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "requests; extra == \"telegram\"",
+        "to": "requests"
+      },
+      {
+        "from": "tqdm",
+        "in_candidate_lock": false,
+        "requirement": "ipywidgets>=6; extra == \"notebook\"",
+        "to": "ipywidgets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"torch\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"torch\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "torchvision; extra == \"vision\"",
+        "to": "torchvision"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "Pillow<=15.0,>=10.0.1; extra == \"vision\"",
+        "to": "pillow"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "torchaudio; extra == \"audio\"",
+        "to": "torchaudio"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "librosa; extra == \"audio\"",
+        "to": "librosa"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pyctcdecode>=0.4.0; extra == \"audio\"",
+        "to": "pyctcdecode"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "phonemizer; extra == \"audio\"",
+        "to": "phonemizer"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "av; extra == \"video\"",
+        "to": "av"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "timm>=1.0.23; extra == \"timm\"",
+        "to": "timm"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"quality\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ruff==0.14.10; extra == \"quality\"",
+        "to": "ruff"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "GitPython<3.1.19; extra == \"quality\"",
+        "to": "gitpython"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0.0; extra == \"quality\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "libcst; extra == \"quality\"",
+        "to": "libcst"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"quality\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ty==0.0.20; extra == \"quality\"",
+        "to": "ty"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tomli; extra == \"quality\"",
+        "to": "tomli"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "transformers-mlinter==0.1.1; extra == \"quality\"",
+        "to": "transformers-mlinter"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "hf-doc-builder; extra == \"docs\"",
+        "to": "hf-doc-builder"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "kernels<0.13,>=0.12.0; extra == \"kernels\"",
+        "to": "kernels"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"sentencepiece\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"sentencepiece\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tiktoken; extra == \"tiktoken\"",
+        "to": "tiktoken"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "blobfile; extra == \"tiktoken\"",
+        "to": "blobfile"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "mistral-common[image]>=1.10.0; extra == \"mistral-common\"",
+        "to": "mistral-common"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "jinja2>=3.1.0; extra == \"chat-template\"",
+        "to": "jinja2"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "jmespath>=1.0.1; extra == \"chat-template\"",
+        "to": "jmespath"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "scikit-learn; extra == \"sklearn\"",
+        "to": "scikit-learn"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"accelerate\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "faiss-cpu; extra == \"retrieval\"",
+        "to": "faiss-cpu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"retrieval\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sagemaker>=2.31.0; extra == \"sagemaker\"",
+        "to": "sagemaker"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "deepspeed>=0.9.3; extra == \"deepspeed\"",
+        "to": "deepspeed"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"deepspeed\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "optuna; extra == \"optuna\"",
+        "to": "optuna"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "kernels<0.13,>=0.12.0; extra == \"integrations\"",
+        "to": "kernels"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "optuna; extra == \"integrations\"",
+        "to": "optuna"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "codecarbon>=2.8.1; extra == \"integrations\"",
+        "to": "codecarbon"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ray[tune]>=2.7.0; extra == \"integrations\"",
+        "to": "ray"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ray[tune]>=2.7.0; extra == \"ray\"",
+        "to": "ray"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "codecarbon>=2.8.1; extra == \"codecarbon\"",
+        "to": "codecarbon"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "openai>=1.98.0; extra == \"serving\"",
+        "to": "openai"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pydantic>=2; extra == \"serving\"",
+        "to": "pydantic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "uvicorn; extra == \"serving\"",
+        "to": "uvicorn"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"serving\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "starlette; extra == \"serving\"",
+        "to": "starlette"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"serving\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"serving\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"serving\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "num2words; extra == \"num2words\"",
+        "to": "num2words"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "optimum-benchmark>=0.3.0; extra == \"benchmark\"",
+        "to": "optimum-benchmark"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "fugashi>=1.0; extra == \"ja\"",
+        "to": "fugashi"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ipadic<2.0,>=1.0.0; extra == \"ja\"",
+        "to": "ipadic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "unidic_lite>=1.0.7; extra == \"ja\"",
+        "to": "unidic-lite"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "unidic>=1.0.2; extra == \"ja\"",
+        "to": "unidic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rhoknp<1.3.1,>=1.1.0; extra == \"ja\"",
+        "to": "rhoknp"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sudachipy>=0.6.6; extra == \"ja\"",
+        "to": "sudachipy"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sudachidict_core>=20220729; extra == \"ja\"",
+        "to": "sudachidict-core"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "opentelemetry-api; extra == \"open-telemetry\"",
+        "to": "opentelemetry-api"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "opentelemetry-exporter-otlp; extra == \"open-telemetry\"",
+        "to": "opentelemetry-exporter-otlp"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "opentelemetry-sdk; extra == \"open-telemetry\"",
+        "to": "opentelemetry-sdk"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest<9.0.0,>=7.2.0; extra == \"testing\"",
+        "to": "pytest"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio>=1.2.0; extra == \"testing\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-random-order; extra == \"testing\"",
+        "to": "pytest-random-order"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rich; extra == \"testing\"",
+        "to": "pytest-rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist; extra == \"testing\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-order; extra == \"testing\"",
+        "to": "pytest-order"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures<16.0; extra == \"testing\"",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-timeout; extra == \"testing\"",
+        "to": "pytest-timeout"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-env; extra == \"testing\"",
+        "to": "pytest-env"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "timeout-decorator; extra == \"testing\"",
+        "to": "timeout-decorator"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "parameterized>=0.9; extra == \"testing\"",
+        "to": "parameterized"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "psutil; extra == \"testing\"",
+        "to": "psutil"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "dill<0.3.5; extra == \"testing\"",
+        "to": "dill"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "evaluate>=0.4.6; extra == \"testing\"",
+        "to": "evaluate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rouge-score!=0.0.7,!=0.0.8,!=0.1,!=0.1.1; extra == \"testing\"",
+        "to": "rouge-score"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "nltk<=3.8.1; extra == \"testing\"",
+        "to": "nltk"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sacremoses; extra == \"testing\"",
+        "to": "sacremoses"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rjieba; extra == \"testing\"",
+        "to": "rjieba"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "beautifulsoup4; extra == \"testing\"",
+        "to": "beautifulsoup4"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tensorboard; extra == \"testing\"",
+        "to": "tensorboard"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sacrebleu<2.0.0,>=1.4.12; extra == \"testing\"",
+        "to": "sacrebleu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "filelock; extra == \"testing\"",
+        "to": "filelock"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "hf-doc-builder; extra == \"testing\"",
+        "to": "hf-doc-builder"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"testing\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ruff==0.14.10; extra == \"testing\"",
+        "to": "ruff"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "GitPython<3.1.19; extra == \"testing\"",
+        "to": "gitpython"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0.0; extra == \"testing\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "libcst; extra == \"testing\"",
+        "to": "libcst"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"testing\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ty==0.0.20; extra == \"testing\"",
+        "to": "ty"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tomli; extra == \"testing\"",
+        "to": "tomli"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "transformers-mlinter==0.1.1; extra == \"testing\"",
+        "to": "transformers-mlinter"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "faiss-cpu; extra == \"testing\"",
+        "to": "faiss-cpu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"testing\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"testing\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"testing\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "openai>=1.98.0; extra == \"testing\"",
+        "to": "openai"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pydantic>=2; extra == \"testing\"",
+        "to": "pydantic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "uvicorn; extra == \"testing\"",
+        "to": "uvicorn"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"testing\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "starlette; extra == \"testing\"",
+        "to": "starlette"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"testing\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"testing\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"testing\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "mistral-common[image]>=1.10.0; extra == \"testing\"",
+        "to": "mistral-common"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "deepspeed>=0.9.3; extra == \"deepspeed-testing\"",
+        "to": "deepspeed"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"deepspeed-testing\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest<9.0.0,>=7.2.0; extra == \"deepspeed-testing\"",
+        "to": "pytest"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio>=1.2.0; extra == \"deepspeed-testing\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-random-order; extra == \"deepspeed-testing\"",
+        "to": "pytest-random-order"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rich; extra == \"deepspeed-testing\"",
+        "to": "pytest-rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist; extra == \"deepspeed-testing\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-order; extra == \"deepspeed-testing\"",
+        "to": "pytest-order"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures<16.0; extra == \"deepspeed-testing\"",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-timeout; extra == \"deepspeed-testing\"",
+        "to": "pytest-timeout"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-env; extra == \"deepspeed-testing\"",
+        "to": "pytest-env"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "timeout-decorator; extra == \"deepspeed-testing\"",
+        "to": "timeout-decorator"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "parameterized>=0.9; extra == \"deepspeed-testing\"",
+        "to": "parameterized"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "psutil; extra == \"deepspeed-testing\"",
+        "to": "psutil"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "dill<0.3.5; extra == \"deepspeed-testing\"",
+        "to": "dill"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "evaluate>=0.4.6; extra == \"deepspeed-testing\"",
+        "to": "evaluate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rouge-score!=0.0.7,!=0.0.8,!=0.1,!=0.1.1; extra == \"deepspeed-testing\"",
+        "to": "rouge-score"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "nltk<=3.8.1; extra == \"deepspeed-testing\"",
+        "to": "nltk"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sacremoses; extra == \"deepspeed-testing\"",
+        "to": "sacremoses"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rjieba; extra == \"deepspeed-testing\"",
+        "to": "rjieba"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "beautifulsoup4; extra == \"deepspeed-testing\"",
+        "to": "beautifulsoup4"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tensorboard; extra == \"deepspeed-testing\"",
+        "to": "tensorboard"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sacrebleu<2.0.0,>=1.4.12; extra == \"deepspeed-testing\"",
+        "to": "sacrebleu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "filelock; extra == \"deepspeed-testing\"",
+        "to": "filelock"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "hf-doc-builder; extra == \"deepspeed-testing\"",
+        "to": "hf-doc-builder"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"deepspeed-testing\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ruff==0.14.10; extra == \"deepspeed-testing\"",
+        "to": "ruff"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "GitPython<3.1.19; extra == \"deepspeed-testing\"",
+        "to": "gitpython"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0.0; extra == \"deepspeed-testing\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "libcst; extra == \"deepspeed-testing\"",
+        "to": "libcst"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"deepspeed-testing\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ty==0.0.20; extra == \"deepspeed-testing\"",
+        "to": "ty"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tomli; extra == \"deepspeed-testing\"",
+        "to": "tomli"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "transformers-mlinter==0.1.1; extra == \"deepspeed-testing\"",
+        "to": "transformers-mlinter"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "faiss-cpu; extra == \"deepspeed-testing\"",
+        "to": "faiss-cpu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"deepspeed-testing\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"deepspeed-testing\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"deepspeed-testing\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "openai>=1.98.0; extra == \"deepspeed-testing\"",
+        "to": "openai"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pydantic>=2; extra == \"deepspeed-testing\"",
+        "to": "pydantic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "uvicorn; extra == \"deepspeed-testing\"",
+        "to": "uvicorn"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"deepspeed-testing\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "starlette; extra == \"deepspeed-testing\"",
+        "to": "starlette"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"deepspeed-testing\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"deepspeed-testing\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"deepspeed-testing\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "mistral-common[image]>=1.10.0; extra == \"deepspeed-testing\"",
+        "to": "mistral-common"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "optuna; extra == \"deepspeed-testing\"",
+        "to": "optuna"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"deepspeed-testing\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"deepspeed-testing\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"all\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"all\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "torchvision; extra == \"all\"",
+        "to": "torchvision"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "Pillow<=15.0,>=10.0.1; extra == \"all\"",
+        "to": "pillow"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "torchaudio; extra == \"all\"",
+        "to": "torchaudio"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "librosa; extra == \"all\"",
+        "to": "librosa"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pyctcdecode>=0.4.0; extra == \"all\"",
+        "to": "pyctcdecode"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "phonemizer; extra == \"all\"",
+        "to": "phonemizer"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "av; extra == \"all\"",
+        "to": "av"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "kernels<0.13,>=0.12.0; extra == \"all\"",
+        "to": "kernels"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "timm>=1.0.23; extra == \"all\"",
+        "to": "timm"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"all\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"all\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tiktoken; extra == \"all\"",
+        "to": "tiktoken"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "blobfile; extra == \"all\"",
+        "to": "blobfile"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "jinja2>=3.1.0; extra == \"all\"",
+        "to": "jinja2"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "jmespath>=1.0.1; extra == \"all\"",
+        "to": "jmespath"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "num2words; extra == \"all\"",
+        "to": "num2words"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "mistral-common[image]>=1.10.0; extra == \"all\"",
+        "to": "mistral-common"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"dev\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"dev\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "torchvision; extra == \"dev\"",
+        "to": "torchvision"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "Pillow<=15.0,>=10.0.1; extra == \"dev\"",
+        "to": "pillow"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "torchaudio; extra == \"dev\"",
+        "to": "torchaudio"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "librosa; extra == \"dev\"",
+        "to": "librosa"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pyctcdecode>=0.4.0; extra == \"dev\"",
+        "to": "pyctcdecode"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "phonemizer; extra == \"dev\"",
+        "to": "phonemizer"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "av; extra == \"dev\"",
+        "to": "av"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "kernels<0.13,>=0.12.0; extra == \"dev\"",
+        "to": "kernels"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "timm>=1.0.23; extra == \"dev\"",
+        "to": "timm"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"dev\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"dev\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tiktoken; extra == \"dev\"",
+        "to": "tiktoken"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "blobfile; extra == \"dev\"",
+        "to": "blobfile"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "jinja2>=3.1.0; extra == \"dev\"",
+        "to": "jinja2"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "jmespath>=1.0.1; extra == \"dev\"",
+        "to": "jmespath"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "num2words; extra == \"dev\"",
+        "to": "num2words"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "mistral-common[image]>=1.10.0; extra == \"dev\"",
+        "to": "mistral-common"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest<9.0.0,>=7.2.0; extra == \"dev\"",
+        "to": "pytest"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-asyncio>=1.2.0; extra == \"dev\"",
+        "to": "pytest-asyncio"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-random-order; extra == \"dev\"",
+        "to": "pytest-random-order"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rich; extra == \"dev\"",
+        "to": "pytest-rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-xdist; extra == \"dev\"",
+        "to": "pytest-xdist"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-order; extra == \"dev\"",
+        "to": "pytest-order"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-rerunfailures<16.0; extra == \"dev\"",
+        "to": "pytest-rerunfailures"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-timeout; extra == \"dev\"",
+        "to": "pytest-timeout"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pytest-env; extra == \"dev\"",
+        "to": "pytest-env"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "timeout-decorator; extra == \"dev\"",
+        "to": "timeout-decorator"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "parameterized>=0.9; extra == \"dev\"",
+        "to": "parameterized"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "psutil; extra == \"dev\"",
+        "to": "psutil"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "dill<0.3.5; extra == \"dev\"",
+        "to": "dill"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "evaluate>=0.4.6; extra == \"dev\"",
+        "to": "evaluate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rouge-score!=0.0.7,!=0.0.8,!=0.1,!=0.1.1; extra == \"dev\"",
+        "to": "rouge-score"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "nltk<=3.8.1; extra == \"dev\"",
+        "to": "nltk"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sacremoses; extra == \"dev\"",
+        "to": "sacremoses"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rjieba; extra == \"dev\"",
+        "to": "rjieba"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "beautifulsoup4; extra == \"dev\"",
+        "to": "beautifulsoup4"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tensorboard; extra == \"dev\"",
+        "to": "tensorboard"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sacrebleu<2.0.0,>=1.4.12; extra == \"dev\"",
+        "to": "sacrebleu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "filelock; extra == \"dev\"",
+        "to": "filelock"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "hf-doc-builder; extra == \"dev\"",
+        "to": "hf-doc-builder"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"dev\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ruff==0.14.10; extra == \"dev\"",
+        "to": "ruff"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "GitPython<3.1.19; extra == \"dev\"",
+        "to": "gitpython"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "urllib3<2.0.0; extra == \"dev\"",
+        "to": "urllib3"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "libcst; extra == \"dev\"",
+        "to": "libcst"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"dev\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ty==0.0.20; extra == \"dev\"",
+        "to": "ty"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "tomli; extra == \"dev\"",
+        "to": "tomli"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "transformers-mlinter==0.1.1; extra == \"dev\"",
+        "to": "transformers-mlinter"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "faiss-cpu; extra == \"dev\"",
+        "to": "faiss-cpu"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "datasets>=2.15.0; extra == \"dev\"",
+        "to": "datasets"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sentencepiece!=0.1.92,>=0.1.91; extra == \"dev\"",
+        "to": "sentencepiece"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "protobuf; extra == \"dev\"",
+        "to": "protobuf"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "openai>=1.98.0; extra == \"dev\"",
+        "to": "openai"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "pydantic>=2; extra == \"dev\"",
+        "to": "pydantic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "uvicorn; extra == \"dev\"",
+        "to": "uvicorn"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "fastapi; extra == \"dev\"",
+        "to": "fastapi"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "starlette; extra == \"dev\"",
+        "to": "starlette"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "rich; extra == \"dev\"",
+        "to": "rich"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "torch>=2.4; extra == \"dev\"",
+        "to": "torch"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "accelerate>=1.1.0; extra == \"dev\"",
+        "to": "accelerate"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "mistral-common[image]>=1.10.0; extra == \"dev\"",
+        "to": "mistral-common"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "fugashi>=1.0; extra == \"dev\"",
+        "to": "fugashi"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "ipadic<2.0,>=1.0.0; extra == \"dev\"",
+        "to": "ipadic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "unidic_lite>=1.0.7; extra == \"dev\"",
+        "to": "unidic-lite"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "unidic>=1.0.2; extra == \"dev\"",
+        "to": "unidic"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "rhoknp<1.3.1,>=1.1.0; extra == \"dev\"",
+        "to": "rhoknp"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sudachipy>=0.6.6; extra == \"dev\"",
+        "to": "sudachipy"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "sudachidict_core>=20220729; extra == \"dev\"",
+        "to": "sudachidict-core"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": false,
+        "requirement": "scikit-learn; extra == \"dev\"",
+        "to": "scikit-learn"
+      }
+    ],
+    "conditional_or_reference_missing_names": [
+      "abi3audit",
+      "accelerate",
+      "adlfs",
+      "aiobotocore",
+      "aiohttp",
+      "asv",
+      "authlib",
+      "av",
+      "babel",
+      "backports-zstd",
+      "beautifulsoup4",
+      "black",
+      "blobfile",
+      "brotli",
+      "brotlicffi",
+      "build",
+      "cairocffi",
+      "changelist",
+      "check-manifest",
+      "cloudpickle",
+      "codecarbon",
+      "codecov",
+      "colorama",
+      "commonmark",
+      "contextily",
+      "coverage",
+      "dask",
+      "datasets",
+      "deepspeed",
+      "dill",
+      "distributed",
+      "dropbox",
+      "dropboxdrivefs",
+      "duckdb",
+      "evaluate",
+      "exceptiongroup",
+      "faiss-cpu",
+      "fastai",
+      "fastapi",
+      "fastcore",
+      "fastparquet",
+      "flake8",
+      "flax",
+      "fugashi",
+      "furo",
+      "fusepy",
+      "gcsfs",
+      "gitpython",
+      "gmpy2",
+      "gprof2dot",
+      "gradio",
+      "h2",
+      "h5py",
+      "hf-doc-builder",
+      "hypothesis",
+      "igraph",
+      "importlib-metadata",
+      "ini2toml",
+      "intersphinx-registry",
+      "ipadic",
+      "iplotx",
+      "ipykernel",
+      "ipywidgets",
+      "itsdangerous",
+      "jaraco-develop",
+      "jaraco-envs",
+      "jaraco-functools",
+      "jaraco-packaging",
+      "jaraco-path",
+      "jaraco-test",
+      "jaraco-text",
+      "jaraco-tidelift",
+      "jax",
+      "jaxlib",
+      "jedi",
+      "jmespath",
+      "jupyter-sphinx",
+      "kerchunk",
+      "kernels",
+      "libarchive-c",
+      "libcst",
+      "librosa",
+      "linkify-it-py",
+      "lxml",
+      "lz4",
+      "markdown",
+      "markdown-it-pyrs",
+      "matplotlib",
+      "mcp",
+      "mdit-py-plugins",
+      "mistletoe",
+      "mistral-common",
+      "mistune",
+      "mlx",
+      "momepy",
+      "more-itertools",
+      "moto",
+      "mypy",
+      "myst-nb",
+      "myst-parser",
+      "nbval",
+      "nltk",
+      "notebook",
+      "num2words",
+      "numpydoc",
+      "ocifs",
+      "openai",
+      "opentelemetry-api",
+      "opentelemetry-exporter-otlp",
+      "opentelemetry-sdk",
+      "opt-einsum",
+      "optimum-benchmark",
+      "optree",
+      "optuna",
+      "osmnx",
+      "paddlepaddle",
+      "pandas",
+      "panel",
+      "panflute",
+      "parameterized",
+      "paramiko",
+      "phonemizer",
+      "pillow",
+      "pip",
+      "platformdirs",
+      "pre-commit",
+      "protobuf",
+      "psleak",
+      "pyarrow",
+      "pycodestyle",
+      "pyctcdecode",
+      "pydantic",
+      "pydata-sphinx-theme",
+      "pydot",
+      "pyftpdlib",
+      "pygit2",
+      "pygments-github-lexers",
+      "pygraphviz",
+      "pylint",
+      "pyperf",
+      "pypinfo",
+      "pyproject-hooks",
+      "pyreadline3",
+      "pytest",
+      "pytest-asyncio",
+      "pytest-benchmark",
+      "pytest-checkdocs",
+      "pytest-cov",
+      "pytest-enabler",
+      "pytest-env",
+      "pytest-home",
+      "pytest-instafail",
+      "pytest-mock",
+      "pytest-mpl",
+      "pytest-mypy",
+      "pytest-order",
+      "pytest-perf",
+      "pytest-random-order",
+      "pytest-randomly",
+      "pytest-recording",
+      "pytest-regressions",
+      "pytest-rerunfailures",
+      "pytest-rich",
+      "pytest-ruff",
+      "pytest-subprocess",
+      "pytest-timeout",
+      "pytest-vcr",
+      "pytest-xdist",
+      "python-snappy",
+      "pywin32",
+      "ray",
+      "requests",
+      "rhoknp",
+      "rjieba",
+      "rouge-score",
+      "rst-linker",
+      "rstcheck",
+      "ruff",
+      "s3fs",
+      "sacrebleu",
+      "sacremoses",
+      "sagemaker",
+      "scikit-learn",
+      "scipy",
+      "seaborn",
+      "sentencepiece",
+      "setuptools-rust",
+      "slack-sdk",
+      "smbprotocol",
+      "socksio",
+      "soundfile",
+      "sphinx",
+      "sphinx-book-theme",
+      "sphinx-copybutton",
+      "sphinx-design",
+      "sphinx-favicon",
+      "sphinx-gallery",
+      "sphinx-inline-tabs",
+      "sphinx-lint",
+      "sphinx-notfound-page",
+      "sphinx-reredirects",
+      "sphinx-rtd-theme",
+      "sphinxcontrib-towncrier",
+      "starlette",
+      "sudachidict-core",
+      "sudachipy",
+      "tensorboard",
+      "tensorflow",
+      "texext",
+      "tiktoken",
+      "timeout-decorator",
+      "timm",
+      "toml",
+      "toml-sort",
+      "tomli",
+      "tomli-w",
+      "torchaudio",
+      "torchvision",
+      "towncrier",
+      "transformers-mlinter",
+      "trio",
+      "twine",
+      "ty",
+      "types-pyyaml",
+      "types-simplejson",
+      "types-toml",
+      "types-tqdm",
+      "types-urllib3",
+      "unidic",
+      "unidic-lite",
+      "urllib3",
+      "uvicorn",
+      "validate-pyproject",
+      "virtualenv",
+      "vulture",
+      "wheel",
+      "wmi",
+      "xarray",
+      "yarl",
+      "zarr",
+      "zstandard"
+    ],
+    "unconditional_edges": [
+      {
+        "from": "anyio",
+        "in_candidate_lock": true,
+        "requirement": "idna>=2.8",
+        "to": "idna"
+      },
+      {
+        "from": "httpcore",
+        "in_candidate_lock": true,
+        "requirement": "certifi",
+        "to": "certifi"
+      },
+      {
+        "from": "httpcore",
+        "in_candidate_lock": true,
+        "requirement": "h11>=0.16",
+        "to": "h11"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "anyio",
+        "to": "anyio"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "certifi",
+        "to": "certifi"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "httpcore==1.*",
+        "to": "httpcore"
+      },
+      {
+        "from": "httpx",
+        "in_candidate_lock": true,
+        "requirement": "idna",
+        "to": "idna"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "filelock>=3.10.0",
+        "to": "filelock"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "fsspec>=2023.5.0",
+        "to": "fsspec"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "httpx<1,>=0.23.0",
+        "to": "httpx"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "packaging>=20.9",
+        "to": "packaging"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "pyyaml>=5.1",
+        "to": "pyyaml"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "tqdm>=4.42.1",
+        "to": "tqdm"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "typer>=0.20.0",
+        "to": "typer"
+      },
+      {
+        "from": "huggingface-hub",
+        "in_candidate_lock": true,
+        "requirement": "typing-extensions>=4.1.0",
+        "to": "typing-extensions"
+      },
+      {
+        "from": "jinja2",
+        "in_candidate_lock": true,
+        "requirement": "MarkupSafe>=2.0",
+        "to": "markupsafe"
+      },
+      {
+        "from": "markdown-it-py",
+        "in_candidate_lock": true,
+        "requirement": "mdurl~=0.1",
+        "to": "mdurl"
+      },
+      {
+        "from": "rich",
+        "in_candidate_lock": true,
+        "requirement": "markdown-it-py (>=2.2.0)",
+        "to": "markdown-it-py"
+      },
+      {
+        "from": "rich",
+        "in_candidate_lock": true,
+        "requirement": "pygments (>=2.13.0,<3.0.0)",
+        "to": "pygments"
+      },
+      {
+        "from": "sympy",
+        "in_candidate_lock": true,
+        "requirement": "mpmath<1.4,>=1.1.0",
+        "to": "mpmath"
+      },
+      {
+        "from": "tokenizers",
+        "in_candidate_lock": true,
+        "requirement": "huggingface-hub>=0.16.4,<2.0",
+        "to": "huggingface-hub"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "filelock",
+        "to": "filelock"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "typing-extensions>=4.10.0",
+        "to": "typing-extensions"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "setuptools<82",
+        "to": "setuptools"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "sympy>=1.13.3",
+        "to": "sympy"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "networkx>=2.5.1",
+        "to": "networkx"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "jinja2",
+        "to": "jinja2"
+      },
+      {
+        "from": "torch",
+        "in_candidate_lock": true,
+        "requirement": "fsspec>=0.8.5",
+        "to": "fsspec"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "huggingface-hub<2.0,>=1.5.0",
+        "to": "huggingface-hub"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "numpy>=1.17",
+        "to": "numpy"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "packaging>=20.0",
+        "to": "packaging"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "pyyaml>=5.1",
+        "to": "pyyaml"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "regex>=2025.10.22",
+        "to": "regex"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "tokenizers<=0.23.0,>=0.22.0",
+        "to": "tokenizers"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "typer",
+        "to": "typer"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "safetensors>=0.4.3",
+        "to": "safetensors"
+      },
+      {
+        "from": "transformers",
+        "in_candidate_lock": true,
+        "requirement": "tqdm>=4.27",
+        "to": "tqdm"
+      },
+      {
+        "from": "typer",
+        "in_candidate_lock": true,
+        "requirement": "click>=8.0.0",
+        "to": "click"
+      },
+      {
+        "from": "typer",
+        "in_candidate_lock": true,
+        "requirement": "annotated-doc>=0.0.2",
+        "to": "annotated-doc"
+      },
+      {
+        "from": "typer",
+        "in_candidate_lock": true,
+        "requirement": "shellingham>=1.3.0",
+        "to": "shellingham"
+      },
+      {
+        "from": "typer",
+        "in_candidate_lock": true,
+        "requirement": "rich>=10.11.0",
+        "to": "rich"
+      }
+    ],
+    "unconditional_missing_names": []
+  },
+  "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+  "rows": [
+    {
+      "filename": "annotated_doc-0.0.4-py3-none-any.whl",
+      "metadata_bytes": 6566,
+      "metadata_sha256": "22b9b9289b9adf7758daa28a02327e3a129a5415487f01467a3fdd49edd9d535",
+      "metadata_url": "https://files.pythonhosted.org/packages/1e/d3/26bf1008eb3d2daa8ef4cacc7f3bfdc11818d111f7e2d0201bc6e3b49d45/annotated_doc-0.0.4-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "annotated_doc",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "version": "0.0.4",
+      "wheel_sha256": "571ac1dc6991c450b25a9c2d84a3705e2ae7a53467b5d111c24fa8baabbed320"
+    },
+    {
+      "filename": "anyio-4.12.1-py3-none-any.whl",
+      "metadata_bytes": 4277,
+      "metadata_sha256": "0df88369bf539a671fcbcd3694e2d33041c94128643926e8a42c2a0986cbb899",
+      "metadata_url": "https://files.pythonhosted.org/packages/38/0e/27be9fdef66e72d64c0cdc3cc2823101b80585f8119b5c112c2e8f5f7dab/anyio-4.12.1-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "anyio",
+      "provides_extra": [
+        "trio"
+      ],
+      "requires_dist": [
+        "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+        "idna>=2.8",
+        "typing_extensions>=4.5; python_version < \"3.13\"",
+        "trio>=0.32.0; python_version >= \"3.10\" and extra == \"trio\"",
+        "trio>=0.31.0; python_version < \"3.10\" and extra == \"trio\""
+      ],
+      "requires_python": ">=3.9",
+      "version": "4.12.1",
+      "wheel_sha256": "d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c"
+    },
+    {
+      "filename": "certifi-2026.2.25-py3-none-any.whl",
+      "metadata_bytes": 2474,
+      "metadata_sha256": "e0d32e197760fe1062440de968a55761c0e61375571015b14ef08bdb1943c8f5",
+      "metadata_url": "https://files.pythonhosted.org/packages/9a/3c/c17fb3ca2d9c3acff52e30b309f538586f9f5b9c9cf454f3845fc9af4881/certifi-2026.2.25-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "certifi",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.7",
+      "version": "2026.2.25",
+      "wheel_sha256": "027692e4402ad994f1c42e52a4997a9763c646b73e4096e4d5d6db8af1d6f0fa"
+    },
+    {
+      "filename": "click-8.3.1-py3-none-any.whl",
+      "metadata_bytes": 2621,
+      "metadata_sha256": "5d9781acc004d2085313cf128dfad20ee4b2342a413e9971251d6d6f00fda198",
+      "metadata_url": "https://files.pythonhosted.org/packages/98/78/01c019cdb5d6498122777c1a43056ebb3ebfeef2076d9d026bfe15583b2b/click-8.3.1-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "click",
+      "provides_extra": [],
+      "requires_dist": [
+        "colorama; platform_system == 'Windows'"
+      ],
+      "requires_python": ">=3.10",
+      "version": "8.3.1",
+      "wheel_sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6"
+    },
+    {
+      "filename": "filelock-3.25.2-py3-none-any.whl",
+      "metadata_bytes": 1977,
+      "metadata_sha256": "08788fe5b29c21352b7432a67c2bccb2911d2948f9bee3eadee765e49037623e",
+      "metadata_url": "https://files.pythonhosted.org/packages/a4/a5/842ae8f0c08b61d6484b52f99a03510a3a72d23141942d216ebe81fefbce/filelock-3.25.2-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "filelock",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.10",
+      "version": "3.25.2",
+      "wheel_sha256": "ca8afb0da15f229774c9ad1b455ed96e85a81373065fb10446672f64444ddf70"
+    },
+    {
+      "filename": "fsspec-2026.2.0-py3-none-any.whl",
+      "metadata_bytes": 10524,
+      "metadata_sha256": "3f0e9085bc977a0f9e95bd21a563e2411a4078c0ff02927dbdd345a180a7acfb",
+      "metadata_url": "https://files.pythonhosted.org/packages/e6/ab/fb21f4c939bb440104cc2b396d3be1d9b7a9fd3c6c2a53d98c45b3d7c954/fsspec-2026.2.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "fsspec",
+      "provides_extra": [
+        "abfs",
+        "adl",
+        "arrow",
+        "dask",
+        "dev",
+        "doc",
+        "dropbox",
+        "entrypoints",
+        "full",
+        "fuse",
+        "gcs",
+        "git",
+        "github",
+        "gs",
+        "gui",
+        "hdfs",
+        "http",
+        "libarchive",
+        "oci",
+        "s3",
+        "sftp",
+        "smb",
+        "ssh",
+        "test",
+        "test-downstream",
+        "test-full",
+        "tqdm"
+      ],
+      "requires_dist": [
+        "adlfs; extra == 'abfs'",
+        "adlfs; extra == 'adl'",
+        "pyarrow>=1; extra == 'arrow'",
+        "dask; extra == 'dask'",
+        "distributed; extra == 'dask'",
+        "pre-commit; extra == 'dev'",
+        "ruff>=0.5; extra == 'dev'",
+        "numpydoc; extra == 'doc'",
+        "sphinx; extra == 'doc'",
+        "sphinx-design; extra == 'doc'",
+        "sphinx-rtd-theme; extra == 'doc'",
+        "yarl; extra == 'doc'",
+        "dropbox; extra == 'dropbox'",
+        "dropboxdrivefs; extra == 'dropbox'",
+        "requests; extra == 'dropbox'",
+        "adlfs; extra == 'full'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'full'",
+        "dask; extra == 'full'",
+        "distributed; extra == 'full'",
+        "dropbox; extra == 'full'",
+        "dropboxdrivefs; extra == 'full'",
+        "fusepy; extra == 'full'",
+        "gcsfs>2024.2.0; extra == 'full'",
+        "libarchive-c; extra == 'full'",
+        "ocifs; extra == 'full'",
+        "panel; extra == 'full'",
+        "paramiko; extra == 'full'",
+        "pyarrow>=1; extra == 'full'",
+        "pygit2; extra == 'full'",
+        "requests; extra == 'full'",
+        "s3fs>2024.2.0; extra == 'full'",
+        "smbprotocol; extra == 'full'",
+        "tqdm; extra == 'full'",
+        "fusepy; extra == 'fuse'",
+        "gcsfs>2024.2.0; extra == 'gcs'",
+        "pygit2; extra == 'git'",
+        "requests; extra == 'github'",
+        "gcsfs; extra == 'gs'",
+        "panel; extra == 'gui'",
+        "pyarrow>=1; extra == 'hdfs'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'http'",
+        "libarchive-c; extra == 'libarchive'",
+        "ocifs; extra == 'oci'",
+        "s3fs>2024.2.0; extra == 's3'",
+        "paramiko; extra == 'sftp'",
+        "smbprotocol; extra == 'smb'",
+        "paramiko; extra == 'ssh'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test'",
+        "numpy; extra == 'test'",
+        "pytest; extra == 'test'",
+        "pytest-asyncio!=0.22.0; extra == 'test'",
+        "pytest-benchmark; extra == 'test'",
+        "pytest-cov; extra == 'test'",
+        "pytest-mock; extra == 'test'",
+        "pytest-recording; extra == 'test'",
+        "pytest-rerunfailures; extra == 'test'",
+        "requests; extra == 'test'",
+        "aiobotocore<3.0.0,>=2.5.4; extra == 'test-downstream'",
+        "dask[dataframe,test]; extra == 'test-downstream'",
+        "moto[server]<5,>4; extra == 'test-downstream'",
+        "pytest-timeout; extra == 'test-downstream'",
+        "xarray; extra == 'test-downstream'",
+        "adlfs; extra == 'test-full'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test-full'",
+        "backports-zstd; (python_version < '3.14') and extra == 'test-full'",
+        "cloudpickle; extra == 'test-full'",
+        "dask; extra == 'test-full'",
+        "distributed; extra == 'test-full'",
+        "dropbox; extra == 'test-full'",
+        "dropboxdrivefs; extra == 'test-full'",
+        "fastparquet; extra == 'test-full'",
+        "fusepy; extra == 'test-full'",
+        "gcsfs; extra == 'test-full'",
+        "jinja2; extra == 'test-full'",
+        "kerchunk; extra == 'test-full'",
+        "libarchive-c; extra == 'test-full'",
+        "lz4; extra == 'test-full'",
+        "notebook; extra == 'test-full'",
+        "numpy; extra == 'test-full'",
+        "ocifs; extra == 'test-full'",
+        "pandas<3.0.0; extra == 'test-full'",
+        "panel; extra == 'test-full'",
+        "paramiko; extra == 'test-full'",
+        "pyarrow; extra == 'test-full'",
+        "pyarrow>=1; extra == 'test-full'",
+        "pyftpdlib; extra == 'test-full'",
+        "pygit2; extra == 'test-full'",
+        "pytest; extra == 'test-full'",
+        "pytest-asyncio!=0.22.0; extra == 'test-full'",
+        "pytest-benchmark; extra == 'test-full'",
+        "pytest-cov; extra == 'test-full'",
+        "pytest-mock; extra == 'test-full'",
+        "pytest-recording; extra == 'test-full'",
+        "pytest-rerunfailures; extra == 'test-full'",
+        "python-snappy; extra == 'test-full'",
+        "requests; extra == 'test-full'",
+        "smbprotocol; extra == 'test-full'",
+        "tqdm; extra == 'test-full'",
+        "urllib3; extra == 'test-full'",
+        "zarr; extra == 'test-full'",
+        "zstandard; (python_version < '3.14') and extra == 'test-full'",
+        "tqdm; extra == 'tqdm'"
+      ],
+      "requires_python": ">=3.10",
+      "version": "2026.2.0",
+      "wheel_sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437"
+    },
+    {
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "metadata_bytes": 8348,
+      "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "metadata_url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "h11",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "version": "0.16.0",
+      "wheel_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "filename": "hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "metadata_bytes": 4882,
+      "metadata_sha256": "9224634b9a526f234a5472c3e6961c969f3b3168e29c0c10ae6b8f8ca257f320",
+      "metadata_url": "https://files.pythonhosted.org/packages/49/4d/103f76b04310e5e57656696cc184690d20c466af0bca3ca88f8c8ea5d4f3/hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "hf_xet",
+      "provides_extra": [
+        "tests"
+      ],
+      "requires_dist": [
+        "pytest ; extra == 'tests'"
+      ],
+      "requires_python": ">=3.8",
+      "version": "1.5.0",
+      "wheel_sha256": "3531b1823a0e6d77d80f9ed15ca0e00f0d115094f8ac033d5cae88f4564cc949"
+    },
+    {
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "metadata_bytes": 21529,
+      "metadata_sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+      "metadata_url": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "httpcore",
+      "provides_extra": [
+        "asyncio",
+        "http2",
+        "socks",
+        "trio"
+      ],
+      "requires_dist": [
+        "certifi",
+        "h11>=0.16",
+        "anyio<5.0,>=4.0; extra == 'asyncio'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "trio<1.0,>=0.22.0; extra == 'trio'"
+      ],
+      "requires_python": ">=3.8",
+      "version": "1.0.9",
+      "wheel_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "filename": "httpx-0.28.1-py3-none-any.whl",
+      "metadata_bytes": 7052,
+      "metadata_sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25",
+      "metadata_url": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl.metadata",
+      "metadata_version": "2.3",
+      "name": "httpx",
+      "provides_extra": [
+        "brotli",
+        "cli",
+        "http2",
+        "socks",
+        "zstd"
+      ],
+      "requires_dist": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna",
+        "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "click==8.*; extra == 'cli'",
+        "pygments==2.*; extra == 'cli'",
+        "rich<14,>=10; extra == 'cli'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "zstandard>=0.18.0; extra == 'zstd'"
+      ],
+      "requires_python": ">=3.8",
+      "version": "0.28.1",
+      "wheel_sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "filename": "huggingface_hub-1.14.0-py3-none-any.whl",
+      "metadata_bytes": 14025,
+      "metadata_sha256": "34628611cc281ec339ee2c22d48d27cfd869dd63fb33c9d3827431dd6fe6d089",
+      "metadata_url": "https://files.pythonhosted.org/packages/89/a5/33b49ba7bea7c41bb37f74ec0f8beea0831e052330196633fe2c77516ea6/huggingface_hub-1.14.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "huggingface_hub",
+      "provides_extra": [
+        "oauth",
+        "torch",
+        "fastai",
+        "hf-xet",
+        "mcp",
+        "testing",
+        "gradio",
+        "typing",
+        "quality",
+        "all",
+        "dev"
+      ],
+      "requires_dist": [
+        "filelock>=3.10.0",
+        "fsspec>=2023.5.0",
+        "hf-xet<2.0.0,>=1.4.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"",
+        "httpx<1,>=0.23.0",
+        "packaging>=20.9",
+        "pyyaml>=5.1",
+        "tqdm>=4.42.1",
+        "typer>=0.20.0",
+        "typing-extensions>=4.1.0",
+        "authlib>=1.3.2; extra == \"oauth\"",
+        "fastapi; extra == \"oauth\"",
+        "httpx; extra == \"oauth\"",
+        "itsdangerous; extra == \"oauth\"",
+        "torch; extra == \"torch\"",
+        "safetensors[torch]; extra == \"torch\"",
+        "toml; extra == \"fastai\"",
+        "fastai>=2.4; extra == \"fastai\"",
+        "fastcore>=1.3.27; extra == \"fastai\"",
+        "hf-xet<2.0.0,>=1.4.3; extra == \"hf-xet\"",
+        "mcp>=1.8.0; extra == \"mcp\"",
+        "authlib>=1.3.2; extra == \"testing\"",
+        "fastapi; extra == \"testing\"",
+        "httpx; extra == \"testing\"",
+        "itsdangerous; extra == \"testing\"",
+        "jedi; extra == \"testing\"",
+        "Jinja2; extra == \"testing\"",
+        "pytest>=8.4.2; extra == \"testing\"",
+        "pytest-cov; extra == \"testing\"",
+        "pytest-env; extra == \"testing\"",
+        "pytest-xdist; extra == \"testing\"",
+        "pytest-vcr; extra == \"testing\"",
+        "pytest-asyncio; extra == \"testing\"",
+        "pytest-rerunfailures<16.0; extra == \"testing\"",
+        "pytest-mock; extra == \"testing\"",
+        "urllib3<2.0; extra == \"testing\"",
+        "soundfile; extra == \"testing\"",
+        "Pillow; extra == \"testing\"",
+        "numpy; extra == \"testing\"",
+        "duckdb; extra == \"testing\"",
+        "fastapi; extra == \"testing\"",
+        "gradio>=5.0.0; extra == \"gradio\"",
+        "requests; extra == \"gradio\"",
+        "typing-extensions>=4.8.0; extra == \"typing\"",
+        "types-PyYAML; extra == \"typing\"",
+        "types-simplejson; extra == \"typing\"",
+        "types-toml; extra == \"typing\"",
+        "types-tqdm; extra == \"typing\"",
+        "types-urllib3; extra == \"typing\"",
+        "ruff>=0.9.0; extra == \"quality\"",
+        "mypy==1.15.0; extra == \"quality\"",
+        "libcst>=1.4.0; extra == \"quality\"",
+        "ty; extra == \"quality\"",
+        "authlib>=1.3.2; extra == \"all\"",
+        "fastapi; extra == \"all\"",
+        "httpx; extra == \"all\"",
+        "itsdangerous; extra == \"all\"",
+        "jedi; extra == \"all\"",
+        "Jinja2; extra == \"all\"",
+        "pytest>=8.4.2; extra == \"all\"",
+        "pytest-cov; extra == \"all\"",
+        "pytest-env; extra == \"all\"",
+        "pytest-xdist; extra == \"all\"",
+        "pytest-vcr; extra == \"all\"",
+        "pytest-asyncio; extra == \"all\"",
+        "pytest-rerunfailures<16.0; extra == \"all\"",
+        "pytest-mock; extra == \"all\"",
+        "urllib3<2.0; extra == \"all\"",
+        "soundfile; extra == \"all\"",
+        "Pillow; extra == \"all\"",
+        "numpy; extra == \"all\"",
+        "duckdb; extra == \"all\"",
+        "fastapi; extra == \"all\"",
+        "ruff>=0.9.0; extra == \"all\"",
+        "mypy==1.15.0; extra == \"all\"",
+        "libcst>=1.4.0; extra == \"all\"",
+        "ty; extra == \"all\"",
+        "typing-extensions>=4.8.0; extra == \"all\"",
+        "types-PyYAML; extra == \"all\"",
+        "types-simplejson; extra == \"all\"",
+        "types-toml; extra == \"all\"",
+        "types-tqdm; extra == \"all\"",
+        "types-urllib3; extra == \"all\"",
+        "authlib>=1.3.2; extra == \"dev\"",
+        "fastapi; extra == \"dev\"",
+        "httpx; extra == \"dev\"",
+        "itsdangerous; extra == \"dev\"",
+        "jedi; extra == \"dev\"",
+        "Jinja2; extra == \"dev\"",
+        "pytest>=8.4.2; extra == \"dev\"",
+        "pytest-cov; extra == \"dev\"",
+        "pytest-env; extra == \"dev\"",
+        "pytest-xdist; extra == \"dev\"",
+        "pytest-vcr; extra == \"dev\"",
+        "pytest-asyncio; extra == \"dev\"",
+        "pytest-rerunfailures<16.0; extra == \"dev\"",
+        "pytest-mock; extra == \"dev\"",
+        "urllib3<2.0; extra == \"dev\"",
+        "soundfile; extra == \"dev\"",
+        "Pillow; extra == \"dev\"",
+        "numpy; extra == \"dev\"",
+        "duckdb; extra == \"dev\"",
+        "fastapi; extra == \"dev\"",
+        "ruff>=0.9.0; extra == \"dev\"",
+        "mypy==1.15.0; extra == \"dev\"",
+        "libcst>=1.4.0; extra == \"dev\"",
+        "ty; extra == \"dev\"",
+        "typing-extensions>=4.8.0; extra == \"dev\"",
+        "types-PyYAML; extra == \"dev\"",
+        "types-simplejson; extra == \"dev\"",
+        "types-toml; extra == \"dev\"",
+        "types-tqdm; extra == \"dev\"",
+        "types-urllib3; extra == \"dev\""
+      ],
+      "requires_python": ">=3.10.0",
+      "version": "1.14.0",
+      "wheel_sha256": "efe075535c62e130b30e836b138e13785f6f043d1f0539e0a39aa411a99e90b8"
+    },
+    {
+      "filename": "idna-3.11-py3-none-any.whl",
+      "metadata_bytes": 8378,
+      "metadata_sha256": "7c2c12c30f52ba237c4c81e59454804944025b9e6102cf1dcca9ebf5168411b0",
+      "metadata_url": "https://files.pythonhosted.org/packages/0e/61/66938bbb5fc52dbdf84594873d5b51fb1f7c7794e9c0f5bd885f30bc507b/idna-3.11-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "idna",
+      "provides_extra": [
+        "all"
+      ],
+      "requires_dist": [
+        "ruff >= 0.6.2 ; extra == \"all\"",
+        "mypy >= 1.11.2 ; extra == \"all\"",
+        "pytest >= 8.3.2 ; extra == \"all\"",
+        "flake8 >= 7.1.1 ; extra == \"all\""
+      ],
+      "requires_python": ">=3.8",
+      "version": "3.11",
+      "wheel_sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+    },
+    {
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "metadata_bytes": 2871,
+      "metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+      "metadata_url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "jinja2",
+      "provides_extra": [
+        "i18n"
+      ],
+      "requires_dist": [
+        "MarkupSafe>=2.0",
+        "Babel>=2.7 ; extra == \"i18n\""
+      ],
+      "requires_python": ">=3.7",
+      "version": "3.1.6",
+      "wheel_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "filename": "markdown_it_py-4.0.0-py3-none-any.whl",
+      "metadata_bytes": 7288,
+      "metadata_sha256": "e9fcaa1e2daf3f96d840a09fbaaa394feaadf37a36d88a7b6b6b672487c65bfb",
+      "metadata_url": "https://files.pythonhosted.org/packages/94/54/e7d793b573f298e1c9013b8c4dade17d481164aa517d1d7148619c2cedbf/markdown_it_py-4.0.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "markdown_it_py",
+      "provides_extra": [
+        "benchmarking",
+        "compare",
+        "linkify",
+        "plugins",
+        "profiling",
+        "rtd",
+        "testing"
+      ],
+      "requires_dist": [
+        "mdurl~=0.1",
+        "psutil ; extra == \"benchmarking\"",
+        "pytest ; extra == \"benchmarking\"",
+        "pytest-benchmark ; extra == \"benchmarking\"",
+        "commonmark~=0.9 ; extra == \"compare\"",
+        "markdown~=3.4 ; extra == \"compare\"",
+        "mistletoe~=1.0 ; extra == \"compare\"",
+        "mistune~=3.0 ; extra == \"compare\"",
+        "panflute~=2.3 ; extra == \"compare\"",
+        "markdown-it-pyrs ; extra == \"compare\"",
+        "linkify-it-py>=1,<3 ; extra == \"linkify\"",
+        "mdit-py-plugins>=0.5.0 ; extra == \"plugins\"",
+        "gprof2dot ; extra == \"profiling\"",
+        "mdit-py-plugins>=0.5.0 ; extra == \"rtd\"",
+        "myst-parser ; extra == \"rtd\"",
+        "pyyaml ; extra == \"rtd\"",
+        "sphinx ; extra == \"rtd\"",
+        "sphinx-copybutton ; extra == \"rtd\"",
+        "sphinx-design ; extra == \"rtd\"",
+        "sphinx-book-theme~=1.0 ; extra == \"rtd\"",
+        "jupyter_sphinx ; extra == \"rtd\"",
+        "ipykernel ; extra == \"rtd\"",
+        "coverage ; extra == \"testing\"",
+        "pytest ; extra == \"testing\"",
+        "pytest-cov ; extra == \"testing\"",
+        "pytest-regressions ; extra == \"testing\"",
+        "requests ; extra == \"testing\""
+      ],
+      "requires_python": ">=3.10",
+      "version": "4.0.0",
+      "wheel_sha256": "87327c59b172c5011896038353a81343b6754500a08cd7a4973bb48c6d578147"
+    },
+    {
+      "filename": "markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata_bytes": 2690,
+      "metadata_sha256": "12b4cc61a7fa288cf7667ee3f213786d9619db57fb33ff6f934afbcb5c12ec81",
+      "metadata_url": "https://files.pythonhosted.org/packages/3c/2e/8d0c2ab90a8c1d9a24f0399058ab8519a3279d1bd4289511d74e909f060e/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "markupsafe",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.9",
+      "version": "3.0.3",
+      "wheel_sha256": "d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d"
+    },
+    {
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "metadata_bytes": 1638,
+      "metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "metadata_url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl.metadata",
+      "metadata_version": "2.1",
+      "name": "mdurl",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.7",
+      "version": "0.1.2",
+      "wheel_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "metadata_bytes": 8630,
+      "metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+      "metadata_url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.1",
+      "name": "mpmath",
+      "provides_extra": [
+        "develop",
+        "docs",
+        "gmpy",
+        "tests"
+      ],
+      "requires_dist": [
+        "pytest (>=4.6) ; extra == 'develop'",
+        "pycodestyle ; extra == 'develop'",
+        "pytest-cov ; extra == 'develop'",
+        "codecov ; extra == 'develop'",
+        "wheel ; extra == 'develop'",
+        "sphinx ; extra == 'docs'",
+        "gmpy2 (>=2.1.0a4) ; (platform_python_implementation != \"PyPy\") and extra == 'gmpy'",
+        "pytest (>=4.6) ; extra == 'tests'"
+      ],
+      "requires_python": null,
+      "version": "1.3.0",
+      "wheel_sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+    },
+    {
+      "filename": "networkx-3.6.1-py3-none-any.whl",
+      "metadata_bytes": 6783,
+      "metadata_sha256": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a",
+      "metadata_url": "https://files.pythonhosted.org/packages/9e/c9/b2622292ea83fbb4ec318f5b9ab867d0a28ab43c5717bb85b0a5f6b3b0a4/networkx-3.6.1-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "networkx",
+      "provides_extra": [
+        "benchmarking",
+        "default",
+        "developer",
+        "doc",
+        "example",
+        "extra",
+        "release",
+        "test",
+        "test-extras"
+      ],
+      "requires_dist": [
+        "asv; extra == \"benchmarking\"",
+        "virtualenv; extra == \"benchmarking\"",
+        "numpy>=1.25; extra == \"default\"",
+        "scipy>=1.11.2; extra == \"default\"",
+        "matplotlib>=3.8; extra == \"default\"",
+        "pandas>=2.0; extra == \"default\"",
+        "pre-commit>=4.1; extra == \"developer\"",
+        "mypy>=1.15; extra == \"developer\"",
+        "sphinx>=8.0; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.16; extra == \"doc\"",
+        "sphinx-gallery>=0.18; extra == \"doc\"",
+        "numpydoc>=1.8.0; extra == \"doc\"",
+        "pillow>=10; extra == \"doc\"",
+        "texext>=0.6.7; extra == \"doc\"",
+        "myst-nb>=1.1; extra == \"doc\"",
+        "intersphinx-registry; extra == \"doc\"",
+        "osmnx>=2.0.0; extra == \"example\"",
+        "momepy>=0.7.2; extra == \"example\"",
+        "contextily>=1.6; extra == \"example\"",
+        "seaborn>=0.13; extra == \"example\"",
+        "cairocffi>=1.7; extra == \"example\"",
+        "igraph>=0.11; extra == \"example\"",
+        "scikit-learn>=1.5; extra == \"example\"",
+        "iplotx>=0.9.0; extra == \"example\"",
+        "lxml>=4.6; extra == \"extra\"",
+        "pygraphviz>=1.14; extra == \"extra\"",
+        "pydot>=3.0.1; extra == \"extra\"",
+        "sympy>=1.10; extra == \"extra\"",
+        "build>=0.10; extra == \"release\"",
+        "twine>=4.0; extra == \"release\"",
+        "wheel>=0.40; extra == \"release\"",
+        "changelist==0.5; extra == \"release\"",
+        "pytest>=7.2; extra == \"test\"",
+        "pytest-cov>=4.0; extra == \"test\"",
+        "pytest-xdist>=3.0; extra == \"test\"",
+        "pytest-mpl; extra == \"test-extras\"",
+        "pytest-randomly; extra == \"test-extras\""
+      ],
+      "requires_python": "!=3.14.1,>=3.11",
+      "version": "3.6.1",
+      "wheel_sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762"
+    },
+    {
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata_bytes": 62117,
+      "metadata_sha256": "6002f29765e5bc1a3be4a1b92ed56b64968a0fecba73e7f81cd536d0c40f4fa3",
+      "metadata_url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "metadata_version": "2.1",
+      "name": "numpy",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.11",
+      "version": "2.3.5",
+      "wheel_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+    },
+    {
+      "filename": "packaging-26.0-py3-none-any.whl",
+      "metadata_bytes": 3309,
+      "metadata_sha256": "3362bb7d6a26da2962ba8daaa4785cd0bacac21aba908a1195cc8f59580a265a",
+      "metadata_url": "https://files.pythonhosted.org/packages/b7/b9/c538f279a4e237a006a2c98387d081e9eb060d203d8ed34467cc0f0b9b53/packaging-26.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "packaging",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "version": "26.0",
+      "wheel_sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529"
+    },
+    {
+      "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata_bytes": 22187,
+      "metadata_sha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f",
+      "metadata_url": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "metadata_version": "2.1",
+      "name": "psutil",
+      "provides_extra": [
+        "dev",
+        "test"
+      ],
+      "requires_dist": [
+        "psleak ; extra == 'dev'",
+        "pytest ; extra == 'dev'",
+        "pytest-instafail ; extra == 'dev'",
+        "pytest-xdist ; extra == 'dev'",
+        "setuptools ; extra == 'dev'",
+        "abi3audit ; extra == 'dev'",
+        "black ; extra == 'dev'",
+        "check-manifest ; extra == 'dev'",
+        "coverage ; extra == 'dev'",
+        "packaging ; extra == 'dev'",
+        "pylint ; extra == 'dev'",
+        "pyperf ; extra == 'dev'",
+        "pypinfo ; extra == 'dev'",
+        "pytest-cov ; extra == 'dev'",
+        "requests ; extra == 'dev'",
+        "rstcheck ; extra == 'dev'",
+        "ruff ; extra == 'dev'",
+        "sphinx ; extra == 'dev'",
+        "sphinx-rtd-theme ; extra == 'dev'",
+        "toml-sort ; extra == 'dev'",
+        "twine ; extra == 'dev'",
+        "validate-pyproject[all] ; extra == 'dev'",
+        "virtualenv ; extra == 'dev'",
+        "vulture ; extra == 'dev'",
+        "wheel ; extra == 'dev'",
+        "colorama ; (os_name == \"nt\") and extra == 'dev'",
+        "pyreadline3 ; (os_name == \"nt\") and extra == 'dev'",
+        "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+        "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+        "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+        "psleak ; extra == 'test'",
+        "pytest ; extra == 'test'",
+        "pytest-instafail ; extra == 'test'",
+        "pytest-xdist ; extra == 'test'",
+        "setuptools ; extra == 'test'",
+        "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+        "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+        "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'"
+      ],
+      "requires_python": ">=3.6",
+      "version": "7.2.2",
+      "wheel_sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+    },
+    {
+      "filename": "pygments-2.19.2-py3-none-any.whl",
+      "metadata_bytes": 2512,
+      "metadata_sha256": "7ae100d67d67006c6479803dd835fcf47a9b59fac794441ea8e66aa7f5984d82",
+      "metadata_url": "https://files.pythonhosted.org/packages/c7/21/705964c7812476f378728bdf590ca4b771ec72385c533964653c68e86bdc/pygments-2.19.2-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "pygments",
+      "provides_extra": [
+        "plugins",
+        "windows-terminal"
+      ],
+      "requires_dist": [
+        "colorama>=0.4.6; extra == 'windows-terminal'"
+      ],
+      "requires_python": ">=3.8",
+      "version": "2.19.2",
+      "wheel_sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b"
+    },
+    {
+      "filename": "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata_bytes": 2351,
+      "metadata_sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34",
+      "metadata_url": "https://files.pythonhosted.org/packages/8b/9d/b3589d3877982d4f2329302ef98a8026e7f4443c765c46cfecc8858c6b4b/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "pyyaml",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "version": "6.0.3",
+      "wheel_sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc"
+    },
+    {
+      "filename": "regex-2026.2.28-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata_bytes": 40418,
+      "metadata_sha256": "5e9b8a775c762bef082257beab35374cee11e4c69ac29de4099c79294016e83d",
+      "metadata_url": "https://files.pythonhosted.org/packages/9e/40/bb226f203caa22c1043c1ca79b36340156eca0f6a6742b46c3bb222a3a57/regex-2026.2.28-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "regex",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.10",
+      "version": "2026.2.28",
+      "wheel_sha256": "d6b08a06976ff4fb0d83077022fde3eca06c55432bb997d8c0495b9a4e9872f4"
+    },
+    {
+      "filename": "rich-14.3.3-py3-none-any.whl",
+      "metadata_bytes": 18495,
+      "metadata_sha256": "f643a724f7a397abd3c1abe5df9a93266b4abb6d7ca7d39bfb3fa30e8cf5013a",
+      "metadata_url": "https://files.pythonhosted.org/packages/14/25/b208c5683343959b670dc001595f2f3737e051da617f66c31f7c4fa93abc/rich-14.3.3-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "rich",
+      "provides_extra": [
+        "jupyter"
+      ],
+      "requires_dist": [
+        "ipywidgets (>=7.5.1,<9) ; extra == \"jupyter\"",
+        "markdown-it-py (>=2.2.0)",
+        "pygments (>=2.13.0,<3.0.0)"
+      ],
+      "requires_python": ">=3.8.0",
+      "version": "14.3.3",
+      "wheel_sha256": "793431c1f8619afa7d3b52b2cdec859562b950ea0d4b6b505397612db8d5362d"
+    },
+    {
+      "filename": "safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "metadata_bytes": 4125,
+      "metadata_sha256": "6809326fbf17444dd520ab19f0a55b7a18476dbe52a430466bbf5389967c2aaa",
+      "metadata_url": "https://files.pythonhosted.org/packages/a0/60/429e9b1cb3fc651937727befe258ea24122d9663e4d5709a48c9cbfceecb/safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "safetensors",
+      "provides_extra": [
+        "numpy",
+        "torch",
+        "tensorflow",
+        "pinned-tf",
+        "jax",
+        "mlx",
+        "paddlepaddle",
+        "quality",
+        "testing",
+        "testingfree",
+        "all",
+        "dev"
+      ],
+      "requires_dist": [
+        "numpy>=1.21.6 ; extra == 'numpy'",
+        "packaging ; extra == 'torch'",
+        "safetensors[numpy] ; extra == 'torch'",
+        "torch>=1.10 ; extra == 'torch'",
+        "safetensors[numpy] ; extra == 'tensorflow'",
+        "tensorflow>=2.11.0 ; extra == 'tensorflow'",
+        "safetensors[numpy] ; extra == 'pinned-tf'",
+        "tensorflow==2.18.0 ; extra == 'pinned-tf'",
+        "safetensors[numpy] ; extra == 'jax'",
+        "flax>=0.6.3 ; extra == 'jax'",
+        "jax>=0.3.25 ; extra == 'jax'",
+        "jaxlib>=0.3.25 ; extra == 'jax'",
+        "mlx>=0.0.9 ; extra == 'mlx'",
+        "safetensors[numpy] ; extra == 'paddlepaddle'",
+        "paddlepaddle>=2.4.1 ; extra == 'paddlepaddle'",
+        "ruff ; extra == 'quality'",
+        "safetensors[numpy] ; extra == 'testing'",
+        "h5py>=3.7.0 ; extra == 'testing'",
+        "huggingface-hub>=0.12.1 ; extra == 'testing'",
+        "setuptools-rust>=1.5.2 ; extra == 'testing'",
+        "pytest>=7.2.0 ; extra == 'testing'",
+        "pytest-benchmark>=4.0.0 ; extra == 'testing'",
+        "hypothesis>=6.70.2 ; extra == 'testing'",
+        "safetensors[numpy] ; extra == 'testingfree'",
+        "huggingface-hub>=0.12.1 ; extra == 'testingfree'",
+        "setuptools-rust>=1.5.2 ; extra == 'testingfree'",
+        "pytest>=7.2.0 ; extra == 'testingfree'",
+        "pytest-benchmark>=4.0.0 ; extra == 'testingfree'",
+        "hypothesis>=6.70.2 ; extra == 'testingfree'",
+        "safetensors[torch] ; extra == 'all'",
+        "safetensors[numpy] ; extra == 'all'",
+        "safetensors[pinned-tf] ; extra == 'all'",
+        "safetensors[jax] ; extra == 'all'",
+        "safetensors[paddlepaddle] ; extra == 'all'",
+        "safetensors[quality] ; extra == 'all'",
+        "safetensors[testing] ; extra == 'all'",
+        "safetensors[all] ; extra == 'dev'"
+      ],
+      "requires_python": ">=3.9",
+      "version": "0.7.0",
+      "wheel_sha256": "dac7252938f0696ddea46f5e855dd3138444e82236e3be475f54929f0c510d48"
+    },
+    {
+      "filename": "setuptools-80.10.2-py3-none-any.whl",
+      "metadata_bytes": 6573,
+      "metadata_sha256": "dbcc9841388b7fb55c2190288fd683b183b0fb557f57a338d86553ef471d287d",
+      "metadata_url": "https://files.pythonhosted.org/packages/94/b8/f1f62a5e3c0ad2ff1d189590bfa4c46b4f3b6e49cef6f26c6ee4e575394d/setuptools-80.10.2-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "setuptools",
+      "provides_extra": [
+        "test",
+        "doc",
+        "ssl",
+        "certs",
+        "core",
+        "check",
+        "cover",
+        "enabler",
+        "type"
+      ],
+      "requires_dist": [
+        "pytest!=8.1.*,>=6; extra == \"test\"",
+        "virtualenv>=13.0.0; extra == \"test\"",
+        "wheel>=0.44.0; extra == \"test\"",
+        "pip>=19.1; extra == \"test\"",
+        "packaging>=24.2; extra == \"test\"",
+        "jaraco.envs>=2.2; extra == \"test\"",
+        "pytest-xdist>=3; extra == \"test\"",
+        "jaraco.path>=3.7.2; extra == \"test\"",
+        "build[virtualenv]>=1.0.3; extra == \"test\"",
+        "filelock>=3.4.0; extra == \"test\"",
+        "ini2toml[lite]>=0.14; extra == \"test\"",
+        "tomli-w>=1.0.0; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+        "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+        "pytest-home>=0.5; extra == \"test\"",
+        "pytest-subprocess; extra == \"test\"",
+        "pyproject-hooks!=1.1; extra == \"test\"",
+        "jaraco.test>=5.5; extra == \"test\"",
+        "sphinx>=3.5; extra == \"doc\"",
+        "jaraco.packaging>=9.3; extra == \"doc\"",
+        "rst.linker>=1.9; extra == \"doc\"",
+        "furo; extra == \"doc\"",
+        "sphinx-lint; extra == \"doc\"",
+        "jaraco.tidelift>=1.4; extra == \"doc\"",
+        "pygments-github-lexers==0.0.5; extra == \"doc\"",
+        "sphinx-favicon; extra == \"doc\"",
+        "sphinx-inline-tabs; extra == \"doc\"",
+        "sphinx-reredirects; extra == \"doc\"",
+        "sphinxcontrib-towncrier; extra == \"doc\"",
+        "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+        "pyproject-hooks!=1.1; extra == \"doc\"",
+        "towncrier<24.7; extra == \"doc\"",
+        "packaging>=24.2; extra == \"core\"",
+        "more_itertools>=8.8; extra == \"core\"",
+        "jaraco.text>=3.7; extra == \"core\"",
+        "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+        "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+        "wheel>=0.43.0; extra == \"core\"",
+        "platformdirs>=4.2.2; extra == \"core\"",
+        "jaraco.functools>=4; extra == \"core\"",
+        "more_itertools; extra == \"core\"",
+        "pytest-checkdocs>=2.4; extra == \"check\"",
+        "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+        "ruff>=0.8.0; sys_platform != \"cygwin\" and extra == \"check\"",
+        "pytest-cov; extra == \"cover\"",
+        "pytest-enabler>=2.2; extra == \"enabler\"",
+        "pytest-mypy; extra == \"type\"",
+        "mypy==1.14.*; extra == \"type\"",
+        "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+        "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+      ],
+      "requires_python": ">=3.9",
+      "version": "80.10.2",
+      "wheel_sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173"
+    },
+    {
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "metadata_bytes": 3461,
+      "metadata_sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa",
+      "metadata_url": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl.metadata",
+      "metadata_version": "2.1",
+      "name": "shellingham",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.7",
+      "version": "1.5.4",
+      "wheel_sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "metadata_bytes": 12816,
+      "metadata_sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+      "metadata_url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "sympy",
+      "provides_extra": [
+        "dev"
+      ],
+      "requires_dist": [
+        "mpmath<1.4,>=1.1.0",
+        "pytest>=7.1.0; extra == \"dev\"",
+        "hypothesis>=6.70.0; extra == \"dev\""
+      ],
+      "requires_python": ">=3.9",
+      "version": "1.14.0",
+      "wheel_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "metadata_bytes": 7254,
+      "metadata_sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc",
+      "metadata_url": "https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "tokenizers",
+      "provides_extra": [
+        "testing",
+        "docs",
+        "dev"
+      ],
+      "requires_dist": [
+        "huggingface-hub>=0.16.4,<2.0",
+        "pytest ; extra == 'testing'",
+        "pytest-asyncio ; extra == 'testing'",
+        "requests ; extra == 'testing'",
+        "numpy ; extra == 'testing'",
+        "datasets ; extra == 'testing'",
+        "ruff ; extra == 'testing'",
+        "ty ; extra == 'testing'",
+        "sphinx ; extra == 'docs'",
+        "sphinx-rtd-theme ; extra == 'docs'",
+        "setuptools-rust ; extra == 'docs'",
+        "tokenizers[testing] ; extra == 'dev'"
+      ],
+      "requires_python": ">=3.9",
+      "version": "0.22.2",
+      "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+    },
+    {
+      "filename": "torch-2.11.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "metadata_bytes": 29297,
+      "metadata_sha256": "b194361876402328c2bd744f4341369f687290e2c8e26a7079e6c2aeb676a473",
+      "metadata_url": "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "torch",
+      "provides_extra": [
+        "optree",
+        "opt-einsum",
+        "pyyaml"
+      ],
+      "requires_dist": [
+        "filelock",
+        "typing-extensions>=4.10.0",
+        "setuptools<82",
+        "sympy>=1.13.3",
+        "networkx>=2.5.1",
+        "jinja2",
+        "fsspec>=0.8.5",
+        "optree>=0.13.0; extra == \"optree\"",
+        "opt-einsum>=3.3; extra == \"opt-einsum\"",
+        "pyyaml; extra == \"pyyaml\""
+      ],
+      "requires_python": ">=3.10",
+      "version": "2.11.0+cpu",
+      "wheel_sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338"
+    },
+    {
+      "filename": "tqdm-4.67.3-py3-none-any.whl",
+      "metadata_bytes": 57679,
+      "metadata_sha256": "7c0e9a662c19095f339a4b761201eb06cff9c61fb9581535b2f96f44e718ed29",
+      "metadata_url": "https://files.pythonhosted.org/packages/16/e1/3079a9ff9b8e11b846c6ac5c8b5bfb7ff225eee721825310c91b3b50304f/tqdm-4.67.3-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "tqdm",
+      "provides_extra": [
+        "dev",
+        "discord",
+        "slack",
+        "telegram",
+        "notebook"
+      ],
+      "requires_dist": [
+        "colorama; platform_system == \"Windows\"",
+        "importlib_metadata; python_version < \"3.8\"",
+        "pytest>=6; extra == \"dev\"",
+        "pytest-cov; extra == \"dev\"",
+        "pytest-timeout; extra == \"dev\"",
+        "pytest-asyncio>=0.24; extra == \"dev\"",
+        "nbval; extra == \"dev\"",
+        "requests; extra == \"discord\"",
+        "slack-sdk; extra == \"slack\"",
+        "requests; extra == \"telegram\"",
+        "ipywidgets>=6; extra == \"notebook\""
+      ],
+      "requires_python": ">=3.7",
+      "version": "4.67.3",
+      "wheel_sha256": "ee1e4c0e59148062281c49d80b25b67771a127c85fc9676d3be5f243206826bf"
+    },
+    {
+      "filename": "transformers-5.8.0-py3-none-any.whl",
+      "metadata_bytes": 33270,
+      "metadata_sha256": "8101e28f040c4fbf9d7b7c1d633eb2fb173e74a497db93e8ccae4922ae3b9e78",
+      "metadata_url": "https://files.pythonhosted.org/packages/97/7b/5621d08b34ac35deb9fa14b58d27d124d21ef125ee1c64bc724ca47dfb63/transformers-5.8.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "transformers",
+      "provides_extra": [
+        "torch",
+        "vision",
+        "audio",
+        "video",
+        "timm",
+        "quality",
+        "docs",
+        "kernels",
+        "sentencepiece",
+        "tiktoken",
+        "mistral-common",
+        "chat-template",
+        "sklearn",
+        "accelerate",
+        "retrieval",
+        "sagemaker",
+        "deepspeed",
+        "optuna",
+        "integrations",
+        "ray",
+        "codecarbon",
+        "serving",
+        "num2words",
+        "benchmark",
+        "ja",
+        "open-telemetry",
+        "testing",
+        "deepspeed-testing",
+        "all",
+        "dev"
+      ],
+      "requires_dist": [
+        "huggingface-hub<2.0,>=1.5.0",
+        "numpy>=1.17",
+        "packaging>=20.0",
+        "pyyaml>=5.1",
+        "regex>=2025.10.22",
+        "tokenizers<=0.23.0,>=0.22.0",
+        "typer",
+        "safetensors>=0.4.3",
+        "tqdm>=4.27",
+        "torch>=2.4; extra == \"torch\"",
+        "accelerate>=1.1.0; extra == \"torch\"",
+        "torchvision; extra == \"vision\"",
+        "Pillow<=15.0,>=10.0.1; extra == \"vision\"",
+        "torchaudio; extra == \"audio\"",
+        "librosa; extra == \"audio\"",
+        "pyctcdecode>=0.4.0; extra == \"audio\"",
+        "phonemizer; extra == \"audio\"",
+        "av; extra == \"video\"",
+        "timm>=1.0.23; extra == \"timm\"",
+        "datasets>=2.15.0; extra == \"quality\"",
+        "ruff==0.14.10; extra == \"quality\"",
+        "GitPython<3.1.19; extra == \"quality\"",
+        "urllib3<2.0.0; extra == \"quality\"",
+        "libcst; extra == \"quality\"",
+        "rich; extra == \"quality\"",
+        "ty==0.0.20; extra == \"quality\"",
+        "tomli; extra == \"quality\"",
+        "transformers-mlinter==0.1.1; extra == \"quality\"",
+        "hf-doc-builder; extra == \"docs\"",
+        "kernels<0.13,>=0.12.0; extra == \"kernels\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"sentencepiece\"",
+        "protobuf; extra == \"sentencepiece\"",
+        "tiktoken; extra == \"tiktoken\"",
+        "blobfile; extra == \"tiktoken\"",
+        "mistral-common[image]>=1.10.0; extra == \"mistral-common\"",
+        "jinja2>=3.1.0; extra == \"chat-template\"",
+        "jmespath>=1.0.1; extra == \"chat-template\"",
+        "scikit-learn; extra == \"sklearn\"",
+        "accelerate>=1.1.0; extra == \"accelerate\"",
+        "faiss-cpu; extra == \"retrieval\"",
+        "datasets>=2.15.0; extra == \"retrieval\"",
+        "sagemaker>=2.31.0; extra == \"sagemaker\"",
+        "deepspeed>=0.9.3; extra == \"deepspeed\"",
+        "accelerate>=1.1.0; extra == \"deepspeed\"",
+        "optuna; extra == \"optuna\"",
+        "kernels<0.13,>=0.12.0; extra == \"integrations\"",
+        "optuna; extra == \"integrations\"",
+        "codecarbon>=2.8.1; extra == \"integrations\"",
+        "ray[tune]>=2.7.0; extra == \"integrations\"",
+        "ray[tune]>=2.7.0; extra == \"ray\"",
+        "codecarbon>=2.8.1; extra == \"codecarbon\"",
+        "openai>=1.98.0; extra == \"serving\"",
+        "pydantic>=2; extra == \"serving\"",
+        "uvicorn; extra == \"serving\"",
+        "fastapi; extra == \"serving\"",
+        "starlette; extra == \"serving\"",
+        "rich; extra == \"serving\"",
+        "torch>=2.4; extra == \"serving\"",
+        "accelerate>=1.1.0; extra == \"serving\"",
+        "num2words; extra == \"num2words\"",
+        "optimum-benchmark>=0.3.0; extra == \"benchmark\"",
+        "fugashi>=1.0; extra == \"ja\"",
+        "ipadic<2.0,>=1.0.0; extra == \"ja\"",
+        "unidic_lite>=1.0.7; extra == \"ja\"",
+        "unidic>=1.0.2; extra == \"ja\"",
+        "rhoknp<1.3.1,>=1.1.0; extra == \"ja\"",
+        "sudachipy>=0.6.6; extra == \"ja\"",
+        "sudachidict_core>=20220729; extra == \"ja\"",
+        "opentelemetry-api; extra == \"open-telemetry\"",
+        "opentelemetry-exporter-otlp; extra == \"open-telemetry\"",
+        "opentelemetry-sdk; extra == \"open-telemetry\"",
+        "pytest<9.0.0,>=7.2.0; extra == \"testing\"",
+        "pytest-asyncio>=1.2.0; extra == \"testing\"",
+        "pytest-random-order; extra == \"testing\"",
+        "pytest-rich; extra == \"testing\"",
+        "pytest-xdist; extra == \"testing\"",
+        "pytest-order; extra == \"testing\"",
+        "pytest-rerunfailures<16.0; extra == \"testing\"",
+        "pytest-timeout; extra == \"testing\"",
+        "pytest-env; extra == \"testing\"",
+        "timeout-decorator; extra == \"testing\"",
+        "parameterized>=0.9; extra == \"testing\"",
+        "psutil; extra == \"testing\"",
+        "dill<0.3.5; extra == \"testing\"",
+        "evaluate>=0.4.6; extra == \"testing\"",
+        "rouge-score!=0.0.7,!=0.0.8,!=0.1,!=0.1.1; extra == \"testing\"",
+        "nltk<=3.8.1; extra == \"testing\"",
+        "sacremoses; extra == \"testing\"",
+        "rjieba; extra == \"testing\"",
+        "beautifulsoup4; extra == \"testing\"",
+        "tensorboard; extra == \"testing\"",
+        "sacrebleu<2.0.0,>=1.4.12; extra == \"testing\"",
+        "filelock; extra == \"testing\"",
+        "hf-doc-builder; extra == \"testing\"",
+        "datasets>=2.15.0; extra == \"testing\"",
+        "ruff==0.14.10; extra == \"testing\"",
+        "GitPython<3.1.19; extra == \"testing\"",
+        "urllib3<2.0.0; extra == \"testing\"",
+        "libcst; extra == \"testing\"",
+        "rich; extra == \"testing\"",
+        "ty==0.0.20; extra == \"testing\"",
+        "tomli; extra == \"testing\"",
+        "transformers-mlinter==0.1.1; extra == \"testing\"",
+        "faiss-cpu; extra == \"testing\"",
+        "datasets>=2.15.0; extra == \"testing\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"testing\"",
+        "protobuf; extra == \"testing\"",
+        "openai>=1.98.0; extra == \"testing\"",
+        "pydantic>=2; extra == \"testing\"",
+        "uvicorn; extra == \"testing\"",
+        "fastapi; extra == \"testing\"",
+        "starlette; extra == \"testing\"",
+        "rich; extra == \"testing\"",
+        "torch>=2.4; extra == \"testing\"",
+        "accelerate>=1.1.0; extra == \"testing\"",
+        "mistral-common[image]>=1.10.0; extra == \"testing\"",
+        "deepspeed>=0.9.3; extra == \"deepspeed-testing\"",
+        "accelerate>=1.1.0; extra == \"deepspeed-testing\"",
+        "pytest<9.0.0,>=7.2.0; extra == \"deepspeed-testing\"",
+        "pytest-asyncio>=1.2.0; extra == \"deepspeed-testing\"",
+        "pytest-random-order; extra == \"deepspeed-testing\"",
+        "pytest-rich; extra == \"deepspeed-testing\"",
+        "pytest-xdist; extra == \"deepspeed-testing\"",
+        "pytest-order; extra == \"deepspeed-testing\"",
+        "pytest-rerunfailures<16.0; extra == \"deepspeed-testing\"",
+        "pytest-timeout; extra == \"deepspeed-testing\"",
+        "pytest-env; extra == \"deepspeed-testing\"",
+        "timeout-decorator; extra == \"deepspeed-testing\"",
+        "parameterized>=0.9; extra == \"deepspeed-testing\"",
+        "psutil; extra == \"deepspeed-testing\"",
+        "dill<0.3.5; extra == \"deepspeed-testing\"",
+        "evaluate>=0.4.6; extra == \"deepspeed-testing\"",
+        "rouge-score!=0.0.7,!=0.0.8,!=0.1,!=0.1.1; extra == \"deepspeed-testing\"",
+        "nltk<=3.8.1; extra == \"deepspeed-testing\"",
+        "sacremoses; extra == \"deepspeed-testing\"",
+        "rjieba; extra == \"deepspeed-testing\"",
+        "beautifulsoup4; extra == \"deepspeed-testing\"",
+        "tensorboard; extra == \"deepspeed-testing\"",
+        "sacrebleu<2.0.0,>=1.4.12; extra == \"deepspeed-testing\"",
+        "filelock; extra == \"deepspeed-testing\"",
+        "hf-doc-builder; extra == \"deepspeed-testing\"",
+        "datasets>=2.15.0; extra == \"deepspeed-testing\"",
+        "ruff==0.14.10; extra == \"deepspeed-testing\"",
+        "GitPython<3.1.19; extra == \"deepspeed-testing\"",
+        "urllib3<2.0.0; extra == \"deepspeed-testing\"",
+        "libcst; extra == \"deepspeed-testing\"",
+        "rich; extra == \"deepspeed-testing\"",
+        "ty==0.0.20; extra == \"deepspeed-testing\"",
+        "tomli; extra == \"deepspeed-testing\"",
+        "transformers-mlinter==0.1.1; extra == \"deepspeed-testing\"",
+        "faiss-cpu; extra == \"deepspeed-testing\"",
+        "datasets>=2.15.0; extra == \"deepspeed-testing\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"deepspeed-testing\"",
+        "protobuf; extra == \"deepspeed-testing\"",
+        "openai>=1.98.0; extra == \"deepspeed-testing\"",
+        "pydantic>=2; extra == \"deepspeed-testing\"",
+        "uvicorn; extra == \"deepspeed-testing\"",
+        "fastapi; extra == \"deepspeed-testing\"",
+        "starlette; extra == \"deepspeed-testing\"",
+        "rich; extra == \"deepspeed-testing\"",
+        "torch>=2.4; extra == \"deepspeed-testing\"",
+        "accelerate>=1.1.0; extra == \"deepspeed-testing\"",
+        "mistral-common[image]>=1.10.0; extra == \"deepspeed-testing\"",
+        "optuna; extra == \"deepspeed-testing\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"deepspeed-testing\"",
+        "protobuf; extra == \"deepspeed-testing\"",
+        "torch>=2.4; extra == \"all\"",
+        "accelerate>=1.1.0; extra == \"all\"",
+        "torchvision; extra == \"all\"",
+        "Pillow<=15.0,>=10.0.1; extra == \"all\"",
+        "torchaudio; extra == \"all\"",
+        "librosa; extra == \"all\"",
+        "pyctcdecode>=0.4.0; extra == \"all\"",
+        "phonemizer; extra == \"all\"",
+        "av; extra == \"all\"",
+        "kernels<0.13,>=0.12.0; extra == \"all\"",
+        "timm>=1.0.23; extra == \"all\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"all\"",
+        "protobuf; extra == \"all\"",
+        "tiktoken; extra == \"all\"",
+        "blobfile; extra == \"all\"",
+        "jinja2>=3.1.0; extra == \"all\"",
+        "jmespath>=1.0.1; extra == \"all\"",
+        "num2words; extra == \"all\"",
+        "mistral-common[image]>=1.10.0; extra == \"all\"",
+        "torch>=2.4; extra == \"dev\"",
+        "accelerate>=1.1.0; extra == \"dev\"",
+        "torchvision; extra == \"dev\"",
+        "Pillow<=15.0,>=10.0.1; extra == \"dev\"",
+        "torchaudio; extra == \"dev\"",
+        "librosa; extra == \"dev\"",
+        "pyctcdecode>=0.4.0; extra == \"dev\"",
+        "phonemizer; extra == \"dev\"",
+        "av; extra == \"dev\"",
+        "kernels<0.13,>=0.12.0; extra == \"dev\"",
+        "timm>=1.0.23; extra == \"dev\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"dev\"",
+        "protobuf; extra == \"dev\"",
+        "tiktoken; extra == \"dev\"",
+        "blobfile; extra == \"dev\"",
+        "jinja2>=3.1.0; extra == \"dev\"",
+        "jmespath>=1.0.1; extra == \"dev\"",
+        "num2words; extra == \"dev\"",
+        "mistral-common[image]>=1.10.0; extra == \"dev\"",
+        "pytest<9.0.0,>=7.2.0; extra == \"dev\"",
+        "pytest-asyncio>=1.2.0; extra == \"dev\"",
+        "pytest-random-order; extra == \"dev\"",
+        "pytest-rich; extra == \"dev\"",
+        "pytest-xdist; extra == \"dev\"",
+        "pytest-order; extra == \"dev\"",
+        "pytest-rerunfailures<16.0; extra == \"dev\"",
+        "pytest-timeout; extra == \"dev\"",
+        "pytest-env; extra == \"dev\"",
+        "timeout-decorator; extra == \"dev\"",
+        "parameterized>=0.9; extra == \"dev\"",
+        "psutil; extra == \"dev\"",
+        "dill<0.3.5; extra == \"dev\"",
+        "evaluate>=0.4.6; extra == \"dev\"",
+        "rouge-score!=0.0.7,!=0.0.8,!=0.1,!=0.1.1; extra == \"dev\"",
+        "nltk<=3.8.1; extra == \"dev\"",
+        "sacremoses; extra == \"dev\"",
+        "rjieba; extra == \"dev\"",
+        "beautifulsoup4; extra == \"dev\"",
+        "tensorboard; extra == \"dev\"",
+        "sacrebleu<2.0.0,>=1.4.12; extra == \"dev\"",
+        "filelock; extra == \"dev\"",
+        "hf-doc-builder; extra == \"dev\"",
+        "datasets>=2.15.0; extra == \"dev\"",
+        "ruff==0.14.10; extra == \"dev\"",
+        "GitPython<3.1.19; extra == \"dev\"",
+        "urllib3<2.0.0; extra == \"dev\"",
+        "libcst; extra == \"dev\"",
+        "rich; extra == \"dev\"",
+        "ty==0.0.20; extra == \"dev\"",
+        "tomli; extra == \"dev\"",
+        "transformers-mlinter==0.1.1; extra == \"dev\"",
+        "faiss-cpu; extra == \"dev\"",
+        "datasets>=2.15.0; extra == \"dev\"",
+        "sentencepiece!=0.1.92,>=0.1.91; extra == \"dev\"",
+        "protobuf; extra == \"dev\"",
+        "openai>=1.98.0; extra == \"dev\"",
+        "pydantic>=2; extra == \"dev\"",
+        "uvicorn; extra == \"dev\"",
+        "fastapi; extra == \"dev\"",
+        "starlette; extra == \"dev\"",
+        "rich; extra == \"dev\"",
+        "torch>=2.4; extra == \"dev\"",
+        "accelerate>=1.1.0; extra == \"dev\"",
+        "mistral-common[image]>=1.10.0; extra == \"dev\"",
+        "fugashi>=1.0; extra == \"dev\"",
+        "ipadic<2.0,>=1.0.0; extra == \"dev\"",
+        "unidic_lite>=1.0.7; extra == \"dev\"",
+        "unidic>=1.0.2; extra == \"dev\"",
+        "rhoknp<1.3.1,>=1.1.0; extra == \"dev\"",
+        "sudachipy>=0.6.6; extra == \"dev\"",
+        "sudachidict_core>=20220729; extra == \"dev\"",
+        "scikit-learn; extra == \"dev\""
+      ],
+      "requires_python": ">=3.10.0",
+      "version": "5.8.0",
+      "wheel_sha256": "e9d2cae6d195a7e1e05164c5ebf26142a7044e4dc4267274f4809204f92827e4"
+    },
+    {
+      "filename": "typer-0.21.2-py3-none-any.whl",
+      "metadata_bytes": 16291,
+      "metadata_sha256": "d170c202f67fd1f8cf78f1a7785a0a39b01896e07ec08e721faffabc595b046f",
+      "metadata_url": "https://files.pythonhosted.org/packages/b8/cc/d59f893fbdfb5f58770c05febfc4086a46875f1084453621c35605cec946/typer-0.21.2-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "typer",
+      "provides_extra": [],
+      "requires_dist": [
+        "click>=8.0.0",
+        "annotated-doc>=0.0.2",
+        "shellingham>=1.3.0",
+        "rich>=10.11.0"
+      ],
+      "requires_python": ">=3.9",
+      "version": "0.21.2",
+      "wheel_sha256": "c3d8de54d00347ef90b82131ca946274f017cffb46683ae3883c360fa958f55c"
+    },
+    {
+      "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+      "metadata_bytes": 3259,
+      "metadata_sha256": "c138378fe8f18934ac99de060535c53ec6c13aeed65e94c32641da7ee3192a72",
+      "metadata_url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl.metadata",
+      "metadata_version": "2.4",
+      "name": "typing_extensions",
+      "provides_extra": [],
+      "requires_dist": [],
+      "requires_python": ">=3.9",
+      "version": "4.15.0",
+      "wheel_sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+    }
+  ],
+  "schema": 1,
+  "scope": "public PEP658 sidecar declarations for fixed candidate wheels; no marker/version solving or artifact audit",
+  "source": {
+    "source_blob": "430690abe20eed972d489563acac266985cc5463",
+    "source_commit": "44044a7a51112a63ad2bb136a0cee2782e7d35ed",
+    "source_path": "docs/evidence/g0-35-wheel-public-provenance.json"
+  }
+}

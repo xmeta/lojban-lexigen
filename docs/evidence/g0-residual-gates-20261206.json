@@ -37,6 +37,16 @@
       "sha256": "e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3",
       "git_blob_sha1": "5f29da0443945051c8e25416bd43c48249378ca8"
     },
+    "pep658_dependency_declarations": {
+      "path": "docs/evidence/g0-pep658-dependency-declarations-20261206.json",
+      "sha256": "d200e75ed23c019a9a3ec5248949cb839690b6d17fc53afb016e060f39ef50a0",
+      "git_blob_sha1": "74162d93dcf4cbe3db7ae5476053849633708e1a"
+    },
+    "dictionary_field_rights_boundary": {
+      "path": "docs/evidence/g0-dictionary-field-rights-boundary-20261206.json",
+      "sha256": "cf46e39f00484a6aa84b93f8d8e7944e6c7d1e7ae88f2f0ca45a4446881caf2b",
+      "git_blob_sha1": "cf59bfc1780a5750d58c10de308e37d2bc2426e5"
+    },
     "selected_dependency_graph": {
       "path": "docs/evidence/g0-selected-dependency-graph-20261206.json",
       "sha256": "1f7743e6b55b511ac7abb1087d8a45aab4d3ca3adfbeb52de7dae81500240beb"
@@ -60,6 +70,7 @@
       },
       "remaining": [
         "No single authorized identical raw dictionary snapshot is available for both independent projection arms.",
+        "Field boundary audit pins public schema sources; the 13 comparison fields still lack a purpose-specific authenticated receipt in that audit.",
         "Missing/conflicting/unattributed entries and notation/definition differences remain unclassified."
       ],
       "status": "blocked"
@@ -76,6 +87,7 @@
         "Product DB is caller-supplied; no fixed approved product snapshot/digest is present.",
         "Community dictionary workflow is local-use-only and does not authorize publication/redistribution; Lensisku JA cache revision and LL-EN data license/export scope remain unresolved.",
         "No common same-source authorized raw snapshot was compared; actual_comparison=null.",
+        "Public field schema audit: normalizer retains 4 fields; comparison accepts 13; no authenticated purpose-specific field clearance in that audit. Historical local-use normalization is not revoked or promoted.",
         "No dictionary payload was opened in this task."
       ],
       "status": "blocked"
@@ -190,7 +202,7 @@
       },
       "remaining": [
         "Target/feature-resolved dependency closure remains unknown.",
-        "Python Requires-Dist edges and selected profile closure are not established by lock projection alone.",
+        "Public PEP658 sidecar declarations are pinned for all 35 wheel candidates (41 markerless and 703 conditional/direct-reference edges; all 41 markerless destination names appear in the candidate lock). Marker selection, version solving, installed closure and actual artifact contents remain unverified.",
         "SQLite amalgamation/compiler/link result and Python native link/runtime components are unknown.",
         "No actual build, link, runtime import or SBOM verification was performed."
       ],

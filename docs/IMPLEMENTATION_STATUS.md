@@ -142,3 +142,8 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 - `docs/evidence/g0-model-rights-public-source-delta-20261206.json`（SHA256 `25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b`）: Qwen3-4B/4B-Baseの公開README/LICENSEとBekko/mmBERTの7 model cardを固定。Qwen4BのLICENSE原文確認を反映。MITはカード宣言のみ。実weight、Tokenizer、ONNX、学習データ、実使用base checkpoint、変換来歴、実行・再配布許諾は未確認。専用stdlib validatorのローカル44件成功。
 - `docs/evidence/g0-project-private-boundary-20261206.json`（SHA256 `e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3`）: 固定base229 entries/221 blobsとPR #79統合後242 entries/234 blobsのGit treeを再構成し、18変更を照合。指定license/notice/authorファイル名0、Cargoのgit/private依存宣言0、公開ADRは任意adapter方針のみ。全著作権表示・実際のprivateコード再利用・使用権は未確認。専用stdlib検証器のローカル17件成功。
 - 既存runtime validator 42/42、独立mutation 23/23を維持。全8ゲートはBLOCKED。gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。禁止payloadアクセス、実推論、正式benchmark、権利者問い合わせなし。公開証拠の同一性は法的許諾・正式品質・実物検証を代替しない。
+
+## G0 公開依存宣言・辞書フィールド権利境界（2026-12-06）
+- 固定35 wheel候補の公開PEP658 `.metadata` sidecarを35/35既存SHA-256と照合（合計447967 bytes）。Requires-Distはマーカーなし・直接参照なし41件、条件付き/直接参照分類703件。41件の依存先名称は全て候補lockに存在するが、バージョン制約・マーカー・extras・選択済み実行閉包・native link/SBOMは未確定。歴史的不足名3件の記録を維持。実wheelは未取得・未展開・未実行。`docs/evidence/g0-pep658-dependency-declarations-20261206.json`、stdlib verifier、18試験。
+- 公開コード・メタデータ6件から、既存normalizerの4保持フィールド、比較schemaの13フィールド、上流のuserを含む14フィールドを固定。追加9フィールドの目的別権利・プライバシー証拠は未確認。辞書実データは未取得。歴史的local-useは比較・再配布許諾ではない。`docs/evidence/g0-dictionary-field-rights-boundary-20261206.json`、stdlib verifier、9試験。共通原本比較は未実施。
+- G0 8ゲートはBLOCKED。正式受入・品質評価・権利・gold・freezeは変更なし。
