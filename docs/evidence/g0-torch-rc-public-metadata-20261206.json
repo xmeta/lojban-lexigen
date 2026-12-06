@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T06:18:58Z",
+  "scope": "Public GitHub workflow/job metadata, fixed source recipe text and HTTP HEAD response metadata only; candidate RC-to-distribution association, not authenticated build provenance or archive verification.",
+  "lock": {
+    "projection_path": "docs/evidence/g0-fixed-wheel-lock-projection.json",
+    "projection_lf_sha256": "861c570fa84bfe2fd6100f8aeb376472ccc391f963c4df2403c629245484bf48",
+    "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+    "name": "torch",
+    "version": "2.11.0+cpu",
+    "filename": "torch-2.11.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338",
+    "bytes": 190312281
+  },
+  "prior": {
+    "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
+    "lf_sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf",
+    "candidate_source_revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45"
+  },
+  "publisher": {
+    "repository": "pytorch/pytorch",
+    "candidate_source_revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "source_tree": "0d76530f7677c77a95e99ffd1d479ec0a09f0ea7",
+    "release_tag": "v2.11.0",
+    "release_published_at": "2026-03-23T18:38:28Z",
+    "release_tag_run_ids": [
+      23453927871,
+      23454052408
+    ]
+  },
+  "rc_run": {
+    "id": 23370825618,
+    "attempt": 1,
+    "event": "push",
+    "head_branch": "v2.11.0-rc6",
+    "head_sha": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "workflow_name": "linux-binary-manywheel",
+    "workflow_path": ".github/workflows/generated-linux-binary-manywheel-nightly.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-03-21T03:14:03Z",
+    "jobs_api_total_count": 169,
+    "observed_first_page_count": 100,
+    "all_job_pages_verified": false,
+    "selected_jobs": [
+      {
+        "id": 67994097893,
+        "stage": "build",
+        "name": "manywheel-py3_12-cpu-build / build",
+        "started_at": "2026-03-21T03:17:41Z",
+        "completed_at": "2026-03-21T04:10:50Z",
+        "run_id": 23370825618,
+        "head_sha": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+        "status": "completed",
+        "conclusion": "success",
+        "returned_step_count": 0
+      },
+      {
+        "id": 67996596057,
+        "stage": "test",
+        "name": "manywheel-py3_12-cpu-test / test",
+        "started_at": "2026-03-21T04:14:01Z",
+        "completed_at": "2026-03-21T04:21:10Z",
+        "run_id": 23370825618,
+        "head_sha": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+        "status": "completed",
+        "conclusion": "success",
+        "returned_step_count": 0
+      },
+      {
+        "id": 67997208933,
+        "stage": "upload",
+        "name": "manywheel-py3_12-cpu-upload / upload",
+        "started_at": "2026-03-21T04:21:14Z",
+        "completed_at": "2026-03-21T04:25:28Z",
+        "run_id": 23370825618,
+        "head_sha": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+        "status": "completed",
+        "conclusion": "success",
+        "returned_step_count": 0
+      }
+    ]
+  },
+  "source_pins": [
+    {
+      "path": ".github/workflows/generated-linux-binary-manywheel-nightly.yml",
+      "bytes": 189377,
+      "git_blob_sha1": "08e238832f4747a33804715f0309c09aabec4448",
+      "sha256": "a46736e31273fc874b2da22997eee317938d0529aab44c81c1d447c07e6047ce",
+      "finding": "Lines 1378-1441: Python 3.12, CPU, manywheel, manylinux2_28-builder, build -> test -> upload."
+    },
+    {
+      "path": ".github/workflows/_binary-upload.yml",
+      "bytes": 5273,
+      "git_blob_sha1": "ce6c61e93062079379da40c216e61ec1f5321353",
+      "sha256": "288799613753c51a3b8d06f331413901f5a9f5270ad4646d39809bad72856f11",
+      "finding": "Checkout references release/2.11; download-artifacts continue-on-error, tagged pushes disable dry run, RC tag sets UPLOAD_CHANNEL=test, upload runs conditionally on artifact download outcome."
+    },
+    {
+      "path": ".circleci/scripts/binary_upload.sh",
+      "bytes": 2224,
+      "git_blob_sha1": "d48077e112455f42276f2309aa63988f206271c7",
+      "sha256": "854a8e2eaf9d02933f04f247ac357342b7c1c0c51c5aaa7cb4e3164b19aee3ed",
+      "finding": "Recipe computes sha256sum of each whl and uploads to s3://pytorch/whl/${UPLOAD_CHANNEL}/${UPLOAD_SUBFOLDER}/ with checksum-sha256 object metadata."
+    }
+  ],
+  "head_observations": [
+    {
+      "role": "distribution_r2",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "date": "Sun, 06 Dec 2026 06:18:56 GMT",
+      "last_modified": "Tue, 24 Mar 2026 18:33:29 GMT",
+      "etag": "\"beb1dd1c2f2c5f6e70e963114f40147e\"",
+      "publisher_checksum_sha256": null,
+      "method": "HEAD",
+      "http_status": 200,
+      "content_length": 190312281,
+      "checksum_header": null,
+      "redirect_followed": false,
+      "body_read": false
+    },
+    {
+      "role": "rc_test_s3",
+      "url": "https://pytorch.s3.amazonaws.com/whl/test/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "date": "Sun, 06 Dec 2026 06:18:57 GMT",
+      "last_modified": "Sat, 21 Mar 2026 04:25:21 GMT",
+      "etag": "\"9cebb56f74bef12166fcb12f3cb1ae32-23\"",
+      "publisher_checksum_sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338",
+      "method": "HEAD",
+      "http_status": 200,
+      "content_length": 190312281,
+      "checksum_header": "x-amz-meta-checksum-sha256",
+      "redirect_followed": false,
+      "body_read": false
+    },
+    {
+      "role": "distribution_s3",
+      "url": "https://pytorch.s3.amazonaws.com/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "date": "Sun, 06 Dec 2026 06:18:58 GMT",
+      "last_modified": "Tue, 28 Apr 2026 00:06:24 GMT",
+      "etag": "\"beb1dd1c2f2c5f6e70e963114f40147e\"",
+      "publisher_checksum_sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338",
+      "method": "HEAD",
+      "http_status": 200,
+      "content_length": 190312281,
+      "checksum_header": "x-amz-meta-checksum-sha256",
+      "redirect_followed": false,
+      "body_read": false
+    }
+  ],
+  "observed_association": {
+    "rc_test_s3_checksum_matches_lock": true,
+    "distribution_s3_checksum_matches_lock": true,
+    "all_three_content_lengths_match_lock": true,
+    "rc_last_modified_within_upload_job": true,
+    "r2_and_distribution_s3_etags_match": true,
+    "etag_is_sha256_proof": false,
+    "r2_checksum_header_present": false,
+    "rc_upload_step_success_verified": false,
+    "authenticated_build_source_to_artifact_verified": false,
+    "actual_payload_digest_verified": false
+  },
+  "remaining": [
+    "RC upload job metadata contains no step records; conditional artifact-download and upload outcome unavailable. Job success and matching timestamp are corroboration, not authenticated transfer proof.",
+    "The RC tag run head is the candidate revision; actual checked-out submodules, build inputs, compiler and container digest remain unverified.",
+    "Publisher-provided S3 metadata matches the fixed digest, but is not independently computed artifact digest or signed build provenance; final promotion/copy lineage remains unverified.",
+    "Actual archive RECORD, native components and generated notices are unverified. No execution or redistribution permission is established."
+  ],
+  "access_boundary": {
+    "public_metadata_and_recipe_text_only": true,
+    "wheel_payload_downloaded": false,
+    "wheel_payload_opened": false,
+    "artifact_downloaded": false,
+    "dependency_downloaded": false,
+    "execution_performed": false,
+    "rights_holder_contacted": false
+  },
+  "formal": {
+    "actual_build_source_verified": false,
+    "actual_archive_notice_verified": false,
+    "formal_independent_crypto_verified": false,
+    "execution_authorized": false,
+    "redistribution_authorized": false,
+    "formal_g0_accepted": false
+  }
+}

@@ -56,6 +56,16 @@
       "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
       "sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf"
     },
+    "numpy_native_source_pins": {
+      "path": "docs/evidence/g0-numpy-native-source-pins-20261206.json",
+      "sha256": "990cf3e0e5cdfcb3b9c825d85380e4ee4e3d848f77a165262f94c9bd5fdeb5cf",
+      "git_blob_sha1": "f11c2479983a72f0b333233982c5e8e4fb1062a1"
+    },
+    "torch_rc_public_metadata": {
+      "path": "docs/evidence/g0-torch-rc-public-metadata-20261206.json",
+      "sha256": "19f357b2d69ad18de1b48bcf533dee96394f12b490a750fc917a327336e96425",
+      "git_blob_sha1": "60878848cf291db296f3818a1c6ae5dc4b1d2f8d"
+    },
     "wheel_source_rights_baseline": {
       "git_blob_sha1": "4ae93f762f473cfdb9d91a40a5a763356f73a455",
       "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
@@ -227,6 +237,8 @@
         "Initial Sigstore trust root lacks an independently authenticated out-of-band pin.",
         "Attestation/source candidates do not establish exact build source, archive member notices or permissions.",
         "NumPy and Torch native third-party inclusion/link/notice census remains unverified.",
+        "Eleven NumPy/OpenBLAS/LAPACK/GCC candidate public text pins add source-license and recipe evidence, not actual native inclusion or toolchain identity.",
+        "Torch RC run 23370825618 has successful Python 3.12 CPU build/test/upload jobs; two publisher S3 HEAD checksum metadata values match the locked digest, and RC object time falls within the upload job. Job steps, authenticated artifact transfer, exact checkout/materials and actual payload digest remain unverified.",
         "SymPy AUTHORS is attribution evidence, not a standalone license grant; CPython final license source revision and inherited-code mapping remain unresolved."
       ],
       "status": "blocked"

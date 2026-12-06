@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "scope": "Public source identity pins and bounded findings only; source bytes verified during observation and retained outside the repository; no actual artifact build evidence.",
+  "numpy_candidate": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+  "openblas_package_candidate": "0.3.30.0.7",
+  "sources": [
+    {
+      "repository": "OpenMathLib/OpenBLAS",
+      "revision": "b5456c1b41ea88d4e0041778aa8ec09ee2a111a0",
+      "path": "LICENSE",
+      "git_blob_sha1": "22745000fc9132da66655b83e0a1659155db4f51",
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+      "bytes": 1548
+    },
+    {
+      "repository": "OpenMathLib/OpenBLAS",
+      "revision": "b5456c1b41ea88d4e0041778aa8ec09ee2a111a0",
+      "path": "lapack-netlib/LICENSE",
+      "git_blob_sha1": "96b04c9885751071d9513ee9871b400d75379ea8",
+      "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+      "bytes": 2266
+    },
+    {
+      "repository": "OpenMathLib/OpenBLAS",
+      "revision": "b5456c1b41ea88d4e0041778aa8ec09ee2a111a0",
+      "path": "GotoBLAS_00License.txt",
+      "git_blob_sha1": "56a0f740dac764eaab5b8fa150770392158bb68c",
+      "sha256": "38d9eb2e3d49d73fa12b18729a112fa949f7887c3ff12be23a02c0c97d9fb5b8",
+      "bytes": 1608
+    },
+    {
+      "repository": "MacPython/gfortran-install",
+      "revision": "3dd38d9ce78b3890598cb0eff18a7bec50c06f5e",
+      "path": "LICENSE.md",
+      "git_blob_sha1": "ae049019bfaec3130668d674da7cc3f65c548bf3",
+      "sha256": "c61a1562693532aa8657a8f2d1bfa805a6f897e222ac20ff333f8a273c71637a",
+      "bytes": 1328
+    },
+    {
+      "repository": "MacPython/gfortran-install",
+      "revision": "3dd38d9ce78b3890598cb0eff18a7bec50c06f5e",
+      "path": "gfortran_utils.sh",
+      "git_blob_sha1": "703c38568a12c7906af4ab8bcfebe643791d3c30",
+      "sha256": "65b84bc7c2e0a920546c85ec7da4b404f4b9eebae814b1137b639a1fe9d25395",
+      "bytes": 5901
+    },
+    {
+      "repository": "gcc-mirror/gcc",
+      "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+      "path": "libquadmath/COPYING.LIB",
+      "git_blob_sha1": "ae23fcfda2da8599b52baff4c257847205d78c56",
+      "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+      "bytes": 26440
+    },
+    {
+      "repository": "gcc-mirror/gcc",
+      "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+      "path": "libgfortran/libgfortran.h",
+      "git_blob_sha1": "c28b89eea0bd59c16df3375b35743d62241f38de",
+      "sha256": "36b091904f4afc7bfb0781902a27cc5ad9f2febf7a35cfd985af6d159fd5bfd1",
+      "bytes": 55358
+    },
+    {
+      "repository": "gcc-mirror/gcc",
+      "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+      "path": "libquadmath/quadmath.h",
+      "git_blob_sha1": "2ab80e3aaa5b3c0f5182293f3cdf80bbffd5893f",
+      "sha256": "9de585afcdb73b15b304c64e2666038b4478396b687291794c85c0ea4aef0423",
+      "bytes": 9248
+    },
+    {
+      "repository": "gcc-mirror/gcc",
+      "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+      "path": "gcc/BASE-VER",
+      "git_blob_sha1": "6d2890793d472568bda2a7937a2b3f6496a844e6",
+      "sha256": "9b51a4963779f4168662a3a6733563892ba7826bea61508c5e51cd2db3dfad11",
+      "bytes": 6
+    },
+    {
+      "repository": "MacPython/openblas-libs",
+      "revision": "2f333bd4a797eb3fbf1aff77668318ff126d351b",
+      "path": "LICENSE.txt",
+      "git_blob_sha1": "b1dbb57acb876439b5b34e0a748403d57d6ef123",
+      "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8",
+      "bytes": 1319
+    },
+    {
+      "repository": "MacPython/openblas-libs",
+      "revision": "2f333bd4a797eb3fbf1aff77668318ff126d351b",
+      "path": ".github/workflows/posix.yml",
+      "git_blob_sha1": "111508c7025c6382e1fa5a46c5c2cbed868f0909",
+      "sha256": "0d7cf9125e0f63bf773a458e1db4e96d29342202f9634ef52bfa44d1adca6331",
+      "bytes": 4468
+    }
+  ],
+  "findings": [
+    "OpenBLAS root BSD-3-Clause-style terms; GotoBLAS separate UT Austin BSD-2-Clause-style notice; LAPACK source license includes additional patent/IP disclaimer, placeholders and attribution, not generic BSD text.",
+    "gfortran-install and openblas-libs own helper source BSD-2-Clause terms do not license compiler binaries.",
+    "gfortran-install Linux branch checks already installed compiler; Darwin gcc-11.3.0-2 reference does not identify Linux compiler.",
+    "openblas-libs POSIX recipe contains x86_64 manylinux2014 ILP64 matrix and image tag, not resolved image digest.",
+    "GCC candidate BASE-VER is 8.5.0; libgfortran header references GPL-3-or-later and Runtime Library Exception 3.1; quadmath header says Library GPL v2 or later while local COPYING.LIB is LGPL 2.1; retain distinction, do not infer all-file expression."
+  ],
+  "remaining": [
+    "Exact NumPy build checkout, exact OpenBLAS dependency artifact digest, actual manylinux image digest/compiler and runtime package identities remain unverified.",
+    "Actual native inclusion, dynamic/static linkage, all component attribution, corresponding source/relinking and notice obligations unverified."
+  ],
+  "actual_native_inclusion_verified": false,
+  "actual_build_verified": false,
+  "archive_notice_audit": "0/35",
+  "execution_permission": "0/35",
+  "redistribution_permission": "0/35",
+  "formal_g0_accepted": false,
+  "raw_source_record_sha256": "d0ad303f4f4fedfc9da704b1add16cdc2cabe26e84824658c4dbee1e00835099",
+  "raw_source_record_published": false,
+  "prior": {
+    "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
+    "sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf"
+  }
+}
