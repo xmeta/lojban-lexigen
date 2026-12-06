@@ -432,6 +432,12 @@ jobs:
           set -euo pipefail
           printf '%s\n' '5e0de8b18c58f43570bf315ac0cddacd0ba331eb73d1c0dc4b1d3a05761d9bb6  tools/product_synthetic_service_witness_v2.py' '90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9  tools/run_product_synthetic_operation_boundary_v7.py' 'e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d  tools/test_product_synthetic_service_witness_v2.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_synthetic_service_witness_v2.py
+      - name: Fixed managed entry and external authorization intake v1
+        run: |
+          set -euo pipefail
+          printf '%s\n' '2038059eca7d1aa2b3aba1e5724e7081403f2abc624f60ccde05c7d2f5aa4070  tools/product_external_operation_authorization_intake_v1.py' 'b4c8505a12d520dbb24c411677c1db0b0d4e0fe188f57151dbddefdda0e1bc7e  tools/test_product_external_operation_authorization_intake_v1.py' 'dfc2208e4cb492bcadd563c91298926353a5696f29cfe3c7ed2114fdaff9c8b1  tools/product_g0_asset_intake_v1.py' '4368b3a1c6622aa3cd66164f1498b999d40d6b5e8fab915d549a129b150734fa  tools/product_external_request_prepare_v1.py' '6921776f225dfb49c5aeef19c06f44b7393b884be7b9f02d6abdd442b762c653  tools/run_product_managed_entry_v1.py' '26d5f4386a1a7a965a413eb4875f859ae11132f6fd8f22a5401d76c49751487b  tools/test_product_managed_entry_v1.py' '56fa669dd2c793a773057e656e7490c24dc46b9e1e1e2e072c4c6cb2fb611b71  docs/evidence/product-managed-source-capsule-v1-20261207.json' | sha256sum -c -
+          python3 -I -B -S tools/test_product_external_operation_authorization_intake_v1.py
+          python3 -I -B -S tools/test_product_managed_entry_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
