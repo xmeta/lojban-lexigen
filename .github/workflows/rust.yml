@@ -402,6 +402,11 @@ jobs:
           printf '%s\n' 'c3fff30150170b24a25c4d746cf339bf460b7b387aabad7aca3409789f0fda3b  tools/g0_synthetic_joint_lineage_v3.py' '34fdb0c5a25dc86abbf038df462273c3adcd870ff88b47e5c31561356e4f490f  tools/test_g0_synthetic_joint_lineage_v3.py' | sha256sum -c -
           python3 -I -B -S tools/test_g0_synthetic_joint_lineage_v3.py
           python3 -I -B -S tools/g0_synthetic_joint_lineage_v3.py --fixture
+      - name: Fixed synthetic stage to indexed workflow lifecycle bridge v1
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'abde77315cb8e23f3bff331d8f9afd84a126867bcb97519de0f2c67b109846be  tools/run_product_synthetic_stage_bridge_v1.py' 'cae25580a45439536e1220f57079c4cb5d438dd71b9fdb2ef841309e2a9127b8  tools/test_product_synthetic_stage_bridge_v1.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_synthetic_stage_bridge_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
