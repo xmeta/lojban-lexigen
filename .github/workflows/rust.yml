@@ -220,6 +220,13 @@ jobs:
           python3 -B -S tools/test_product_user_adoption_v2.py
           python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_adoption_v2 as v; assert len(v.sources()) == 25'
           bash -n tools/product_user_adoption_v2.sh
+      - name: Versioned nonexact dismissal lifecycle (synthetic only)
+        run: |
+          set -euo pipefail
+          python3 -B -S tools/product_user_lifecycle_v2.py --self-test
+          python3 -B -S tools/test_product_user_lifecycle_v2.py
+          python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_lifecycle_v2 as v; assert len(v.sources()) == 28'
+          bash -n tools/product_user_lifecycle_v2.sh
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
