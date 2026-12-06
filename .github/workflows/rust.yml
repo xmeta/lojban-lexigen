@@ -39,6 +39,7 @@ jobs:
               "tools/test_g0_common_snapshot_receipt.py": "239a4776ee158a70371064ccde8183737f7a13bdab58cb3e23cde212e0e94e80",
               "tools/verify_product_user_chain_v2.py": "6e84f0ed0ba2c8df7e95bcda2bf947aad81763db16501b11e89934c026c3b98e",
               "tools/test_verify_product_user_chain_v2.py": "337b66865bb2994b341556b0b790554d6babcd8f6888500532b33aa9a3ffda43",
+              "tools/product_user_chain_public_e2e_v2.py": "cec255eb1f273b50b6993b53ab0fb9e7dc1aecc96190ed215f307cf024de3df6",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -182,6 +183,8 @@ jobs:
           set -euo pipefail
           harness=$(cargo test --locked --offline --test product_public_fixture --no-run --message-format=json | python3 -B -S -c 'import json, os, sys; paths = [d["executable"] for d in map(json.loads, sys.stdin) if d.get("reason") == "compiler-artifact" and d.get("target", {}).get("name") == "product_public_fixture" and d.get("executable") and d.get("profile", {}).get("test") is True]; assert len(paths) == 1 and os.path.isfile(paths[0]) and os.access(paths[0], os.X_OK), "exact test executable required"; print(paths[0])')
           python3 -B -S tools/product_user_adoption_public_e2e.py --binary target/debug/lexigen --fixture-harness "$harness"
+          python3 -B -S tools/product_user_chain_public_e2e_v2.py --self-test
+          python3 -B -S tools/product_user_chain_public_e2e_v2.py --binary target/debug/lexigen --fixture-harness "$harness"
       - run: bash -n tools/product_native_user_adoption.sh
       - run: bash -n tools/product_workflow_checkpointed.sh
       - run: bash -n tools/native_runtime_audit_v4.sh

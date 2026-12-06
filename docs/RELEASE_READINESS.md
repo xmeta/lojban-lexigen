@@ -175,3 +175,7 @@ PyYAML候補の固定revisionとLibYAML 0.2.5候補（unsigned tag）の公開so
 ### v2選択snapshot再検証・G0共通原本receipt preflight（2026-12-06）
 
 v2受入済み採用/限定編集/取消の選択履歴末端を外部8/11/14 SHAで読取専用再検証するCLI、既存SQL/FTS/history/lookup/exportと全前段承認の再検証、5合成試験（4末端）を追加。現在の実行許可や全体最新性、本人/時刻認証は主張しない。Common snapshotの外部pin bundle、同一原本revision/digest/census、13 fieldsのcounts-only purpose/権利claim、2 producer/artifact、stageのmetadata preflight、3固定公開sourceの実バイト検証、31合成試験を追加。既存比較器・変異操作・残存台帳は不変。実原本・実artifact・真正権利receipt・本番DB未検証、全8 gate BLOCKED、archive/execution/redistribution 0/35、正式独立暗号検証0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。
+
+### v2 mixed nonexact path — 公開実CLI回帰
+
+`tools/product_user_chain_public_e2e_v2.py` はCI内の既存locked/offline build済み公開CLIと分離されたRust test-only morphology bridgeを使用する。一時合成原本3行から非完全一致既存2語義を全件明示棄却→fresh baseline/replay→合法候補→別途v2明示承認→登録→編集→取消を結合し、実SQLiteの4 immutable snapshots、lookup/history/export/FTS差分、既存v2のpure decision/approval/SQL validator、旧・改変・欠落・完全一致棄却拒否、production morphology pin拒否を検証する。fixture digest/packet projectionは真正なoperational R/Q receiptに渡さない。既存のfull receipt合成試験と補完関係にあり、本番Q/DB、本人認証、時刻失効、正式品質・性能・権利・配布の証明ではない。G0全8ゲート、既存v1/v2製品sourceと固定証拠は不変。
