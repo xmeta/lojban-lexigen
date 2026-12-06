@@ -147,3 +147,6 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 - 固定35 wheel候補の公開PEP658 `.metadata` sidecarを35/35既存SHA-256と照合（合計447967 bytes）。Requires-Distはマーカーなし・直接参照なし41件、条件付き/直接参照分類703件。41件の依存先名称は全て候補lockに存在するが、バージョン制約・マーカー・extras・選択済み実行閉包・native link/SBOMは未確定。歴史的不足名3件の記録を維持。実wheelは未取得・未展開・未実行。`docs/evidence/g0-pep658-dependency-declarations-20261206.json`、stdlib verifier、18試験。
 - 公開コード・メタデータ6件から、既存normalizerの4保持フィールド、比較schemaの13フィールド、上流のuserを含む14フィールドを固定。追加9フィールドの目的別権利・プライバシー証拠は未確認。辞書実データは未取得。歴史的local-useは比較・再配布許諾ではない。`docs/evidence/g0-dictionary-field-rights-boundary-20261206.json`、stdlib verifier、9試験。共通原本比較は未実施。
 - G0 8ゲートはBLOCKED。正式受入・品質評価・権利・gold・freezeは変更なし。
+
+### 製品v2非完全一致候補処理（2026-12-06）
+- `tools/product_user_query_dismissal_v2.py` / `product_user_query_resolve_v2.py` / `.sh` は既存候補全件の明示的除外をfresh baselineと別scopeのreceiptに結合し、合成候補を非採用状態で提示する。v1の固定ソース・採用・lifecycleは変更しない。合成policy15試験・resolve17試験。実Q/WSL/DB起動なし、v2採用/編集/取消/FTS一般化未達、G0/正式品質/配布creditなし。

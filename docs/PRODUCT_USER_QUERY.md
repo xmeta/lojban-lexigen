@@ -26,3 +26,13 @@ W/X は既露出1要求の真正推論・決定再生・採用を対象とする
 - `.local-user-query-lifecycle/` のreview-vN（step2はreview-revoke-vN）packetに対し、別途canonical approval-vN.json（step2はapproval-revoke-vN.json）を用意。scope=`current-Q general user query bounded lifecycle v1; unpublished snapshot`、attempt、step、packet_sha256、prior_evidence_sha256、base_db_sha256、operation、current、history_prefix、new_definition、confirm_local_lifecycle=true。旧W/Xまたは先行承認の再利用を拒否。元採用DBと先行編集DBは不変。独立SQL/FTS/history/lookup/export検証を維持。
 
 この経路は非LLM、固定原本からの1件の独立候補snapshotと限定edit→revokeを対象とする。任意の複数語連続登録や任意分岐・再編集、自動公開は未実装。実行は外部の真正な資源回復・権利・利用者承認が前提。公開CIは小型合成親子receiptと実CLIのedit/revoke/lookup/history/export、test-only初回形態からの任意入力compose→登録→編集→取消を検証する。真の利用者入力・本番Q・実辞書・実性能・権利・正式評価/配布の証明ではない。gold0、freeze false、全正式gate false、全Issue OPENを維持。
+
+## v2: 非完全一致候補の明示的な全件除外と合成候補の再分析（resolve-only）
+
+v1のsource/receipt/adoption/lifecycle契約は変更しない。v2は、v1 inspectの既存候補が非空かつ全て非完全一致の場合のみ利用者が別途全候補IDを明示除外できる。完全一致（wordまたはgloss）・fallback・欠落/重複ID・旧baseline・改変を拒否する。除外は候補の消去や承認ではない。
+
+1. v1 inspect成功receiptを利用者が確認する。`.local-user-query-dismissal-v2/selection-vN.json` をcanonical JSONで明示作成する。scope=`current-Q explicit user query nonexact dismissal v2; no adoption`、request_sha256、baseline_evidence_sha256、baseline_request_sha256、baseline_stdout_sha256、mode=`compose`、dismissed_existing_ids（全既存候補ID）、ids（2〜6の許可根ID）、relation、definition。
+2. `python -B -S tools/product_user_query_resolve_v2.py --resolve --attempt N --request-sha256 REQUEST --r-build-sha256 BUILD --baseline-evidence-sha256 BASELINE --selection-sha256 SELECTION`。実行はv1と同じ外部資源・権利の独立承認が前提であり、ここでは実行しない。v1 inspect receiptを再検証し、fresh baselineのprocess receiptと全raw bytes同一性をreplay前後で照合。新候補は空でなく、既存候補との語形衝突を拒否。既存候補全件と構成根拠を保持しoutcome=`ambiguous`、全意味/項構造/構文軸unknown。
+3. 別namespace `.local-user-query-dismissal-v2/resolve-vN/` のreceiptはapproval=false、adoption_eligible=false、auto_published=false。v1採用・lifecycleに渡せない。v2採用・編集・取消・FTS再検索の一般化は別途未実装。v1固定ピンを緩めない。
+
+合成policy 15試験、合成resolve receipt 17試験。実Q/WSL/DB/モデル/権利/正式評価の証明ではない。G0全ゲート、gold、freezeの状態は不変。
