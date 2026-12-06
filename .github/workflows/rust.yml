@@ -457,6 +457,12 @@ jobs:
           printf '%s\n' '019f4ab6cd57a06f61f7508b2798f1c096f304508b3cde926fb21a61e148c137  tools/product_external_dictionary_claim_intake_v1.py' 'df9e4307036b90dc8c1fa67c8b741632c08de116e8857160de28e0ae2ffd1def  tools/test_product_external_dictionary_claim_intake_v1.py' '6b567f8a3efa90f274fa994f4663275683d39f4e0de12516bfa437ce9c4c8175  tools/run_product_managed_entry_v4.py' 'ee28b06a231a4f60b1c2b8d9e5e9491f9bc353cfed6ccecae56b860abcdce7a8  tools/test_product_managed_entry_v4.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_external_dictionary_claim_intake_v1.py
           python3 -I -B -S tools/test_product_managed_entry_v4.py
+      - name: Fixed external dependency claims and joint operation asset authorization
+        run: |
+          set -euo pipefail
+          printf '%s\n' '4f5caf5f37d90d0cc1858277daa7af7828334c0d467e0c5c73aafd6f74fb2dd1  tools/product_external_dependency_claim_intake_v1.py' 'e20e424fac0ca6f8e3af964f37323d98d2ce884abef44d21d3c41bd626fafdda  tools/test_product_external_dependency_claim_intake_v1.py' '1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac  tools/product_joint_external_request_v1.py' 'e10f4efa9c3b730f0a4c235bcb0cfa63e0e79228b4839399cae13eb294432037  tools/run_product_managed_entry_v5.py' '3f1e185c19eb5cb0ff5e6fd81f530559e0f20417bad355c2ad5096535b73c6f3  tools/test_product_joint_external_request_v1.py' | sha256sum -c -
+          python3 -I -B -S tools/test_product_external_dependency_claim_intake_v1.py
+          python3 -I -B -S tools/test_product_joint_external_request_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
