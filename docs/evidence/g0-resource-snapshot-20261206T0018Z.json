@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "scope": "Read-only Windows host and already-running Ubuntu WSL2 resource observation; no build, audit payload, model or inference started.",
+  "observed_at_utc": "2026-12-06T00:18:31.1856970Z",
+  "wsl_observed_at_utc": "2026-12-06T00:19Z (minute resolution; subsequent probe)",
+  "host": {
+    "total_ram_bytes": 34282315776,
+    "available_ram_bytes": 8609878016,
+    "system_drive_free_bytes": 20678893568,
+    "gpu_memory_total_mib": 8192,
+    "gpu_memory_free_mib": 5037
+  },
+  "wsl": {
+    "mem_total_kib": 6068104,
+    "mem_available_kib": 4765928,
+    "available_ram_bytes": 4880310272,
+    "root_available_bytes": 807683772416
+  },
+  "thresholds": {
+    "build_audit_min_available_ram_bytes": 3221225472,
+    "build_audit_host_pass": true,
+    "build_audit_wsl_pass": true,
+    "native_inference_min_available_ram_bytes": 6120513720,
+    "native_inference_host_pass": true,
+    "native_inference_wsl_pass": false,
+    "native_inference_wsl_shortfall_bytes": 1240203448
+  },
+  "formal_resource_recovery_verified": false,
+  "explicit_execution_authorization": false,
+  "model_or_build_executed": false,
+  "decision": "Host and WSL build/audit RAM sub-gates pass; host inference RAM passes, WSL inference RAM fails. GPU availability is observed only; remaining CPU/GPU/runtime checks and separate execution authorization not established."
+}

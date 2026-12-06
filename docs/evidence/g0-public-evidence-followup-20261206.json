@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scope": "Public evidence follow-up only. No formal G0 promotion.",
+  "observed_main": "e9e8a83e760af9d2ff2c93dcf6692b1295063876",
+  "baseline_admission_ledger_blob": "e55d2317733b11f0c334ef4f3b5d292a10959b53",
+  "policy": "No rights-holder inquiries, emails or permission-request preparation. Use existing public grant texts, fixed revisions, public provenance and permitted evidence; unresolved rights remain blocked. The absence of outreach is not a grant.",
+  "gates": [
+    {
+      "id": "project-license",
+      "status": "blocked",
+      "evidence": "Cargo.toml blob 4bf15c62c23ea84860e426ceee0dcd840c8962bd publish=false, no license field; root LICENSE 404 at main",
+      "remaining": "Owner-approved project license/scope and attribution inventory, not inferred from public visibility."
+    },
+    {
+      "id": "private-rust-assets",
+      "status": "blocked",
+      "evidence": "docs/adr/0001-private-validation-boundary.md blob 353f644feedece11c0a7bb01af381052a9bd185e",
+      "remaining": "Authorized fixed API/reuse scope or explicit non-adoption with dependency exclusion; no private access."
+    },
+    {
+      "id": "dictionary-rights",
+      "status": "blocked",
+      "evidence": "docs/SOURCES.md blob 31f0736658a02ee37e4a35f0f3892f9555ad038c; historical LLG PD declaration, gismu/rafsi digests; separate CLL conditions and Lensisku field-level rights unresolved",
+      "remaining": "Same fixed raw snapshot and field-level use/redistribution evidence for both comparison arms; no raw dictionary access."
+    },
+    {
+      "id": "model-rights",
+      "status": "blocked",
+      "evidence_file": "docs/evidence/g0-bekko-fixed-card-observation-20261206.json",
+      "remaining": "Model-card MIT and retained digest claims do not verify actual model files, notices, conversion lineage or runtime rights."
+    },
+    {
+      "id": "native-wheel-rights",
+      "status": "blocked",
+      "evidence_file": "docs/evidence/g0-wheel-source-rights.json",
+      "primary_public_source_files_verified": 35,
+      "additional_public_source_records_verified": 33,
+      "archive_notice_audit": 0,
+      "execution_permission": 0,
+      "redistribution_permission": 0,
+      "formal_independent_crypto": 0,
+      "remaining": "Complete exact-artifact notice/linked component census and separately authenticated execution/redistribution decisions. No unauthorized archive access."
+    },
+    {
+      "id": "selected-dependency-closure",
+      "status": "blocked",
+      "evidence": "docs/evidence/g0-jbotci-lock-audit.json blob 72454b0d4792b879a2e38c2565df956b6ed95b51; static 878 lock/635 notice name-version/434 union-eight-roots observations",
+      "remaining": "Selected target/features normal/build closure and linked native SBOM; static union not actual closure."
+    },
+    {
+      "id": "common-snapshot-diff",
+      "status": "blocked",
+      "evidence": "jbotci candidate a331d2de77b4346393243434b4f9cfe40fb16864; metadata blob 5aeae07a05ac629808fe9e1a31a4b2904510db50; declared 34316 raw/31504 selected (not verified differences)",
+      "actual_comparison": null,
+      "remaining": "Authorized common raw snapshot and independent projections with classified exclusions and differences."
+    },
+    {
+      "id": "runtime-resources",
+      "status": "blocked",
+      "evidence_file": "docs/evidence/g0-resource-snapshot-20261206T0018Z.json",
+      "remaining": "WSL inference RAM below threshold; remaining runtime checks and separate operator authorization absent."
+    }
+  ],
+  "gold0": true,
+  "gold_set_count": 0,
+  "freeze_allowed": false,
+  "formal_gate": false,
+  "issues": [
+    1,
+    2,
+    50,
+    51,
+    65
+  ]
+}
