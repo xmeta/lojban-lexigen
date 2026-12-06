@@ -1,0 +1,1533 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T00:20:30.649653+00:00",
+  "scope": "public fixed source files only; no archive or artifact permission",
+  "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+  "rows": [
+    {
+      "name": "annotated_doc",
+      "version": "0.0.4",
+      "filename": "annotated_doc-0.0.4-py3-none-any.whl",
+      "lock_sha256": "571ac1dc6991c450b25a9c2d84a3705e2ae7a53467b5d111c24fa8baabbed320",
+      "lock_size_bytes": 5303,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "fastapi/annotated-doc",
+        "revision": "a6b2d3869f24c9c04cd7c024e59ccec3e5422a56",
+        "path": "LICENSE",
+        "source_url": "https://github.com/fastapi/annotated-doc/blob/a6b2d3869f24c9c04cd7c024e59ccec3e5422a56/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/annotated-doc-0.0.4-LICENSE.raw",
+        "git_blob_sha1": "7a254464cc78ccea32b3ded00513c44c4e4da412",
+        "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+        "bytes": 1086,
+        "classification": "MIT"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "anyio",
+      "version": "4.12.1",
+      "filename": "anyio-4.12.1-py3-none-any.whl",
+      "lock_sha256": "d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c",
+      "lock_size_bytes": 113592,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "agronholm/anyio",
+        "revision": "a0dccbd78d75886247ae7846b460fd390cc94fbd",
+        "path": "LICENSE",
+        "source_url": "https://github.com/agronholm/anyio/blob/a0dccbd78d75886247ae7846b460fd390cc94fbd/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/anyio-4.12.1-LICENSE.raw",
+        "git_blob_sha1": "104eebf5a3002fccdaceef3a4cb936173c1c2035",
+        "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+        "bytes": 1081,
+        "classification": "MIT"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "certifi",
+      "version": "2026.2.25",
+      "filename": "certifi-2026.2.25-py3-none-any.whl",
+      "lock_sha256": "027692e4402ad994f1c42e52a4997a9763c646b73e4096e4d5d6db8af1d6f0fa",
+      "lock_size_bytes": 153684,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "certifi/python-certifi",
+        "revision": "8571a4ba5205675107f9026d0008ad2d7a2778bf",
+        "path": "LICENSE",
+        "source_url": "https://github.com/certifi/python-certifi/blob/8571a4ba5205675107f9026d0008ad2d7a2778bf/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/certifi-2026.2.25-LICENSE.raw",
+        "git_blob_sha1": "62b076cdee58ec8f34034141ba0befd9015b0c7e",
+        "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+        "bytes": 989,
+        "classification": "MPL-2.0 notice (full text referenced)"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Preserve notices and meet covered-file source availability requirements when distributing executable form."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "click",
+      "version": "8.3.1",
+      "filename": "click-8.3.1-py3-none-any.whl",
+      "lock_sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6",
+      "lock_size_bytes": 108274,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "pallets/click",
+        "revision": "1d038f270701498433cb432f54db89f95f07a845",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/pallets/click/blob/1d038f270701498433cb432f54db89f95f07a845/LICENSE.txt",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/click-8.3.1-LICENSE.raw",
+        "git_blob_sha1": "d12a849186982399c537c5b9a8fd77bf2edd5eab",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "bytes": 1475,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "filelock",
+      "version": "3.25.2",
+      "filename": "filelock-3.25.2-py3-none-any.whl",
+      "lock_sha256": "ca8afb0da15f229774c9ad1b455ed96e85a81373065fb10446672f64444ddf70",
+      "lock_size_bytes": 26759,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "tox-dev/filelock",
+        "revision": "42b740aa076e81332402a16244c7cea60ac78851",
+        "path": "LICENSE",
+        "source_url": "https://github.com/tox-dev/filelock/blob/42b740aa076e81332402a16244c7cea60ac78851/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/filelock-3.25.2-LICENSE.raw",
+        "git_blob_sha1": "291919c0b6f41d014767f6c877af9f7595fcff99",
+        "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48",
+        "bytes": 1088,
+        "classification": "MIT"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.2.0",
+      "filename": "fsspec-2026.2.0-py3-none-any.whl",
+      "lock_sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+      "lock_size_bytes": 202505,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "fsspec/filesystem_spec",
+        "revision": "e6668a146cd07b9f50530c49ea3916d8ab13e169",
+        "path": "LICENSE",
+        "source_url": "https://github.com/fsspec/filesystem_spec/blob/e6668a146cd07b9f50530c49ea3916d8ab13e169/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/fsspec-2026.2.0-LICENSE.raw",
+        "git_blob_sha1": "67590a5e5be5a5a2dde3fe53a7512e404a896c22",
+        "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+        "bytes": 1513,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "lock_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "lock_size_bytes": 37515,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "python-hyper/h11",
+        "revision": "1c5b07581f058886c8bdd87adababd7d959dc7ca",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/python-hyper/h11/blob/1c5b07581f058886c8bdd87adababd7d959dc7ca/LICENSE.txt",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/h11-0.16.0-LICENSE.raw",
+        "git_blob_sha1": "8f080eae848f759c9173bfc0c79506357ebe5090",
+        "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+        "bytes": 1124,
+        "classification": "MIT"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "hf_xet",
+      "version": "1.5.0",
+      "filename": "hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "lock_sha256": "3531b1823a0e6d77d80f9ed15ca0e00f0d115094f8ac033d5cae88f4564cc949",
+      "lock_size_bytes": 4465986,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "huggingface/xet-core",
+        "revision": "6ed5a00c8a087a2ade0667f08928cd8f72e98ada",
+        "path": "LICENSE",
+        "source_url": "https://github.com/huggingface/xet-core/blob/6ed5a00c8a087a2ade0667f08928cd8f72e98ada/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/hf-xet-1.5.0-LICENSE.raw",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "bytes": 11357,
+        "classification": "Apache-2.0"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "lock_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "lock_size_bytes": 78784,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "encode/httpcore",
+        "revision": "98209758cc14e1a5f966fe1dfdc1064b94055d8c",
+        "path": "LICENSE.md",
+        "source_url": "https://github.com/encode/httpcore/blob/98209758cc14e1a5f966fe1dfdc1064b94055d8c/LICENSE.md",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/httpcore-1.0.9-LICENSE.raw",
+        "git_blob_sha1": "311b2b56c53f678ab95fc0def708c675d521a807",
+        "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+        "bytes": 1518,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "filename": "httpx-0.28.1-py3-none-any.whl",
+      "lock_sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+      "lock_size_bytes": 73517,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "encode/httpx",
+        "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+        "path": "LICENSE.md",
+        "source_url": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/LICENSE.md",
+        "local_public_evidence_path": ".g0-public-license-evidence-691bf54c/httpx-0.28.1-LICENSE.md",
+        "git_blob_sha1": "ab79d16a3f4c6c894c028d1f7431811e8711b42b",
+        "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+        "bytes": 1508,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "1.14.0",
+      "filename": "huggingface_hub-1.14.0-py3-none-any.whl",
+      "lock_sha256": "efe075535c62e130b30e836b138e13785f6f043d1f0539e0a39aa411a99e90b8",
+      "lock_size_bytes": 661479,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "huggingface/huggingface_hub",
+        "revision": "2ea0c839b8d5ea09a73292e755bf529700a734b9",
+        "path": "LICENSE",
+        "source_url": "https://github.com/huggingface/huggingface_hub/blob/2ea0c839b8d5ea09a73292e755bf529700a734b9/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/huggingface-hub-1.14.0-LICENSE.raw",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "bytes": 11357,
+        "classification": "Apache-2.0"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "idna",
+      "version": "3.11",
+      "filename": "idna-3.11-py3-none-any.whl",
+      "lock_sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+      "lock_size_bytes": 71008,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "kjd/idna",
+        "revision": "ad949ee3052c2265c66e3df2dd8871a5832ba327",
+        "path": "LICENSE.md",
+        "source_url": "https://github.com/kjd/idna/blob/ad949ee3052c2265c66e3df2dd8871a5832ba327/LICENSE.md",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/idna-3.11-LICENSE.raw",
+        "git_blob_sha1": "256ba90cd91190a6c980bd44663dc51c201c14d3",
+        "sha256": "b7a336abf3b04e180ec065cdd16e705d079e1cc7a14f910aa6e9187f36b9cd87",
+        "bytes": 1541,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "lock_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "lock_size_bytes": 134899,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "pallets/jinja",
+        "revision": "15206881c006c79667fe5154fe80c01c65410679",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/pallets/jinja/blob/15206881c006c79667fe5154fe80c01c65410679/LICENSE.txt",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/jinja2-3.1.6-LICENSE.raw",
+        "git_blob_sha1": "c37cae49ec77ad6ebb25568c1605f1fee5313cfb",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "bytes": 1475,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "markdown_it_py",
+      "version": "4.0.0",
+      "filename": "markdown_it_py-4.0.0-py3-none-any.whl",
+      "lock_sha256": "87327c59b172c5011896038353a81343b6754500a08cd7a4973bb48c6d578147",
+      "lock_size_bytes": 87321,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "executablebooks/markdown-it-py",
+        "revision": "c62983f1554124391b47170180e6c62df4d476ca",
+        "path": "LICENSE",
+        "source_url": "https://github.com/executablebooks/markdown-it-py/blob/c62983f1554124391b47170180e6c62df4d476ca/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/markdown-it-py-4.0.0-LICENSE.raw",
+        "git_blob_sha1": "582ddf59e08277fe6e78cee924d2c84805fe36fe",
+        "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+        "bytes": 1078,
+        "classification": "MIT"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "executablebooks/markdown-it-py",
+          "revision": "c62983f1554124391b47170180e6c62df4d476ca",
+          "path": "LICENSE.markdown-it",
+          "source_url": "https://github.com/executablebooks/markdown-it-py/blob/c62983f1554124391b47170180e6c62df4d476ca/LICENSE.markdown-it",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/markdown-it-py-4.0.0-LICENSE.markdown-it.raw",
+          "git_blob_sha1": "7ffa058cb78f8fb9beb974d9fd429004d2d2e585",
+          "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+          "bytes": 1073,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.3",
+      "filename": "markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "lock_sha256": "d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d",
+      "lock_size_bytes": 22947,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "pallets/markupsafe",
+        "revision": "297fc8e356e6836a62087949245d09a28e9f1b13",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/pallets/markupsafe/blob/297fc8e356e6836a62087949245d09a28e9f1b13/LICENSE.txt",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/markupsafe-3.0.3-LICENSE.raw",
+        "git_blob_sha1": "9d227a0cc43c3268d15722b763bd94ad298645a1",
+        "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+        "bytes": 1475,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "lock_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "lock_size_bytes": 9979,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "executablebooks/mdurl",
+        "revision": "596bf1c8752de45fa576a52c315d6d8cc5bb1a4e",
+        "path": "LICENSE",
+        "source_url": "https://github.com/executablebooks/mdurl/blob/596bf1c8752de45fa576a52c315d6d8cc5bb1a4e/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/mdurl-0.1.2-LICENSE.raw",
+        "git_blob_sha1": "2a920c59d8abdd485a774087915986448495fd7c",
+        "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+        "bytes": 2338,
+        "classification": "MIT and Joyent/Node attribution"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "lock_sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "lock_size_bytes": 536198,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "mpmath/mpmath",
+        "revision": "b5c04506ef0cd4a1f1213f8389ee21c9c3551582",
+        "path": "LICENSE",
+        "source_url": "https://github.com/mpmath/mpmath/blob/b5c04506ef0cd4a1f1213f8389ee21c9c3551582/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/mpmath-1.3.0-LICENSE.raw",
+        "git_blob_sha1": "9ecdc7586d08805bc984539f6672476e86e538b6",
+        "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7",
+        "bytes": 1537,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "filename": "networkx-3.6.1-py3-none-any.whl",
+      "lock_sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+      "lock_size_bytes": 2068504,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "networkx/networkx",
+        "revision": "7530809bfa1ea7ed6fdf918a4d1431488953cb1f",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/networkx/networkx/blob/7530809bfa1ea7ed6fdf918a4d1431488953cb1f/LICENSE.txt",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/networkx-3.6.1-LICENSE.raw",
+        "git_blob_sha1": "0bf9a8f3f4922a0b70aac95ac7aab9574975342b",
+        "sha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33",
+        "bytes": 1763,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "lock_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "lock_size_bytes": 16606086,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "numpy/numpy",
+        "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSE.txt",
+        "local_public_evidence_path": ".g0-public-license-evidence-691bf54c/numpy-2.3.5-LICENSE.txt",
+        "git_blob_sha1": "f37a12cc4cccf83af4517809791777e71c1df2a9",
+        "sha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491",
+        "bytes": 1543,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate; attestation names numpy/numpy-release",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "numpy/numpy",
+          "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+          "path": "LICENSES_bundled.txt",
+          "source_url": "https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/LICENSES_bundled.txt",
+          "local_public_evidence_path": ".g0-public-license-evidence-691bf54c/LICENSES_bundled.txt",
+          "git_blob_sha1": "b3d8aa8bed06eb259663551a13223bd851771b26",
+          "sha256": "7fe52683ce840a3103e9cc82fe92252b2c533061ca4f9b8d6f3d4d835f7c32f9",
+          "bytes": 974,
+          "classification": "bundled source notice",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "numpy/numpy",
+          "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+          "path": "tools/wheels/LICENSE_linux.txt",
+          "source_url": "https://github.com/numpy/numpy/blob/c3d60fc8393f3ca3306b8ce8b6453d43737e3d90/tools/wheels/LICENSE_linux.txt",
+          "local_public_evidence_path": ".g0-public-license-evidence-691bf54c/LICENSE_linux.txt",
+          "git_blob_sha1": "db488c6cff47c30c2504069251d554963e27dfbd",
+          "sha256": "a8683fdcd75a8dbd2cf7f638e5b77ada6c61a31f4cb1c8a77e7bfa9f40560442",
+          "bytes": 45244,
+          "classification": "Linux build notice template",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "MacPython/openblas-libs",
+          "revision": "2f333bd4a797eb3fbf1aff77668318ff126d351b",
+          "path": "LICENSE.txt",
+          "source_url": "https://github.com/MacPython/openblas-libs/blob/2f333bd4a797eb3fbf1aff77668318ff126d351b/LICENSE.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/openblas-libs-0.3.30.0.7-LICENSE.txt.raw",
+          "git_blob_sha1": "b1dbb57acb876439b5b34e0a748403d57d6ef123",
+          "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8",
+          "bytes": 1319,
+          "classification": "OpenBLAS build dependency source license",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "MacPython/openblas-libs",
+          "revision": "2f333bd4a797eb3fbf1aff77668318ff126d351b",
+          "path": "tools/LICENSE_linux.txt",
+          "source_url": "https://github.com/MacPython/openblas-libs/blob/2f333bd4a797eb3fbf1aff77668318ff126d351b/tools/LICENSE_linux.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/openblas-libs-0.3.30.0.7-LICENSE_linux.txt.raw",
+          "git_blob_sha1": "a7fa0721dddb2800fbb72ca2feb6f58ef95f0b73",
+          "sha256": "d853154e6fe80fc7c8c6f50f25fa187935ca9498c3104c78db6fd0d3c1afd35a",
+          "bytes": 45243,
+          "classification": "OpenBLAS Linux build notice template",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "gcc-mirror/gcc",
+          "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+          "path": "COPYING.LIB",
+          "source_url": "https://github.com/gcc-mirror/gcc/blob/eafe83f2f20ef0c1e7703c361ba314b44574523c/COPYING.LIB",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/gcc-8.5.0-COPYING.LIB.raw",
+          "git_blob_sha1": "2d2d780e6014b850ca3b8437452e24eba5f96508",
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "bytes": 26527,
+          "classification": "LGPL-2.1 full text; linked runtime version unverified",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "gcc-mirror/gcc",
+          "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+          "path": "COPYING.RUNTIME",
+          "source_url": "https://github.com/gcc-mirror/gcc/blob/eafe83f2f20ef0c1e7703c361ba314b44574523c/COPYING.RUNTIME",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/gcc-8.5.0-COPYING.RUNTIME.raw",
+          "git_blob_sha1": "e1b3c69c179dfaff5744ea4bf853e6b0d90c9ef9",
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "bytes": 3324,
+          "classification": "GCC Runtime Library Exception 3.1",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "gcc-mirror/gcc",
+          "revision": "eafe83f2f20ef0c1e7703c361ba314b44574523c",
+          "path": "COPYING3",
+          "source_url": "https://github.com/gcc-mirror/gcc/blob/eafe83f2f20ef0c1e7703c361ba314b44574523c/COPYING3",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/gcc-8.5.0-COPYING3.raw",
+          "git_blob_sha1": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "bytes": 35147,
+          "classification": "GPL-3.0 full text",
+          "local_bytes_may_match_another_source_path": true
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable.",
+        "Determine exact component/version and linkage; evaluate corresponding source, relinking and runtime exception conditions."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "packaging",
+      "version": "26.0",
+      "filename": "packaging-26.0-py3-none-any.whl",
+      "lock_sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529",
+      "lock_size_bytes": 74366,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "pypa/packaging",
+        "revision": "2b8b9817eef05931f3fba920947cbff2df115d15",
+        "path": "LICENSE",
+        "source_url": "https://github.com/pypa/packaging/blob/2b8b9817eef05931f3fba920947cbff2df115d15/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/packaging-26.0-LICENSE.raw",
+        "git_blob_sha1": "6f62d44e4ef733c0e713afcd2371fed7f2b3de67",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "bytes": 197,
+        "classification": "Apache-2.0 OR BSD-2-Clause"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "pypa/packaging",
+          "revision": "2b8b9817eef05931f3fba920947cbff2df115d15",
+          "path": "LICENSE.APACHE",
+          "source_url": "https://github.com/pypa/packaging/blob/2b8b9817eef05931f3fba920947cbff2df115d15/LICENSE.APACHE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/packaging-26.0-LICENSE.APACHE.raw",
+          "git_blob_sha1": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174,
+          "classification": "Apache-2.0",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/packaging",
+          "revision": "2b8b9817eef05931f3fba920947cbff2df115d15",
+          "path": "LICENSE.BSD",
+          "source_url": "https://github.com/pypa/packaging/blob/2b8b9817eef05931f3fba920947cbff2df115d15/LICENSE.BSD",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/packaging-26.0-LICENSE.BSD.raw",
+          "git_blob_sha1": "42ce7b75c92fb01a3f6ed17eea363f756b7da582",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "bytes": 1344,
+          "classification": "BSD-2-Clause",
+          "local_bytes_may_match_another_source_path": true
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable.",
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "lock_sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+      "lock_size_bytes": 155560,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "giampaolo/psutil",
+        "revision": "9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1",
+        "path": "LICENSE",
+        "source_url": "https://github.com/giampaolo/psutil/blob/9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/psutil-7.2.2-LICENSE.raw",
+        "git_blob_sha1": "cff5eb74e1badd1c5237ed2654b349530179ad1d",
+        "sha256": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10",
+        "bytes": 1548,
+        "classification": "BSD-3-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "pygments",
+      "version": "2.19.2",
+      "filename": "pygments-2.19.2-py3-none-any.whl",
+      "lock_sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+      "lock_size_bytes": 1225217,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "pygments/pygments",
+        "revision": "cfca62e6e95136e48a255e8cbffb0bbe1d98456c",
+        "path": "LICENSE",
+        "source_url": "https://github.com/pygments/pygments/blob/cfca62e6e95136e48a255e8cbffb0bbe1d98456c/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/pygments-2.19.2-LICENSE.raw",
+        "git_blob_sha1": "446a1a805c8a949579fb8a9799f2bec7777349dc",
+        "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+        "bytes": 1331,
+        "classification": "BSD-2-Clause"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "pygments/pygments",
+          "revision": "cfca62e6e95136e48a255e8cbffb0bbe1d98456c",
+          "path": "AUTHORS",
+          "source_url": "https://github.com/pygments/pygments/blob/cfca62e6e95136e48a255e8cbffb0bbe1d98456c/AUTHORS",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/pygments-2.19.2-AUTHORS.raw",
+          "git_blob_sha1": "811c66ae178b354c0a0eb9bd5e7a9ac63b4b056c",
+          "sha256": "0660e318a6f215802adc8731ab85d0c65ff27cfcca3f5d28597f306476195bd9",
+          "bytes": 10824,
+          "classification": "attribution source",
+          "local_bytes_may_match_another_source_path": true
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "filename": "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "lock_sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+      "lock_size_bytes": 807870,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "yaml/pyyaml",
+        "revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+        "path": "LICENSE",
+        "source_url": "https://github.com/yaml/pyyaml/blob/49790e73684bebad1df05ef8d828fa12f685bffb/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/pyyaml-6.0.3-LICENSE.raw",
+        "git_blob_sha1": "2f1b8e15e5627d92f0521605c9870bc8e5505cb4",
+        "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+        "bytes": 1101,
+        "classification": "MIT"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "regex",
+      "version": "2026.2.28",
+      "filename": "regex-2026.2.28-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "lock_sha256": "d6b08a06976ff4fb0d83077022fde3eca06c55432bb997d8c0495b9a4e9872f4",
+      "lock_size_bytes": 802037,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "mrabarnett/mrab-regex",
+        "revision": "df2d5ac9983af6febc0c2f32aff396a06142f8cb",
+        "path": "LICENSE.txt",
+        "source_url": "https://github.com/mrabarnett/mrab-regex/blob/df2d5ac9983af6febc0c2f32aff396a06142f8cb/LICENSE.txt",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/regex-2026.2.28-LICENSE.raw",
+        "git_blob_sha1": "99c19cf844141395a87c34325da3a537f1e95815",
+        "sha256": "bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d",
+        "bytes": 11584,
+        "classification": "Apache-2.0 AND CNRI-Python heritage (full CNRI text absent)"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license.",
+        "Retain applicable Python license and attribution terms; confirm historical grant text."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "rich",
+      "version": "14.3.3",
+      "filename": "rich-14.3.3-py3-none-any.whl",
+      "lock_sha256": "793431c1f8619afa7d3b52b2cdec859562b950ea0d4b6b505397612db8d5362d",
+      "lock_size_bytes": 310458,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "Textualize/rich",
+        "revision": "ce0118819d172d134507bcf5982d3faf82bbc43e",
+        "path": "LICENSE",
+        "source_url": "https://github.com/Textualize/rich/blob/ce0118819d172d134507bcf5982d3faf82bbc43e/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/rich-14.3.3-LICENSE.raw",
+        "git_blob_sha1": "4415505566f261c802b671426be529a31f914137",
+        "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+        "bytes": 1056,
+        "classification": "MIT"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "safetensors",
+      "version": "0.7.0",
+      "filename": "safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "lock_sha256": "dac7252938f0696ddea46f5e855dd3138444e82236e3be475f54929f0c510d48",
+      "lock_size_bytes": 507152,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "safetensors/safetensors",
+        "revision": "fa27fa835a466cb50d07696ec20b94f46aed0e31",
+        "path": "LICENSE",
+        "source_url": "https://github.com/safetensors/safetensors/blob/fa27fa835a466cb50d07696ec20b94f46aed0e31/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/safetensors-0.7.0-LICENSE.raw",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "bytes": 11357,
+        "classification": "Apache-2.0"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "setuptools",
+      "version": "80.10.2",
+      "filename": "setuptools-80.10.2-py3-none-any.whl",
+      "lock_sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+      "lock_size_bytes": 1064234,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "pypa/setuptools",
+        "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+        "path": "LICENSE",
+        "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-LICENSE.raw",
+        "git_blob_sha1": "1bb5a44356f00884a71ceeefd24ded6caaba2418",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "bytes": 1023,
+        "classification": "MIT"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-autocommand-LICENSE.raw",
+          "git_blob_sha1": "b49c3af060ce6326b8d91b9b73e76456ea0d9d2b",
+          "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+          "bytes": 7634,
+          "classification": "LGPL v3 (only/or-later unresolved)",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-LICENSE.raw",
+          "git_blob_sha1": "1bb5a44356f00884a71ceeefd24ded6caaba2418",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "bytes": 1023,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-importlib_metadata-LICENSE.raw",
+          "git_blob_sha1": "5c1d8bbc02a6624cf8e957c40e6f761c1575d180",
+          "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+          "bytes": 10278,
+          "classification": "Apache-2.0",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-LICENSE.raw",
+          "git_blob_sha1": "1bb5a44356f00884a71ceeefd24ded6caaba2418",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "bytes": 1023,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-jaraco_context-LICENSE.raw",
+          "git_blob_sha1": "c891f411dc44c70ff121531af2ee189d3da4c871",
+          "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+          "bytes": 1076,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-jaraco_functools-LICENSE.raw",
+          "git_blob_sha1": "f60bd572013c6abcb3a82ba9b50d84935de6394f",
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "bytes": 1076,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-more_itertools-LICENSE.raw",
+          "git_blob_sha1": "0a523bece3e50519653c4d7a38399baa487fefa1",
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+          "bytes": 1053,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/packaging-26.0-LICENSE.raw",
+          "git_blob_sha1": "6f62d44e4ef733c0e713afcd2371fed7f2b3de67",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "bytes": 197,
+          "classification": "Apache-2.0 OR BSD-2-Clause",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.APACHE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.APACHE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/packaging-26.0-LICENSE.APACHE.raw",
+          "git_blob_sha1": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174,
+          "classification": "Apache-2.0",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.BSD",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.BSD",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/packaging-26.0-LICENSE.BSD.raw",
+          "git_blob_sha1": "42ce7b75c92fb01a3f6ed17eea363f756b7da582",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "bytes": 1344,
+          "classification": "BSD-2-Clause",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-platformdirs-LICENSE.raw",
+          "git_blob_sha1": "f35fed9191b1142ddaada8a96de4a9461c5d796c",
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "bytes": 1089,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-tomli-LICENSE.raw",
+          "git_blob_sha1": "e859590f886cd78344206af1a8ccb3080d4385e0",
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "bytes": 1072,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-wheel-LICENSE.txt.raw",
+          "git_blob_sha1": "a31470f14c5978d5fcc3bc173b8399b6c9a6443f",
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+          "bytes": 1107,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-vendor-zipp-LICENSE.raw",
+          "git_blob_sha1": "f60bd572013c6abcb3a82ba9b50d84935de6394f",
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "bytes": 1076,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/config/NOTICE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/config/NOTICE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-config-NOTICE.raw",
+          "git_blob_sha1": "01864511b0f52a6bf944f70b5e15b75364791935",
+          "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+          "bytes": 493,
+          "classification": "MPL-2.0 schema",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "setuptools/config/_validate_pyproject/NOTICE",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/setuptools/config/_validate_pyproject/NOTICE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-validate-pyproject-NOTICE.raw",
+          "git_blob_sha1": "ac5464d88c6f071c18d8eceb1e81d2550573599b",
+          "sha256": "5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8",
+          "bytes": 18737,
+          "classification": "BSD-3-Clause and MPL-2.0",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "MANIFEST.in",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/MANIFEST.in",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-MANIFEST.in.raw",
+          "git_blob_sha1": "0643e7ee2d54029d5dd4d9891a6a5bb64824e136",
+          "sha256": "45544599d848f26e4056424072c5a0940939e51309ccd044044662c414ad5ad2",
+          "bytes": 733,
+          "classification": "source packaging intent",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pypa/setuptools",
+          "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+          "path": "pyproject.toml",
+          "source_url": "https://github.com/pypa/setuptools/blob/5cf2d085186f2c8053940076db99045b826ec22a/pyproject.toml",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/setuptools-80.10.2-pyproject.toml.raw",
+          "git_blob_sha1": "2287812aee3b7b387520fe2d0e680bb939566bbb",
+          "sha256": "669f328bfca398f3b93d31b5e818c1f75b9b74f5869f9d04b64ec424fdfdd932",
+          "bytes": 6609,
+          "classification": "source packaging intent",
+          "local_bytes_may_match_another_source_path": true
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable.",
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license.",
+        "Preserve notices and meet covered-file source availability requirements when distributing executable form.",
+        "Determine exact component/version and linkage; evaluate corresponding source, relinking and runtime exception conditions."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4",
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "lock_sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "lock_size_bytes": 9755,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "sarugaku/shellingham",
+        "revision": "cba059e7f29f731c2fdf9c8c3ea7921182b7d6c3",
+        "path": "LICENSE",
+        "source_url": "https://github.com/sarugaku/shellingham/blob/cba059e7f29f731c2fdf9c8c3ea7921182b7d6c3/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/shellingham-1.5.4-LICENSE.raw",
+        "git_blob_sha1": "b9077766e9b9bdcae49ea5c8fced750ed13ec8f7",
+        "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+        "bytes": 751,
+        "classification": "ISC"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "lock_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "lock_size_bytes": 6299353,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "sympy/sympy",
+        "revision": "16fa855354eb7bcabd3fe10993841e03b1382692",
+        "path": "LICENSE",
+        "source_url": "https://github.com/sympy/sympy/blob/16fa855354eb7bcabd3fe10993841e03b1382692/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/sympy-1.14.0-LICENSE.raw",
+        "git_blob_sha1": "0744f229d697ca3ed1b1b257bfdb70e3eecf0b9e",
+        "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+        "bytes": 7885,
+        "classification": "BSD-3-Clause plus third-party notices"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "sympy/sympy",
+          "revision": "16fa855354eb7bcabd3fe10993841e03b1382692",
+          "path": "sympy/parsing/latex/LICENSE.txt",
+          "source_url": "https://github.com/sympy/sympy/blob/16fa855354eb7bcabd3fe10993841e03b1382692/sympy/parsing/latex/LICENSE.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/sympy-1.14.0-sympy-parsing-latex-LICENSE.txt.raw",
+          "git_blob_sha1": "6bbfda911b2afada41a568218e31a6502dc68f44",
+          "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+          "bytes": 1075,
+          "classification": "MIT",
+          "local_bytes_may_match_another_source_path": true
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.22.2",
+      "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "lock_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+      "lock_size_bytes": 3274982,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "huggingface/tokenizers",
+        "revision": "f383101a26663708484cac0727792aad74f78234",
+        "path": "LICENSE",
+        "source_url": "https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/tokenizers-0.22.2-LICENSE.raw",
+        "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "bytes": 11357,
+        "classification": "Apache-2.0"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "torch",
+      "version": "2.11.0+cpu",
+      "filename": "torch-2.11.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "lock_sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338",
+      "lock_size_bytes": 190312281,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "pytorch/pytorch",
+        "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+        "path": "LICENSE",
+        "source_url": "https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/torch-2.11.0-LICENSE.raw",
+        "git_blob_sha1": "c23172f7aff0254e4f0f163fb2e6e355cbaec5f4",
+        "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+        "bytes": 3464,
+        "classification": "BSD-3-Clause style and third-party notices"
+      },
+      "source_binding_status": "public_v2.11.0_source_candidate; external_cpu_index_build_revision_unverified",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [
+        {
+          "repository": "pytorch/pytorch",
+          "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+          "path": "NOTICE",
+          "source_url": "https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/NOTICE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/torch-2.11.0-NOTICE.raw",
+          "git_blob_sha1": "6effb8b5d70709f90835f2f5d646352fd77b6943",
+          "sha256": "c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0",
+          "bytes": 23632,
+          "classification": "multiple third-party notices",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pytorch/pytorch",
+          "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+          "path": "third_party/LICENSES_BUNDLED.txt",
+          "source_url": "https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/third_party/LICENSES_BUNDLED.txt",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/torch-2.11.0-LICENSES_BUNDLED.raw",
+          "git_blob_sha1": "aa3887f702e5fd50ccb76c8d21b76dbd1715aa9e",
+          "sha256": "b9f26120d5ef5656ad7f508d22fb7be0c61a5b9ab0350835831a0ffd5198174f",
+          "bytes": 219,
+          "classification": "miniz source bundle notice",
+          "local_bytes_may_match_another_source_path": true
+        },
+        {
+          "repository": "pytorch/pytorch",
+          "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+          "path": "third_party/miniz-3.0.2/LICENSE",
+          "source_url": "https://github.com/pytorch/pytorch/blob/70d99e998b4955e0049d13a98d77ae1b14db1f45/third_party/miniz-3.0.2/LICENSE",
+          "local_public_evidence_path": ".g0-wheel-rights-research-20261206/torch-miniz-3.0.2-LICENSE.raw",
+          "git_blob_sha1": "1982f4bb8f4afa3dcbe803887fb4af7573430e51",
+          "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+          "bytes": 1184,
+          "classification": "miniz source license"
+        }
+      ],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.3",
+      "filename": "tqdm-4.67.3-py3-none-any.whl",
+      "lock_sha256": "ee1e4c0e59148062281c49d80b25b67771a127c85fc9676d3be5f243206826bf",
+      "lock_size_bytes": 78374,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "tqdm/tqdm",
+        "revision": "75bdb6c379bcfc6c592b6342dc791a092b5d6ae0",
+        "path": "LICENCE",
+        "source_url": "https://github.com/tqdm/tqdm/blob/75bdb6c379bcfc6c592b6342dc791a092b5d6ae0/LICENCE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/tqdm-4.67.3-LICENCE.raw",
+        "git_blob_sha1": "194caf554f8f10ba4cac8a81b631a61d0d81f60d",
+        "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+        "bytes": 1985,
+        "classification": "MPL-2.0 AND MIT (MPL full text referenced)"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable.",
+        "Preserve notices and meet covered-file source availability requirements when distributing executable form."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "transformers",
+      "version": "5.8.0",
+      "filename": "transformers-5.8.0-py3-none-any.whl",
+      "lock_sha256": "e9d2cae6d195a7e1e05164c5ebf26142a7044e4dc4267274f4809204f92827e4",
+      "lock_size_bytes": 10630279,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "huggingface/transformers",
+        "revision": "049d2bf1220747b6d39e2a978b9f5fe0defa1dca",
+        "path": "LICENSE",
+        "source_url": "https://github.com/huggingface/transformers/blob/049d2bf1220747b6d39e2a978b9f5fe0defa1dca/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/transformers-5.8.0-LICENSE.raw",
+        "git_blob_sha1": "68b7d66c97d66c58de883ed0c451af2b3183e6f3",
+        "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+        "bytes": 11418,
+        "classification": "Apache-2.0"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain Apache license and applicable NOTICE/attributions, mark changes, comply with patent terms; packaging offers an alternative BSD license."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "typer",
+      "version": "0.21.2",
+      "filename": "typer-0.21.2-py3-none-any.whl",
+      "lock_sha256": "c3d8de54d00347ef90b82131ca946274f017cffb46683ae3883c360fa958f55c",
+      "lock_size_bytes": 56728,
+      "attestation_expected": false,
+      "primary_source": {
+        "repository": "fastapi/typer",
+        "revision": "d9b46c3404a8e46f79d3ba924146b0c3fd933199",
+        "path": "LICENSE",
+        "source_url": "https://github.com/fastapi/typer/blob/d9b46c3404a8e46f79d3ba924146b0c3fd933199/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/typer-0.21.2-LICENSE.raw",
+        "git_blob_sha1": "a7694736cf37716aafec14b24aa8d6316ebe07a3",
+        "sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+        "bytes": 1086,
+        "classification": "MIT"
+      },
+      "source_binding_status": "public_release_source_candidate_not_build_provenance",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable copyright, license and disclaimer notices; observe non-endorsement clauses where applicable."
+      ],
+      "obligations_complete": false
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0",
+      "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+      "lock_sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "lock_size_bytes": 44614,
+      "attestation_expected": true,
+      "primary_source": {
+        "repository": "python/typing_extensions",
+        "revision": "9d1637e264b5c1a6b7acee3e907015f89b20c2c9",
+        "path": "LICENSE",
+        "source_url": "https://github.com/python/typing_extensions/blob/9d1637e264b5c1a6b7acee3e907015f89b20c2c9/LICENSE",
+        "local_public_evidence_path": ".g0-wheel-rights-research-20261206/typing-extensions-4.15.0-LICENSE.raw",
+        "git_blob_sha1": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+        "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+        "bytes": 13936,
+        "classification": "PSF-2.0 and historical notices"
+      },
+      "source_binding_status": "publisher_certificate_claimed_revision_only",
+      "source_grant_scope": "source text classification only; artifact-specific conditions unresolved",
+      "actual_archive_notice_verified": false,
+      "execution_permission": false,
+      "redistribution_permission": false,
+      "complete_third_party_notice_census": false,
+      "additional_source_files": [],
+      "candidate_source_obligations": [
+        "Retain applicable Python license and attribution terms; confirm historical grant text."
+      ],
+      "obligations_complete": false
+    }
+  ],
+  "summary": {
+    "primary_source_file_verified": 35,
+    "complete_third_party_notice_census": 0,
+    "actual_archive_notice_verified": 0,
+    "execution_permission": 0,
+    "redistribution_permission": 0,
+    "formal_independent_crypto_verified": 0,
+    "additional_source_file_records_verified": 33
+  },
+  "gold_set_count": 0,
+  "freeze_allowed": false,
+  "formal_gate_passed": false,
+  "limitations": [
+    "Source license grant and applicable artifact obligations must be distinguished. No artifact rights approval is inferred.",
+    "MIT/ISC/BSD: preserve applicable copyright, license and disclaimer notices; BSD non-endorsement where applicable.",
+    "Apache-2.0: preserve license, applicable NOTICE and attribution, mark modified files; patent terms apply.",
+    "MPL-2.0: covered-file source availability and notices on distribution; certifi/tqdm full MPL text not retained in their root notices.",
+    "LGPL/GPL/runtime exception: determine actual linkage and exact versions, corresponding source/offer and relinking obligations where applicable; no blanket exception.",
+    "PSF/historical Python and CNRI: preserve applicable license/attribution terms; regex full CNRI text not retained.",
+    "SymPy AUTHORS retention incomplete. Native source/build scripts and release claims do not prove artifact composition.",
+    "Repeated source blobs can be verified by identical retained bytes, not evidence of separately downloaded copies."
+  ],
+  "build_intent_evidence": {
+    "numpy": {
+      "revision": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "files": [
+        {
+          "path": "tools/wheels/cibw_before_build.sh",
+          "blob": "e41e5d37316bdd428b6081d1cfc537f762ac78ff",
+          "finding": "appends bundled and Linux notices; copies OpenBLAS libs"
+        },
+        {
+          "path": "requirements/ci_requirements.txt",
+          "blob": "37e685fef0cc49e34927985bc97c8d1b3ec284b0",
+          "finding": "pins scipy-openblas64==0.3.30.0.7"
+        }
+      ],
+      "actual_linkage_verified": false
+    },
+    "torch": {
+      "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "files": [
+        {
+          "path": "setup.py",
+          "blob": "0decaf66ed625ad9e5cd1a4b7f0d85f3591a6d1c",
+          "finding": "dynamic concatenation and wheel build"
+        },
+        {
+          "path": "third_party/build_bundled.py",
+          "blob": "069f4d16a8a15b5872b7f3854844fc016d61c81f",
+          "finding": "recursively selects and aggregates source license files"
+        },
+        {
+          "path": ".github/workflows/_binary-build-linux.yml",
+          "blob": "c7d55a2e929b86db432913469aa80305b3101624",
+          "finding": "recursive submodule checkout"
+        }
+      ],
+      "actual_dynamic_aggregate_verified": false
+    },
+    "setuptools": {
+      "revision": "5cf2d085186f2c8053940076db99045b826ec22a",
+      "finding": "MANIFEST.in recursive vendor include and global LICENSE/NOTICE, pyproject package-data configuration; 14 vendor and 2 NOTICE source paths fixed; actual wheel inclusion unverified",
+      "actual_wheel_inclusion_verified": false
+    }
+  }
+}

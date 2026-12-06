@@ -592,5 +592,20 @@
       "docs/evidence/g0-third-party-license-source-verification.json",
       "docs/evidence/g0-resource-snapshot-20261205.json"
     ]
+  },
+  "public_evidence_followup": {
+    "base_main": "e9e8a83e760af9d2ff2c93dcf6692b1295063876",
+    "evidence": "docs/evidence/g0-public-evidence-followup-20261206.json",
+    "wheel_source_ledger": "docs/evidence/g0-wheel-source-rights.json",
+    "conditional_crypto_evidence": "docs/evidence/g0-pypi-attestation-crypto-verification.json",
+    "root_source_files": 35,
+    "additional_source_records": 33,
+    "conditional_mathematical_attestation_count": 15,
+    "formal_independent_crypto_count": 0,
+    "archive_notice_audit": 0,
+    "execution_permission": 0,
+    "redistribution_permission": 0,
+    "formal_g0_accepted": false,
+    "rights_holder_contact_policy": "Do not contact rights holders or prepare requests. Use public source license terms, fixed public provenance and already authorized evidence. Unresolved artifact rights remain blocked; no grant is inferred."
   }
 }

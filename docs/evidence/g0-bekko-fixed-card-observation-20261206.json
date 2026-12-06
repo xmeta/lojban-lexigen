@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "Retained public model-card README bytes only; source Git blob SHA1 computed locally, remote blob identity not independently rechecked here. No model payload access.",
+  "cards": [
+    {
+      "name": "hotchpotch/bekko-embedding-v1-a8m",
+      "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+      "path": "README.md",
+      "bytes": 37112,
+      "sha256": "4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42",
+      "computed_git_blob_sha1": "b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109",
+      "declared_license": "mit",
+      "base_model": "hotchpotch/bekko-embedding-v1-a8m-pt",
+      "base_model_relation": "finetune",
+      "declared_onnx_sha256": "96d8cc6199e96357b21b2fb12f6d7ffd2d4abc7b182fe94b5468fbd6dc819af7",
+      "declared_onnx_bytes": 130099079
+    },
+    {
+      "name": "hotchpotch/bekko-embedding-v1-a25m",
+      "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+      "path": "README.md",
+      "bytes": 33488,
+      "sha256": "47a91c7acabd4a27c67f4e2a69638087d95301673f80a3276f54fef7e466470b",
+      "computed_git_blob_sha1": "2786749ee279b46777c59f39f23ac1c28275a47a",
+      "declared_license": "mit",
+      "base_model": "hotchpotch/bekko-embedding-v1-a25m-pt",
+      "base_model_relation": "finetune",
+      "declared_onnx_sha256": "d676a3d4f769e63de4bf6778068761eced1721f29b1b6909e94b3f9544e2edd3",
+      "declared_onnx_bytes": 199300251
+    }
+  ],
+  "declared_model_metadata_source": {
+    "path": "tools/bekko_reference.py",
+    "revision": "e9e8a83e760af9d2ff2c93dcf6692b1295063876",
+    "git_blob_sha1": "f2384a27b275efda22cda94be0992b6c4882cdfa"
+  },
+  "actual_model_files_verified": false,
+  "execution_authorized": false,
+  "redistribution_authorized": false,
+  "remaining": "Confirm exact selected weights, config/tokenizer, upstream base-model chain and license/notice scope; no download or run without authorization."
+}
