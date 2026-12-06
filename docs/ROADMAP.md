@@ -261,10 +261,10 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 
 ### G0の次の実行順
 
-1. 各wheel maintainer/rightsholderから、固定filename・SHA・source URLに紐づくローカル実行許可と、別個の再配布許可を取得する。公開attestationやLICENSE文字列を許諾とみなさない。
+1. 固定filename・SHA・source URLに対し、既に公開された公式ライセンス原文、固定source revision、公開Provenance、配布metadataだけを照合する。権利者・publisher・maintainerへの問い合わせ、メール作成/送信、許諾依頼資料の準備は行わない。公開証拠で確定できない権利は未確定のまま維持する。
 2. 許諾済み配布物のみ、独立権利レビュー後にarchive/RECORD/NOTICE/native library/SBOMを監査する。既存の未許諾payloadを開かない。
 3. NumPyを含むpublisher workflowについて、実build checkout SHAをSLSAまたはrun logsでartifact digestに結び付ける。Publish Attestationのみの場合はsource revision unknownとして保持する。
-4. project root LICENSE、private Rust資産、辞書raw snapshot、モデルweights/tokenizer/configの所有者別許諾を取得し、固定版・hash・scopeを記録する。
+4. project root LICENSE、private Rust資産、辞書raw snapshot、モデルweights/tokenizer/configは公開原文・公開metadata・既存manifestから権利境界を記録する。非公開資産やpayloadへアクセスせず、公開証拠が不足する利用・変更・実行・再配布権は未確定のまま残す。
 5. 選択依存閉包、共通辞書の真正差分、資源回復、個別実行許可、固定評価・真正性能測定を独立ゲートとして進める。
 
 ### 不変の終了条件
@@ -272,3 +272,29 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 Issue #1/#65はOPEN/BLOCKED。gold0=true（0件）、freeze=false、formal gate=false、formal_g0_accepted=false。実archive監査0/35、実行許諾0/35、再配布許諾0/35を維持する。公開metadata・合成fixture・CI成功を実物/権利/性能証拠に格上げしない。
 
 CIのNumPy wheel install/reference self-testは、権利・実行許可が0/35であるためfail-closedで無効化した。新規PR CIではNumPy wheelを取得しない。監査ツールのpy_compileは継続する。NumPy reference self-testのskipはruntime受入ではなく、権利受領後に別途復帰させる。
+
+
+## 計画改訂 r32 — 2026-12-06 G0 runtime・依存・性能受入
+
+PR #78統合後の正本 `e3570bf2991884792cea2e0818e702121c6193b7` を基準に、次の公開証拠と実装を追加した。
+
+- [公開権利補完](evidence/g0-source-rights-supplement-20261206.json): SymPy AUTHORS固定、CPython最終1.6 CNRIライセンス原文の識別、NumPy/Torch native build・notice境界。CPythonの最終ソースrevisionと実artifact対応は未確定。
+- [選択依存グラフ](evidence/g0-selected-dependency-graph-20261206.json): Cargo.lock 49ノード/75辺、Python 35候補。target/features/選択runtime closure/linkはunknown。
+- [runtime構成](evidence/g0-runtime-configuration-20261206.json): lexical-only既定、任意Qwen/Bekko、caller-supplied SQLite DB、LLG/community辞書の権利境界を固定。
+- [性能受入契約](evidence/g0-performance-acceptance-contract-20261206.json): cold20/warm3、240群dev96/test144、paired bootstrap 10,000回。p50/p95等の数値予算はdev基準線前のため未承認。
+- [資源snapshot](evidence/g0-runtime-resource-snapshot-20261206T005209Z.json): Windows/WSL RAMはQwen 0.6B CPU FP32 admission未達。モデル実行・正式性能測定なし。
+- [G0残存ゲート](evidence/g0-residual-gates-20261206.json): 8系統を個別にBLOCKEDとして記録。
+
+以前の計画にある権利者・publisher・maintainerへの許諾問い合わせ手順は本改訂で置換する。今後も問い合わせ・メール・許諾依頼資料の準備は行わず、公開証拠だけで判定し、不明は未確定とする。未許諾wheel/model/dictionary/private資産の取得・展開・実行は禁止。
+
+G0は依然OPEN/BLOCKED。実archive通知監査・実行許諾・再配布許諾0/35、正式独立暗号検証0、gold0=true、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=falseを維持する。
+
+### G0 validator再強化・Python依存manifest census（2026-12-06）
+
+- PR #79の検証器に10固定JSONのraw/canonical SHA-256二重pin、duplicate key/NaN/Infinity拒否、unknown field・parse後mutation拒否を追加。workflowはvalidator・graph analyzer・AST inventory generator・独立test harnessのsource hashを固定する。
+- main固定tree `e3570bf2991884792cea2e0818e702121c6193b7` の完全証拠を追加。root tree SHA `0e023ec10b521805838957179a24d9f02b72f4f5`、229 entries/221 blobs、truncated=false。全entryからGit tree rootを再構築し、21種類のPython依存manifest patternの一致0件を検証。
+- 3つの固定公開Python sourceから87 AST import rowsを再生成。これは限定source import inventoryであり、実行時依存閉包ではない。35 wheel candidates、必須候補不足3件（charset_normalizer/requests/urllib3）、selected closure・native/link/runtime・SBOM unknownを維持。
+- ローカルstdlib検証はinventory 8/8、graph 7/7、validator 42/42、独立mutation tests 23/23、integrated evidence PASS。CI run 47608633959は139 steps SUCCESS、権利ゲートのNumPy install/testは1件skip。CIは固定main commit `e3570bf2991884792cea2e0818e702121c6193b7` をfetchし、runtime source 18件のraw SHA/Git blobを`git show`でそのrevisionから検証する。変更されたPR checkout文書と歴史的base pinを誤比較しない。
+- hf-xet/huggingface-hub/safetensors/tokenizers/torchの25 public source path pinsを、5つの固定revisionの完全Git treeと照合し全件一致。これはsource tree identityであり、wheel build-source・archive inclusion・実行/再配布権の証明ではない。
+
+この増分によってG0の正式受入状態は変更しない。8ゲート全てBLOCKED、archive notice/execution/redistribution 0/35、formal independent crypto 0、formal performance 0、gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false。test144・payload・権利者問い合わせなし。

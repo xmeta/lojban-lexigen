@@ -116,3 +116,21 @@ Sの実入口 `pins()` は、旧M `m.pins()` と旧cold `cold.pins()` が現在r
 
 
 一般入力のresolve→別途承認→専用DB登録→限定編集/取消を、[PRODUCT_USER_QUERY](PRODUCT_USER_QUERY.md) の専用版付き経路で接続する。固定W/X/lifecycleを変更せず、その独立SQL/FTS/CLI validatorを再利用。非LLMで1件の未公開snapshot、step1 edit/revoke・step2 revokeのみ。真正資源・権利・人間承認・実Q/実性能・正式品質/配布は未達。
+
+
+### G0 runtime・依存・性能契約の実装（2026-12-06）
+
+- `tools/g0_selected_dependency_graph.py` はGitHub mainのCargo/Python公開manifestと固定lock projectionをpinして解析する。Rust 49 nodes/75 edges、Python 35 wheel candidates。target/features/selected closure/link/runtime/SBOMはunknownのまま。
+- `tools/verify_g0_runtime_acceptance.py` はrights supplement、依存グラフ、runtime selection、performance contract、resource snapshot、8-gate matrixをfail-closedで検証する。positive/negative 12 tests、evidence validation成功。
+- Qwen/Bekkoの実使用選択、tokenizer/embedding/weight identity、DB caller-supplied contract、LLG/community dictionary source hashesとrights boundaryを新規JSONに固定。payloadは未取得・未実行。
+- cold20/warm3、240群dev96/test144、paired bootstrap 10,000の性能契約を機械可読化。数値性能予算・正式測定は未承認/0件。
+- G0はOPEN/BLOCKED。実archive/実行/再配布0/35、正式独立暗号0、gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false。
+
+### G0 validator remediation and public Python source census (2026-12-06)
+
+- PR #79's local remediation now pins raw and canonical SHA-256 for all ten fixed evidence JSON documents. Strict JSON rejects duplicate keys and NaN/Infinity; canonical pins also reject in-memory mutation and unknown-field insertion. The workflow pins the exact validator, dependency analyzer, import-inventory generator and independent test harness source hashes.
+- The independent Git-tree evidence records the complete pinned main tree `e3570bf2991884792cea2e0818e702121c6193b7`: root tree `0e023ec10b521805838957179a24d9f02b72f4f5`, 229 entries, 221 blobs, non-truncated. The full path/mode/type/object-SHA/size listing reconstructs the Git tree root and matches none of the 21 declared Python packaging/dependency-manifest patterns.
+- The bounded AST inventory is regenerated from exactly three fixed public Python source files, with 87 import rows. It is not a repository-wide runtime import graph. Python remains 35 wheel candidates, three required historical names missing (`charset_normalizer`, `requests`, `urllib3`), and selected closure/build/native/runtime/SBOM remain unknown.
+- Local stdlib verification: inventory 8/8, dependency graph 7/7, runtime validator 42/42, independent semantic/mutation harness 23/23, integrated evidence PASS. These are local results, not GitHub CI evidence. CI run 47608633959 completed with 139 successful steps and 1 intentional skip (NumPy reference install/self-tests; rights gate). CI fetched fixed main commit `e3570bf2991884792cea2e0818e702121c6193b7` and verified all 18 runtime source-file blob/raw-SHA pins from that revision with `git show`; it does not compare changed PR checkout files against historical base pins.
+- The five-package public source-linkage supplement retains fixed revisions and artifact metadata for hf-xet, huggingface-hub, safetensors, tokenizers and torch. All 25 declared public source-tree path pins were independently matched to their five exact, non-truncated upstream Git trees. This is source-tree identity only; it does not prove wheel build-source linkage, archive notice inclusion or rights.
+- All eight G0 residual gates remain BLOCKED. Archive notice audit, execution and redistribution remain 0/35; formal independent crypto remains 0; formal performance measurements remain 0; gold_set_count=0; freeze_allowed=false; formal_g0_accepted=false. No model/dictionary/wheel/private payload or test144 was accessed.

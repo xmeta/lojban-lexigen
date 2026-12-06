@@ -1,0 +1,801 @@
+{
+  "boundaries": {
+    "candidate_wheels_are_not_selected_dependencies": true,
+    "import_inventory_is_not_requires_dist": true,
+    "native_linkage": "unknown",
+    "no_build_or_download": true,
+    "no_install_or_runtime_import_executed": true,
+    "no_model_inference": true,
+    "rights_authorized": false,
+    "sbom_verified": false,
+    "selected_runtime_closure": "unknown"
+  },
+  "configuration_sources": {
+    "fixed_wheel_projection": {
+      "git_blob_sha1": "ad47128799ef401dd03431ccbf57529a9d7ee4b2",
+      "path": "docs/evidence/g0-fixed-wheel-lock-projection.json",
+      "required_missing": [
+        "charset_normalizer",
+        "requests",
+        "urllib3"
+      ],
+      "requires_dist_edges": [],
+      "sha256": "861c570fa84bfe2fd6100f8aeb376472ccc391f963c4df2403c629245484bf48",
+      "total_size_bytes": 241117600,
+      "wheel_candidates": 35
+    },
+    "wheelhouse_admission_config": {
+      "allowed_only_including_optional_hf_xet": true,
+      "git_blob_sha1": "69b39e31e65558a5af7dfb240648673681584811",
+      "path": "tools/native_runtime_wheelhouse.py",
+      "required_roots": 24,
+      "sha256": "33d1c946c07596260568e2c3a443f5f2fcc3ff2653e62f832cafcb51cb642d3e"
+    }
+  },
+  "profiles": {
+    "bekko_embedding": {
+      "direct_runtime_roots": [
+        "numpy",
+        "onnxruntime",
+        "psutil",
+        "tokenizers"
+      ],
+      "onnxruntime_in_fixed_35_candidate_lock": false,
+      "selected_by_default": false,
+      "selected_transitive_closure": null
+    },
+    "lexical_only_default": {
+      "embedding_model": null,
+      "external_runtime_roots_from_these_sources": [],
+      "generation_model": null,
+      "selected_by_default": true,
+      "sqlite_module": "stdlib sqlite3; linked SQLite implementation remains unknown"
+    },
+    "qwen_generation": {
+      "direct_runtime_roots": [
+        "psutil",
+        "torch",
+        "transformers"
+      ],
+      "optional_download_accelerator_not_directly_imported": "hf_xet",
+      "optional_format_roots": [
+        "lmformatenforcer"
+      ],
+      "prepare_only_roots": [
+        "huggingface_hub"
+      ],
+      "selected_by_default": false,
+      "selected_transitive_closure": null,
+      "wheelhouse_indirect_or_transitive_roots_not_directly_imported_here": [
+        "safetensors",
+        "tokenizers"
+      ]
+    }
+  },
+  "repository_manifest_census": {
+    "packaging_manifests_found": [],
+    "patterns_checked": [
+      "pyproject.toml",
+      "setup.py",
+      "setup.cfg",
+      "requirements*.txt",
+      "requirements/*.txt",
+      "requirements/**/*.txt",
+      "constraints*.txt",
+      "uv.lock",
+      "Pipfile",
+      "Pipfile.lock",
+      "poetry.lock",
+      "pdm.lock",
+      "environment*.yml",
+      "environment*.yaml",
+      "conda*.yml",
+      "conda*.yaml",
+      "conda-lock.yml",
+      "pixi.toml",
+      "pixi.lock",
+      "tox.ini",
+      "noxfile.py"
+    ],
+    "result": "No matching Python packaging/dependency manifest path was found in the complete pinned public repository tree (229 entries; 221 blobs; recursive response not truncated).",
+    "tree_blob_count": 221,
+    "tree_commit": "e3570bf2991884792cea2e0818e702121c6193b7",
+    "tree_entry_count": 229,
+    "tree_evidence": {
+      "git_blob_sha1": "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec",
+      "path": "docs/evidence/g0-python-manifest-tree-20261206.json",
+      "sha256": "0e0e373767efb6808f67eeb347414978f71be00c0b8b873cadfd83a3c183e07a"
+    },
+    "tree_reconstructed_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+    "tree_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+    "tree_source": "GitHub Git Trees API recursive=true",
+    "tree_truncated": false
+  },
+  "schema_version": 1,
+  "scope": "AST import-root inventory only; not a Python package dependency graph, resolved closure, build, link, runtime or SBOM",
+  "source_commit": "e3570bf2991884792cea2e0818e702121c6193b7",
+  "source_imports": {
+    "tools/bekko_reference.py": {
+      "bytes": 14389,
+      "dynamic_imports": [],
+      "external_roots": [
+        "numpy",
+        "onnxruntime",
+        "psutil",
+        "tokenizers"
+      ],
+      "git_blob_sha1": "f2384a27b275efda22cda94be0992b6c4882cdfa",
+      "imports": [
+        {
+          "category": "stdlib",
+          "line": 2,
+          "module": "argparse",
+          "root": "argparse",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 3,
+          "module": "hashlib",
+          "root": "hashlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 4,
+          "module": "json",
+          "root": "json",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 5,
+          "module": "os",
+          "root": "os",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 6,
+          "module": "pathlib",
+          "root": "pathlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 7,
+          "module": "sys",
+          "root": "sys",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 8,
+          "module": "tempfile",
+          "root": "tempfile",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 9,
+          "module": "threading",
+          "root": "threading",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 10,
+          "module": "math",
+          "root": "math",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 11,
+          "module": "importlib.metadata",
+          "root": "importlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 12,
+          "module": "time",
+          "root": "time",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 13,
+          "module": "urllib.request",
+          "root": "urllib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 14,
+          "module": "unittest",
+          "root": "unittest",
+          "scope": "module"
+        },
+        {
+          "category": "third_party",
+          "line": 98,
+          "module": "numpy",
+          "root": "numpy",
+          "scope": "module.pool"
+        },
+        {
+          "category": "third_party",
+          "line": 145,
+          "module": "psutil",
+          "root": "psutil",
+          "scope": "module.embed"
+        },
+        {
+          "category": "third_party",
+          "line": 158,
+          "module": "numpy",
+          "root": "numpy",
+          "scope": "module.embed_measured"
+        },
+        {
+          "category": "third_party",
+          "line": 159,
+          "module": "onnxruntime",
+          "root": "onnxruntime",
+          "scope": "module.embed_measured"
+        },
+        {
+          "category": "third_party",
+          "line": 160,
+          "module": "tokenizers",
+          "root": "tokenizers",
+          "scope": "module.embed_measured"
+        },
+        {
+          "category": "third_party",
+          "line": 161,
+          "module": "psutil",
+          "root": "psutil",
+          "scope": "module.embed_measured"
+        },
+        {
+          "category": "third_party",
+          "line": 266,
+          "module": "numpy",
+          "root": "numpy",
+          "scope": "module.Tests.test_pool"
+        }
+      ],
+      "local_roots": [],
+      "path": "tools/bekko_reference.py",
+      "sha256": "8b75aec7c32e9a0ea66aa672708f6bcf6b0e773a1b7690efb7765379c492b081"
+    },
+    "tools/local_semantic.py": {
+      "bytes": 55029,
+      "dynamic_imports": [],
+      "external_roots": [
+        "huggingface_hub",
+        "lmformatenforcer",
+        "psutil",
+        "torch",
+        "transformers"
+      ],
+      "git_blob_sha1": "ca02d72960266b93b66e19ab04487259b1b3d87d",
+      "imports": [
+        {
+          "category": "stdlib",
+          "line": 4,
+          "module": "argparse",
+          "root": "argparse",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 5,
+          "module": "hashlib",
+          "root": "hashlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 6,
+          "module": "json",
+          "root": "json",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 7,
+          "module": "math",
+          "root": "math",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 8,
+          "module": "os",
+          "root": "os",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 9,
+          "module": "pathlib",
+          "root": "pathlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 10,
+          "module": "re",
+          "root": "re",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 11,
+          "module": "stat",
+          "root": "stat",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 12,
+          "module": "subprocess",
+          "root": "subprocess",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 13,
+          "module": "sys",
+          "root": "sys",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 14,
+          "module": "tempfile",
+          "root": "tempfile",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 15,
+          "module": "time",
+          "root": "time",
+          "scope": "module"
+        },
+        {
+          "category": "third_party",
+          "line": 108,
+          "module": "huggingface_hub",
+          "root": "huggingface_hub",
+          "scope": "module.prepare"
+        },
+        {
+          "category": "stdlib",
+          "line": 109,
+          "module": "shutil",
+          "root": "shutil",
+          "scope": "module.prepare"
+        },
+        {
+          "category": "third_party",
+          "line": 385,
+          "module": "psutil",
+          "root": "psutil",
+          "scope": "module.infer"
+        },
+        {
+          "category": "third_party",
+          "line": 388,
+          "module": "torch",
+          "root": "torch",
+          "scope": "module.infer"
+        },
+        {
+          "category": "third_party",
+          "line": 389,
+          "module": "transformers",
+          "root": "transformers",
+          "scope": "module.infer"
+        },
+        {
+          "category": "stdlib",
+          "line": 390,
+          "module": "importlib.metadata",
+          "root": "importlib",
+          "scope": "module.infer"
+        },
+        {
+          "category": "local_module",
+          "line": 391,
+          "module": "bekko_reference",
+          "root": "bekko_reference",
+          "scope": "module.infer"
+        },
+        {
+          "category": "third_party",
+          "line": 426,
+          "module": "lmformatenforcer",
+          "root": "lmformatenforcer",
+          "scope": "module.infer"
+        },
+        {
+          "category": "third_party",
+          "line": 427,
+          "module": "lmformatenforcer.integrations.transformers",
+          "root": "lmformatenforcer",
+          "scope": "module.infer"
+        },
+        {
+          "category": "third_party",
+          "line": 593,
+          "module": "psutil",
+          "root": "psutil",
+          "scope": "module.run_inner"
+        },
+        {
+          "category": "stdlib",
+          "line": 651,
+          "module": "unittest",
+          "root": "unittest",
+          "scope": "module.self_test"
+        },
+        {
+          "category": "stdlib",
+          "line": 662,
+          "module": "unittest.mock",
+          "root": "unittest",
+          "scope": "module.self_test.Tests.test_worker_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 663,
+          "module": "types",
+          "root": "types",
+          "scope": "module.self_test.Tests.test_worker_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 664,
+          "module": "contextlib",
+          "root": "contextlib",
+          "scope": "module.self_test.Tests.test_worker_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 664,
+          "module": "io",
+          "root": "io",
+          "scope": "module.self_test.Tests.test_worker_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 715,
+          "module": "copy",
+          "root": "copy",
+          "scope": "module.self_test.Tests.test_worker_metrics"
+        },
+        {
+          "category": "stdlib",
+          "line": 727,
+          "module": "unittest.mock",
+          "root": "unittest",
+          "scope": "module.self_test.Tests.test_explicit_stale_refused"
+        },
+        {
+          "category": "stdlib",
+          "line": 728,
+          "module": "types",
+          "root": "types",
+          "scope": "module.self_test.Tests.test_explicit_stale_refused"
+        },
+        {
+          "category": "stdlib",
+          "line": 739,
+          "module": "unittest.mock",
+          "root": "unittest",
+          "scope": "module.self_test.Tests.test_explicit_rust_rejection"
+        },
+        {
+          "category": "stdlib",
+          "line": 740,
+          "module": "types",
+          "root": "types",
+          "scope": "module.self_test.Tests.test_explicit_rust_rejection"
+        },
+        {
+          "category": "stdlib",
+          "line": 741,
+          "module": "contextlib",
+          "root": "contextlib",
+          "scope": "module.self_test.Tests.test_explicit_rust_rejection"
+        },
+        {
+          "category": "stdlib",
+          "line": 741,
+          "module": "io",
+          "root": "io",
+          "scope": "module.self_test.Tests.test_explicit_rust_rejection"
+        },
+        {
+          "category": "stdlib",
+          "line": 766,
+          "module": "unittest.mock",
+          "root": "unittest",
+          "scope": "module.self_test.Tests.test_exit_zero_index_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 767,
+          "module": "types",
+          "root": "types",
+          "scope": "module.self_test.Tests.test_exit_zero_index_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 768,
+          "module": "contextlib",
+          "root": "contextlib",
+          "scope": "module.self_test.Tests.test_exit_zero_index_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 768,
+          "module": "io",
+          "root": "io",
+          "scope": "module.self_test.Tests.test_exit_zero_index_fallback"
+        },
+        {
+          "category": "stdlib",
+          "line": 806,
+          "module": "unittest.mock",
+          "root": "unittest",
+          "scope": "module.self_test.Tests.test_bounded_json"
+        },
+        {
+          "category": "stdlib",
+          "line": 817,
+          "module": "copy",
+          "root": "copy",
+          "scope": "module.self_test.Tests.test_request_identity"
+        }
+      ],
+      "local_roots": [
+        "bekko_reference"
+      ],
+      "path": "tools/local_semantic.py",
+      "sha256": "3020bb26132370b5ee7e391810ea8eff2693c971282d5bfba83e818f1bc97da1"
+    },
+    "tools/sqlite_vectors.py": {
+      "bytes": 23491,
+      "dynamic_imports": [],
+      "external_roots": [
+        "numpy",
+        "onnxruntime",
+        "psutil",
+        "tokenizers"
+      ],
+      "git_blob_sha1": "0bda9f86692695c64268f93eff9d04e7e10127e8",
+      "imports": [
+        {
+          "category": "stdlib",
+          "line": 4,
+          "module": "argparse",
+          "root": "argparse",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 5,
+          "module": "contextlib",
+          "root": "contextlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 6,
+          "module": "hashlib",
+          "root": "hashlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 7,
+          "module": "json",
+          "root": "json",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 8,
+          "module": "math",
+          "root": "math",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 9,
+          "module": "os",
+          "root": "os",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 10,
+          "module": "pathlib",
+          "root": "pathlib",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 11,
+          "module": "sqlite3",
+          "root": "sqlite3",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 12,
+          "module": "struct",
+          "root": "struct",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 13,
+          "module": "stat",
+          "root": "stat",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 14,
+          "module": "subprocess",
+          "root": "subprocess",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 15,
+          "module": "sys",
+          "root": "sys",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 16,
+          "module": "tempfile",
+          "root": "tempfile",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 17,
+          "module": "time",
+          "root": "time",
+          "scope": "module"
+        },
+        {
+          "category": "stdlib",
+          "line": 18,
+          "module": "unittest",
+          "root": "unittest",
+          "scope": "module"
+        },
+        {
+          "category": "local_module",
+          "line": 19,
+          "module": "bekko_reference",
+          "root": "bekko_reference",
+          "scope": "module"
+        },
+        {
+          "category": "third_party",
+          "line": 103,
+          "module": "numpy",
+          "root": "numpy",
+          "scope": "module.profile"
+        },
+        {
+          "category": "third_party",
+          "line": 104,
+          "module": "onnxruntime",
+          "root": "onnxruntime",
+          "scope": "module.profile"
+        },
+        {
+          "category": "third_party",
+          "line": 105,
+          "module": "tokenizers",
+          "root": "tokenizers",
+          "scope": "module.profile"
+        },
+        {
+          "category": "third_party",
+          "line": 114,
+          "module": "numpy",
+          "root": "numpy",
+          "scope": "module.Encoder.__init__"
+        },
+        {
+          "category": "third_party",
+          "line": 115,
+          "module": "onnxruntime",
+          "root": "onnxruntime",
+          "scope": "module.Encoder.__init__"
+        },
+        {
+          "category": "third_party",
+          "line": 116,
+          "module": "tokenizers",
+          "root": "tokenizers",
+          "scope": "module.Encoder.__init__"
+        },
+        {
+          "category": "stdlib",
+          "line": 215,
+          "module": "msvcrt",
+          "root": "msvcrt",
+          "scope": "module.destination_lock"
+        },
+        {
+          "category": "stdlib",
+          "line": 219,
+          "module": "fcntl",
+          "root": "fcntl",
+          "scope": "module.destination_lock"
+        },
+        {
+          "category": "third_party",
+          "line": 247,
+          "module": "psutil",
+          "root": "psutil",
+          "scope": "module.build_locked"
+        },
+        {
+          "category": "stdlib",
+          "line": 348,
+          "module": "queue",
+          "root": "queue",
+          "scope": "module.self_test.Tests.test_cross_process_lock"
+        },
+        {
+          "category": "stdlib",
+          "line": 349,
+          "module": "threading",
+          "root": "threading",
+          "scope": "module.self_test.Tests.test_cross_process_lock"
+        }
+      ],
+      "local_roots": [
+        "bekko_reference"
+      ],
+      "path": "tools/sqlite_vectors.py",
+      "sha256": "49b00bff56ba93b79c55c9bb71ab16ecb19078637d52c2ba0165f8fe42e836c8"
+    }
+  },
+  "source_pins": [
+    {
+      "bytes": 14389,
+      "git_blob_sha1": "f2384a27b275efda22cda94be0992b6c4882cdfa",
+      "path": "tools/bekko_reference.py",
+      "sha256": "8b75aec7c32e9a0ea66aa672708f6bcf6b0e773a1b7690efb7765379c492b081"
+    },
+    {
+      "bytes": 55029,
+      "git_blob_sha1": "ca02d72960266b93b66e19ab04487259b1b3d87d",
+      "path": "tools/local_semantic.py",
+      "sha256": "3020bb26132370b5ee7e391810ea8eff2693c971282d5bfba83e818f1bc97da1"
+    },
+    {
+      "bytes": 23491,
+      "git_blob_sha1": "0bda9f86692695c64268f93eff9d04e7e10127e8",
+      "path": "tools/sqlite_vectors.py",
+      "sha256": "49b00bff56ba93b79c55c9bb71ab16ecb19078637d52c2ba0165f8fe42e836c8"
+    }
+  ]
+}

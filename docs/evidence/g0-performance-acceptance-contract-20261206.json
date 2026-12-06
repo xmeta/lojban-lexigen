@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_main": "e3570bf2991884792cea2e0818e702121c6193b7",
+  "status": "measurement_contract_pending_dev_baseline_and_independent_preregistration",
+  "scope": "Machine-readable protocol for future formal performance and quality acceptance. This is not a preregistration approval, measurement receipt, benchmark result or release acceptance.",
+  "source_protocol": {"path":"docs/EVALUATION_PROTOCOL.md","git_blob_sha1":"ae45e8d7a15e2777f080ec990630d5af355e1236","raw_sha256":"17d2cd2ba10c8f6571d26e37f94d97598bce95a3a3a070cde05859d32f45b50e"},
+  "quality_gates": {
+    "invalid_word_forms_max": 0,
+    "unknown_rafsi_max": 0,
+    "existing_word_recall_at_5_min": 0.95,
+    "existing_word_false_accept_rate_max": 0.05,
+    "new_word_semantic_fit_min": 0.90,
+    "place_structure_fit_min": 0.95,
+    "appropriate_answer_rate_min": 0.80,
+    "approved_word_exact_retrieval_min": 1.0,
+    "external_llm_cost_usd_max": 0,
+    "fully_offline_required": true
+  },
+  "evaluation_design": {
+    "independent_concept_groups": 240,
+    "strata": 6,
+    "groups_per_stratum": 40,
+    "dev_groups": 96,
+    "test_groups": 144,
+    "dev_per_stratum": 16,
+    "test_per_stratum": 24,
+    "bootstrap": {"method":"paired group-level bootstrap","resamples":10000,"seed":"must be fixed and independently preregistered before test access; numeric seed not assigned by this contract"},
+    "test144_custodian_held": true,
+    "test144_development_access": false,
+    "test144_opened_or_used_in_this_task": false
+  },
+  "performance_measurement_protocol": {
+    "query_batch_size": 1,
+    "cold": {"minimum_independent_process_starts":20,"includes_process_start":true,"includes_model_load":true},
+    "warm": {"passes_over_all_test_queries":3,"fixed_query_order":true,"warmup_policy":"must be specified in preregistration; not invented here"},
+    "reported_statistics": ["sample_count","p50","p95","missing_count","failure_count"],
+    "timed_stages": ["tokenization","embedding","retrieval","fusion","end_to_end"],
+    "separate_measurements": ["model_prepare_or_download_time","index_build_time","index_update_time","index_capacity_bytes","model_artifact_bytes","process_peak_ram_bytes","process_peak_vram_bytes","disk_usage_bytes","batch_throughput"],
+    "measurement_units": {"latency_and_build_update":"seconds","memory_and_artifacts":"bytes","index_capacity":"bytes","throughput":"queries_per_second","counts":"integer_samples_or_rows"},
+    "index_build_update_repetitions": "must be independently preregistered on dev; no unsupported count assigned here",
+    "environment_fields": ["cpu_model","ram_total_bytes","gpu_model","vram_bytes","os_and_kernel","python_version","rust_toolchain","runtime_versions","dependency_lock_digests","thread_count","dtype","quantization","input_length_distribution","dictionary_row_count","dictionary_snapshot_digest","model_revision_and_artifact_digests","index_digest"],
+    "comparison": "Only quality-gate-passing candidates enter the Pareto comparison. Compare accuracy against p95 latency, peak RAM/VRAM and index capacity. Search-only, generation-only and hybrid configurations remain distinct arms."
+  },
+  "performance_thresholds": {
+    "latency_p50_seconds_max": null,
+    "latency_p95_seconds_max": null,
+    "index_build_seconds_max": null,
+    "index_update_seconds_max": null,
+    "peak_ram_bytes_max": null,
+    "peak_vram_bytes_max": null,
+    "index_capacity_bytes_max": null,
+    "status": "not approved",
+    "reason": "Numeric performance budgets must be set from dev baseline measurements and independently preregistered before any test144 access. No unsupported numeric target is introduced."
+  },
+  "operational_admission_is_not_performance_acceptance": {
+    "qwen_0_6b_cpu_fp32_min_available_ram_bytes": 6120513720,
+    "disk_minimum_bytes_for_native_preflight": 1073741824,
+    "cpu_and_gpu_preflight": "separate per-attempt operational admission; not a product latency or quality target",
+    "current_resource_snapshot":"docs/evidence/g0-runtime-resource-snapshot-20261206T005209Z.json",
+    "candidate_hardware_not_frozen": {"cpu":"AMD Ryzen 7 3700X","ram_total_bytes":34282315776,"gpu":"NVIDIA GeForce RTX 2070 SUPER","vram_bytes":8589934592,"os":"Windows 11 + WSL2 Ubuntu"},
+    "current_inference_admitted": false
+  },
+  "historical_measurements": {
+    "exploratory_records_exist": true,
+    "references": ["docs/SLICE_N.md","docs/SLICE_O.md"],
+    "formal_measurement_count": 0,
+    "counted_as_formal_baseline": false,
+    "reason": "Historical limited-query, single-process, partial-stage and resource-refusal evidence does not satisfy the fixed cold20/warm-all-test3 protocol."
+  },
+  "current_execution": {
+    "model_inference_executed": false,
+    "benchmark_executed": false,
+    "formal_performance_measurements": 0,
+    "test144_accessed": false,
+    "synthetic_tests_counted_as_measurements": false
+  },
+  "admission": {
+    "gold0": true,
+    "gold_set_count": 0,
+    "freeze": false,
+    "freeze_allowed": false,
+    "formal_gate": false,
+    "formal_g0_accepted": false
+  }
+}

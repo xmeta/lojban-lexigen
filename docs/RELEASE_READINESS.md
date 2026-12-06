@@ -8,7 +8,7 @@
 
 v1 SHA `3d6c18c768600eef2d779881443996562dc9004b4813a44b9cf460b5c24d23b8`、v2で旧原本固定・crate前後checksum・LLG/Qwen宣言照合を追加。v2 SHA `6f02cb2497b1220e331c9ee1bd4a91192c6b6f48ef34eeee5268dcf5407fa90e`、runner `a9e36242431d25eca323978eccecedecc8dc0da3b9c3a785de8ad1b120c3ad0a`。local-only、self-test1/1。アーカイブ・辞書・モデル本体を公開しない。
 
-LLG public_domain宣言は固定SHA一致。Qwen 0.6B/1.7B LICENSE固定git blob一致（両SHA256 `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e`）。4B未取得。Bekko a8m/a25mのローカルruntimeディレクトリにはLICENSE/READMEなし、モデルカードの宣言と実際の再配布条件の結合が必要。コミュニティ辞書の取得条件・帰属・個人情報除外、参照実装・CLLの版/範囲、各権利者の確認は継続。main Lツリーにproject LICENSEなし、Cargo publish=false。所有者によるコードライセンス決定なしに配布しない。許諾を推定して付与しない。
+LLG public_domain宣言は固定SHA一致。Qwen 0.6B/1.7B LICENSE固定git blob一致（両SHA256 `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e`）。4B未取得。Bekko a8m/a25mのローカルruntimeディレクトリにはLICENSE/READMEなし、モデルカードの宣言と実際の再配布条件の結合が必要。コミュニティ辞書の取得条件・帰属・個人情報除外、参照実装・CLLの版/範囲を公開証拠だけで確認する。権利者への問い合わせは行わず、不明な権利は未確定のまま残す。main Lツリーにproject LICENSEなし、Cargo publish=false。所有者によるコードライセンス決定なしに配布しない。許諾を推定して付与しない。
 
 ## オフライン実行候補の準備
 
@@ -106,3 +106,30 @@ Still required before release: project-owner root LICENSE and publication scope;
 Unchanged acceptance metrics: actual archive/RECORD/NOTICE audit 0/35; local execution authorization 0/35; redistribution authorization 0/35; gold0=true (0 gold rows); freeze=false; formal_gate=false; formal_g0_accepted=false. Issues #1 and #65 remain OPEN/BLOCKED.
 
 CI safety note: the existing NumPy wheel install/reference-test step is now fail-closed and skipped while execution authorization is 0/35. The two new audit tools are syntax-checked by CI. Any resulting CI success must disclose the intentional NumPy test skip; it must not be described as 135/135 executed steps or as native runtime acceptance.
+
+
+## G0 evidence update — 2026-12-06 (public evidence only)
+
+Status remains BLOCKED; this is not a G0 or v0.1 acceptance.
+
+- SymPy 1.14.0 AUTHORS is fixed at commit `16fa855354eb7bcabd3fe10993841e03b1382692` / blob `1062f3bf743c0a37bcde05b1afc1ba5e98a95822` / SHA256 `82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d`. It is an attribution roster, not a standalone grant.
+- The final Python 1.6 CNRI license handle 1895.22/1012 is now identified and its public HTML bytes SHA256 is recorded. The exact final CPython source revision and regex inherited-code mapping remain unresolved; beta and 1.6.1 SPDX texts are not substituted.
+- NumPy OpenBLAS gitlink revisions and GCC/libquadmath notice boundaries, plus PyTorch dynamic LICENSE aggregation and vendor notice limitations, are documented. None proves the exact locked wheel's built or linked contents.
+- Runtime defaults to lexical-only (no generation or embedding model). Qwen3 generation and Bekko embedding are explicit optional profiles. Model/tokenizer/ONNX payloads were not acquired or executed. Bekko ONNX Runtime is missing from the fixed 35-wheel candidate lock.
+- Static dependency analysis: Rust 49 nodes / 75 edges, four direct dependencies, SQLite bundled feature requested. Python 35 wheel candidates, three historical required package names missing. Selected target/feature/runtime closure, native linkage and actual SBOM remain unknown.
+- Formal performance contract preserves all quality thresholds, 240 concept groups, dev96/test144, cold20/warm3 and paired bootstrap 10,000. No numeric p50/p95 target is approved before a dev baseline and independent preregistration.
+- Current resource snapshot (2026-12-06 00:52:09 UTC): Windows available RAM 4,485,341,184 B; WSL 3,964,063,744 B; Qwen 0.6B admission requirement 6,120,513,720 B. No inference/benchmark ran and no process was stopped.
+
+No rights-holder, publisher or maintainer was contacted; no email or permission-request materials were prepared. Unknown rights remain unknown. Wheel archive audit, execution and redistribution remain 0/35; formal independent crypto verification remains 0 (conditional mathematical checks 15/15).
+
+## G0 validator hardening and Python source census (2026-12-06)
+
+The PR #79 remediation adds a second, canonical JSON identity layer to the raw SHA-256 pins for ten fixed evidence documents. Duplicate JSON keys and non-finite values are rejected. The validator recomputes canonical hashes after parsing, so unknown-field insertion and in-memory evidence mutation fail closed. The workflow pins the exact SHA-256 of the validator, dependency analyzer, AST inventory generator and independent test harness.
+
+The complete GitHub main tree at `e3570bf2991884792cea2e0818e702121c6193b7` is retained as `g0-python-manifest-tree-20261206.json`. Its 229 entries / 221 blobs reconstruct root tree SHA `0e023ec10b521805838957179a24d9f02b72f4f5`; the recursive API result was not truncated. None of the 21 bounded Python manifest patterns matched. The inventory generator parses exactly three pinned public Python files and reproduces 87 AST import rows. This does not establish a selected Python dependency closure.
+
+The five-package source-linkage delta fixes 25 public source path pins across five exact upstream revisions; all 25 matched the corresponding complete, non-truncated upstream Git trees. PyPI filename/digest/size metadata is separately bound to the fixed wheel ledger for four packages; torch retains its official CPU-index metadata boundary. These observations do not attest the wheel's actual build checkout, source material, archive notices, execution permission or redistribution permission.
+
+Local stdlib results: import inventory 8/8, dependency graph 7/7, runtime validator 42/42, independent semantic mutation tests 23/23, integrated evidence PASS. CI run 47608633959 completed with 139 successful steps and 1 intentional skip (NumPy reference install/self-tests; rights gate). CI fetches fixed main commit `e3570bf2991884792cea2e0818e702121c6193b7` and verifies all 18 runtime source blob/SHA256 pins from that immutable revision via `git show`; modified PR checkout docs are not compared against historical source pins. Local snapshot has no resolvable Git HEAD and is not used as source-pin acceptance evidence.
+
+No new runtime, model, dictionary, wheel or private asset was acquired or executed. No rights-holder was contacted. Keep all eight G0 gates blocked until their separate evidence is complete; wheel archive notice/execution/redistribution remain 0/35, formal independent crypto 0, formal performance measurements 0, gold_set_count=0 and freeze/formal acceptance false.

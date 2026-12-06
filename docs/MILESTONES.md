@@ -67,3 +67,20 @@ G0 (#65) remains OPEN/BLOCKED. New evidence:
 These results improve public evidence and owner targeting only. They do not satisfy rights, actual archive/RECORD/NOTICE audit, dependency closure, common dictionary comparison, native inference, genuine performance, or release acceptance. Keep #1 and #65 OPEN, all existing G0 external blockers, gold0, freeze=false, and formal gate=false. The tracker remains Issue-based; no native GitHub Milestone API operation is claimed.
 
 CI安全措置: Rust baseline workflowのNumPy wheel download/install/reference-test stepを権利ゲート未達の間fail-closedでskipし、新しい監査ツール2本をpy_compile対象に追加した。CI成功時もNumPy runtime self-testのskipを明示し、実行受入に数えない。
+
+
+### G0観測更新（2026-12-06）
+
+- #65の8ゲートを `docs/evidence/g0-residual-gates-20261206.json` に機械可読で整理。権利・Project License・private Rust・辞書・モデル・依存/SBOM・common snapshot・runtime/performanceを全てBLOCKEDとして保持。
+- 新規権利補完はSymPy AUTHORS、CPython final 1.6 CNRI原文、NumPy/Torch native build/notice境界。source evidenceとwheel artifact inclusion/rightsを分離。
+- 静的依存グラフと実使用runtime profiles、性能測定契約を追加。CIで正負テストとevidence/source pin照合を行う。実build/link/runtime/SBOM/性能測定は未実施。
+- 権利者への問い合わせは行わない。公開証拠で確定できない権利は未確定のまま残す。
+- #1/#65 OPEN/BLOCKED、35 wheel archive/execution/redistribution各0/35、formal crypto0、gold0=true/0 rows、freeze=false、formal gate=falseを維持。ネイティブGitHub Milestone作成済みとは主張しない。
+
+### G0 validator remediation・manifest/source evidence update（2026-12-06）
+
+- 11件の独立査読mutationに対する意味検証と独立regression harnessを追加。ローカル結果はvalidator 39/39、独立mutation 18/18、依存graph 7/7、AST inventory 8/8。GitHub CIの成功は別途確認する。
+- 10固定JSONのraw/canonical SHA pin、strict JSON、unknown-field/in-memory mutation拒否、validator/source code SHA pinを追加。
+- 固定main tree 229 entries/221 blobsを完全保存し、Git tree root SHA `0e023ec10b521805838957179a24d9f02b72f4f5`を再構築。21 manifest patternsの一致0件。3 source filesから87 AST import rowsを再生成。
+- 5 packageの25 public source path pinsは、各固定revisionの完全Git treeと全件一致。ただしwheel build provenance、archive notice、execution/redistribution rightsには昇格しない。
+- #65はOPEN/BLOCKEDを維持。8ゲート全てBLOCKED、35 wheel archive/execution/redistribution各0/35、formal crypto0、formal performance0、gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false。#1もOPENのまま。
