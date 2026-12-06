@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "observed_date_utc": "2026-12-06",
+  "scope": "Public release-history text and bounded Git ref observations only; not historical code or archive provenance",
+  "baseline": {
+    "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
+    "sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf",
+    "git_blob_sha1": "7737e84e2653cd99af8a53fc10c86bd42aa4b520",
+    "final_license_handle": "1895.22/1012",
+    "final_license_sha256": "abc40470f410dbf1c1fced102dcea160d203c21e8d6501e6d83a5dd65b95eff7"
+  },
+  "publisher_sources": {
+    "repository": "python/peps",
+    "revision": "11c90dd248b4d144a8ded297c40d14685087730f",
+    "tree_sha1": "13af7f7474ce06606b91743d7b427bc10e9124c6",
+    "files": [
+      {
+        "path": "peps/pep-0160.rst",
+        "bytes": 2076,
+        "sha256": "5dee42d42efa31a4b29e9a1e1359b38f63c579b9382f47460f444520327d1f78",
+        "git_blob_sha1": "2ca796fe4ee1143e422c79278f993460223d2e31"
+      },
+      {
+        "path": "release_management/python-releases.toml",
+        "bytes": 67852,
+        "sha256": "ea258a1e2444444e0fbea756fb103526fe160051a0e32f4c10891a689d9d0d39",
+        "git_blob_sha1": "0c00d9f5dc49f26450716c4ab80eb91173f0d7af"
+      }
+    ],
+    "raw_public_text_rehashed_and_git_blobs_matched": true,
+    "raw_public_text_persisted": false
+  },
+  "historical_release": {
+    "release": "1.6",
+    "final_release_date": "2000-09-05",
+    "development_branch_root_date": "2000-05-16",
+    "historical_vcs": "CVS",
+    "final_tag": "release16",
+    "beta_tag": "r16b1",
+    "current_release_registry_branch": "",
+    "registry_reports_no_branch_or_tag": true
+  },
+  "bounded_current_ref_observations": {
+    "repository": "python/cpython",
+    "method": "GitHub REST exact GET; 404 observations, not an exhaustive historical search",
+    "refs": [
+      {"ref": "refs/tags/release16", "http_status": 404},
+      {"ref": "refs/heads/release16", "http_status": 404},
+      {"ref": "refs/tags/r16b1", "http_status": 404}
+    ]
+  },
+  "historical_git_revision": null,
+  "historical_revision_verified": false,
+  "regex_inherited_code_mapping_verified": false,
+  "archive_notice_verified": false,
+  "source_archive_accessed": false,
+  "wheel_payload_accessed": false,
+  "execution_authorized": false,
+  "redistribution_authorized": false,
+  "formal_g0_accepted": false
+}

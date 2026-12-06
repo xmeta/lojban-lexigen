@@ -46,6 +46,10 @@ jobs:
               "tools/test_g0_measurement_plan_preflight.py": "26cdf260b8aef8a9c12b566bc4b41eec4e9f7e3609cf55211d282e2fd90da24e",
               "tools/g0_selected_closure_receipt.py": "d25e1558a23c504f48da5fe6a5ff951fc13a51235a588411c6c969b3cef54347",
               "tools/test_g0_selected_closure_receipt.py": "67c3bbe8eb5985e431ff6248598de20e05527afbb707579e7dc1f4a149047cb9",
+              "tools/g0_selected_closure_semantics.py": "87deac9f391958ed4fbbee8e800940603396fd3f2db7eece8465b1b22325d63e",
+              "tools/test_g0_selected_closure_semantics.py": "88bdfa29b5b8462fae1da57261281b1ea34fe74984c71097918dc54a26d94be4",
+              "tools/verify_g0_cpython16_historical_ref.py": "fe8db4ca7fd8bedf9d753b6da510da9e1e499f7e3fe41f814240722b94661066",
+              "tools/test_g0_cpython16_historical_ref.py": "07110f5f4c35c93a48ffd2225060a4ac22dd00f45cc70fecd96597931582a5df",
               "tools/preflight_approval_trust_v2.py": "ef03ef5ce23d5d190e7320365797da375e62a92b94c7cabc385ef742e4ce0e96",
               "tools/test_preflight_approval_trust_v2.py": "1a31dd404b39911d0f35144e0df6db55b07584cf33e491e5d928d0d61c788de4",
               "tools/g0_selected_answer_preflight.py": "f13117658e8efddc86ca7b4e0a1fd0acef54304d56434fcf0513cd0162a94368",
@@ -248,6 +252,10 @@ jobs:
           python3 -B -S tools/test_g0_selected_answer_preflight.py
           python3 -B -S tools/g0_selected_closure_receipt.py --check-source-pins
           python3 -B -S tools/test_g0_selected_closure_receipt.py
+          python3 -B -S tools/test_g0_selected_closure_semantics.py
+          python3 -B -S tools/g0_selected_closure_semantics.py --help
+          python3 -B -S tools/verify_g0_cpython16_historical_ref.py
+          python3 -B -S tools/test_g0_cpython16_historical_ref.py
       - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
         run: |
           set -euo pipefail
