@@ -159,6 +159,40 @@ class IndependentAcceptanceTests(unittest.TestCase):
             "git", "show", f"{g0.MAIN}:docs/RELEASE_READINESS.md"])
 
 
+    def test_supplemental_ref_census_and_hash(self):
+        for key in g0.EXTRA_RESIDUAL_REFS:
+            with self.subTest(key=key):
+                missing = self.mutated(lambda x: x["residual"]["evidence_files"].pop(key))
+                with self.assertRaisesRegex(ValueError, "reference census"):
+                    g0.validate_residual(missing["residual"], missing)
+                changed = self.mutated(lambda x: x["residual"]["evidence_files"][key].update(sha256="0"*64))
+                with self.assertRaisesRegex(ValueError, "path/SHA binding"):
+                    g0.validate_residual(changed["residual"], changed)
+                changed_blob = self.mutated(lambda x: x["residual"]["evidence_files"][key].update(git_blob_sha1="0"*40))
+                with self.assertRaisesRegex(ValueError, "Git blob binding"):
+                    g0.validate_residual(changed_blob["residual"], changed_blob)
+
+    def test_supplemental_file_bytes_and_missing(self):
+        self.assertEqual(g0.validate_supplemental_files(self.docs["residual"]), 4)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative, _, _ in g0.EXTRA_RESIDUAL_REFS.values():
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(g0.ROOT / relative, target)
+            self.assertEqual(g0.validate_supplemental_files(self.docs["residual"], root), 4)
+            for relative, _, _ in g0.EXTRA_RESIDUAL_REFS.values():
+                target = root / relative
+                original = target.read_bytes()
+                target.write_bytes(original + b" ")
+                with self.assertRaisesRegex(ValueError, "supplemental evidence bytes"):
+                    g0.validate_supplemental_files(self.docs["residual"], root)
+                target.unlink()
+                with self.assertRaisesRegex(ValueError, "file missing or invalid"):
+                    g0.validate_supplemental_files(self.docs["residual"], root)
+                target.write_bytes(original)
+
+
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(IndependentAcceptanceTests)
     raise SystemExit(0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1)

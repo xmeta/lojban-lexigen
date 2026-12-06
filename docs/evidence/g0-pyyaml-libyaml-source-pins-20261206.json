@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "baseline": "cde76f57e57692820c5d61c2e1ed7d927ffd21b1",
+  "scope": "Public source pins only; no source bytes retained in deliverables.",
+  "lock": {
+    "filename": "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+    "bytes": 807870
+  },
+  "pyyaml_candidate": "49790e73684bebad1df05ef8d828fa12f685bffb",
+  "pyyaml_tree": "cc3c38cf19e65d75cecde7f40e0144813e480ce1",
+  "libyaml": {
+    "default_ref": "0.2.5",
+    "tag_object": "65d19898a301b817261003b00d1dcef00895a7b4",
+    "observed_commit": "2c891fc7a770e8ba2fec34fc6b545c672beb37e6",
+    "tag_verified": false,
+    "tag_verification_reason": "unsigned",
+    "source_license_classification": "MIT-style"
+  },
+  "sources": [
+    {
+      "repository": "yaml/pyyaml",
+      "revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+      "path": ".github/workflows/ci.yaml",
+      "blob": "06c033e634f04f6364e40d34fc9e229468b1ce9b",
+      "bytes": 24890,
+      "sha256": "5004399ff14a6683eb02e45882fc3ffc5e4d6b8bb78f5496a26269fe67dd6ea8"
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+      "path": "packaging/build/libyaml.sh",
+      "blob": "74957cfb45f4d9bfd48785c0987cf5ec79a5059e",
+      "bytes": 1208,
+      "sha256": "8ca31fdc0d246ddc2fd050bdf15d385844d723b9bd4363d56ee89ef4af5fa118"
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+      "path": "packaging/_pyyaml_pep517.py",
+      "blob": "5f390266320a5eb6c3c8314b218dc7a1652645cc",
+      "bytes": 1149,
+      "sha256": "eb8e054c96cf10ec659e9d88fe7c9b9950ce1cd10c570a8ba77c05d4b7491c45"
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+      "path": "pyproject.toml",
+      "blob": "00ce069c6f896d8a7d42af6c9ec24b364c7f9d47",
+      "bytes": 240,
+      "sha256": "ed2365bda4f2d4d1a7195dc63411fcfe0b69d923454b356fc597815aa9747f68"
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "revision": "49790e73684bebad1df05ef8d828fa12f685bffb",
+      "path": "setup.py",
+      "blob": "098bacbe98dfad235ea80a187cd7239b4354c3e7",
+      "bytes": 12364,
+      "sha256": "8c64fd68b39ea04cc37ffea4a770579c966e8d8c845246144b0b6f18fc836edd"
+    },
+    {
+      "repository": "yaml/libyaml",
+      "revision": "2c891fc7a770e8ba2fec34fc6b545c672beb37e6",
+      "path": "License",
+      "blob": "3d82c281ee8ceb45368153139f5935bd8d39c816",
+      "bytes": 1101,
+      "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29"
+    },
+    {
+      "repository": "yaml/libyaml",
+      "revision": "2c891fc7a770e8ba2fec34fc6b545c672beb37e6",
+      "path": "configure.ac",
+      "blob": "92426f04ec4347da5061927d2e9b3ad5442bb736",
+      "bytes": 2292,
+      "sha256": "697009f2d6989fc94a1331b2ee52ee9bc5d4599f419e13cc35ed93451fce1fda"
+    }
+  ],
+  "findings": [
+    "Workflow dispatch permits override of LIBYAML_REPO and LIBYAML_REF; default tag is not an immutable material pin.",
+    "Linux cache key includes platform, architecture and ref, not repository, resolved commit or image digest; cache hit skips rebuilding.",
+    "Linux cp312 x86_64 manylinux2014 is a declared matrix entry; redundant jobs can be omitted. Recipe forces Cython and LibYAML, passes local include/library directories, and builds LibYAML with --enable-shared=no --with-pic. This indicates static-link intent, not observed binary linkage.",
+    "PEP517 bridge exposes config settings; setup.py declares yaml._yaml extension linked to library yaml. Build tool versions and container identities are not all immutable.",
+    "LibYAML default tag currently resolves through unsigned annotated tag to candidate commit; configure.ac declares 0.2.5; separate License notice must be considered."
+  ],
+  "remaining": [
+    "Actual producer workflow run, inputs/cache contents, resolved source revisions and build image/toolchain digests are not authenticated to locked wheel.",
+    "Actual static/dynamic link, native inclusion, complete license/notice contents and artifact-specific rights remain unknown."
+  ],
+  "actual_build_verified": false,
+  "actual_native_inclusion_verified": false,
+  "archive_notice_audit": "0/35",
+  "execution_permission": "0/35",
+  "redistribution_permission": "0/35",
+  "formal_g0_accepted": false
+}

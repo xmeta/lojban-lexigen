@@ -168,3 +168,7 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 ### G0 Torch候補vendorとモデルartifact公開metadata（2026-12-06）
 
 Torch候補固定source treeの直下35 gitlinks・ideep内1 nested gitlink・12 source pin（うち8 license、4 recipe/config）を既存RC evidenceと結合。実際の選択、system/vendor判別、生成notice、native link、producer materialsおよびwheel inclusionは未検証。Qwen 3候補・Bekko 2候補の固定revision tree metadataは97 entries、既存runtimeの設定済み33 file/license参照とsize/blobまたはLFS metadata digestを照合。API応答metadataは実payload bytes・conversion/training lineage・利用権の証明ではない。stdlib-only offline verifier 13+17試験を追加。収集器は公開tree APIのみ（CIでは起動しない）。全G0 gate BLOCKED、実archive通知監査・実行/再配布許諾0/35、正式独立暗号検証0を維持。
+
+### G0 補足証拠とWindows資源観測の台帳結合（2026-12-06）
+
+PyYAML候補の固定revisionとLibYAML 0.2.5候補（unsigned tag）の公開source 7件をblob/SHA256で固定。静的リンクのrecipe intentと実際のwheel build/cache inputs・native inclusion・生成noticeを区別する。Windowsのみ08:15:09 UTCに空きRAM 1744121856 bytesを観測し、既存3 GiB非LLM条件・Qwen 0.6B CPU見積条件とも未達。WSL未観測、実推論・正式性能測定なし。残存ゲート台帳にTorch vendor、model metadata、PyYAML source、host observationの4件を追加し、実ファイルSHA256/Git blob照合を必須化。stdlib試験13+12、runtime 42、mutation 25を追加・維持。全8 gate BLOCKED、archive/execution/redistribution 0/35、formal independent crypto 0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。新しい性能予算・実行・配布権限を設定しない。
