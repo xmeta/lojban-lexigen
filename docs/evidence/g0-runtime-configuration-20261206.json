@@ -22,6 +22,26 @@
     {"path":"docs/evidence/g0-fixed-wheel-lock-projection.json","git_blob_sha1":"ad47128799ef401dd03431ccbf57529a9d7ee4b2","raw_sha256":"861c570fa84bfe2fd6100f8aeb376472ccc391f963c4df2403c629245484bf48"},
     {"path":"docs/ARCHITECTURE.md","git_blob_sha1":"cadff1cf391b43ea0f317af8f55d17a7ffb6e2fc","raw_sha256":"9d763952b53401a40d016177e7cdd164c81c3d84e0cdc6f01e738f169d882db0"}
   ],
+  "dependency_source_linkage": {
+    "evidence": {
+      "path": "docs/evidence/g0-hf-torch-source-linkage-delta-20261206.json",
+      "sha256": "b622bc6c73c13480c9caa3774ab5ea732eb69c102ef731d0fe66ca150c028382",
+      "git_blob_sha1": "2a95e866959ebded0ba71b2c937eeefaf2eedbd5"
+    },
+    "qwen_generation": {
+      "runtime_roots": ["torch", "transformers", "safetensors", "tokenizers"],
+      "prepare_only": ["huggingface_hub"],
+      "optional_transfer_accelerator": ["hf_xet"],
+      "source_candidate_revisions_pinned": ["torch", "safetensors", "tokenizers", "huggingface_hub", "hf_xet"],
+      "actual_selected_transitive_closure": null
+    },
+    "bekko_embedding": {
+      "runtime_roots": ["onnxruntime", "numpy", "tokenizers", "psutil"],
+      "onnxruntime_in_fixed_35_wheel_lock": false,
+      "actual_selected_transitive_closure": null
+    },
+    "interpretation": "Pinned upstream source candidates and PyPI/index metadata improve source linkage only; they do not prove the build checkout/run, artifact inclusion, selected target closure, runtime linkage, archive notices, execution permission or redistribution permission."
+  },
   "project_license": {
     "root_license_file_http_status": 404,
     "cargo_publish": false,
@@ -31,6 +51,8 @@
     "distribution_or_publication_authorized": false
   },
   "runtime_selection": {
+    "formal_v0_1_profile_selected": false,
+    "release_profile_status": "The implementation exposes lexical-only default plus optional generation/embedding profiles; no single release candidate arm is frozen.",
     "default_profile": {
       "profile_id": "lexical-only",
       "entrypoint": "tools/local_semantic.py run",
@@ -46,12 +68,21 @@
       "runtime": {
         "device": "cpu",
         "dtype": "float32",
+        "quantization": "none; FP32 inference path",
         "threads": 4,
         "seed": 20261204,
         "offline_environment": ["HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1"],
         "local_files_only": true,
         "trust_remote_code": false,
         "explicit_prepare_is_network_operation": true
+      },
+      "artifact_classification": {
+        "weights": "Safetensors model weights; payload not acquired or independently verified",
+        "tokenizer": "Separate common tokenizer.json, tokenizer_config.json, vocab.json and merges.txt source pins",
+        "embedding_model": "not part of the Qwen generation profile",
+        "conversion_artifact": "none identified in the selected runtime path",
+        "quantization_artifact": "none; no quantized model is selected by this FP32 path",
+        "training_data": "not identified or independently rights-verified by the pinned public runtime source evidence"
       },
       "common_tokenizer_and_license_files": {
         "LICENSE": {"bytes":11343,"git_blob_sha1":"6634c8cc3133b3848ec74b9f275acaaa1ea618ab","sha256":"832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e","declared_license":"Apache-2.0"},
@@ -79,6 +110,14 @@
       "selection": "Explicit --embedding-model a8m|a25m; requires --index; default remains unset",
       "entrypoints": ["tools/bekko_reference.py", "tools/sqlite_vectors.py", "tools/local_semantic.py"],
       "runtime": {"provider":"CPUExecutionProvider","dimensions":384,"max_length":512,"batch_size":1,"intra_op_threads":2,"inter_op_threads":1,"input_template":"identity (no prefix)","pooling":"attention-mask mean then L2 normalization"},
+      "artifact_classification": {
+        "model": "ONNX embedding model declared by each pinned model card; actual file not acquired or verified",
+        "tokenizer": "separate tokenizer.json declared by the public adapter; actual file not acquired or verified",
+        "base_model": "fine-tuned relation declared by model card; base-model rights chain unresolved",
+        "conversion": "ONNX conversion lineage not independently attested",
+        "quantization": "ONNX internal weight precision/quantization not established; runtime verifies FP32 hidden output only when strict FP32 mode is requested",
+        "training_data": "not identified or independently rights-verified by the pinned public model-card evidence"
+      },
       "tokenizer": {"sha256":"8bd47075711f75a143d1b78e01a41cc65c1c591b00d3cfeffc23db07adce1392","bytes":34363442},
       "candidates": [
         {"key":"a8m","repository":"hotchpotch/bekko-embedding-v1-a8m","revision":"c721113d59a1d91b447450324f51c4b3332c924a","model_file":"onnx/model.onnx","model_sha256":"96d8cc6199e96357b21b2fb12f6d7ffd2d4abc7b182fe94b5468fbd6dc819af7","model_bytes":130099079,"card_readme_blob_sha1":"b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109","card_readme_sha256":"4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42","declared_license":"MIT","base_model":"hotchpotch/bekko-embedding-v1-a8m-pt","base_model_relation":"finetune"},
@@ -121,6 +160,27 @@
     ],
     "cll_reference": {"version":"1.1","generated":"2016-08-26","use":"normative rules reference only; no verbatim book or example text included","rights_boundary":"CLL §1.8 copyright/license conditions retained; do not treat the entire book as public domain"},
     "community_fields_excluded": ["user","notes","gloss_keywords","place_keywords","score","rafsi","jargon","etymology","selmaho"],
+    "field_usage_boundary": {
+      "product_row_schema": ["source_id","sense_id","word","language","kind","gloss"],
+      "llg_gismu": {
+        "retained": ["word","English keyword","secondary gloss","definition"],
+        "gloss_mapping": "keyword, secondary gloss and definition are combined into one labeled gloss string",
+        "place_structures": "xN expressions remain text in gloss; not normalized into structured place roles",
+        "omitted": ["rafsi","classification/frequency","notes","original padding"],
+        "examples_retained": false
+      },
+      "llg_rafsi": {"use": "morphology input", "persisted_as_product_row": false},
+      "community_dictionary": {
+        "retained_source_fields": ["word","word_type","definition_id","definition"],
+        "definition_id_mapping": "source-local sense identity",
+        "omitted": ["user","notes","gloss_keywords","place_keywords","score","rafsi","jargon","etymology","selmaho"],
+        "structured_place_data_retained": false,
+        "examples_retained": false,
+        "free_text_personal_information_risk": "not proven absent from source definition text"
+      },
+      "manifest_provenance_fields": ["schema_version","sha256","row_count","source_id","language","canonical_url","revision","license_status"],
+      "examples": "No source examples are imported into the product row schema. Model-produced examples are proposals, not verified corpus facts."
+    },
     "common_snapshot_comparison": {"actual_comparison": null,"status":"not performed; no single authorized identical raw source snapshot available for both arms"},
     "raw_dictionary_accessed_in_this_task": false
   },
