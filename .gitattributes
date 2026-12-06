@@ -6,3 +6,5 @@ docs/evidence/g0-pep658-dependency-declarations-20261206.json text eol=lf
 docs/evidence/g0-dictionary-field-rights-boundary-20261206.json text eol=lf
 docs/evidence/g0-numpy-native-source-pins-20261206.json text eol=lf
 docs/evidence/g0-torch-rc-public-metadata-20261206.json text eol=lf
+docs/evidence/g0-torch-native-vendor-pins-20261206.json text eol=lf
+docs/evidence/g0-model-artifact-metadata-20261206.json text eol=lf
