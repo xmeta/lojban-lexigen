@@ -44,6 +44,8 @@ jobs:
               "tools/test_g0_measurement_plan_preflight.py": "26cdf260b8aef8a9c12b566bc4b41eec4e9f7e3609cf55211d282e2fd90da24e",
               "tools/g0_selected_closure_receipt.py": "d25e1558a23c504f48da5fe6a5ff951fc13a51235a588411c6c969b3cef54347",
               "tools/test_g0_selected_closure_receipt.py": "67c3bbe8eb5985e431ff6248598de20e05527afbb707579e7dc1f4a149047cb9",
+              "tools/preflight_approval_trust_v2.py": "ef03ef5ce23d5d190e7320365797da375e62a92b94c7cabc385ef742e4ce0e96",
+              "tools/test_preflight_approval_trust_v2.py": "1a31dd404b39911d0f35144e0df6db55b07584cf33e491e5d928d0d61c788de4",
           }
           for path, expected in pins.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -254,6 +256,8 @@ jobs:
           python3 -B -S tools/test_product_user_lifecycle_v2.py
           python3 -B -S tools/test_verify_product_user_chain_v2.py
           python3 -B -S tools/verify_product_user_chain_v2.py --help
+          python3 -B -S tools/test_preflight_approval_trust_v2.py
+          python3 -B -S tools/preflight_approval_trust_v2.py --help
           python3 -B -S -c 'import sys; sys.path.insert(0,"tools"); import product_user_lifecycle_v2 as v; assert len(v.sources()) == 28'
           bash -n tools/product_user_lifecycle_v2.sh
       - name: NumPy reference self-tests (G0 wheel-rights gate)
