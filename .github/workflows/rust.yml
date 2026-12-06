@@ -396,6 +396,12 @@ jobs:
           python3 -I -B -S tools/test_g0_synthetic_normalization_lineage_v1.py
           python3 -I -B -S tools/g0_synthetic_normalization_lineage_v1.py --fixture ja
           python3 -I -B -S tools/g0_synthetic_normalization_lineage_v1.py --fixture en
+      - name: G0 joint synthetic projection and normalization lineage v3
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'c3fff30150170b24a25c4d746cf339bf460b7b387aabad7aca3409789f0fda3b  tools/g0_synthetic_joint_lineage_v3.py' '34fdb0c5a25dc86abbf038df462273c3adcd870ff88b47e5c31561356e4f490f  tools/test_g0_synthetic_joint_lineage_v3.py' | sha256sum -c -
+          python3 -I -B -S tools/test_g0_synthetic_joint_lineage_v3.py
+          python3 -I -B -S tools/g0_synthetic_joint_lineage_v3.py --fixture
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
