@@ -19,9 +19,12 @@ jobs:
           from pathlib import Path
 
           pins = {
-              "tools/verify_g0_runtime_acceptance.py": "3fdbe364154878539a944e416bf8a24889e6f9b642180faf9c28617f5edfaf7f",
+              "tools/verify_g0_runtime_acceptance.py": "6b1e1eaf7ae9b7a4c0ae8eacd26c33d70c1071896c89793e14c8ade47c281e3f",
               "tools/g0_pep658_dependency_evidence.py": "c56c1ce69d3a718ac5cd00a71522e99e91e3efc80736c5f6364622710f25076f",
               "tools/test_g0_pep658_dependency_evidence.py": "4f65da56c869f2ad450010a315b9bd50881c5b558de48b64a13aaf8e64b66422",
+              "tools/verify_g0_numpy_native_source_pins.py": "edae3500f1d627c914df0d62aa1d7eeb72175a31d1638530b3794a20ed7254c0",
+              "tools/verify_g0_torch_rc_public_metadata.py": "c4d0aafd48e9bec94aeecbc5740804ac4beae26e86e8d86b2fb10fe8b9d49b6f",
+              "tools/test_g0_torch_rc_public_metadata.py": "aa0ff3e096c62175e4f3983aaa133498efaf986157f4561c5bb05d53fb0acb0d",
               "tools/verify_g0_dictionary_field_rights_boundary.py": "91c91b7e8ba42eb5a4c2030cc56f79db7dfa7729db05ee72de3a81429495fc25",
               "tools/g0_selected_dependency_graph.py": "4921e4e7e8e117374ea16aef533b861b1ed0e34237e4d1742a2ff452b78b7a1d",
               "tools/g0_python_import_inventory.py": "8ba1dd7d8cbc08bf82bd61c5fc93ae35e95fbb87e5b42c63c3965b318dcdb54b",
@@ -201,6 +204,10 @@ jobs:
           python3 -B -S tools/test_g0_pep658_dependency_evidence.py
           python3 -B -S tools/verify_g0_dictionary_field_rights_boundary.py
           python3 -B -S tools/verify_g0_dictionary_field_rights_boundary.py --self-test
+          python3 -B -S tools/verify_g0_numpy_native_source_pins.py
+          python3 -B -S tools/verify_g0_numpy_native_source_pins.py --self-test
+          python3 -B -S tools/verify_g0_torch_rc_public_metadata.py
+          python3 -B -S tools/test_g0_torch_rc_public_metadata.py
       - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
         run: |
           set -euo pipefail

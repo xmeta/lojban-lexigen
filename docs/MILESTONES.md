@@ -97,3 +97,9 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 - 固定35 wheel候補の公開PEP658 `.metadata` sidecarを35/35既存SHA-256と照合（合計447967 bytes）。Requires-Distはマーカーなし・直接参照なし41件、条件付き/直接参照分類703件。41件の依存先名称は全て候補lockに存在するが、バージョン制約・マーカー・extras・選択済み実行閉包・native link/SBOMは未確定。歴史的不足名3件の記録を維持。実wheelは未取得・未展開・未実行。`docs/evidence/g0-pep658-dependency-declarations-20261206.json`、stdlib verifier、18試験。
 - 公開コード・メタデータ6件から、既存normalizerの4保持フィールド、比較schemaの13フィールド、上流のuserを含む14フィールドを固定。追加9フィールドの目的別権利・プライバシー証拠は未確認。辞書実データは未取得。歴史的local-useは比較・再配布許諾ではない。`docs/evidence/g0-dictionary-field-rights-boundary-20261206.json`、stdlib verifier、9試験。共通原本比較は未実施。
 - G0 8ゲートはBLOCKED。正式受入・品質評価・権利・gold・freezeは変更なし。
+
+## G0 native wheel公開証拠の追補（2026-12-06）
+
+- NumPy/OpenBLAS/LAPACK/GCC等の候補公開原文11件を固定revision・Git blob・SHA256で照合し、`docs/evidence/g0-numpy-native-source-pins-20261206.json` にpin/観測のみ記録（SHA256 `990cf3e0e5cdfcb3b9c825d85380e4ee4e3d848f77a165262f94c9bd5fdeb5cf`）。第三者source本文は転載せず、実コンパイラ・build image・依存artifact・native inclusion/link/noticeは未検証。GCC候補のヘッダとCOPYING.LIBの相違を保持する。
+- Torch候補RC run `23370825618`（head `70d99e998b4955e0049d13a98d77ae1b14db1f45`）のPython3.12 CPU build/test/upload job成功、RC/配布S3 HEADのpublisher checksum metadata 2/2が固定wheel digestに一致。3 endpoint Content-Length一致。RC object時刻はupload job内。`docs/evidence/g0-torch-rc-public-metadata-20261206.json`（SHA256 `19f357b2d69ad18de1b48bcf533dee96394f12b490a750fc917a327336e96425`）。upload step記録なし、actual artifact digest、署名付きbuild provenance、実promotion/checkout/materialsは未検証。HEADのみ・payload取得なし。ETagをSHA256証明としない。
+- 新規stdlib試験 NumPy 14/14、Torch 27/27、既存runtime 42/42・mutation 23/23成功。全8 G0 gate BLOCKED、archive/execution/redistribution 0/35、formal independent crypto 0、gold_set_count=0、freeze=false、freeze_allowed=false、formal_gate=false、formal_g0_accepted=false。実測・配布許可なし。
