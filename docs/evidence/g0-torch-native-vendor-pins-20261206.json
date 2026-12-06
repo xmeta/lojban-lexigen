@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "baseline": "68b531a2d7ee3622b75dbe84bbf16f4ec9b1c97d",
+  "scope": "Bounded public source candidate pins only; no third-party source text retained or redistributed.",
+  "torch_candidate": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+  "source_tree": "0d76530f7677c77a95e99ffd1d479ec0a09f0ea7",
+  "third_party_tree": "deb7238ef93bd10de709f1e4962c8eb8689f4258",
+  "direct_third_party_gitlinks": [
+    {
+      "path": "third_party/FP16",
+      "revision": "4dfe081cf6bcd15db339cf2680b9281b8451eeb3"
+    },
+    {
+      "path": "third_party/FXdiv",
+      "revision": "b408327ac2a15ec3e43352421954f5b1967701d1"
+    },
+    {
+      "path": "third_party/NNPACK",
+      "revision": "c07e3a0400713d546e0dea2d5466dd22ea389c73"
+    },
+    {
+      "path": "third_party/NVTX",
+      "revision": "3ebbc93ded7285963bff932c678fa367eb393ba6"
+    },
+    {
+      "path": "third_party/VulkanMemoryAllocator",
+      "revision": "1d8f600fd424278486eade7ed3e877c99f0846b1"
+    },
+    {
+      "path": "third_party/XNNPACK",
+      "revision": "51a0103656eff6fc9bfd39a4597923c4b542c883"
+    },
+    {
+      "path": "third_party/aiter",
+      "revision": "9a469a608b2c10b7157df573a38d31e5bf4038b4"
+    },
+    {
+      "path": "third_party/benchmark",
+      "revision": "299e5928955cc62af9968370293b916f5130916f"
+    },
+    {
+      "path": "third_party/composable_kernel",
+      "revision": "fcc9372c009c8e0a23fece77b582da83b04a654f"
+    },
+    {
+      "path": "third_party/cpp-httplib",
+      "revision": "bd95e67c234930cd6d6bb11309588c5462c63cec"
+    },
+    {
+      "path": "third_party/cpuinfo",
+      "revision": "f858c30bcb16f8effd5ff46996f0514539e17abc"
+    },
+    {
+      "path": "third_party/cudnn_frontend",
+      "revision": "b8c0656e6f6c84fc194f4d57329b55d609eff596"
+    },
+    {
+      "path": "third_party/cutlass",
+      "revision": "0d2b201e8c1c4a03efa6e9c468161916e2334725"
+    },
+    {
+      "path": "third_party/fbgemm",
+      "revision": "c246916f9e3804eacc3c95058e51cce02ae00fff"
+    },
+    {
+      "path": "third_party/flash-attention",
+      "revision": "e2743ab5b3803bb672b16437ba98a3b1d4576c50"
+    },
+    {
+      "path": "third_party/flatbuffers",
+      "revision": "a2cd1ea3b6d3fee220106b5fed3f7ce8da9eb757"
+    },
+    {
+      "path": "third_party/fmt",
+      "revision": "407c905e45ad75fc29bf0f9bb7c5c2fd3475976f"
+    },
+    {
+      "path": "third_party/gloo",
+      "revision": "3135b0b41b67dde590eef0938a0bf3d6238df5f7"
+    },
+    {
+      "path": "third_party/googletest",
+      "revision": "52eb8108c5bdec04579160ae17225d66034bd723"
+    },
+    {
+      "path": "third_party/ideep",
+      "revision": "8e7ddd65df95f13e41f0a40c820c5f35ae4a0ea3"
+    },
+    {
+      "path": "third_party/ittapi",
+      "revision": "0c57540822deb5dae43bef6c1cc9b3be4772a033"
+    },
+    {
+      "path": "third_party/kineto",
+      "revision": "7a731b6ae01cfc2b1fc75d83a91f84e682e43fd7"
+    },
+    {
+      "path": "third_party/kleidiai",
+      "revision": "d7770c89632329a9914ef1a90289917597639cbe"
+    },
+    {
+      "path": "third_party/mimalloc",
+      "revision": "048d969a1c5ee2fb89c226298f41ea38445546ef"
+    },
+    {
+      "path": "third_party/mslk",
+      "revision": "3d332d1c0c0ac7765852c97b3979c9ef913e037f"
+    },
+    {
+      "path": "third_party/nlohmann",
+      "revision": "55f93686c01528224f448c19128836e7df245f72"
+    },
+    {
+      "path": "third_party/onnx",
+      "revision": "e709452ef2bbc1d113faf678c24e6d3467696e83"
+    },
+    {
+      "path": "third_party/pocketfft",
+      "revision": "0fa0ef591e38c2758e3184c6c23e497b9f732ffa"
+    },
+    {
+      "path": "third_party/protobuf",
+      "revision": "d1eca4e4b421cd2997495c4b4e65cea6be4e9b8a"
+    },
+    {
+      "path": "third_party/psimd",
+      "revision": "072586a71b55b7f8c584153d223e95687148a900"
+    },
+    {
+      "path": "third_party/pthreadpool",
+      "revision": "4fe0e1e183925bf8cfa6aae24237e724a96479b8"
+    },
+    {
+      "path": "third_party/pybind11",
+      "revision": "f5fbe867d2d26e4a0a9177a51f6e568868ad3dc8"
+    },
+    {
+      "path": "third_party/python-peachpy",
+      "revision": "f45429b087dd7d5bc78bb40dc7cf06425c252d67"
+    },
+    {
+      "path": "third_party/sleef",
+      "revision": "5a1d179df9cf652951b59010a2d2075372d67f68"
+    },
+    {
+      "path": "third_party/tensorpipe",
+      "revision": "2b4cd91092d335a697416b2a3cb398283246849d"
+    }
+  ],
+  "nested_gitlink": {
+    "parent": "third_party/ideep",
+    "parent_tree": "21e023a40e2ae827d5aa042b825cc67c057e88fd",
+    "path": "mkl-dnn",
+    "revision": "f1d471933dc852f956fd05389f9313c7148783d5"
+  },
+  "sources": [
+    {
+      "repository": "pytorch/pytorch",
+      "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "path": ".gitmodules",
+      "blob": "27976038d49424da0d71961b222dd2982fdea395",
+      "bytes": 4761,
+      "sha256": "ccb097b2b5687af7c43b81ab250cf4fdc6e00b0663db54a9360d97ed907a30df",
+      "classification": "parent_gitmodules"
+    },
+    {
+      "repository": "pytorch/pytorch",
+      "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "path": "cmake/Dependencies.cmake",
+      "blob": "dac0d1f41c3bd2cc47c14b21a4e77f077e73fbfd",
+      "bytes": 63375,
+      "sha256": "3d365ea956da23cc2bbaa070e64c28c085f08069489e6dca58c4af6ccc128deb",
+      "classification": "conditional_build_recipe"
+    },
+    {
+      "repository": "pytorch/pytorch",
+      "revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "path": "CMakeLists.txt",
+      "blob": "188f08bb272f5d3d25706810c6245767b27ef87a",
+      "bytes": 56187,
+      "sha256": "9ddbecf663dbc0991905e12c0a18e0843b99c204fda9afcfbc583cbd4302564d",
+      "classification": "conditional_build_recipe"
+    },
+    {
+      "repository": "google/XNNPACK",
+      "revision": "51a0103656eff6fc9bfd39a4597923c4b542c883",
+      "path": "LICENSE",
+      "blob": "aa0e3666823dc336c360c27d8d10abf5efd9c252",
+      "bytes": 1560,
+      "sha256": "63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada",
+      "classification": "BSD-3-Clause-style"
+    },
+    {
+      "repository": "pytorch/cpuinfo",
+      "revision": "f858c30bcb16f8effd5ff46996f0514539e17abc",
+      "path": "LICENSE",
+      "blob": "3f9a4f020cec01f29e5b9dce6630e02d82f2118d",
+      "bytes": 1424,
+      "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70",
+      "classification": "BSD-2-Clause-style"
+    },
+    {
+      "repository": "pytorch/fbgemm",
+      "revision": "c246916f9e3804eacc3c95058e51cce02ae00fff",
+      "path": "LICENSE",
+      "blob": "1c8dd93e668d0fee72d84557dd239e5bfde52a6c",
+      "bytes": 1535,
+      "sha256": "12c2370ec32e78115dcd71ba22cdcb1297320fdc4ade81f798136d42357c58b8",
+      "classification": "BSD-3-Clause-style"
+    },
+    {
+      "repository": "pytorch/gloo",
+      "revision": "3135b0b41b67dde590eef0938a0bf3d6238df5f7",
+      "path": "LICENSE",
+      "blob": "221dd2a126789f1092239f05f9d1e976f12ea237",
+      "bytes": 1525,
+      "sha256": "2afbc572cf7f60888159bc2ca48ba58f8adec06682ae5de820d61449d1eeea81",
+      "classification": "BSD-3-Clause-style"
+    },
+    {
+      "repository": "shibatch/sleef",
+      "revision": "5a1d179df9cf652951b59010a2d2075372d67f68",
+      "path": "LICENSE.txt",
+      "blob": "36b7cd93cdfbac762f5be4c6ce276df2ea6305c2",
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "classification": "BSL-1.0"
+    },
+    {
+      "repository": "intel/ideep",
+      "revision": "8e7ddd65df95f13e41f0a40c820c5f35ae4a0ea3",
+      "path": "LICENSE",
+      "blob": "2956417a74d1013d7e83b15e2d8e42332db0a1d5",
+      "bytes": 1062,
+      "sha256": "a26add03107a53a605a89711b9b7dbd4f5dd668ae193a912e01a879366a23b0e",
+      "classification": "MIT-style"
+    },
+    {
+      "repository": "Maratyszcza/pthreadpool",
+      "revision": "4fe0e1e183925bf8cfa6aae24237e724a96479b8",
+      "path": "LICENSE",
+      "blob": "27aa856e421b97959e3454523ce7108601f31677",
+      "bytes": 1378,
+      "sha256": "57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a",
+      "classification": "BSD-2-Clause-style"
+    },
+    {
+      "repository": "intel/ideep",
+      "revision": "8e7ddd65df95f13e41f0a40c820c5f35ae4a0ea3",
+      "path": ".gitmodules",
+      "blob": "49b42bf254aa54b51148a08b17c6c6774f83ddc0",
+      "bytes": 82,
+      "sha256": "f656ad15f441d51b16019d1ff781bde335508d66f034d59e61efd328f5fd18de",
+      "classification": "nested_gitmodules"
+    },
+    {
+      "repository": "uxlfoundation/oneDNN",
+      "revision": "f1d471933dc852f956fd05389f9313c7148783d5",
+      "path": "LICENSE",
+      "blob": "4de7f5cf14b3c9f8fbb74f6935ba826dd77cc8c1",
+      "bytes": 11607,
+      "sha256": "e9fc874fc09801b9acf3411ba72394098473704d832d713404b6c4861a086318",
+      "classification": "Apache-2.0"
+    }
+  ],
+  "limitations": [
+    "35 immediate third_party gitlinks are not a complete recursive vendor census; nested and tracked files can add dependencies.",
+    "Eight candidate license pins do not establish selected native build or full notices.",
+    "CMake defaults and conditional dependency recipes do not establish actual options, system vs vendored selections, or binary links.",
+    "Exact producer checkout, recursive materials, container/compiler digest, wheel contents, notice and rights remain unverified."
+  ],
+  "actual_build_verified": false,
+  "actual_native_inclusion_verified": false,
+  "formal_g0_accepted": false,
+  "archive_notice_audit": "0/35",
+  "execution_permission": "0/35",
+  "redistribution_permission": "0/35"
+}

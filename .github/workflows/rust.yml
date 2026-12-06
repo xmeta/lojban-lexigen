@@ -208,6 +208,10 @@ jobs:
           python3 -B -S tools/verify_g0_numpy_native_source_pins.py --self-test
           python3 -B -S tools/verify_g0_torch_rc_public_metadata.py
           python3 -B -S tools/test_g0_torch_rc_public_metadata.py
+          python3 -B -S tools/verify_g0_torch_native_vendor_pins.py
+          python3 -B -S tools/verify_g0_torch_native_vendor_pins.py --self-test
+          python3 -B -S tools/verify_g0_model_artifact_metadata.py
+          python3 -B -S tools/verify_g0_model_artifact_metadata.py --self-test
       - name: Product v2 nonexact dismissal and resolve receipts (synthetic only)
         run: |
           set -euo pipefail
