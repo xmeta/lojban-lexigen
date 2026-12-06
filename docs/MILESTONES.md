@@ -122,3 +122,11 @@ PR #79 は `cad0568b38a2af04c05571f0b91ad19f77dde25f` に統合済み。metasqua
 - 公開合成専用の明示同意→実#97 runtime/trust metadata検証→sandbox HMAC permit→BEGIN IMMEDIATE→履歴/FTS/lookup、revision・nonce replay拒否・rollback/競合。全4操作の新規本番入口はfail-closed。旧入口、真正な外部認可、歴史的DBとの厳密な前任hash結合、本番DBは未達。
 - 新規監督プロセス存続下の合成復旧probe（local 6/6 PASS、22.838s）：独立OS子プロセスでcommit前crash、commit後ACK喪失、再起動後同一DBのreplay拒否を検証。監督プロセス自体の再起動・鍵/nonceの全サービス永続性・本人認証・OS sandboxは未証明。新規probe自身のCI/独立査読/統合はこの記録では先取りしない。
 - G4/G5は未受入、#1/#65/#61 OPEN維持。G0 0/8、G0全ゲートBLOCKED、正式品質/性能/配布未成立。
+
+
+## v2 結合admission・v3 サービス再起動耐久性（2026-12-06）
+
+- #99統合済み main `7912c44c01ac90054a51a75e4df21e8e2b4f42ba`、独立APPROVE 6210725279、PR/main CI 47651567871 / 47651940178 SUCCESS（144成功・1意図的skip・0失敗、復旧6/6）。[固定証拠追補](evidence/g0-v2-joint-admission-durable-restart-20261206.md)。
+- 生成Qwenと埋め込みBekkoを併用する明示的経路向け結合admission。実#97/#98検証、共通target/environment/evidence kind、操作別trust、供給済みwheel metadataの固定35台帳照合。ONNX Runtime欠落により結合依存受入は不可。本番全操作拒否、既存source pin不変。8/8 local synthetic PASS（32.418s）。
+- v3公開合成サービス再起動probeは外部試験ハーネスだけが限定capability/鍵/観測済みjournal prefixを保持し、全サービスOSプロセスの終了・再生成、同一DBでのcommit前crashと再試行、commit後ACK喪失/replay拒否、全journal・履歴・FTS・schema/FK検証を実証。10/10 local PASS（29.046s）。ハーネス消失・未観測commitの巻戻し・電源喪失・本番認可の保証なし。
+- この記録は新規差分のローカル結果であり、その正式査読・CI・統合を先取りしない。旧直接入口の全体封鎖、実DB・真正外部認可、G0 8/8 BLOCKED、実archive/execute/redistribute 0/35、正式独立暗号検証0、正式品質/性能/配布未成立。`gold_set_count=0`, `freeze=false`, `freeze_allowed=false`, `formal_gate=false`, `formal_g0_accepted=false`。#1/#65/#61 OPEN維持。
