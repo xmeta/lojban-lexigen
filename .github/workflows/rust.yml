@@ -530,6 +530,12 @@ jobs:
           python3 -I -B -S tools/test_product_synthetic_owner_scoped_lease_v1.py
           python3 -I -B -S tools/test_product_managed_owner_lifecycle_v1.py
           python3 -I -B -S tools/test_product_owner_lease_failure_boundary_v1.py
+      - name: Offline dev96 reviewer form and existing submission consumer
+        run: |
+          set -euo pipefail
+          printf '%s\n' '0a73bcd038bdb753eb123a0d17cca1a070007094598718722cb6bf71ef49e1eb  tools/dev_review_form.py' 'f107bc51e217402e65e4a4668c07fd64f3db635e41fcb9c7351d18cd3e112029  tools/dev_review_form.js' 'df04debf3cc15398a5cd2a4d0820b5cfe08e9696d829f33373804c957a676c17  tools/test_dev_review_form.py' 'b4b522c47f5485e2d53dded05da0a70612ae8713e1c473add9d57a8e742f872f  docs/DEV_REVIEW_FORM.md' | sha256sum -c -
+          node --check tools/dev_review_form.js
+          python3 -I -B -S tools/test_dev_review_form.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
