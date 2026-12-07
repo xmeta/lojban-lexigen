@@ -10,6 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Provision isolated NumPy reference interpreter
+        id: numpy-reference-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b # v5.6.0
+        with:
+          python-version: '3.12'
+          update-environment: false
+      - name: Check NumPy reference interpreter before baseline tests
+        env:
+          NUMPY_REFERENCE_PYTHON: ${{ steps.numpy-reference-python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test -x "$NUMPY_REFERENCE_PYTHON"
+          "$NUMPY_REFERENCE_PYTHON" -I -B -S -c 'import ensurepip, platform, sys, venv; assert sys.platform == "linux" and sys.implementation.name == "cpython" and sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64"'
       - name: Fetch fixed main source revision for G0 source pins
         run: git fetch --no-tags --depth=1 origin e3570bf2991884792cea2e0818e702121c6193b7
       - name: Pin G0 acceptance validator and independent test sources
@@ -551,15 +564,17 @@ jobs:
           python3 -I -B -S tools/verify_g0_admission_ledger_v3.py
       - name: NumPy reference self-tests (selected public license, offline execution)
         # ADR 0003: only the fixed NumPy CPython 3.12 Linux wheel, no model or redistribution.
+        env:
+          NUMPY_REFERENCE_PYTHON: ${{ steps.numpy-reference-python.outputs.python-path }}
         run: |
           set -euo pipefail
           umask 077
           test "$(uname -m)" = x86_64
-          /usr/bin/python3.12 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          test -x "$NUMPY_REFERENCE_PYTHON"
           awk '/^MemAvailable:/ {ok=($2>=3145728)} END {exit !ok}' /proc/meminfo
           work="$(mktemp -d "$RUNNER_TEMP/numpy-reference-v3.XXXXXXXX")"
           trap 'rm -rf -- "$work"' EXIT
-          /usr/bin/python3.12 -B -S tools/g0_numpy_reference_wheel_v3.py prepare "$work/wheel" --authorize numpy-2.3.5-fetch-inspect-only
+          "$NUMPY_REFERENCE_PYTHON" -B -S tools/g0_numpy_reference_wheel_v3.py prepare "$work/wheel" --authorize numpy-2.3.5-fetch-inspect-only
           parent_netns="$(readlink /proc/self/ns/net)"
           sudo unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
             env -i PATH=/usr/bin:/bin LANG=C.UTF-8 HOME="$HOME" /bin/bash -c '
@@ -568,8 +583,9 @@ jobs:
               cd "$1"
               work="$2"
               parent_netns="$3"
+              python="$4"
               attempt=.local-practical-runtime-ci-numpy
-              install_ack=$(/usr/bin/python3.12 -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage install --attempt "$attempt" --wheel-dir "$work/wheel" | /usr/bin/python3.12 -I -B -S -c "import json,sys; print(json.load(sys.stdin)[\"acknowledgement_token\"])")
-              infer_ack=$(/usr/bin/python3.12 -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage infer --attempt "$attempt" --wheel-dir "$work/wheel" | /usr/bin/python3.12 -I -B -S -c "import json,sys; print(json.load(sys.stdin)[\"acknowledgement_token\"])")
-              /usr/bin/python3.12 -I -B -S tools/run_product_managed_entry_v12.py runtime infer numpy-reference --attempt "$attempt" --wheel-dir "$work/wheel" --install-authorize "$install_ack" --authorize "$infer_ack" --parent-netns "$parent_netns"
-            ' bash "$PWD" "$work" "$parent_netns"
+              install_ack=$("$python" -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage install --attempt "$attempt" --wheel-dir "$work/wheel" | "$python" -I -B -S -c "import json,sys; print(json.load(sys.stdin)[\"acknowledgement_token\"])")
+              infer_ack=$("$python" -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage infer --attempt "$attempt" --wheel-dir "$work/wheel" | "$python" -I -B -S -c "import json,sys; print(json.load(sys.stdin)[\"acknowledgement_token\"])")
+              "$python" -I -B -S tools/run_product_managed_entry_v12.py runtime infer numpy-reference --attempt "$attempt" --wheel-dir "$work/wheel" --install-authorize "$install_ack" --authorize "$infer_ack" --parent-netns "$parent_netns"
+            ' bash "$PWD" "$work" "$parent_netns" "$NUMPY_REFERENCE_PYTHON"
