@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "policy_id": "g0-rights-policy-v2",
+  "recorded_on": "2026-12-07",
+  "authority_decisions": {
+    "project_license_spdx": "MIT",
+    "training_data_payload_distribution": false,
+    "model_artifact_distribution": "per-artifact-license-and-provenance"
+  },
+  "project_license": {
+    "selected_spdx": "MIT",
+    "decision_status": "owner_selected",
+    "implementation_status": "pending",
+    "root_license_file_present": false,
+    "cargo_license_field_present": false,
+    "copyright_notice_inventory_complete": false,
+    "project_code_distribution_authorized": false
+  },
+  "training_data_policy": {
+    "payload_distribution_planned": false,
+    "payload_distribution_required_for_model_distribution": false,
+    "redistribution_rights_are_model_distribution_gate": false,
+    "provenance_status": "partial",
+    "restriction_assessment_status": "incomplete",
+    "known_model_distribution_restrictions": []
+  },
+  "model_candidates": [
+    {
+      "id": "qwen3-0.6b",
+      "family": "generation",
+      "repository": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "declared_license": "Apache-2.0",
+      "license_source_status": "public_source_pinned",
+      "base_checkpoint_status": "unknown",
+      "conversion_lineage_status": "not_applicable",
+      "artifacts": [
+        {
+          "role": "weights",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "tokenizer",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "configuration",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        }
+      ],
+      "known_model_distribution_restrictions": [],
+      "model_payload_accessed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qwen3-1.7b",
+      "family": "generation",
+      "repository": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "declared_license": "Apache-2.0",
+      "license_source_status": "public_source_pinned",
+      "base_checkpoint_status": "unknown",
+      "conversion_lineage_status": "not_applicable",
+      "artifacts": [
+        {
+          "role": "weights",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "tokenizer",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "configuration",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        }
+      ],
+      "known_model_distribution_restrictions": [],
+      "model_payload_accessed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qwen3-4b",
+      "family": "generation",
+      "repository": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "declared_license": "Apache-2.0",
+      "license_source_status": "public_source_pinned",
+      "base_checkpoint_status": "unknown",
+      "conversion_lineage_status": "not_applicable",
+      "artifacts": [
+        {
+          "role": "weights",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "tokenizer",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "configuration",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        }
+      ],
+      "known_model_distribution_restrictions": [],
+      "model_payload_accessed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "bekko-a8m",
+      "family": "embedding",
+      "repository": "hotchpotch/bekko-embedding-v1-a8m",
+      "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+      "declared_license": "MIT",
+      "license_source_status": "model_card_declared",
+      "base_checkpoint_status": "unknown",
+      "conversion_lineage_status": "unknown",
+      "artifacts": [
+        {
+          "role": "weights",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "tokenizer",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "configuration",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        }
+      ],
+      "known_model_distribution_restrictions": [],
+      "model_payload_accessed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "bekko-a25m",
+      "family": "embedding",
+      "repository": "hotchpotch/bekko-embedding-v1-a25m",
+      "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+      "declared_license": "MIT",
+      "license_source_status": "model_card_declared",
+      "base_checkpoint_status": "unknown",
+      "conversion_lineage_status": "unknown",
+      "artifacts": [
+        {
+          "role": "weights",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "tokenizer",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        },
+        {
+          "role": "configuration",
+          "source_identity_status": "public_metadata_pinned",
+          "payload_integrity_status": "not_acquired",
+          "execution_rights_status": "unknown",
+          "redistribution_rights_status": "unknown"
+        }
+      ],
+      "known_model_distribution_restrictions": [],
+      "model_payload_accessed": false,
+      "execution_authorized": false,
+      "redistribution_authorized": false
+    }
+  ],
+  "evidence_references": {
+    "model_artifact_metadata": {
+      "path": "docs/evidence/g0-model-artifact-metadata-20261206.json",
+      "sha256": "eb5a5ff5c605eab2f6366578b582ca3ae7ff6233b7b7fe0531772d849d0bfaee"
+    },
+    "model_rights_public_source_delta": {
+      "path": "docs/evidence/g0-model-rights-public-source-delta-20261206.json",
+      "sha256": "25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b"
+    },
+    "runtime_configuration": {
+      "path": "docs/evidence/g0-runtime-configuration-20261206.json",
+      "sha256": "7adb3dc9c5882d1d4283b10d824313b2cb484e79bc561a548643672d7f0c75c8"
+    },
+    "project_private_boundary": {
+      "path": "docs/evidence/g0-project-private-boundary-20261206.json",
+      "sha256": "e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3"
+    }
+  },
+  "safety_boundary": {
+    "training_data_payload_accessed": false,
+    "model_payload_accessed": false,
+    "rights_holder_contacted": false
+  },
+  "acceptance": {
+    "formal_g0_accepted": false,
+    "freeze_allowed": false
+  }
+}
+
+

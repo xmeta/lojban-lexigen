@@ -1,0 +1,18 @@
+name: G0 rights policy v2
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate owner-directed G0 policy decisions
+        run: python3 -I -B -S tools/g0_model_rights_policy_v2.py
+      - name: Run synthetic model-rights policy tests
+        run: python3 -I -B -S tools/test_g0_model_rights_policy_v2.py
+
+
