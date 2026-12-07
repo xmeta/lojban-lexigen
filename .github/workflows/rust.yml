@@ -352,15 +352,19 @@ jobs:
           python3 -I -B -S tools/run_product_v2_joint_admission.py --help
       - name: Public synthetic complete service-process restart probe
         run: python3 -B -S tools/test_product_synthetic_durable_restart_probe_v3.py -v
-      - name: Official v2 fixed route inventory and joint admission (public synthetic only)
+      - name: Pin MIT-aware public route inventory v3 sources
         run: |
           set -euo pipefail
-          python3 -I -B -S tools/run_product_v2_official_admission.py --self-test
-          python3 -I -B -S tools/run_product_v2_official_admission.py --help
-      - name: Fixed Japanese synthetic workflow and partial admission self-tests
+          printf '%s\n' 'cc8857073e508b6c9453faa7a1e8e56a019dd1fded9870b8a66c79c54385ae1c  tools/run_product_v3_official.py' '0407e428d47262e4b1d5c92c95688546517c9bc87891c41a5140802e6e4a8c98  tools/test_product_v3_official.py' '525a2b29062aca60ec151dbbc26f27a508b6aaf021151cfb150e14cd3529d7b4  tools/run_product_v3_official_admission.py' '55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5  tools/test_product_v3_official_admission.py' '905e09eeb7f0deda2c890e8d2479cc856c878d80d1b220db88e75b2846b6c1bb  tools/run_product_v3_synthetic_workflow.py' '0a17691475c8127fe308aa299482b53148f777415224674625b8c5bfebdbd658  tools/test_product_v3_synthetic_workflow.py' | sha256sum -c -
+      - name: Official v3 fixed route inventory and joint admission (public synthetic only)
         run: |
-          python3 -I -B -S tools/run_product_v2_synthetic_workflow.py self-test
-          python3 -I -B -S tools/run_product_v2_synthetic_workflow.py --help
+          set -euo pipefail
+          python3 -I -B -S tools/run_product_v3_official_admission.py --self-test
+          python3 -I -B -S tools/run_product_v3_official_admission.py --help
+      - name: Fixed Japanese synthetic workflow v3 and partial admission self-tests
+        run: |
+          python3 -I -B -S tools/run_product_v3_synthetic_workflow.py self-test
+          python3 -I -B -S tools/run_product_v3_synthetic_workflow.py --help
       - name: Synthetic independent custodian restart v4
         run: python3 -B -S tools/test_product_synthetic_custodian_restart_probe_v4.py -v
       - name: Isolated synthetic three-file stage
