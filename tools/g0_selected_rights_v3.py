@@ -53,9 +53,20 @@ def nonempty(value):
 
 
 def identity(value):
-    keys(value, "id kind version source_url filename sha256")
+    fields = "id kind version source_url filename sha256"
+    # Non-LFS model files are pinned by the Git blob of their actual content,
+    # not by the SHA256 of an LFS pointer. Do not invent a payload SHA256.
+    git_identity = type(value) is dict and "git_blob_sha1" in value
+    keys(value, fields + (" git_blob_sha1" if git_identity else ""))
+    if git_identity:
+        require(value["kind"] == "model" and value["sha256"] is None
+                and type(value["git_blob_sha1"]) is str
+                and re.fullmatch(r"[0-9a-f]{40}", value["git_blob_sha1"]) is not None
+                and value["git_blob_sha1"] != "0" * 40, "Git model blob identity")
+    else:
+        require(pin(value["sha256"]), "asset SHA256")
     require(all(nonempty(value[k]) for k in ("id", "version", "filename", "source_url"))
-            and value["kind"] in KINDS and pin(value["sha256"])
+            and value["kind"] in KINDS
             and value["source_url"].startswith("https://")
             and "/" not in value["filename"] and "\\" not in value["filename"]
             and value["filename"] not in (".", ".."), "asset identity")

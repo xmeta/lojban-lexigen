@@ -1,0 +1,111 @@
+{
+  "schema": 3,
+  "scope": "Selected development/comparison inputs, not a frozen release profile",
+  "date_jst": "2026-12-08",
+  "private_rust": {
+    "decision": "not-adopted",
+    "alternative": "Project-owned Rust lexical/morphology/SQLite implementation with public Cargo registry dependencies",
+    "private_payload_accessed": false,
+    "full_product_equivalence_verified": false
+  },
+  "dictionary": {
+    "selected": ["LLG-G", "LLG-R"],
+    "license_url": "https://www.lojban.org/publications/wordlists/public_domain.txt",
+    "license_sha256": "9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55",
+    "scope_index": "https://mw.lojban.org/papri/lojban_Wordlists",
+    "scope_observation": "Official public-domain wordlists index expressly includes gismu and rafsi and links the declaration. Local retained declaration bytes match the historical fixed SHA; the direct HTTP re-fetch returned 403.",
+    "attribution": "Derived from preliminary language definition materials of The Logical Language Group, Inc.; retained declaration includes the requested contact attribution.",
+    "gismu_sha256": "f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7",
+    "gismu_bytes": 368403,
+    "rafsi_sha256": "31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24",
+    "rafsi_bytes": 30883,
+    "actual_fixed_sources_rehashed": true,
+    "normalizer": "tools/normalize_llg.py",
+    "normalized_rows": 1342,
+    "normalized_sha256": "8ed9bb118efc9a632acfa9428614f57e1e53f17818b325ccf16638559f4eadb9",
+    "rejected": {"header": 1, "non_five_letter_entry": 94},
+    "sqlite_import_performed": false,
+    "actual_comparison": null,
+    "not_adopted_for_this_scope": ["LS-JA", "LL-EN"],
+    "limitations": "English gismu only; not a sufficient Japanese brivla corpus. Community source and field rights remain unresolved. No redistribution authorized."
+  },
+  "models": {
+    "qwen/0.6b": {
+      "selection": "First low-resource generation comparison, not release adoption",
+      "repository": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "license": "Apache-2.0",
+      "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "license_git_blob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+      "license_bytes": 11343,
+      "card_sha256": "1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9",
+      "card_git_blob": "a50b19e76f5274f9ec99f5a5d99873dca5bff25e",
+      "card_bytes": 13965,
+      "base_repository": "Qwen/Qwen3-0.6B-Base",
+      "base_observed_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "base_license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "base_card_sha256": "910d9be25c648ab1cb5a7b1d20d67ca6d43d43559a705010198886f9af68e8f1",
+      "base_consumed_revision_verified": false,
+      "assessment": "Exact release tree has root Apache-2.0 LICENSE, matching card declaration and named base repository with observed Apache-2.0 license. Copyright basis supports bounded unmodified private use of the publisher's release; actual payload and any conflicting per-file notices must still be verified. Base observation is not consumed checkpoint provenance.",
+      "actual_payload_verified": false
+    },
+    "bekko/a8m": {
+      "selection": "First low-resource embedding comparison, not release adoption",
+      "repository": "hotchpotch/bekko-embedding-v1-a8m",
+      "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+      "declared_license": "MIT",
+      "card_sha256": "4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42",
+      "card_git_blob": "b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109",
+      "card_bytes": 37112,
+      "upstream_cards": [
+        {"repository": "hotchpotch/bekko-embedding-v1-a8m-pt", "revision": "bc16cdeee5aa19d8e297cfece5965d1fed1e60bb", "declared_license": "MIT", "sha256": "00ad44c2026fbc0a6905cba9d8a3d09281f3affdd7bb31560638b7a3bcb13eda", "git_blob": "e752f57fa2f11ff83c3b638839925c78dd860c84"},
+        {"repository": "hotchpotch/mmBERT-L4H384-pruned", "revision": "e1fb6ee0dc28ad4e57c87692b1d9e94d9c9f2945", "declared_license": "MIT", "sha256": "168d4eee77159a31a57c25e104aa1d3cb221d72a94d53116a9e1ddedf2a6ccee", "git_blob": "8af151d201c658e0816ba996186f2ba1c9ec832b"},
+        {"repository": "jhu-clsp/mmBERT-small", "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f", "declared_license": "MIT", "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353", "git_blob": "acfc4ee66f54e9144dae5b529d7053d2a936ba18"}
+      ],
+      "assessment": "Four fixed model cards consistently declare MIT; actual ONNX conversion and tokenizer license applicability and notices not established by declarations alone.",
+      "actual_payload_verified": false
+    }
+  },
+  "not_selected_for_first_comparison": ["qwen/1.7b", "qwen/4b", "bekko/a25m"],
+  "new_bekko_dependency_metadata": [
+    {
+      "name": "onnxruntime", "version": "1.32.0",
+      "filename": "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "source_url": "https://files.pythonhosted.org/packages/a3/81/55845186c20cba59f614991f4065dea148e48eeb9749893768c85ce64327/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "99e1074c4b2197accd5073052a465361be17b89c093b8ffb6e6bd8f986c52df8",
+      "wheel_size": 27780211,
+      "metadata_sha256": "91d44cf95f14be08c76b2a4b1014e10f7776a2a2f0fd0c6e6c12a2c77b13cb25",
+      "metadata_size": 5839,
+      "requires_python": ">=3.11",
+      "requires_dist": ["flatbuffers", "numpy>=1.21.6", "packaging", "protobuf>=4.25.8", "sympy; extra == \"symbolic\"", "ml_dtypes; extra == \"quantization\""],
+      "provides_extra": ["symbolic", "quantization"],
+      "declared_license": "MIT License"
+    },
+    {
+      "name": "flatbuffers", "version": "25.12.19",
+      "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "source_url": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "wheel_sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+      "wheel_size": 26661,
+      "metadata_sha256": "9f38239f96faa21522a6aadab6912e1e560708bbe9c9f696a0679c9403fa089e",
+      "metadata_size": 1004,
+      "requires_python": null, "requires_dist": [], "provides_extra": [],
+      "declared_license": "Apache 2.0"
+    },
+    {
+      "name": "protobuf", "version": "7.36.2",
+      "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+      "source_url": "https://files.pythonhosted.org/packages/db/f3/3996583dd2906297a637af12114deddf7658af6e683fedb83be061983fb5/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+      "wheel_sha256": "89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2",
+      "wheel_size": 343223,
+      "metadata_sha256": "445916389cc3a87d5f815d763192372a17a221339d474cb661523157bf07d61c",
+      "metadata_size": 595,
+      "requires_python": ">=3.10", "requires_dist": [], "provides_extra": [],
+      "declared_license": "3-Clause BSD License"
+    }
+  ],
+  "new_wheel_payloads_acquired": false,
+  "release_profile_frozen": false,
+  "formal_g0_accepted": false,
+  "freeze_allowed": false
+}

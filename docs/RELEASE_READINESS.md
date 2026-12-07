@@ -1,5 +1,15 @@
 # v0.1 リリース準備・未決条件
 
+## 2026-12-08 — ADR 0003 開発用選定構成の実行入口
+
+新版の [G0 admission ledger v3](evidence/g0-admission-ledger-v3-20261208.json) と [選定出典証拠](evidence/g0-practical-selected-sources-v3-20261208.json) を参照する。8ゲートは独自コードMITのみ成立、非公開Rustは不採用（公開Rust依存48件＋独自コードを代替候補とする）、残り6件はblocked。正式G0・freeze・配布・品質評価は未成立。
+
+- 公開LLG gismu/rafsi固定原本2件のSHA再照合とgismu 1,342件のローカル正規化を実施。日本語brivla全体を代表しない。SQLite import、実共通snapshot比較、再配布は未実施。
+- 最初の比較対象は Qwen3-0.6B と Bekko a8m。Linux CPython3.12 x86_64の固定公開METADATAから選定閉包を34件・28件に解決した。全候補の権利許諾は要求しない。実選定wheel/モデルの許諾・通知・閉包・実推論は未成立。
+- NumPy 2.3.5の限定参照構成（1 wheel）は固定実archive・METADATA・LICENSE・native component censusを検証済み。実行前に再検証し、CIで通信隔離・明示操作・fresh venv・offline hash-locked install・pip check・参照self-testを行う。
+- 開発用CLI: `python -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage install`。モデル構成も同じ入口で判定する。実行操作のacknowledgementは対象・stage・attempt・wheelhouse等に結合し、権利判断だけでは実行を許可しない。辞書入口は固定LLGのみ、出力は新規ローカルディレクトリ、SQLite変更不可。現行Qwen/Bekko実行は選定wheel等の権利未達で拒否される。
+- 旧v1/v2/各sliceの検証器・証拠・履歴は固定のまま保持する。旧直接入口の存在とグローバル実行禁止を混同しない。v12は外部dispatch、SQLite変更、正式製品実行を認定しない。高度な追加保証は #130 へ分離するが、採用資産の基本監査は必須。
+
 ## 2026-12-07 — 採用構成に限定した権利受入計画
 
 [ADR 0003](adr/0003-practical-g0-rights-and-release.md) を今後の権利・依存受入計画の正本とする。公開ライセンスによる許諾を段階別に確認し、採用・比較対象に限定して進める。個別許諾receipt、全候補の詳細archive/暗号学的Provenance監査を一律の必須条件から外す。実配布物に適用されるライセンス・通知等は確認する。以下の旧台帳・監査結果は当時の証拠として保持し、現在の実測や許諾を新規に証明するものではない。旧検証器・CIは新経路の実装と独立査読まで現状維持。正式G0、freeze、正式配布は引き続き未成立。
