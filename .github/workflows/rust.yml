@@ -540,11 +540,36 @@ jobs:
           printf '%s\n' '0a73bcd038bdb753eb123a0d17cca1a070007094598718722cb6bf71ef49e1eb  tools/dev_review_form.py' 'f107bc51e217402e65e4a4668c07fd64f3db635e41fcb9c7351d18cd3e112029  tools/dev_review_form.js' 'df04debf3cc15398a5cd2a4d0820b5cfe08e9696d829f33373804c957a676c17  tools/test_dev_review_form.py' 'b4b522c47f5485e2d53dded05da0a70612ae8713e1c473add9d57a8e742f872f  docs/DEV_REVIEW_FORM.md' | sha256sum -c -
           node --check tools/dev_review_form.js
           python3 -I -B -S tools/test_dev_review_form.py
-      - name: NumPy reference self-tests (G0 wheel-rights gate)
-        # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
-        if: ${{ false }}
+      - name: Selected-asset practical rights and NumPy negative tests
         run: |
-          python3 -m venv "$RUNNER_TEMP/bekko-test"
-          "$RUNNER_TEMP/bekko-test/bin/python" -m pip install numpy==2.3.5
-          "$RUNNER_TEMP/bekko-test/bin/python" tools/bekko_reference.py self-test
-          "$RUNNER_TEMP/bekko-test/bin/python" tools/openvino_reference.py self-test
+          set -euo pipefail
+          printf '%s\n' 'c7f024d36dc89f5a55d8d03436b73ead56239e5f21f09ca1e30013ebbe048a07  tools/g0_selected_rights_v3.py' '497929bdef861cccc5c1b7bd486a6e4bd7f5e7229737d1f4d824e2cbad54bbcd  tools/test_g0_selected_rights_v3.py' '35eafb64574a6fc4339f97da739e268eef5793245c0adf1878c8b5158da34309  tools/g0_numpy_reference_wheel_v3.py' 'c9d26f37663c9a8486c535e74bd485fc9e1f46c5fbeb0b2dff047d5ec696e4bd  tools/test_g0_numpy_reference_wheel_v3.py' 'f4c54a92d68737fc1f81e686cf2297731b99a52b2235a7f039df51a512391b19  docs/evidence/g0-numpy-reference-wheel-v3-20261208.json' | sha256sum -c -
+          python3 -B -S tools/test_g0_selected_rights_v3.py
+          python3 -B -S tools/test_g0_numpy_reference_wheel_v3.py
+      - name: NumPy reference self-tests (selected public license, offline execution)
+        # ADR 0003: only the fixed NumPy CPython 3.12 Linux wheel, no model or redistribution.
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(uname -m)" = x86_64
+          /usr/bin/python3.12 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          awk '/^MemAvailable:/ {ok=($2>=3145728)} END {exit !ok}' /proc/meminfo
+          work="$(mktemp -d "$RUNNER_TEMP/numpy-reference-v3.XXXXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          /usr/bin/python3.12 -B -S tools/g0_numpy_reference_wheel_v3.py prepare "$work/wheel" --authorize numpy-2.3.5-fetch-inspect-only
+          sudo unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+            env -i PATH=/usr/bin:/bin LANG=C.UTF-8 HOME="$HOME" /bin/bash -c '
+              set -euo pipefail
+              umask 077
+              cd "$1"
+              work="$2"
+              /usr/bin/python3.12 -B -S tools/g0_numpy_reference_wheel_v3.py verify "$work/wheel" --authorize numpy-2.3.5-local-reference-execute-only
+              /usr/bin/python3.12 -m venv "$work/venv"
+              wheel="$work/wheel/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+              printf "%s --hash=sha256:%s\n" "$wheel" 0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28 > "$work/requirements.txt"
+              "$work/venv/bin/python" -m pip --isolated install --no-index --no-deps --no-cache-dir --disable-pip-version-check --require-hashes -r "$work/requirements.txt"
+              "$work/venv/bin/python" -m pip --isolated check
+              "$work/venv/bin/python" -I -c "import numpy; assert numpy.__version__ == \"2.3.5\""
+              "$work/venv/bin/python" tools/bekko_reference.py self-test
+              "$work/venv/bin/python" tools/openvino_reference.py self-test
+            ' bash "$PWD" "$work"
