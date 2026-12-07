@@ -38,7 +38,7 @@ class Tests(unittest.TestCase):
 
     def test_actual_source_inventory_and_all_routes(self):
         result = official.inventory()
-        self.assertEqual(result['source_revision'], '17a49acae7d524420def0e8a8768f7afad824a58')
+        self.assertEqual(result['source_revision'], '9efe3c9e914d9bac9e36f73dc52b2b1506182a7c')
         self.assertEqual(result['fixed_route_source_count'], 26)
         self.assertEqual(set(result['fixed_route_sources']), set(official.PINS))
         self.assertEqual(result['supported_route_operations'], ['resolve', 'adopt', 'edit', 'revoke'])

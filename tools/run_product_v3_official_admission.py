@@ -17,8 +17,8 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 JOINT_PIN=('1a416975c1b80a69e9e1750e42ed8871bd215718','f0607ed23a6ac15bfe30ee1674d1ef337d5ff85867049da2651b85fdf4cbca21')
-NEW={'run_product_v3_official':('0fb7591b18d9b8ddadd6e5bace4a1375c6d7751c','cc8857073e508b6c9453faa7a1e8e56a019dd1fded9870b8a66c79c54385ae1c'),
-    'test_product_v3_official':('1162051769981aac618609da782415ba9c46deeb','0407e428d47262e4b1d5c92c95688546517c9bc87891c41a5140802e6e4a8c98'),
+NEW={'run_product_v3_official':('3f77503aebec8e4c374a74a33e9d549de8ffebfb','130bf557f780ba1239b5fb9d2f519d00602180c080cc1bd6f8cd385b3904fbfb'),
+    'test_product_v3_official':('892fce20eb6f84be3b8fcdf9828fc7629661837e','34d47204a502b51c8a544f159d5ffb87bb84354f991838e199e50118637345d4'),
     'test_product_v3_official_admission':('9e4445c5097859691c8b4aae9b468dc5148a1232','55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5')}
 SCOPE='official v3 dual-role route census and candidate admission; no operation capability'
 LIMIT=16*2**20

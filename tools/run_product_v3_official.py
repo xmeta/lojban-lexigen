@@ -26,8 +26,8 @@ import stat
 from types import MappingProxyType
 
 ROOT = Path(__file__).absolute().parents[1]
-BASE = '17a49acae7d524420def0e8a8768f7afad824a58'
-TREE = '5602efc0d337a6b2ab9fd910a892fb025cf8d6ba'
+BASE = '9efe3c9e914d9bac9e36f73dc52b2b1506182a7c'
+TREE = '64492ab8a13d41f9c0238809dad754131eaa3508'
 SCOPE = 'public v3 release-route inventory; nonoperational'
 SERVICE_ENTRYPOINT = 'tools/run_product_v2_service.py'
 OPERATIONS = ('resolve', 'adopt', 'edit', 'revoke')
@@ -38,7 +38,7 @@ MAX_SOURCE_BYTES = 2**20
 # developer script, or distribution artifact. No repository data is scanned.
 PINS = MappingProxyType({
     'LICENSE': ('996cc71c5e392751442b279556ffb343e272669f', '31ac8b78b67bd9f77ce5d1644dc1a01ca76853ddbbf06831dcf24ef4d6c89e57'),
-    'Cargo.toml': ('f681fde18d75829e365b4e0d0df7380a1aa81441', '3feca513a8ee652d0ac2b22f832daa1f0ea438ef7aacb69b1309498911a6628e'),
+    'Cargo.toml': ('4bf15c62c23ea84860e426ceee0dcd840c8962bd', 'eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61'),
     'src/lib.rs': ('997901c939f240bafa87beb4c83c922bb8f4012f', '744d07b0ce61fedcb73bf932ff1d29aab4e3b0559a18939801cdbc1a50978b44'),
     'src/main.rs': ('ccb712890825dc85cee9052e051d326dad41300d', '56b4ba887090a1dbd170e27d67382f9385bfcac2b97bfbd1ed55e227bf2b82e0'),
     'src/store.rs': ('30c27039c2b355726fb66e9bc4e9cd1e65d55d15', 'da12afd6f1787939b396929c0efd426a5a75557e857ce8d7034eae33d7ef1270'),
