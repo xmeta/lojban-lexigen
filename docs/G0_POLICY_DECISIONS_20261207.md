@@ -16,13 +16,13 @@ This is a project policy record, not legal advice and not a grant of third-party
 - Copyright holder: `xmeta`, explicitly confirmed by the project owner.
 - Repository implementation status: applied in this PR.
 - Root `LICENSE` contains the full MIT text and `Copyright (c) 2026 xmeta`.
-- `Cargo.toml` declares `license = "MIT"`.
-- The v2 validator checks the exact LICENSE and Cargo manifest Git blob SHA-1 and raw SHA-256, and verifies the package metadata.
+- `Cargo.toml` remains byte-identical to its historical pinned manifest. It intentionally does not gain a `license` field in this change because the fixed native Q-source manifest and downstream v1 source-pin chain bind its exact bytes. The crate is also marked `publish = false`.
+- The v2 validator checks the exact LICENSE and unchanged Cargo manifest Git blob SHA-1 and raw SHA-256; it explicitly confirms the Cargo metadata field remains absent rather than claiming it was applied.
 - This authorizes distribution of **project-owned code only** under MIT. It does not include third-party dependencies, dictionaries, models, private assets, or any other separately licensed material.
 - Other embedded or per-file copyright notices have not been independently inventoried; this is recorded as an explicit residual, not silently treated as complete.
 - Third-party dependencies, dictionaries, model weights, tokenizers and other external assets are not relicensed by this decision.
 
-The project-owner's SPDX choice and copyright-holder notation are now fixed and applied to the repository root.
+The project-owner's SPDX choice and copyright-holder notation are now fixed and applied to the repository root. Cargo package metadata is intentionally left unchanged to preserve historical source pins; the root MIT license is the applied project-code license.
 
 ## Training data and model publication
 
@@ -78,5 +78,4 @@ It does **not** supersede or waive:
 - formal independent evaluation or any other G0 gate.
 
 Historical v1 evidence and validators remain byte-identical. The v2 policy is an additive interpretation layer. The Project License gate is satisfied for project-owned code only; all unrelated G0 blockers remain. G0 remains BLOCKED, `freeze_allowed=false`, and `formal_g0_accepted=false`.
-
 

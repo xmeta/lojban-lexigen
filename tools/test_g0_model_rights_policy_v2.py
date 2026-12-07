@@ -138,7 +138,8 @@ class ModelRightsPolicyV2Tests(unittest.TestCase):
         result = policy.verify_live_project_license(self.document)
         self.assertTrue(result["project_license_live_files_verified"])
         self.assertTrue(result["project_license_file_verified"])
-        self.assertTrue(result["cargo_license_metadata_verified"])
+        self.assertTrue(result["cargo_manifest_pin_verified"])
+        self.assertFalse(result["cargo_license_metadata_verified"])
 
     def test_live_license_tamper_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -148,12 +149,13 @@ class ModelRightsPolicyV2Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "root MIT LICENSE content pin"):
                 policy.verify_live_project_license(self.document, root)
 
-    def test_live_cargo_license_metadata_tamper_is_rejected(self):
+    def test_live_cargo_license_metadata_addition_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "LICENSE").write_bytes(policy.ROOT.joinpath("LICENSE").read_bytes())
             (root / "Cargo.toml").write_bytes(
-                policy.ROOT.joinpath("Cargo.toml").read_bytes().replace(b'license = "MIT"', b'license = "Apache-2.0"'))
+                policy.ROOT.joinpath("Cargo.toml").read_bytes().replace(
+                    b"publish = false", b'publish = false\nlicense = "MIT"'))
             with self.assertRaisesRegex(ValueError, "Cargo manifest content pin"):
                 policy.verify_live_project_license(self.document, root)
 
@@ -190,5 +192,4 @@ class ModelRightsPolicyV2Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
 

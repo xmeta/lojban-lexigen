@@ -153,7 +153,7 @@ def validate_document(document):
             and type(project["root_license_file_git_blob_sha1"]) is str
             and len(project["root_license_file_git_blob_sha1"]) == 40
             and all(ch in HEX64 for ch in project["root_license_file_git_blob_sha1"].lower())
-            and project["cargo_license_field_present"] is True
+            and project["cargo_license_field_present"] is False
             and _sha256(project["cargo_manifest_sha256"])
             and type(project["cargo_manifest_git_blob_sha1"]) is str
             and len(project["cargo_manifest_git_blob_sha1"]) == 40
@@ -328,11 +328,12 @@ def verify_live_project_license(document, root=ROOT):
     manifest = tomllib.loads(cargo_raw.decode("utf-8"))
     package = manifest.get("package")
     require(type(package) is dict and package.get("name") == "lexigen"
-            and package.get("license") == "MIT", "Cargo package MIT metadata")
+            and package.get("license") is None, "Cargo manifest historical metadata pin")
     return {
         "project_license_live_files_verified": True,
         "project_license_file_verified": True,
-        "cargo_license_metadata_verified": True,
+        "cargo_manifest_pin_verified": True,
+        "cargo_license_metadata_verified": False,
         "project_code_distribution_scope": "project-owned code only; excludes third-party dependencies, dictionaries, models, private assets and other separately licensed materials",
     }
 
@@ -352,5 +353,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
 

@@ -16,9 +16,9 @@
     "root_license_file_present": true,
     "root_license_file_sha256": "31ac8b78b67bd9f77ce5d1644dc1a01ca76853ddbbf06831dcf24ef4d6c89e57",
     "root_license_file_git_blob_sha1": "996cc71c5e392751442b279556ffb343e272669f",
-    "cargo_license_field_present": true,
-    "cargo_manifest_sha256": "3feca513a8ee652d0ac2b22f832daa1f0ea438ef7aacb69b1309498911a6628e",
-    "cargo_manifest_git_blob_sha1": "f681fde18d75829e365b4e0d0df7380a1aa81441",
+    "cargo_license_field_present": false,
+    "cargo_manifest_sha256": "eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61",
+    "cargo_manifest_git_blob_sha1": "4bf15c62c23ea84860e426ceee0dcd840c8962bd",
     "other_notice_inventory_status": "not_independently_audited",
     "project_code_distribution_authorized": true
   },
@@ -245,5 +245,4 @@
     "freeze_allowed": false
   }
 }
-
 
