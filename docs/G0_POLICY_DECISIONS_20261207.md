@@ -1,4 +1,4 @@
-# G0 policy decisions 窶・2026-12-07
+# G0 policy decisions: 2026-12-07
 
 ## Decision record
 
@@ -61,8 +61,8 @@ The v2 validator reports policy blockers without turning training-data redistrib
 
 This addendum supersedes only these interpretations in the older G0 evidence:
 
-- "Project owner has not selected an explicit code license" 窶・replaced by "MIT selected; repository application and notice inventory pending".
-- "Training-data redistribution rights are unverified" 窶・this is provenance context, not a standalone model-publication gate when dataset payloads are not distributed.
+- "Project owner has not selected an explicit code license" - replaced by "MIT selected; repository application and notice inventory pending".
+- "Training-data redistribution rights are unverified" - this is provenance context, not a standalone model-publication gate when dataset payloads are not distributed.
 
 It does **not** supersede or waive:
 
