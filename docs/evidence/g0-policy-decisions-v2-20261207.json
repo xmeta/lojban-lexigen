@@ -10,11 +10,17 @@
   "project_license": {
     "selected_spdx": "MIT",
     "decision_status": "owner_selected",
-    "implementation_status": "pending",
-    "root_license_file_present": false,
-    "cargo_license_field_present": false,
-    "copyright_notice_inventory_complete": false,
-    "project_code_distribution_authorized": false
+    "implementation_status": "applied",
+    "copyright_holder": "xmeta",
+    "copyright_holder_status": "owner_confirmed",
+    "root_license_file_present": true,
+    "root_license_file_sha256": "1eb8446ca49bef2fb1d9c3f6a680947ba2976ef71ebd45332456362ff20138e3",
+    "root_license_file_git_blob_sha1": "a49711be464810e23ad1571ee6157d05dd618dfc",
+    "cargo_license_field_present": true,
+    "cargo_manifest_sha256": "2d0d1e9cb55b42a4b878acd8afca530ca042c032759679daecc162f4d7d12586",
+    "cargo_manifest_git_blob_sha1": "9237a11668b1f1bb3b6a5dd9a828e8ee89b5ff4b",
+    "other_notice_inventory_status": "not_independently_audited",
+    "project_code_distribution_authorized": true
   },
   "training_data_policy": {
     "payload_distribution_planned": false,

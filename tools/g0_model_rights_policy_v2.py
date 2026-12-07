@@ -6,8 +6,10 @@ inspect model or training-data payloads, authorize execution/distribution, or
 promote formal G0 acceptance.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EVIDENCE = ROOT / "docs/evidence/g0-policy-decisions-v2-20261207.json"
@@ -136,17 +138,29 @@ def validate_document(document):
     }, "owner-directed policy decisions")
 
     project = document["project_license"]
-    _keys(project, "selected_spdx decision_status implementation_status root_license_file_present "
-                   "cargo_license_field_present copyright_notice_inventory_complete "
-                   "project_code_distribution_authorized", "project license")
+    _keys(project, "selected_spdx decision_status implementation_status copyright_holder "
+                   "copyright_holder_status root_license_file_present root_license_file_sha256 "
+                   "root_license_file_git_blob_sha1 cargo_license_field_present "
+                   "cargo_manifest_sha256 cargo_manifest_git_blob_sha1 "
+                   "other_notice_inventory_status project_code_distribution_authorized", "project license")
     require(project["selected_spdx"] == "MIT"
             and project["decision_status"] == "owner_selected"
-            and project["implementation_status"] == "pending"
-            and project["root_license_file_present"] is False
-            and project["cargo_license_field_present"] is False
-            and project["copyright_notice_inventory_complete"] is False
-            and project["project_code_distribution_authorized"] is False,
-            "MIT decision must not be confused with applied license or distribution authorization")
+            and project["implementation_status"] == "applied"
+            and project["copyright_holder"] == "xmeta"
+            and project["copyright_holder_status"] == "owner_confirmed"
+            and project["root_license_file_present"] is True
+            and _sha256(project["root_license_file_sha256"])
+            and type(project["root_license_file_git_blob_sha1"]) is str
+            and len(project["root_license_file_git_blob_sha1"]) == 40
+            and all(ch in HEX64 for ch in project["root_license_file_git_blob_sha1"].lower())
+            and project["cargo_license_field_present"] is True
+            and _sha256(project["cargo_manifest_sha256"])
+            and type(project["cargo_manifest_git_blob_sha1"]) is str
+            and len(project["cargo_manifest_git_blob_sha1"]) == 40
+            and all(ch in HEX64 for ch in project["cargo_manifest_git_blob_sha1"].lower())
+            and project["other_notice_inventory_status"] == "not_independently_audited"
+            and project["project_code_distribution_authorized"] is True,
+            "MIT owner attribution or applied license metadata")
 
     training = document["training_data_policy"]
     _keys(training, "payload_distribution_planned payload_distribution_required_for_model_distribution "
@@ -254,8 +268,10 @@ def validate_document(document):
     return {
         "policy_version": 2,
         "project_license_selected": "MIT",
-        "project_license_implementation_pending": True,
-        "project_code_distribution_authorized": False,
+        "project_license_implementation_pending": False,
+        "project_license_copyright_holder": "xmeta",
+        "project_license_live_files_verified": False,
+        "project_code_distribution_authorized": True,
         "training_data_payload_publication_required": False,
         "training_data_redistribution_rights_gate_for_model_publication": False,
         "training_data_provenance_status": training["provenance_status"],
@@ -274,7 +290,51 @@ def read_evidence(path=DEFAULT_EVIDENCE):
     require(not path.is_symlink() and path.is_file() and path.stat().st_size <= MAX_BYTES,
             "policy evidence file missing/invalid")
     raw = path.read_bytes()
-    return validate_document(parse_json(raw))
+    document = parse_json(raw)
+    result = validate_document(document)
+    live = verify_live_project_license(document)
+    result.update(live)
+    return result
+
+
+def _git_blob_sha1(raw):
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+
+
+def _read_regular(path, limit):
+    path = Path(path)
+    require(not path.is_symlink() and path.is_file() and 0 < path.stat().st_size <= limit,
+            "project license source is missing or not a regular file")
+    raw = path.read_bytes()
+    require(len(raw) <= limit, "project license source size")
+    return raw
+
+
+def verify_live_project_license(document, root=ROOT):
+    """Bind the owner decision to the actual root MIT notice and Cargo metadata."""
+    project = document["project_license"]
+    root = Path(root)
+    license_raw = _read_regular(root / "LICENSE", 64 * 1024)
+    cargo_raw = _read_regular(root / "Cargo.toml", 256 * 1024)
+    require(hashlib.sha256(license_raw).hexdigest() == project["root_license_file_sha256"]
+            and _git_blob_sha1(license_raw) == project["root_license_file_git_blob_sha1"],
+            "root MIT LICENSE content pin")
+    require(hashlib.sha256(cargo_raw).hexdigest() == project["cargo_manifest_sha256"]
+            and _git_blob_sha1(cargo_raw) == project["cargo_manifest_git_blob_sha1"],
+            "Cargo manifest content pin")
+    require(b"MIT License\n" in license_raw
+            and b"Copyright (c) 2026 xmeta\n" in license_raw,
+            "root MIT copyright notice")
+    manifest = tomllib.loads(cargo_raw.decode("utf-8"))
+    package = manifest.get("package")
+    require(type(package) is dict and package.get("name") == "lexigen"
+            and package.get("license") == "MIT", "Cargo package MIT metadata")
+    return {
+        "project_license_live_files_verified": True,
+        "project_license_file_verified": True,
+        "cargo_license_metadata_verified": True,
+        "project_code_distribution_scope": "project-owned code only; excludes third-party dependencies, dictionaries, models, private assets and other separately licensed materials",
+    }
 
 
 def main(argv=None):

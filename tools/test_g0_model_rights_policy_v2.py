@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ class ModelRightsPolicyV2Tests(unittest.TestCase):
     def test_current_policy_validates_without_authorizing_release(self):
         result = policy.validate_document(copy.deepcopy(self.document))
         self.assertEqual(result["project_license_selected"], "MIT")
-        self.assertTrue(result["project_license_implementation_pending"])
+        self.assertFalse(result["project_license_implementation_pending"])
         self.assertFalse(result["training_data_payload_publication_required"])
         self.assertFalse(result["training_data_redistribution_rights_gate_for_model_publication"])
         self.assertFalse(result["model_distribution_authorized"])
@@ -126,16 +127,40 @@ class ModelRightsPolicyV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "training-data policy schema"):
             policy.validate_document(d)
 
-    def test_project_mit_decision_does_not_claim_application(self):
+    def test_project_mit_decision_and_holder_are_applied(self):
         result = policy.validate_document(copy.deepcopy(self.document))
         self.assertEqual(result["project_license_selected"], "MIT")
-        self.assertTrue(result["project_license_implementation_pending"])
-        self.assertFalse(result["project_code_distribution_authorized"])
+        self.assertFalse(result["project_license_implementation_pending"])
+        self.assertEqual(result["project_license_copyright_holder"], "xmeta")
+        self.assertTrue(result["project_code_distribution_authorized"])
+
+    def test_live_license_and_cargo_metadata_are_pinned(self):
+        result = policy.verify_live_project_license(self.document)
+        self.assertTrue(result["project_license_live_files_verified"])
+        self.assertTrue(result["project_license_file_verified"])
+        self.assertTrue(result["cargo_license_metadata_verified"])
+
+    def test_live_license_tamper_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "LICENSE").write_bytes(policy.ROOT.joinpath("LICENSE").read_bytes() + b"\n")
+            (root / "Cargo.toml").write_bytes(policy.ROOT.joinpath("Cargo.toml").read_bytes())
+            with self.assertRaisesRegex(ValueError, "root MIT LICENSE content pin"):
+                policy.verify_live_project_license(self.document, root)
+
+    def test_live_cargo_license_metadata_tamper_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "LICENSE").write_bytes(policy.ROOT.joinpath("LICENSE").read_bytes())
+            (root / "Cargo.toml").write_bytes(
+                policy.ROOT.joinpath("Cargo.toml").read_bytes().replace(b'license = "MIT"', b'license = "Apache-2.0"'))
+            with self.assertRaisesRegex(ValueError, "Cargo manifest content pin"):
+                policy.verify_live_project_license(self.document, root)
 
     def test_project_license_cannot_be_silently_changed(self):
         d = copy.deepcopy(self.document)
         d["project_license"]["selected_spdx"] = "Apache-2.0"
-        with self.assertRaisesRegex(ValueError, "MIT decision"):
+        with self.assertRaisesRegex(ValueError, "MIT owner attribution"):
             policy.validate_document(d)
 
     def test_source_revision_tampering_is_rejected(self):

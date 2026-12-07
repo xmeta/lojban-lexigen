@@ -13,13 +13,16 @@ This is a project policy record, not legal advice and not a grant of third-party
 
 - Selected SPDX license: `MIT`.
 - Decision status: owner-selected.
-- Repository implementation status: pending.
-- At the observed main revision, the root `LICENSE` file is absent and `Cargo.toml` has no `license = "MIT"` field.
-- Copyright/author notice inventory is incomplete.
-- Therefore this decision does **not** yet authorize project-code distribution and does not close the Project License G0 gate.
+- Copyright holder: `xmeta`, explicitly confirmed by the project owner.
+- Repository implementation status: applied in this PR.
+- Root `LICENSE` contains the full MIT text and `Copyright (c) 2026 xmeta`.
+- `Cargo.toml` declares `license = "MIT"`.
+- The v2 validator checks the exact LICENSE and Cargo manifest Git blob SHA-1 and raw SHA-256, and verifies the package metadata.
+- This authorizes distribution of **project-owned code only** under MIT. It does not include third-party dependencies, dictionaries, models, private assets, or any other separately licensed material.
+- Other embedded or per-file copyright notices have not been independently inventoried; this is recorded as an explicit residual, not silently treated as complete.
 - Third-party dependencies, dictionaries, model weights, tokenizers and other external assets are not relicensed by this decision.
 
-The implementation follow-up must add the MIT license text and package metadata only after the copyright-holder notice and ownership inventory are established. The project-owner's SPDX choice itself is no longer undecided.
+The project-owner's SPDX choice and copyright-holder notation are now fixed and applied to the repository root.
 
 ## Training data and model publication
 
@@ -55,13 +58,13 @@ The v2 evidence record covers Qwen3 0.6B/1.7B/4B and Bekko a8m/a25m.
 - Qwen's selected FP32 path has no conversion/quantization artifact identified in the existing runtime evidence.
 - Bekko's ONNX conversion lineage and exact consumed base checkpoint revisions remain unresolved.
 
-The v2 validator reports policy blockers without turning training-data redistribution rights into a blanket model-publication gate. It never sets `model_distribution_authorized`, `model_execution_authorized` or `formal_g0_accepted` to true.
+The v2 validator verifies the live project MIT files and reports model policy blockers without turning training-data redistribution rights into a blanket model-publication gate. It never sets `model_distribution_authorized`, `model_execution_authorized` or `formal_g0_accepted` to true.
 
 ## Supersession and unchanged gates
 
 This addendum supersedes only these interpretations in the older G0 evidence:
 
-- "Project owner has not selected an explicit code license" - replaced by "MIT selected; repository application and notice inventory pending".
+- "Project owner has not selected an explicit code license" - replaced by "MIT selected and applied to project-owned code; other embedded/per-file notices are not independently inventoried".
 - "Training-data redistribution rights are unverified" - this is provenance context, not a standalone model-publication gate when dataset payloads are not distributed.
 
 It does **not** supersede or waive:
@@ -74,6 +77,6 @@ It does **not** supersede or waive:
 - common authorized dictionary snapshot comparison;
 - formal independent evaluation or any other G0 gate.
 
-Historical v1 evidence and validators remain byte-identical. The v2 policy is an additive interpretation layer. G0 remains BLOCKED, `freeze_allowed=false`, and `formal_g0_accepted=false`.
+Historical v1 evidence and validators remain byte-identical. The v2 policy is an additive interpretation layer. The Project License gate is satisfied for project-owned code only; all unrelated G0 blockers remain. G0 remains BLOCKED, `freeze_allowed=false`, and `formal_g0_accepted=false`.
 
 
