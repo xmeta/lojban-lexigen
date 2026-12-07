@@ -1,6 +1,6 @@
 # Windows offline public-core build observation (2026-12-07)
 
-**Scope:** one internal Windows x86_64 build/test observation of the public Rust core at exact main `e9778238bf806df22afa3917e4dac3e3b6f1caca` (tree `a20278d86d37963747964715403453eb5a52ca40`). This is not a release, legal authorization, G0 acceptance, formal quality result, or a claim of bit-for-bit reproducibility across independent machines.
+**Scope:** one internal Windows x86_64 build/test observation of the public Rust core at exact main `e9778238bf806df22afa3917e4dac3e3b6f1caca` (tree `a20278d86d37963747964715403453eb5a52ca40`). This is not a release, legal authorization, G0 acceptance, or formal quality result. Same-host bit-for-bit reproducibility is verified below; cross-host reproducibility is not.
 
 ## Source identity
 
@@ -48,7 +48,7 @@ A previously prepared deterministic public-core archive was checked against the 
 | `cargo build --release --locked --offline --jobs 1` | PASS | optimized release build 103 s |
 | `cargo test --release --locked --offline --jobs 1` | PASS | 42/42; release test compile 60 s |
 
-The release executable is `target/release/lexigen.exe`, 3,225,600 bytes, SHA256 `48c71bf21941bb955fa6b4b4381fe9ef41e61ddd5cfcc3aa7bfd91b7a9b043e4`. It remains in the private scratch build directory and is not published or distributed.
+The deterministic release executable is `target-repro-a/release/lexigen.exe`, 3,225,600 bytes, SHA256 `62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a`. It remains private to the scratch build directory and is not published or distributed. It remains in the private scratch build directory and is not published or distributed.
 
 The CLI integration tests use disposable synthetic rows and synthetic embedding vectors. They exercise import, lookup, context retrieval, dev retrieval, hybrid retrieval, missing-store fail-closed behavior, and read-only output parity. Unit tests cover approval/store transaction behavior. These tests do not use the real LLG dictionary or real models and do not prove real Japanese lexical quality.
 
@@ -66,3 +66,16 @@ A separate `cargo metadata --locked --offline --format-version 1` attempt failed
 - G0 remains 0/8. `gold_set_count=0`, `freeze=false`, `freeze_allowed=false`, `formal_gate=false`, `formal_g0_accepted=false`.
 
 This evidence records a useful internal Windows public-core build/test milestone only. It must not be used to close #1, #61, #65 or to claim formal v0.1 completion.
+
+## Same-host bit-for-bit reproducibility follow-up
+
+Two default MSVC release builds in independent target directories had the same size (3,225,600 bytes) but different hashes: `48c71bf21941bb955fa6b4b4381fe9ef41e61ddd5cfcc3aa7bfd91b7a9b043e4` and `2f7c30b451fb25f854e2d6e1a2c0aa449647fb3ae580c4def771c03ec71b5f0b`. Exactly 24 bytes differed: offsets 248–249, 2821172–2821173, 2821200–2821201, 2821228–2821229, and 2822348–2822363. These are PE COFF/debug timestamps and the PDB GUID, not source or dependency differences.
+
+Rebuilding with `RUSTFLAGS="-C link-arg=/Brepro"` and `SOURCE_DATE_EPOCH=0` in two independent target directories produced byte-identical executables:
+
+| Target | Build time | Bytes | SHA256 |
+|---|---:|---:|---|
+| `target-repro-a` | 114 s | 3,225,600 | `62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a` |
+| `target-repro-b` | 91 s | 3,225,600 | `62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a` |
+
+The `/Brepro` binary also passed the release test suite 42/42; its hash remained unchanged after tests. This establishes bit-for-bit reproducibility only on the same Windows host, with the same compiler/linker, source path, and cached dependencies. It does not establish Linux or cross-host reproducibility.

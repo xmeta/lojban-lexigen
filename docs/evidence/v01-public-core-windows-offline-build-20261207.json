@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "single-host Windows x86_64 public Rust core offline build/test observation; internal evidence only, not release or G0 acceptance",
-  "observed_at": "2026-12-07T12:12:00.9452848+09:00",
+  "observed_at": "2026-12-07T13:16:21.5169208+09:00",
   "source_main_commit": "e9778238bf806df22afa3917e4dac3e3b6f1caca",
   "source_main_tree": "a20278d86d37963747964715403453eb5a52ca40",
   "source": {
@@ -140,7 +140,11 @@
     "rustc": "1.100.1 (20ddd0171 2026-11-25)",
     "llvm": "23.1.5",
     "cargo_build_jobs": 1,
-    "network_mode": "all Cargo commands used --offline; no dependency downloads"
+    "network_mode": "all Cargo commands used --offline; no dependency downloads",
+    "reproducible_link_flags": {
+      "RUSTFLAGS": "-C link-arg=/Brepro",
+      "SOURCE_DATE_EPOCH": "0"
+    }
   },
   "commands": [
     {
@@ -178,12 +182,47 @@
         "total": 42,
         "failed": 0
       }
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1 (default linker flags; independent target-rebuild)",
+      "exit_code": 0,
+      "release_profile_seconds": 124,
+      "binary_bytes": 3225600,
+      "binary_sha256": "2f7c30b451fb25f854e2d6e1a2c0aa449647fb3ae580c4def771c03ec71b5f0b"
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1 (RUSTFLAGS='-C link-arg=/Brepro', SOURCE_DATE_EPOCH=0; target-repro-a)",
+      "exit_code": 0,
+      "release_profile_seconds": 114,
+      "binary_bytes": 3225600,
+      "binary_sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a"
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1 (RUSTFLAGS='-C link-arg=/Brepro', SOURCE_DATE_EPOCH=0; target-repro-b)",
+      "exit_code": 0,
+      "release_profile_seconds": 91,
+      "binary_bytes": 3225600,
+      "binary_sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a"
+    },
+    {
+      "command": "cargo test --release --locked --offline --jobs 1 (RUSTFLAGS='-C link-arg=/Brepro', SOURCE_DATE_EPOCH=0; target-repro-a)",
+      "exit_code": 0,
+      "compile_profile_seconds": 63,
+      "tests": {
+        "unit": 21,
+        "cli": 2,
+        "public_fixture": 15,
+        "resident_lookup": 4,
+        "total": 42,
+        "failed": 0
+      },
+      "binary_sha256_after_test": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a"
     }
   ],
   "binary": {
-    "path": "target/release/lexigen.exe",
+    "path": "target-repro-a/release/lexigen.exe",
     "bytes": 3225600,
-    "sha256": "48c71bf21941bb955fa6b4b4381fe9ef41e61ddd5cfcc3aa7bfd91b7a9b043e4",
+    "sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a",
     "distribution_authorized": false
   },
   "additional_observation": {
@@ -200,7 +239,7 @@
     "model_inference": false,
     "formal_performance_benchmark": false,
     "linux_build_or_install": false,
-    "bit_reproducibility_compared_across_independent_builds": false,
+    "bit_reproducibility_compared_across_independent_builds": true,
     "full_dependency_closure_verified": false,
     "native_link_sbom_verified": false,
     "third_party_notice_audit_verified": false,
@@ -208,7 +247,8 @@
     "formal_g0_accepted": false,
     "formal_quality_evaluation": false,
     "test144_accessed": false,
-    "release_authorized": false
+    "release_authorized": false,
+    "cross_host_bit_reproducibility_verified": false
   },
   "acceptance": {
     "gold_set_count": 0,
@@ -217,5 +257,73 @@
     "formal_gate": false,
     "formal_g0_accepted": false,
     "g0_gates": "all blocked"
+  },
+  "reproducibility": {
+    "same_host_bit_identical": true,
+    "independent_target_directories": true,
+    "cross_host_verified": false,
+    "flags": {
+      "RUSTFLAGS": "-C link-arg=/Brepro",
+      "SOURCE_DATE_EPOCH": "0"
+    },
+    "default_linker_builds": [
+      {
+        "target_directory": "target",
+        "bytes": 3225600,
+        "sha256": "48c71bf21941bb955fa6b4b4381fe9ef41e61ddd5cfcc3aa7bfd91b7a9b043e4"
+      },
+      {
+        "target_directory": "target-rebuild",
+        "bytes": 3225600,
+        "sha256": "2f7c30b451fb25f854e2d6e1a2c0aa449647fb3ae580c4def771c03ec71b5f0b"
+      }
+    ],
+    "default_binary_diff": {
+      "differing_bytes": 24,
+      "ranges": [
+        [
+          248,
+          249
+        ],
+        [
+          2821172,
+          2821173
+        ],
+        [
+          2821200,
+          2821201
+        ],
+        [
+          2821228,
+          2821229
+        ],
+        [
+          2822348,
+          2822363
+        ]
+      ],
+      "interpretation": "MSVC PE COFF/debug timestamps and PDB GUID"
+    },
+    "deterministic_builds": [
+      {
+        "target_directory": "target-repro-a",
+        "bytes": 3225600,
+        "sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a",
+        "elapsed_seconds": 114
+      },
+      {
+        "target_directory": "target-repro-b",
+        "bytes": 3225600,
+        "sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a",
+        "elapsed_seconds": 91
+      }
+    ],
+    "release_test": {
+      "target_directory": "target-repro-a",
+      "tests": 42,
+      "failed": 0,
+      "elapsed_test_seconds": 10.69
+    },
+    "scope": "same Windows 11 host, same rustc/cargo/LLVM, same exact source path and cached dependencies; does not establish cross-host or Linux reproducibility"
   }
 }
