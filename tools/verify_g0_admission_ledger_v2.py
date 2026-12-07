@@ -29,8 +29,8 @@ SOURCE_PINS = {
         "sha256": "6b39d267b282d93c178b1bdf2ad60f83e43a23f5643e8fb7056b916cf02a6eb5",
     },
     "docs/evidence/g0-model-artifact-rights-matrix-v1-20261207.json": {
-        "git_blob_sha1": "367c5c9b11fe2d60ec8958dc51f58fc267bb5f17",
-        "sha256": "268c7ccf172258fdd5e95a82e51fca1ceadd371556be127f6a4cc3468969144e",
+        "git_blob_sha1": "769e25d252be5fd5b3498d7479e50a1c2475b325",
+        "sha256": "d62910e16d962b893ee9755167ea3aeb2f83debcdea112c30b1fcc3f828866ef",
     },
     "LICENSE": {
         "git_blob_sha1": "996cc71c5e392751442b279556ffb343e272669f",

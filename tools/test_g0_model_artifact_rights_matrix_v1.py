@@ -47,6 +47,7 @@ class ModelArtifactRightsMatrixV1Tests(unittest.TestCase):
             self.assertEqual(row["redistribution_rights_status"], "unknown")
             self.assertIn(row["declared_license_expression"], {"Apache-2.0", "MIT"})
             self.assertIsNone(row["applicable_license_expression"])
+            self.assertIsNone(row["applicable_license_evidence_sha256"])
             self.assertFalse(row["execution_authorized"])
             self.assertFalse(row["redistribution_authorized"])
 
@@ -133,6 +134,9 @@ class ModelArtifactRightsMatrixV1Tests(unittest.TestCase):
             if artifact["is_model_payload_artifact"]:
                 artifact["source_identity_status"] = "verified"
                 artifact["payload_integrity_status"] = "verified"
+                artifact["applicable_license_status"] = "independently_established_for_exact_artifact"
+                artifact["applicable_license_expression"] = "Apache-2.0"
+                artifact["applicable_license_evidence_sha256"] = "a" * 64  # synthetic only
                 artifact["redistribution_rights_status"] = "confirmed"
         training = copy.deepcopy(self.document["training_data_policy"])
         result = matrix.evaluate_candidate_rights(candidate, training)
@@ -172,6 +176,9 @@ class ModelArtifactRightsMatrixV1Tests(unittest.TestCase):
             if artifact["is_model_payload_artifact"]:
                 artifact["source_identity_status"] = "verified"
                 artifact["payload_integrity_status"] = "verified"
+                artifact["applicable_license_status"] = "independently_established_for_exact_artifact"
+                artifact["applicable_license_expression"] = "Apache-2.0"
+                artifact["applicable_license_evidence_sha256"] = "a" * 64  # synthetic only
                 artifact["execution_rights_status"] = "confirmed"
                 artifact["redistribution_rights_status"] = "unknown"
         training = copy.deepcopy(self.document["training_data_policy"])
@@ -188,6 +195,9 @@ class ModelArtifactRightsMatrixV1Tests(unittest.TestCase):
             if artifact["is_model_payload_artifact"]:
                 artifact["source_identity_status"] = "verified"
                 artifact["payload_integrity_status"] = "verified"
+                artifact["applicable_license_status"] = "independently_established_for_exact_artifact"
+                artifact["applicable_license_expression"] = "Apache-2.0"
+                artifact["applicable_license_evidence_sha256"] = "a" * 64  # synthetic only
                 artifact["execution_rights_status"] = "unknown"
                 artifact["redistribution_rights_status"] = "confirmed"
         training = copy.deepcopy(self.document["training_data_policy"])
@@ -211,6 +221,40 @@ class ModelArtifactRightsMatrixV1Tests(unittest.TestCase):
                             for x in result["execution_blockers"]))
         self.assertTrue(any("conversion-or-quantization-lineage-unresolved" in x
                             for x in result["execution_blockers"]))
+
+    def test_artifact_license_applicability_is_required_for_both_preflights(self):
+        candidate = copy.deepcopy(self.document["model_candidates"][0])
+        candidate["license_source"]["license_source_status"] = "reviewed"
+        candidate["base_model_chain"]["status"] = "not_applicable_with_source_evidence"
+        candidate["conversion_lineage_status"] = "not_applicable"
+        training = copy.deepcopy(self.document["training_data_policy"])
+        payloads = [a for a in candidate["artifact_inventory"] if a["is_model_payload_artifact"]]
+        for artifact in payloads:
+            artifact.update(source_identity_status="verified", payload_integrity_status="verified",
+                            execution_rights_status="confirmed", redistribution_rights_status="confirmed",
+                            applicable_license_status="independently_established_for_exact_artifact",
+                            applicable_license_expression="Apache-2.0",
+                            applicable_license_evidence_sha256="a" * 64)
+        positive = matrix.evaluate_candidate_rights(candidate, training)
+        self.assertTrue(positive["model_execution_preflight_passed"])
+        self.assertTrue(positive["model_publication_preflight_passed"])
+        self.assertFalse(positive["model_execution_authorized"])
+        self.assertFalse(positive["model_distribution_authorized"])
+        for field, invalid in (("applicable_license_status", "unknown"),
+                               ("applicable_license_expression", None),
+                               ("applicable_license_expression", "  "),
+                               ("applicable_license_evidence_sha256", None),
+                               ("applicable_license_evidence_sha256", "z" * 64)):
+            with self.subTest(field=field, invalid=invalid):
+                changed = copy.deepcopy(candidate)
+                target = next(a for a in changed["artifact_inventory"] if a["is_model_payload_artifact"])
+                target[field] = invalid
+                denied = matrix.evaluate_candidate_rights(changed, training)
+                blocker = "artifact-applicable-license-unresolved:" + target["path"]
+                self.assertEqual(denied["distribution_blockers"], [blocker])
+                self.assertEqual(denied["execution_blockers"], [blocker])
+                self.assertFalse(denied["model_publication_preflight_passed"])
+                self.assertFalse(denied["model_execution_preflight_passed"])
 
     def test_artifact_revision_mutation_is_rejected(self):
         changed = copy.deepcopy(self.document)

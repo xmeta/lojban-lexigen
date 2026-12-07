@@ -9,7 +9,9 @@
 - 学習データは公開・再配布しない。再配布許諾が未確認という理由だけでモデル公開を一律禁止しない。派生モデルへの個別制約、契約、privacy/confidentiality は個別評価し、未評価を制約なしとみなさない。preflight は最終許諾ではない。
 - 残り7ゲートは blocked。旧監査証拠・固定値・過去の成功/未達履歴は不変。正式G0受入、freeze、freeze_allowed、正式配布は未成立。旧台帳からの引継ぎ記録は各観測時点の記録であり、今回の新規実測ではない。
 
-マトリクス SHA-256: `268c7ccf172258fdd5e95a82e51fca1ceadd371556be127f6a4cc3468969144e`。台帳 SHA-256: `468782cda57d0de5fd5b59624d322629ae00e7b7a16183d44047f4486e1c77b7`。
+マトリクス SHA-256: `d62910e16d962b893ee9755167ea3aeb2f83debcdea112c30b1fcc3f828866ef`。台帳 SHA-256: `ac8d038939f904c3a3fb0577c7b09df1d719d893610f5ed999d75602c468e965`。
+
+Independent review P2 (6217742374): whole-inventory synthetic preflight now requires per-payload applicable-license status, nonblank expression and evidence SHA-256 shape for both operations. A fixture digest is not authenticated permission; no authorization is granted. The historical pinned v3 synthetic fixture still reports eight blocked gates; the current versioned ledger reports seven blocked gates and only the scoped project-license gate satisfied. Prior unmerged projection hashes remain in commit ece9a0be6a381690c16223098f357b737f479b11.
 
 
 正式リリースの承認文書ではない。コード/モデル/辞書/第三者依存の権利は別に確認する。未許諾資産をバンドルしない。

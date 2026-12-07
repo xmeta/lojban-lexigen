@@ -241,6 +241,15 @@ def evaluate_candidate_rights(candidate: dict[str, Any], training: dict[str, Any
         if link.get("execution_rights_status") != "confirmed":
             execution_blockers.append("base-model-execution-rights-unresolved:" + link["repository"])
     for item in payloads:
+        expression = item.get("applicable_license_expression")
+        evidence_sha = item.get("applicable_license_evidence_sha256")
+        if (item.get("applicable_license_status") != "independently_established_for_exact_artifact"
+                or not isinstance(expression, str) or not expression.strip()
+                or not isinstance(evidence_sha, str) or len(evidence_sha) != 64
+                or any(ch not in "0123456789abcdef" for ch in evidence_sha)):
+            blocker = "artifact-applicable-license-unresolved:" + item["path"]
+            distribution_blockers.append(blocker)
+            execution_blockers.append(blocker)
         if item["source_identity_status"] != "verified":
             distribution_blockers.append("artifact-source-identity-unverified:" + item["path"])
         if item["payload_integrity_status"] != "verified":
@@ -348,6 +357,7 @@ def build_matrix() -> dict[str, Any]:
                 "declared_license_expression": policy_candidate["declared_license"],
                 "applicable_license_expression": None,
                 "applicable_license_status": "not_independently_established_for_exact_artifact",
+                "applicable_license_evidence_sha256": None,
                 "license_source_kind": license_source["kind"],
                 "license_source_git_blob_sha1": license_source["git_blob_sha1"],
                 "license_source_sha256": license_source["sha256"],
