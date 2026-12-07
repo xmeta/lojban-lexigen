@@ -1,0 +1,695 @@
+{
+  "acceptance": {
+    "formal_g0_accepted": false,
+    "formal_gate": false,
+    "freeze": false,
+    "freeze_allowed": false,
+    "gold0": true,
+    "gold_set_count": 0,
+    "rights_authorized": false
+  },
+  "blocked_gate_count": 7,
+  "current_pr_base_main_sha": "e9778238bf806df22afa3917e4dac3e3b6f1caca",
+  "g0_status": "BLOCKED",
+  "gate_count": 8,
+  "gates": {
+    "common_snapshot_diff": {
+      "actual_comparison": null,
+      "carried_forward_without_reaudit_in_this_change": true,
+      "evidence": {
+        "actual_comparison": null,
+        "synthetic_fixture_counted": false
+      },
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "remaining": [
+        "No single authorized identical raw dictionary snapshot is available for both independent projection arms.",
+        "Field boundary audit pins public schema sources; the 13 comparison fields still lack a purpose-specific authenticated receipt in that audit.",
+        "Missing/conflicting/unattributed entries and notation/definition differences remain unclassified."
+      ],
+      "source_gate_key": "common_snapshot_diff",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked"
+    },
+    "dependency_closure": {
+      "carried_forward_without_reaudit_in_this_change": true,
+      "evidence": {
+        "python_external_import_roots": [
+          "huggingface_hub",
+          "lmformatenforcer",
+          "numpy",
+          "onnxruntime",
+          "psutil",
+          "tokenizers",
+          "torch",
+          "transformers"
+        ],
+        "python_import_source_files": 3,
+        "python_manifest_tree_blob_count": 221,
+        "python_manifest_tree_entry_count": 229,
+        "python_manifest_tree_evidence_blob_sha1": "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec",
+        "python_manifest_tree_reconstructed_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+        "python_manifest_tree_sha": "0e023ec10b521805838957179a24d9f02b72f4f5",
+        "python_packaging_manifests_found": 0,
+        "python_required_candidate_missing": [
+          "charset_normalizer",
+          "requests",
+          "urllib3"
+        ],
+        "python_selected_runtime_closure": "unknown",
+        "python_wheel_candidates": 35,
+        "rust_direct_dependencies": 4,
+        "rust_lock_edges": 75,
+        "rust_lock_nodes": 49,
+        "sqlite_bundled_feature_requested": true
+      },
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "onnxruntime_in_fixed_35_wheel_lock": false,
+      "remaining": [
+        "Target/feature-resolved dependency closure remains unknown.",
+        "Public PEP658 sidecar declarations are pinned for all 35 wheel candidates (41 markerless and 703 conditional/direct-reference edges; all 41 markerless destination names appear in the candidate lock). Marker selection, version solving, installed closure and actual artifact contents remain unverified.",
+        "SQLite amalgamation/compiler/link result and Python native link/runtime components are unknown.",
+        "No actual build, link, runtime import or SBOM verification was performed."
+      ],
+      "source_gate_key": "selected_dependency_and_sbom",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked"
+    },
+    "dictionary_rights": {
+      "carried_forward_without_reaudit_in_this_change": true,
+      "evidence": {
+        "ll_en_sha256": "861e71f66173b383298f6b1823e3ee1ed76db4b9c3fb97e7177de1fd7b667d35",
+        "llg_gismu_sha256": "f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7",
+        "llg_public_domain_declaration_sha256": "9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55",
+        "llg_rafsi_sha256": "31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24",
+        "ls_ja_sha256": "9c8d8443c9506752fe6815f0e11f721367069f862df7b0435aa28c7dbbd686b5"
+      },
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "remaining": [
+        "Product DB is caller-supplied; no fixed approved product snapshot/digest is present.",
+        "Community dictionary workflow is local-use-only and does not authorize publication/redistribution; Lensisku JA cache revision and LL-EN data license/export scope remain unresolved.",
+        "No common same-source authorized raw snapshot was compared; actual_comparison=null.",
+        "Public field schema audit: normalizer retains 4 fields; comparison accepts 13; no authenticated purpose-specific field clearance in that audit. Historical local-use normalization is not revoked or promoted.",
+        "No dictionary payload was opened in this task."
+      ],
+      "source_gate_key": "dictionary_rights",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked"
+    },
+    "model_artifact_rights": {
+      "artifact_matrix_version": 1,
+      "candidate_count": 5,
+      "candidates": [
+        {
+          "artifact_file_count": 10,
+          "base_checkpoint_status": "unknown",
+          "base_model_chain_status": "unknown_not_declared_in_the_retained_candidate_evidence",
+          "conversion_lineage_status": "not_applicable",
+          "declared_license": "Apache-2.0",
+          "execution_authorized": false,
+          "execution_preflight_passed": false,
+          "id": "qwen3-0.6b",
+          "license_source_kind": "repository_license_file",
+          "license_source_status": "public_source_pinned",
+          "model_payload_artifact_count": 7,
+          "publication_preflight_passed": false,
+          "redistribution_authorized": false,
+          "repository": "Qwen/Qwen3-0.6B",
+          "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+          "standalone_license_file_present": true
+        },
+        {
+          "artifact_file_count": 12,
+          "base_checkpoint_status": "unknown",
+          "base_model_chain_status": "unknown_not_declared_in_the_retained_candidate_evidence",
+          "conversion_lineage_status": "not_applicable",
+          "declared_license": "Apache-2.0",
+          "execution_authorized": false,
+          "execution_preflight_passed": false,
+          "id": "qwen3-1.7b",
+          "license_source_kind": "repository_license_file",
+          "license_source_status": "public_source_pinned",
+          "model_payload_artifact_count": 9,
+          "publication_preflight_passed": false,
+          "redistribution_authorized": false,
+          "repository": "Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "standalone_license_file_present": true
+        },
+        {
+          "artifact_file_count": 13,
+          "base_checkpoint_status": "unknown",
+          "base_model_chain_status": "base_repository_card_and_license_pinned_but_consumed_checkpoint_unknown",
+          "conversion_lineage_status": "not_applicable",
+          "declared_license": "Apache-2.0",
+          "execution_authorized": false,
+          "execution_preflight_passed": false,
+          "id": "qwen3-4b",
+          "license_source_kind": "repository_license_file",
+          "license_source_status": "public_source_pinned",
+          "model_payload_artifact_count": 10,
+          "publication_preflight_passed": false,
+          "redistribution_authorized": false,
+          "repository": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "standalone_license_file_present": true
+        },
+        {
+          "artifact_file_count": 30,
+          "base_checkpoint_status": "unknown",
+          "base_model_chain_status": "public_model_card_chain_pinned_but_exact_training_checkpoint_unknown",
+          "conversion_lineage_status": "unknown",
+          "declared_license": "MIT",
+          "execution_authorized": false,
+          "execution_preflight_passed": false,
+          "id": "bekko-a8m",
+          "license_source_kind": "model_card_front_matter_declaration",
+          "license_source_status": "model_card_declared",
+          "model_payload_artifact_count": 26,
+          "publication_preflight_passed": false,
+          "redistribution_authorized": false,
+          "repository": "hotchpotch/bekko-embedding-v1-a8m",
+          "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+          "standalone_license_file_present": false
+        },
+        {
+          "artifact_file_count": 26,
+          "base_checkpoint_status": "unknown",
+          "base_model_chain_status": "public_model_card_chain_pinned_but_exact_training_checkpoint_unknown",
+          "conversion_lineage_status": "unknown",
+          "declared_license": "MIT",
+          "execution_authorized": false,
+          "execution_preflight_passed": false,
+          "id": "bekko-a25m",
+          "license_source_kind": "model_card_front_matter_declaration",
+          "license_source_status": "model_card_declared",
+          "model_payload_artifact_count": 24,
+          "publication_preflight_passed": false,
+          "redistribution_authorized": false,
+          "repository": "hotchpotch/bekko-embedding-v1-a25m",
+          "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+          "standalone_license_file_present": false
+        }
+      ],
+      "execution_authorized_candidates": 0,
+      "file_metadata_entry_count": 91,
+      "historical_evidence": {
+        "bekko_model_card_license": "MIT (declared)",
+        "bekko_profiles": [
+          "a8m",
+          "a25m"
+        ],
+        "bekko_public_base_model_license_chain_documented": true,
+        "default_embedding_model": null,
+        "default_generation_model": "none",
+        "qwen_4b_license_source_confirmed": true,
+        "qwen_license_source_confirmed": [
+          "0.6b",
+          "1.7b",
+          "4b"
+        ],
+        "qwen_profiles": [
+          "0.6b",
+          "1.7b",
+          "4b"
+        ]
+      },
+      "historical_remaining": [
+        "No model, tokenizer, embedding or quantized payload was acquired or executed.",
+        "Bekko public model-card base-model license chain is documented, but exact base checkpoint revisions used during fine-tuning, ONNX artifact inclusion and conversion lineage remain unresolved.",
+        "Qwen3-4B and Qwen3-4B-Base public model-card/LICENSE sources are pinned; exact weight/tokenizer artifact provenance, training-data rights and consumed base checkpoint revision remain unverified.",
+        "Bekko ONNX Runtime dependency is absent from the fixed 35-wheel candidate lock.",
+        "Five exact public model tree responses and 33 configured file/license metadata references are pinned; local bytes, selected profile, conversion/training provenance and permissions remain unverified."
+      ],
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "local_payloads_verified": 0,
+      "model_payload_files_with_public_metadata_only": 76,
+      "policy_version": 2,
+      "redistribution_authorized_candidates": 0,
+      "remaining": [
+        "No selected model, tokenizer, configuration, ONNX/OpenVINO or quantized payload was acquired or locally hash-verified; public Git tree/LFS metadata is not actual payload verification.",
+        "Qwen repository LICENSE sources are pinned as Apache-2.0, but exact local weights/tokenizer/config identity and exact base checkpoint consumed by training remain unverified.",
+        "Bekko MIT is a model-card declaration only; no standalone LICENSE was present in the inspected tree. Exact consumed base checkpoints, ONNX conversion provenance and quantization lineage remain unresolved.",
+        "Local execution permission and redistribution permission remain separate and false for every candidate/artifact.",
+        "Bekko ONNX Runtime is absent from the fixed 35-wheel candidate lock; dependency closure and wheel rights remain separate blocked gates.",
+        "Training-data provenance is partial, restriction assessment is incomplete, and privacy/confidentiality assessment is not assessed; this is not represented as a clean result or a blanket dataset-redistribution gate."
+      ],
+      "source_gate_key": "model_rights_and_selection",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked",
+      "training_data_policy": {
+        "dataset_redistribution_is_blanket_model_distribution_gate": false,
+        "interpretation": "Training-data provenance remains recorded. Training-data payloads are not published. Dataset redistribution permission is not a blanket model-publication prerequisite; specifically evidenced model-distribution restrictions and identified privacy/confidentiality issues are evaluated individually. Incomplete assessment is not a clean bill of health.",
+        "known_model_distribution_restrictions": [],
+        "known_privacy_confidentiality_restrictions": [],
+        "payload_distribution_planned": false,
+        "privacy_confidentiality_assessment_status": "not_assessed",
+        "provenance_sources": [
+          {
+            "actual_training_dataset_usage_verified": false,
+            "base_model_card_chain_refs": [],
+            "candidate_id": "qwen3-0.6b",
+            "candidate_model_card": {
+              "git_blob_sha1": "a50b19e76f5274f9ec99f5a5d99873dca5bff25e",
+              "path": "README.md",
+              "sha256": null,
+              "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/README.md"
+            },
+            "candidate_repository": "Qwen/Qwen3-0.6B",
+            "candidate_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+            "dataset_payload_accessed": false,
+            "dataset_redistribution_gate_for_model_distribution": false,
+            "dataset_redistribution_rights_reviewed": false,
+            "declared_dataset_source_card": null,
+            "declared_dataset_sources": [],
+            "status": "dataset_source_list_not_present_in_retained_pinned_public_evidence"
+          },
+          {
+            "actual_training_dataset_usage_verified": false,
+            "base_model_card_chain_refs": [],
+            "candidate_id": "qwen3-1.7b",
+            "candidate_model_card": {
+              "git_blob_sha1": "88aaef81cfe31bcdfe47203649a69ff12042826a",
+              "path": "README.md",
+              "sha256": null,
+              "source_url": "https://huggingface.co/Qwen/Qwen3-1.7B/blob/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/README.md"
+            },
+            "candidate_repository": "Qwen/Qwen3-1.7B",
+            "candidate_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dataset_payload_accessed": false,
+            "dataset_redistribution_gate_for_model_distribution": false,
+            "dataset_redistribution_rights_reviewed": false,
+            "declared_dataset_source_card": null,
+            "declared_dataset_sources": [],
+            "status": "dataset_source_list_not_present_in_retained_pinned_public_evidence"
+          },
+          {
+            "actual_training_dataset_usage_verified": false,
+            "base_model_card_chain_refs": [
+              {
+                "git_blob_sha1": "83a7f3264b60636c4c59377ac2024165f33bbb8f",
+                "path": "README.md",
+                "repository": "Qwen/Qwen3-4B-Base",
+                "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+                "sha256": "9fd20ab531a1dc75ae18fcde658dd69d04173fdb93311091c38a7098e3d4b4a1"
+              }
+            ],
+            "candidate_id": "qwen3-4b",
+            "candidate_model_card": {
+              "git_blob_sha1": "2de5ee7eee214bb55ea33ec7505c5838a7adf7f6",
+              "path": "README.md",
+              "sha256": null,
+              "source_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/README.md"
+            },
+            "candidate_repository": "Qwen/Qwen3-4B",
+            "candidate_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+            "dataset_payload_accessed": false,
+            "dataset_redistribution_gate_for_model_distribution": false,
+            "dataset_redistribution_rights_reviewed": false,
+            "declared_dataset_source_card": null,
+            "declared_dataset_sources": [],
+            "status": "dataset_source_list_not_present_in_retained_pinned_public_evidence"
+          },
+          {
+            "actual_training_dataset_usage_verified": false,
+            "base_model_card_chain_refs": [
+              {
+                "git_blob_sha1": "e752f57fa2f11ff83c3b638839925c78dd860c84",
+                "path": "README.md",
+                "repository": "hotchpotch/bekko-embedding-v1-a8m-pt",
+                "revision": "bc16cdeee5aa19d8e297cfece5965d1fed1e60bb",
+                "sha256": "00ad44c2026fbc0a6905cba9d8a3d09281f3affdd7bb31560638b7a3bcb13eda"
+              },
+              {
+                "git_blob_sha1": "8af151d201c658e0816ba996186f2ba1c9ec832b",
+                "path": "README.md",
+                "repository": "hotchpotch/mmBERT-L4H384-pruned",
+                "revision": "e1fb6ee0dc28ad4e57c87692b1d9e94d9c9f2945",
+                "sha256": "168d4eee77159a31a57c25e104aa1d3cb221d72a94d53116a9e1ddedf2a6ccee"
+              },
+              {
+                "git_blob_sha1": "acfc4ee66f54e9144dae5b529d7053d2a936ba18",
+                "path": "README.md",
+                "repository": "jhu-clsp/mmBERT-small",
+                "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+                "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353"
+              }
+            ],
+            "candidate_id": "bekko-a8m",
+            "candidate_model_card": {
+              "git_blob_sha1": "b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109",
+              "path": "README.md",
+              "sha256": "4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42",
+              "source_url": "https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m/blob/c721113d59a1d91b447450324f51c4b3332c924a/README.md"
+            },
+            "candidate_repository": "hotchpotch/bekko-embedding-v1-a8m",
+            "candidate_revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+            "dataset_payload_accessed": false,
+            "dataset_redistribution_gate_for_model_distribution": false,
+            "dataset_redistribution_rights_reviewed": false,
+            "declared_dataset_source_card": {
+              "git_blob_sha1": "acfc4ee66f54e9144dae5b529d7053d2a936ba18",
+              "path": "README.md",
+              "repository": "jhu-clsp/mmBERT-small",
+              "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+              "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353"
+            },
+            "declared_dataset_sources": [
+              "jhu-clsp/mmbert-decay",
+              "jhu-clsp/mmbert-midtraining",
+              "jhu-clsp/mmbert-pretrain-p1-fineweb2-langs",
+              "jhu-clsp/mmbert-pretrain-p2-fineweb2-remaining",
+              "jhu-clsp/mmbert-pretrain-p3-others"
+            ],
+            "status": "public_base_model_card_dataset_declaration_pinned_actual_training_inputs_unverified"
+          },
+          {
+            "actual_training_dataset_usage_verified": false,
+            "base_model_card_chain_refs": [
+              {
+                "git_blob_sha1": "72466239268e07444947ac04c0c5e999997df5c8",
+                "path": "README.md",
+                "repository": "hotchpotch/bekko-embedding-v1-a25m-pt",
+                "revision": "0b3eaa10c451b72453739bcf264fa2e2380a8881",
+                "sha256": "148cd48beb34e1fb29d77e41ffecb1130420cf5d5d37594f620d8fe433f8bf00"
+              },
+              {
+                "git_blob_sha1": "8af151d201c658e0816ba996186f2ba1c9ec832b",
+                "path": "README.md",
+                "repository": "hotchpotch/mmBERT-L13H384-pruned",
+                "revision": "4ff284eb8f99fd8e1e46b211b40520bbe9f408c8",
+                "sha256": "168d4eee77159a31a57c25e104aa1d3cb221d72a94d53116a9e1ddedf2a6ccee"
+              },
+              {
+                "git_blob_sha1": "acfc4ee66f54e9144dae5b529d7053d2a936ba18",
+                "path": "README.md",
+                "repository": "jhu-clsp/mmBERT-small",
+                "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+                "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353"
+              }
+            ],
+            "candidate_id": "bekko-a25m",
+            "candidate_model_card": {
+              "git_blob_sha1": "2786749ee279b46777c59f39f23ac1c28275a47a",
+              "path": "README.md",
+              "sha256": "47a91c7acabd4a27c67f4e2a69638087d95301673f80a3276f54fef7e466470b",
+              "source_url": "https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m/blob/44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c/README.md"
+            },
+            "candidate_repository": "hotchpotch/bekko-embedding-v1-a25m",
+            "candidate_revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c",
+            "dataset_payload_accessed": false,
+            "dataset_redistribution_gate_for_model_distribution": false,
+            "dataset_redistribution_rights_reviewed": false,
+            "declared_dataset_source_card": {
+              "git_blob_sha1": "acfc4ee66f54e9144dae5b529d7053d2a936ba18",
+              "path": "README.md",
+              "repository": "jhu-clsp/mmBERT-small",
+              "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+              "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353"
+            },
+            "declared_dataset_sources": [
+              "jhu-clsp/mmbert-decay",
+              "jhu-clsp/mmbert-midtraining",
+              "jhu-clsp/mmbert-pretrain-p1-fineweb2-langs",
+              "jhu-clsp/mmbert-pretrain-p2-fineweb2-remaining",
+              "jhu-clsp/mmbert-pretrain-p3-others"
+            ],
+            "status": "public_base_model_card_dataset_declaration_pinned_actual_training_inputs_unverified"
+          }
+        ],
+        "provenance_status": "partial",
+        "restriction_assessment_status": "incomplete"
+      }
+    },
+    "private_rust_assets": {
+      "carried_forward_without_reaudit_in_this_change": true,
+      "evidence": {
+        "adr": "docs/adr/0001-private-validation-boundary.md",
+        "adr_status": "proposal",
+        "private_payload_accessed": false,
+        "public_cargo_git_dependencies": false
+      },
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "remaining": [
+        "Private parser/logic repositories, exact required code and commit ranges were not accessed.",
+        "Usage and redistribution rights remain unknown; no private reuse is authorized.",
+        "Public optional adapter remains a proposal, not an accepted integration. The exact base and PR #79 merged public trees, manifests and ADR bytes are pinned by the separate project/private boundary verifier. No private source, API or actual reuse was verified."
+      ],
+      "source_gate_key": "private_rust_assets",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked"
+    },
+    "project_license": {
+      "cargo_manifest": {
+        "bytes_unchanged": true,
+        "git_blob_sha1": "4bf15c62c23ea84860e426ceee0dcd840c8962bd",
+        "license_field": null,
+        "publish": false,
+        "sha256": "eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61"
+      },
+      "copyright_notice": "Copyright (c) 2026 xmeta",
+      "owner_decision": "complete",
+      "remaining_release_limitations_not_project_code_license_blockers": [
+        "Other embedded/per-file copyright and third-party notice inventory has not been independently completed; the root MIT notice is not a blanket third-party grant.",
+        "Exact wheel/archive notices, dictionary rights, model artifact rights and private Rust rights remain separate blocked gates."
+      ],
+      "root_license_file": {
+        "full_mit_text_present": true,
+        "git_blob_sha1": "996cc71c5e392751442b279556ffb343e272669f",
+        "path": "LICENSE",
+        "sha256": "31ac8b78b67bd9f77ce5d1644dc1a01ca76853ddbbf06831dcf24ef4d6c89e57"
+      },
+      "root_project_code_license_status": "applied",
+      "scope": "project-owned code only; no third-party dependencies, dictionaries, models, private assets or separately licensed materials are relicensed",
+      "spdx": "MIT",
+      "status": "satisfied_project_owned_code_only",
+      "supersedes_prior_project_license_claims": [
+        "docs/evidence/g0-admission-blockers.json: blocker index 0 said the owner had not selected a code license and root LICENSE was absent.",
+        "docs/evidence/g0-residual-gates-20261206.json: project_license owner_approved_license=false and root_license_http_status=404 describe the pre-decision observation only."
+      ],
+      "third_party_and_per_file_notice_inventory_status": "incomplete",
+      "whole_repository_distribution_authorized": false
+    },
+    "runtime_resources": {
+      "carried_forward_without_reaudit_in_this_change": true,
+      "evidence": {
+        "captured_at_utc": "2026-12-06T00:52:09.8519393Z",
+        "formal_performance_measurements": 0,
+        "gpu_free_mib": 5060,
+        "qwen_0_6b_required_ram_bytes": 6120513720,
+        "windows_available_ram_bytes": 4485341184,
+        "windows_workspace_disk_free_bytes": 22614851584,
+        "wsl_available_ram_bytes": 3964063744,
+        "wsl_root_disk_free_bytes": 807094562816
+      },
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "native_inference_min_ram_bytes": 6120513720,
+      "remaining": [
+        "At the paired 00:52 UTC snapshot, host and WSL RAM both failed the Qwen 0.6B CPU FP32 admission threshold.",
+        "No model inference or formal performance measurement was run.",
+        "Numeric p50/p95/index build/update budgets remain unapproved pending dev baseline and independent preregistration.",
+        "Test144 remains custodian-held and was not accessed.",
+        "At 08:15:09 UTC a separate Windows-only observation found available RAM 1744121856 bytes, below both the existing 3 GiB non-LLM host minimum and Qwen 0.6B 6120513720-byte estimate. WSL was not observed; no full admission or measurement credit."
+      ],
+      "source_gate_key": "runtime_resources_and_performance",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked"
+    },
+    "wheel_rights": {
+      "carried_forward_without_reaudit_in_this_change": true,
+      "counters": {
+        "archive_notice_audit": "0/35",
+        "formal_independent_crypto_verification": 0,
+        "local_execution_permission": "0/35",
+        "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+        "redistribution_permission": "0/35",
+        "wheel_count": 35
+      },
+      "evidence": {
+        "additional_records": 33,
+        "conditional_sigstore_checks": "15/15",
+        "external_torch_artifacts": 1,
+        "formal_independent_crypto_verified": 0,
+        "primary_source_records": 35,
+        "pypi_unattested": 19,
+        "source_linkage_delta_packages": 5
+      },
+      "last_observed_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+      "last_observed_status": "blocked",
+      "remaining": [
+        "Initial Sigstore trust root lacks an independently authenticated out-of-band pin.",
+        "Attestation/source candidates do not establish exact build source, archive member notices or permissions.",
+        "NumPy and Torch native third-party inclusion/link/notice census remains unverified.",
+        "Eleven NumPy/OpenBLAS/LAPACK/GCC candidate public text pins add source-license and recipe evidence, not actual native inclusion or toolchain identity.",
+        "Torch RC run 23370825618 has successful Python 3.12 CPU build/test/upload jobs; two publisher S3 HEAD checksum metadata values match the locked digest, and RC object time falls within the upload job. Job steps, authenticated artifact transfer, exact checkout/materials and actual payload digest remain unverified.",
+        "SymPy AUTHORS is attribution evidence, not a standalone license grant; CPython final license source revision and inherited-code mapping remain unresolved.",
+        "Torch candidate 35 direct gitlinks, one nested gitlink and 12 public source pins, and PyYAML/LibYAML seven candidate source pins, do not establish actual build/cache inputs, native inclusion, generated notices or rights."
+      ],
+      "source_gate_key": "wheel_rights_and_provenance",
+      "source_ledger": "docs/evidence/g0-residual-gates-20261206.json",
+      "status": "blocked"
+    }
+  },
+  "historical_observations_scope": "Carried-forward entries describe the pinned historical main, not a fresh audit of current main. Later partial native/synthetic or dependency evidence is not negated; no external gate is promoted here.",
+  "historical_residual_evidence_files": {
+    "dictionary_field_rights_boundary": {
+      "git_blob_sha1": "cf59bfc1780a5750d58c10de308e37d2bc2426e5",
+      "path": "docs/evidence/g0-dictionary-field-rights-boundary-20261206.json",
+      "sha256": "cf46e39f00484a6aa84b93f8d8e7944e6c7d1e7ae88f2f0ca45a4446881caf2b"
+    },
+    "hf_torch_source_linkage_delta": {
+      "git_blob_sha1": "2a95e866959ebded0ba71b2c937eeefaf2eedbd5",
+      "path": "docs/evidence/g0-hf-torch-source-linkage-delta-20261206.json",
+      "sha256": "b622bc6c73c13480c9caa3774ab5ea732eb69c102ef731d0fe66ca150c028382"
+    },
+    "host_resource_observation": {
+      "git_blob_sha1": "27b638fd22eb7e0a2d5d53dda7a8cdb3a07dddc7",
+      "path": "docs/evidence/g0-host-resource-observation-20261206T081509Z.json",
+      "sha256": "26ca90c11fc78c9e3452c296e0dd81bd8ca23617929cd5876fcc096d24acc759"
+    },
+    "model_artifact_metadata": {
+      "git_blob_sha1": "dbcbe1f45497cdb7a51d19a4c371434e6aaf407c",
+      "path": "docs/evidence/g0-model-artifact-metadata-20261206.json",
+      "sha256": "eb5a5ff5c605eab2f6366578b582ca3ae7ff6233b7b7fe0531772d849d0bfaee"
+    },
+    "model_rights_public_source_delta": {
+      "git_blob_sha1": "b12997fea339114242b8379f9621c7fe1d53e815",
+      "path": "docs/evidence/g0-model-rights-public-source-delta-20261206.json",
+      "sha256": "25751593176299fc1b863f912110a4ef4d19187947e0c1501706f2e7a719de9b"
+    },
+    "numpy_native_source_pins": {
+      "git_blob_sha1": "f11c2479983a72f0b333233982c5e8e4fb1062a1",
+      "path": "docs/evidence/g0-numpy-native-source-pins-20261206.json",
+      "sha256": "990cf3e0e5cdfcb3b9c825d85380e4ee4e3d848f77a165262f94c9bd5fdeb5cf"
+    },
+    "pep658_dependency_declarations": {
+      "git_blob_sha1": "74162d93dcf4cbe3db7ae5476053849633708e1a",
+      "path": "docs/evidence/g0-pep658-dependency-declarations-20261206.json",
+      "sha256": "d200e75ed23c019a9a3ec5248949cb839690b6d17fc53afb016e060f39ef50a0"
+    },
+    "performance_contract": {
+      "path": "docs/evidence/g0-performance-acceptance-contract-20261206.json",
+      "sha256": "023a68d87164e8ccfba0e6d602e7797d9dcf1eed551f122847102b61b9995474"
+    },
+    "project_private_boundary": {
+      "git_blob_sha1": "5f29da0443945051c8e25416bd43c48249378ca8",
+      "path": "docs/evidence/g0-project-private-boundary-20261206.json",
+      "sha256": "e23e6c7e2afdf90bfb17290fcbadaf32cbf45be7213e1dbc7ac198853c4d14d3"
+    },
+    "python_import_inventory": {
+      "git_blob_sha1": "9b41a7b2b3fc8259b1f5bc52d79b770be29dd1f7",
+      "path": "docs/evidence/g0-python-import-inventory-20261206.json",
+      "sha256": "6b97103765bd9eb2e3e2d3e82d00ef9cd21ca79cd648e1dd35153a265c6035fe"
+    },
+    "python_manifest_tree": {
+      "git_blob_sha1": "c0393ef53fb475acc9b90ba596bc23a1e1dc46ec",
+      "path": "docs/evidence/g0-python-manifest-tree-20261206.json",
+      "sha256": "0e0e373767efb6808f67eeb347414978f71be00c0b8b873cadfd83a3c183e07a"
+    },
+    "pyyaml_libyaml_source_pins": {
+      "git_blob_sha1": "bd9c8e243a3d01c8fd79ec371411a908631382c1",
+      "path": "docs/evidence/g0-pyyaml-libyaml-source-pins-20261206.json",
+      "sha256": "c0d3362a9c19dee27718f95cce2791efb65c5c37c5890cc1bcf0b46db3b9fb7a"
+    },
+    "resource_snapshot": {
+      "path": "docs/evidence/g0-runtime-resource-snapshot-20261206T005209Z.json",
+      "sha256": "d31ec3fab70e7f6d742d62acbcbc747f17038e5b07817dc443c0592f3d74f8f6"
+    },
+    "runtime_configuration": {
+      "path": "docs/evidence/g0-runtime-configuration-20261206.json",
+      "sha256": "7adb3dc9c5882d1d4283b10d824313b2cb484e79bc561a548643672d7f0c75c8"
+    },
+    "selected_dependency_graph": {
+      "path": "docs/evidence/g0-selected-dependency-graph-20261206.json",
+      "sha256": "1f7743e6b55b511ac7abb1087d8a45aab4d3ca3adfbeb52de7dae81500240beb"
+    },
+    "source_rights_supplement": {
+      "git_blob_sha1": "7737e84e2653cd99af8a53fc10c86bd42aa4b520",
+      "path": "docs/evidence/g0-source-rights-supplement-20261206.json",
+      "sha256": "db5c4755f4e791353ecb9c8f3dc6bb572096e209c18d13ca6dd74897e5f0eccf"
+    },
+    "torch_native_vendor_pins": {
+      "git_blob_sha1": "6f19555ac19ab047739bee7bd650044e25536911",
+      "path": "docs/evidence/g0-torch-native-vendor-pins-20261206.json",
+      "sha256": "5d9fd50da7701c7908b810b19c8a972a4c482310bb0a235476dd3300fc746e70"
+    },
+    "torch_rc_public_metadata": {
+      "git_blob_sha1": "60878848cf291db296f3818a1c6ae5dc4b1d2f8d",
+      "path": "docs/evidence/g0-torch-rc-public-metadata-20261206.json",
+      "sha256": "19f357b2d69ad18de1b48bcf533dee96394f12b490a750fc917a327336e96425"
+    },
+    "wheel_source_rights_baseline": {
+      "git_blob_sha1": "4ae93f762f473cfdb9d91a40a5a763356f73a455",
+      "lock_sha256": "22728ba50b9cc6dc0f359742b024feacac251678e1e42660240b5c5d66c1d8ab",
+      "path": "docs/evidence/g0-wheel-source-rights.json"
+    }
+  },
+  "issue_states": {
+    "1": "open",
+    "2": "open",
+    "50": "open",
+    "51": "open",
+    "65": "open"
+  },
+  "last_admission_blocker_ledger_main_sha": "8212ff875f8c1b64ad554dc069d85616f5457536",
+  "last_consolidated_residual_ledger_main_sha": "e3570bf2991884792cea2e0818e702121c6193b7",
+  "purpose": "Versioned G0 eight-gate acceptance ledger after the owner-approved project MIT and model-publication policy decision; not a G0 acceptance receipt.",
+  "recorded_at": "2026-12-07",
+  "safety_boundary": {
+    "model_inference_executed": false,
+    "private_rust_assets_accessed": false,
+    "real_dictionary_payload_accessed": false,
+    "rights_holder_contacted": false,
+    "test144_accessed": false,
+    "unlicensed_model_payload_accessed": false,
+    "unlicensed_wheel_payload_accessed": false
+  },
+  "schema_version": 2,
+  "source_evidence": [
+    {
+      "git_blob_sha1": "8f6b753a357ff41afa156a68508bbaf4e5143999",
+      "path": "docs/evidence/g0-residual-gates-20261206.json",
+      "sha256": "76d912649fb09b2234d9b97a0940d211c5c8996aa22e568c019b615d2aca5902"
+    },
+    {
+      "git_blob_sha1": "65d755940606f2b9b56bc41f47d53081391fcafb",
+      "path": "docs/evidence/g0-admission-blockers.json",
+      "sha256": "7eeb2e305d9341907bfa8664db259dd318d45a6c20013c768a835b71a0881938"
+    },
+    {
+      "git_blob_sha1": "0df2c5f83d291728e55cb6eb644b065176b45ee5",
+      "path": "docs/evidence/g0-policy-decisions-v2-20261207.json",
+      "sha256": "6b39d267b282d93c178b1bdf2ad60f83e43a23f5643e8fb7056b916cf02a6eb5"
+    },
+    {
+      "git_blob_sha1": "367c5c9b11fe2d60ec8958dc51f58fc267bb5f17",
+      "path": "docs/evidence/g0-model-artifact-rights-matrix-v1-20261207.json",
+      "sha256": "268c7ccf172258fdd5e95a82e51fca1ceadd371556be127f6a4cc3468969144e"
+    },
+    {
+      "git_blob_sha1": "996cc71c5e392751442b279556ffb343e272669f",
+      "path": "LICENSE",
+      "sha256": "31ac8b78b67bd9f77ce5d1644dc1a01ca76853ddbbf06831dcf24ef4d6c89e57"
+    },
+    {
+      "git_blob_sha1": "4bf15c62c23ea84860e426ceee0dcd840c8962bd",
+      "path": "Cargo.toml",
+      "sha256": "eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61"
+    }
+  ],
+  "supersedes_historically_without_mutating": [
+    {
+      "git_blob_sha1": "65d755940606f2b9b56bc41f47d53081391fcafb",
+      "path": "docs/evidence/g0-admission-blockers.json"
+    },
+    {
+      "git_blob_sha1": "8f6b753a357ff41afa156a68508bbaf4e5143999",
+      "path": "docs/evidence/g0-residual-gates-20261206.json"
+    }
+  ]
+}
