@@ -4,6 +4,10 @@ Only two fixed public-domain LLG lists are in scope. Community exports and
 private data are not accepted. The original normalizer remains unchanged.
 Rights review, operator action, actual bytes and later import are distinct.
 """
+import sys
+if __name__ == "__main__" and not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+    raise SystemExit("use python -I -B -S")
+
 import argparse
 import hashlib
 import json
@@ -11,7 +15,6 @@ import os
 from pathlib import Path
 import re
 import stat
-import sys
 import types
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +29,7 @@ PINS = {
     "tools/normalize_llg.py": "8378f12d48332d42ee8bdda69c6ad811f1454a6c1d066cea68b4d2a0d1d057aa",
     "tools/g0_selected_rights_v3.py": "3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7",
 }
-ACK = {"inspect": "llg-fixed-read-hash-only", "prepare": "llg-fixed-local-normalization-only"}
+OPERATIONS = ("inspect", "prepare")
 ATTRIBUTION = ("Derived from preliminary Lojban language definition materials of "
                "The Logical Language Group, Inc.; see the pinned public-domain "
                "declaration for the attribution request and contact information.")
@@ -100,8 +103,7 @@ def review(declaration):
     return m, raw
 
 
-def inspect_sources(source_dir, action, authorization):
-    require(action in ACK and authorization == ACK[action], "separate operator authorization")
+def _read_sources(source_dir, action):
     source_dir = Path(os.path.abspath(source_dir))
     declaration = capture(source_dir / "public_domain.txt", 1023, LICENSE_SHA, 1023)
     m, review_bytes = review(declaration)
@@ -116,14 +118,32 @@ def inspect_sources(source_dir, action, authorization):
     return data
 
 
-def prepare(source_dir, output, authorization):
+def execute(source_dir, action, output):
     # The output can only be a fresh direct .local-* directory. No arbitrary
     # DB path, no mutation of the source or any pre-existing file.
-    require(type(output) is str and re.fullmatch(r"\.local-llg-practical-[A-Za-z0-9_-]+", output),
+    require(action in OPERATIONS, "selected dictionary operation")
+    require(type(output) is str and re.fullmatch(r"\.local-llg-practical-[A-Za-z0-9_-]{1,80}", output),
             "output directory")
     folder = ROOT / output
     require(not folder.exists() and not folder.is_symlink(), "output exists")
-    data = inspect_sources(source_dir, "prepare", authorization)
+    # ADR 0004 D0: a fresh local workspace and ordinary operation log,
+    # not a per-attempt permission token. The fixed license and bytes
+    # still have to pass before normalization.
+    source_dir = Path(os.path.abspath(source_dir))
+    folder.mkdir(mode=0o700, exist_ok=False)
+    operation = dict(operation=action, source_dir=str(source_dir), output_directory=str(folder),
+                     source_assets=assets(), license_sha256=LICENSE_SHA,
+                     development_scope="ADR 0004 D0", sqlite_mutation_authorized=False,
+                     redistribution_authorized=False, formal_g0_accepted=False, freeze_allowed=False)
+    with (folder / "operation.json").open("x", encoding="utf8") as f:
+        json.dump(operation, f, sort_keys=True)
+    data = _read_sources(source_dir, action)
+    if action == "inspect":
+        result = dict(operation, actual_source_identity_verified=True,
+                      byte_counts={k: len(v) for k, v in data.items()})
+        with (folder / "audit.json").open("x", encoding="utf8") as f:
+            json.dump(result, f, sort_keys=True)
+        return result
     normalizer = module("tools/normalize_llg.py")
     rows, counts, rejected = normalizer.parse(data["gismu.txt"])
     require(counts.get("input_lines") == 1437 and counts.get("five_letter_candidates") == 1342
@@ -132,13 +152,12 @@ def prepare(source_dir, output, authorization):
     manifest = dict(schema_version=1, sha256=sha(payload), row_count=len(rows), source_id="LLG-G",
                     language="en", canonical_url=assets()[0]["source_url"],
                     revision="1994-09-26 draft rebaseline", license_status="local_use_permitted")
-    result = dict(schema=3, source_assets=assets(), license_sha256=LICENSE_SHA, scope_index=INDEX_URL,
+    result = dict(operation, schema=3, scope_index=INDEX_URL,
                   attribution=ATTRIBUTION, actual_source_identity_verified=True,
                   normalized_sha256=sha(payload), counts=counts, rejected=rejected,
                   latest_version_verified=False, sqlite_import_performed=False,
                   sqlite_mutation_authorized=False, actual_common_snapshot_comparison=None,
                   redistribution_authorized=False, formal_g0_accepted=False, freeze_allowed=False)
-    folder.mkdir(mode=0o700, exist_ok=False)
     for name, raw in (("rows.json", payload), ("manifest.json", normalizer.json_bytes(manifest)),
                       ("audit.json", normalizer.json_bytes(result))):
         with (folder / name).open("xb") as f:
@@ -147,20 +166,14 @@ def prepare(source_dir, output, authorization):
 
 
 def main():
+    require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
+            "use python -I -B -S")
     p = argparse.ArgumentParser(allow_abbrev=False)
-    p.add_argument("action", choices=tuple(ACK))
+    p.add_argument("action", choices=OPERATIONS)
     p.add_argument("--source-dir", required=True, type=Path)
-    p.add_argument("--authorize", required=True)
-    p.add_argument("--output")
+    p.add_argument("--output", required=True)
     a = p.parse_args()
-    require((a.output is not None) == (a.action == "prepare"), "operation arguments")
-    if a.action == "prepare":
-        result = prepare(a.source_dir, a.output, a.authorize)
-    else:
-        data = inspect_sources(a.source_dir, a.action, a.authorize)
-        result = dict(actual_source_identity_verified=True, sources=assets(),
-                      byte_counts={k: len(v) for k, v in data.items()}, sqlite_mutation_authorized=False,
-                      redistribution_authorized=False, formal_g0_accepted=False, freeze_allowed=False)
+    result = execute(a.source_dir, a.action, a.output)
     print(json.dumps(result, sort_keys=True))
 
 

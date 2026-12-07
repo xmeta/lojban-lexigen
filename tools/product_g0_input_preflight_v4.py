@@ -29,7 +29,7 @@ def preflight(profile, stage):
                 external_dispatch_authorized=False, production_authorized=False,
                 sqlite_mutation_authorized=False, operator_approval_verified=False,
                 formal_g0_accepted=False, freeze_allowed=False,
-                next_step="separate operation acknowledgement and actual artifact checks"
+                next_step="explicit D0 development operation and actual artifact checks"
                 if f["rights_assessment_allows"] else "resolve selected rights/conditions first")
 
 

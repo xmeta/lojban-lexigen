@@ -4,15 +4,29 @@ The PEP 658 metadata is a public, artifact-specific license statement.
 Its full bytes are pinned; the actual archive METADATA must match before
 installation. No model, dictionary, other wheel or redistribution is allowed.
 """
+import sys
+if __name__ == "__main__" and not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+    raise SystemExit("use python -I -B -S")
+
 import argparse
 import email
+import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import stat
+import types
 import urllib.request
 import zipfile
 
-import g0_selected_rights_v3 as rights
+# The operation runs with -I -B -S. Load the one local dependency from
+# verified bytes, without inserting the script directory into sys.path.
+_rights_path = Path(__file__).resolve().with_name("g0_selected_rights_v3.py")
+_rights_raw = _rights_path.read_bytes()
+if hashlib.sha256(_rights_raw).hexdigest() != "3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7":
+    raise ValueError("selected rights source pin")
+rights = types.ModuleType("_numpy_selected_rights")
+rights.__file__ = str(_rights_path)
+exec(compile(_rights_raw, str(_rights_path), "exec", dont_inherit=True), rights.__dict__)
 
 FILENAME = "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
 URL = "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/" + FILENAME
@@ -20,8 +34,6 @@ SHA = "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
 SIZE = 16606086
 META_SHA = "6002f29765e5bc1a3be4a1b92ed56b64968a0fecba73e7f81cd536d0c40f4fa3"
 META_SIZE = 62117
-ACK = {"prepare": "numpy-2.3.5-fetch-inspect-only",
-       "verify": "numpy-2.3.5-local-reference-execute-only"}
 DIST = "numpy-2.3.5.dist-info/"
 NOTICE_SHA = "2046a3130e50b11c01659b3a0d963e6ae0b7436ff8e89cbcfd9e87bc6112d595"
 LIBRARIES = [
@@ -143,18 +155,16 @@ def check_archive(path, raw_metadata):
                 independent_crypto_verified=False, formal_g0_accepted=False, freeze_allowed=False)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("prepare", "verify"))
-    parser.add_argument("directory", type=Path)
-    parser.add_argument("--authorize", required=True)
-    args = parser.parse_args()
-    require(args.authorize == ACK[args.action], "operation-specific operator authorization")
-    folder = args.directory.absolute()
+def execute(action, directory):
+    # ADR 0004 D0 applies to this fixed wheel only; the action is an
+    # explicit local development operation, not a distribution grant.
+    require(action in ("prepare", "verify"), "selected NumPy operation")
+    folder = Path(directory).absolute()
     path = folder / FILENAME
     metadata_path = folder / (FILENAME + ".metadata")
-    if args.action == "prepare":
+    if action == "prepare":
         # Exclusive per-attempt directory; never overwrite or use cache.
+        require(not folder.exists() and not folder.is_symlink(), "wheel directory exists")
         raw = fetch(URL + ".metadata", META_SIZE)
         assessment(raw, "fetch")
         folder.mkdir(mode=0o700, exist_ok=False)
@@ -178,7 +188,18 @@ def main():
         raw = metadata_path.read_bytes()
         assessment(raw, "execute")
         result = check_archive(path, raw)
-    result["operation"] = args.action
+    return dict(result, operation=action, directory=str(folder),
+                development_scope="ADR 0004 D0")
+
+
+def main():
+    require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
+            "use python -I -B -S")
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("action", choices=("prepare", "verify"))
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    result = execute(args.action, args.directory)
     print(json.dumps(result, sort_keys=True))
 
 

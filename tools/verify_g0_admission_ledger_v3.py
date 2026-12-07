@@ -3,12 +3,17 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import sys
 import tomllib
+import types
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import g0_practical_selection_v3 as selected
+_selected_path = ROOT / "tools/g0_practical_selection_v3.py"
+_selected_raw = _selected_path.read_bytes()
+if hashlib.sha256(_selected_raw).hexdigest() != "41cd9490f7628b1619c4b5587fa4017b1630192ea723963f213925f0d225ae82":
+    raise ValueError("selected policy source pin")
+selected = types.ModuleType("_ledger_selected")
+selected.__file__ = str(_selected_path)
+exec(compile(_selected_raw, str(_selected_path), "exec", dont_inherit=True), selected.__dict__)
 
 EVIDENCE = ROOT / "docs/evidence/g0-admission-ledger-v3-20261208.json"
 PINS = {

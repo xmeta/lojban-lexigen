@@ -4,6 +4,8 @@
 
 [ADR 0004](adr/0004-product-first-minimal-rights.md) に従い、D0の適法な開発利用とR0の正式配布審査を分離する。試行別承認機構の追加は原則停止し、資産・用途単位の包括開発承認と標準ツール・通常ログへ移行する。旧制限は実装・独立査読・CIで変更するまで維持。既存証拠は履歴として保持し、正式G0/freeze/品質・性能・配布の未成立を変更しない。
 
+- PR #129 review follow-up (ADR 0004): selected development entry points use isolated Python (-I -B -S), load pinned local dependencies explicitly, and retain ordinary operation/result logs in fresh output directories. The former per-attempt acknowledgement described below is historical, not a current D0 requirement. D0 is limited to selected, rights-checked assets and actions; production, redistribution, SQLite mutation and formal acceptance remain separate and unauthorized. Dictionary inspect/prepare require --source-dir and --output; runtime install/infer/inspect-model require an explicit operation and fresh --attempt. Existing historical evidence is unchanged.
+
 ## 2026-12-08 — ADR 0003 開発用選定構成の実行入口
 
 新版の [G0 admission ledger v3](evidence/g0-admission-ledger-v3-20261208.json) と [選定出典証拠](evidence/g0-practical-selected-sources-v3-20261208.json) を参照する。8ゲートは独自コードMITのみ成立、非公開Rustは不採用（公開Rust依存48件＋独自コードを代替候補とする）、残り6件はblocked。正式G0・freeze・配布・品質評価は未成立。

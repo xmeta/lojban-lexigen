@@ -5,6 +5,10 @@ validators are retained verbatim for historical reproducibility. A rights
 assessment is never an execution capability. No caller-supplied policy,
 synthetic receipt, arbitrary command, external service or SQLite mutation.
 """
+import sys
+if __name__ == "__main__" and not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+    raise SystemExit("use python -I -B -S")
+
 import argparse
 import email
 import hashlib
@@ -17,7 +21,6 @@ import shutil
 import socket
 import stat
 import subprocess
-import sys
 import types
 import zipfile
 
@@ -25,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SELECTION = "tools/g0_practical_selection_v3.py"
 SOURCES = {
     SELECTION: "41cd9490f7628b1619c4b5587fa4017b1630192ea723963f213925f0d225ae82",
-    "tools/g0_numpy_reference_wheel_v3.py": "35eafb64574a6fc4339f97da739e268eef5793245c0adf1878c8b5158da34309",
+    "tools/g0_numpy_reference_wheel_v3.py": "b24178c39c6ce1f376cd99187e9661b7819975862579efde9504b77844d7d702",
     "tools/local_semantic.py": "3020bb26132370b5ee7e391810ea8eff2693c971282d5bfba83e818f1bc97da1",
     "tools/bekko_reference.py": "8b75aec7c32e9a0ea66aa672708f6bcf6b0e773a1b7690efb7765379c492b081",
     "tools/openvino_reference.py": "386a4fbf174cee92cfb835244b7d113b3b6247819a8c615e24de72115c1a90fa",
@@ -132,17 +135,24 @@ def local_attempt(name, exists):
     return path
 
 
-def authorization_token(pf, attempt, extra=None):
-    return "authorize-" + sha(canonical(dict(profile=pf["profile"], stage=pf["stage"],
-        preflight_sha256=pf["preflight_sha256"], attempt=attempt, extra=extra)))
-
-
-def admit(pf, attempt, provided, extra=None):
+def admit(pf):
+    # ADR 0004: owner-approved D0 development is asset/use scoped.
+    # Preflight metadata is not evidence of actual installation or release.
     require(pf["rights_assessment_allows"] is True and pf["operational_authorized"] is False
             and pf["formal_g0_accepted"] is False and pf["freeze_allowed"] is False
             and pf["selection"]["metadata_closure_complete"] is True, "selected rights/closure refused")
-    require(type(provided) is str and provided == authorization_token(pf, attempt, extra),
-            "separate exact operation acknowledgement required")
+
+
+def start_attempt(pf, attempt, inputs):
+    # Fresh workspace and ordinary operation log, not an approval token.
+    folder = local_attempt(attempt, False)
+    safe(ROOT, True)
+    folder.mkdir(mode=0o700, exist_ok=False)
+    write_new(folder / "operation.json", dict(profile=pf["profile"], stage=pf["stage"],
+              selection_sha256=pf["selection_sha256"], preflight_sha256=pf["preflight_sha256"],
+              attempt=attempt, inputs=inputs, output_directory=str(folder),
+              development_scope="ADR 0004 D0", **FLAGS))
+    return folder
 
 
 def offline(parent_namespace):
@@ -305,19 +315,20 @@ def package_census(exe, env, selection, policy):
     return got
 
 
-def install(profile, attempt, wheel_dir, authorization, parent_namespace):
+def install(profile, attempt, wheel_dir, parent_namespace):
     policy = load_policy()
     pf = policy.preflight(profile, "install", current_environment())
-    # The selected source folder is part of the per-attempt acknowledgement.
-    extra = str(Path(os.path.abspath(wheel_dir)))
-    admit(pf, attempt, authorization, extra)
+    admit(pf)
     namespace = offline(parent_namespace)
-    folder = local_attempt(attempt, False)
+    folder = start_attempt(pf, attempt, dict(wheel_dir=str(Path(os.path.abspath(wheel_dir)))))
+    return _install_admitted(profile, attempt, wheel_dir, parent_namespace, policy, pf, namespace, folder)
+
+
+def _install_admitted(profile, attempt, wheel_dir, parent_namespace, policy, pf, namespace, folder):
     parent = safe(ROOT, True)
     stages = {"before": resources(parent, minimum_disk=GIB + 8 * sum(
         r["wheel_size"] for r in pf["selection"]["wheels"]))}
     records = verify_wheels(wheel_dir, pf["selection"], policy)
-    folder.mkdir(mode=0o700, exist_ok=False)
     env = environment(folder)
     stages["install"] = resources(folder, minimum_disk=GIB + 2 * sum(r["unpacked_bytes"] for r in records))
     source_pin()
@@ -351,7 +362,7 @@ def install(profile, attempt, wheel_dir, authorization, parent_namespace):
                   attempt=attempt, stage="installed", interpreter_sha256=interpreter_sha,
                   environment=pf["selection"]["environment"], packages=got, records=records,
                   venv_identity=tree_identity(venv), stages=stages, namespace=namespace,
-                  actual_installed_closure_verified=True, operator_acknowledgement_checked=True,
+                  actual_installed_closure_verified=True, development_scope="ADR 0004 D0",
                   model_inference_observed=False, **FLAGS)
     pin = write_new(folder / "install-evidence.json", result)
     return dict(result, install_evidence_sha256=pin)
@@ -422,11 +433,62 @@ def request_path(request):
     return safe(p)
 
 
+# No repository directory, PYTHONPATH, user site, .pth, or sitecustomize
+# participates in child imports. Local dependencies are read once, checked,
+# and executed from those exact bytes under their required module names.
+ISOLATED_BOOTSTRAP = r"""
+import hashlib, json, sys, types
+from pathlib import Path
+if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+    raise RuntimeError("isolated interpreter required")
+root, site, entry, pins, dependencies = sys.argv[1:6]
+root = Path(root)
+site = Path(site)
+if not site.is_dir() or site.resolve() != site:
+    raise RuntimeError("site directory")
+sys.path.append(str(site))
+sys.prefix = sys.exec_prefix = str(site.parent.parent.parent)
+pins = json.loads(pins)
+def load(name, module):
+    path = root / name
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != pins[name]:
+        raise RuntimeError("source pin: " + name)
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), "exec", dont_inherit=True), module.__dict__)
+for name in json.loads(dependencies):
+    module_name = Path(name).stem
+    if module_name in sys.modules:
+        raise RuntimeError("local module already imported")
+    module = types.ModuleType(module_name)
+    sys.modules[module_name] = module
+    load(name, module)
+sys.argv = [str(root / entry), *sys.argv[6:]]
+load(entry, sys.modules["__main__"])
+"""
+
+
+def isolated_argv(exe, entry, args):
+    dependencies = {
+        "tools/bekko_reference.py": [],
+        "tools/openvino_reference.py": ["tools/bekko_reference.py"],
+        "tools/local_semantic.py": ["tools/bekko_reference.py"],
+    }
+    require(entry in dependencies, "fixed child entry")
+    site = safe(Path(exe).parent.parent / "lib/python3.12/site-packages", True)
+    names = [entry, *dependencies[entry]]
+    return [exe, "-I", "-B", "-S", "-c", ISOLATED_BOOTSTRAP, ROOT, site, entry,
+            json.dumps({name: SOURCES[name] for name in names}), json.dumps(dependencies[entry]), *args]
+
+
 def reference_self_tests(exe, env):
-    run([exe, "-I", "-B", "-c", "import numpy; assert numpy.__version__ == '2.3.5'"], env, 60)
+    site = safe(Path(exe).parent.parent / "lib/python3.12/site-packages", True)
+    run([exe, "-I", "-B", "-S", "-c",
+         "import sys; sys.path.append(sys.argv[1]); import numpy; assert numpy.__version__ == '2.3.5'",
+         site], env, 60)
     outputs = {}
     for name, count in (("tools/bekko_reference.py", 4), ("tools/openvino_reference.py", 5)):
-        p = subprocess.run([str(exe), "-B", str(ROOT / name), "self-test"], cwd=ROOT, env=env,
+        p = subprocess.run(list(map(str, isolated_argv(exe, name, ["self-test"]))), cwd=ROOT, env=env,
                            stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
         log = p.stderr.decode("utf8", "replace")
         require(p.returncode == 0 and len(p.stdout) <= 2**20 and len(p.stderr) <= 2**20
@@ -438,13 +500,17 @@ def reference_self_tests(exe, env):
     return outputs
 
 
-def infer(profile, attempt, wheel_dir, request, request_pin, install_authorization,
-          authorization, parent_namespace):
+def infer(profile, attempt, wheel_dir, request, request_pin, parent_namespace):
     policy = load_policy()
     pf = policy.preflight(profile, "infer", current_environment())
-    extra = dict(wheel_dir=str(Path(os.path.abspath(wheel_dir))), request=request, request_sha256=request_pin)
-    admit(pf, attempt, authorization, extra)
+    admit(pf)
+    prior = policy.preflight(profile, "install", pf["selection"]["environment"])
+    admit(prior)
     namespace = offline(parent_namespace)
+    inputs = dict(wheel_dir=str(Path(os.path.abspath(wheel_dir))),
+                  request=str(Path(os.path.abspath(request))) if request is not None else None,
+                  request_sha256=request_pin, install_preflight_sha256=prior["preflight_sha256"])
+    folder = start_attempt(pf, attempt, inputs)
     before = resources(ROOT, minimum_ram=6120513720 if profile == "qwen/0.6b" else 3 * GIB)
     if profile == "numpy-reference":
         require(request is None and request_pin is None, "reference takes no request")
@@ -453,9 +519,9 @@ def infer(profile, attempt, wheel_dir, request, request_pin, install_authorizati
         req = request_path(request)
         require(file_digest(req, limit=8*2**20)[0] == request_pin, "request identity")
         model_files = verify_model(profile, pf)
-    # Both operation acknowledgements are required. No preexisting venv or
-    # user-constructed receipt is executed by the selected entry.
-    installed = install(profile, attempt, wheel_dir, install_authorization, parent_namespace)
+    # No preexisting venv or user-constructed receipt is executed. Both
+    # selected install and inference rights were assessed before payload access.
+    installed = _install_admitted(profile, attempt, wheel_dir, parent_namespace, policy, prior, namespace, folder)
     install_pin = installed["install_evidence_sha256"]
     folder, exe, env, evidence = verify_install(profile, attempt, installed, pf, policy)
     resources(folder, minimum_ram=6120513720 if profile == "qwen/0.6b" else 3 * GIB)
@@ -473,11 +539,11 @@ def infer(profile, attempt, wheel_dir, request, request_pin, install_authorizati
         out = folder / "model-output.json"
         require(not out.exists() and not out.is_symlink(), "model output exists")
         if profile == "qwen/0.6b":
-            argv = [exe, "-B", ROOT / "tools/local_semantic.py", "infer-worker", "--model", "0.6b",
-                    "--request", req, "--output", out, "--format", "choice-detail"]
+            argv = isolated_argv(exe, "tools/local_semantic.py", ["infer-worker", "--model", "0.6b",
+                    "--request", req, "--output", out, "--format", "choice-detail"])
         else:
-            argv = [exe, "-B", ROOT / "tools/bekko_reference.py", "embed", "--model", "a8m",
-                    "--input", req, "--output", out]
+            argv = isolated_argv(exe, "tools/bekko_reference.py", ["embed", "--model", "a8m",
+                    "--input", req, "--output", out])
         outputs = dict(stdout_sha256=sha(run(argv, env, 600)), output_sha256=file_digest(out, limit=64*2**20)[0])
         require(verify_model(profile, pf) == model_files and file_digest(req, limit=8*2**20)[0] == request_pin,
                 "model/request changed")
@@ -489,12 +555,27 @@ def infer(profile, attempt, wheel_dir, request, request_pin, install_authorizati
                   selection_sha256=pf["selection_sha256"], install_evidence_sha256=install_pin,
                   actual_model_inference_observed=actual_inference, actual_model_files=model_files,
                   subprocess_outputs=outputs, resources_before=before, resources_after=resources(folder),
-                  operator_acknowledgement_checked=True, actual_installed_closure_verified=True, **FLAGS)
+                  development_scope="ADR 0004 D0", actual_installed_closure_verified=True, **FLAGS)
     pin = write_new(result_path, result)
     return dict(result, inference_evidence_sha256=pin)
 
 
+def inspect_model(profile, attempt):
+    policy = load_policy()
+    pf = policy.preflight(profile, "inspect-model", current_environment())
+    admit(pf)
+    folder = start_attempt(pf, attempt, dict(model_directory=str(model_folder(profile, pf))))
+    result = dict(profile=profile, stage="inspect-model", attempt=attempt,
+                  preflight_sha256=pf["preflight_sha256"], selection_sha256=pf["selection_sha256"],
+                  actual_model_files=verify_model(profile, pf), actual_model_bytes_verified=True,
+                  development_scope="ADR 0004 D0", **FLAGS)
+    pin = write_new(folder / "inspect-evidence.json", result)
+    return dict(result, inspect_evidence_sha256=pin)
+
+
 def main():
+    require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
+            "use python -I -B -S")
     p = argparse.ArgumentParser(allow_abbrev=False)
     p.add_argument("action", choices=("preflight", "install", "infer", "inspect-model"))
     p.add_argument("profile", choices=("numpy-reference", "qwen/0.6b", "bekko/a8m"))
@@ -502,45 +583,27 @@ def main():
                                       "inspect-model", "infer", "redistribute"))
     p.add_argument("--attempt")
     p.add_argument("--wheel-dir")
-    p.add_argument("--install-authorize")
     p.add_argument("--parent-netns")
     p.add_argument("--request")
     p.add_argument("--request-pin")
-    p.add_argument("--authorize")
     a = p.parse_args()
-    policy = load_policy()
     if a.action == "preflight":
-        require(a.stage is not None and a.authorize is None, "preflight arguments")
-        # Metadata-only inspection works cross-platform. For an operation
-        # token, capture the actual supported runtime target (not a fixture).
-        pf = policy.preflight(a.profile, a.stage, current_environment() if a.attempt else None)
-        result = pf
-        if a.attempt:
-            local_attempt(a.attempt, False)
-            require(a.stage not in ("install", "infer") or bool(a.wheel_dir), "wheel directory required")
-            extra = (str(Path(os.path.abspath(a.wheel_dir))) if a.stage == "install" else
-                     dict(wheel_dir=str(Path(os.path.abspath(a.wheel_dir))), request=a.request, request_sha256=a.request_pin)
-                     if a.stage == "infer" else None)
-            result = dict(pf, acknowledgement_token=authorization_token(pf, a.attempt, extra))
+        require(a.stage is not None and not any((a.attempt, a.wheel_dir, a.parent_netns, a.request, a.request_pin)),
+                "metadata-only preflight arguments")
+        result = load_policy().preflight(a.profile, a.stage)
     elif a.action == "install":
-        require(a.attempt and a.wheel_dir and a.authorize and a.parent_netns
-                and not any((a.stage, a.install_authorize, a.request, a.request_pin)),
-                "install arguments")
-        result = install(a.profile, a.attempt, a.wheel_dir, a.authorize, a.parent_netns)
+        require(a.attempt and a.wheel_dir and a.parent_netns
+                and not any((a.stage, a.request, a.request_pin)), "install arguments")
+        result = install(a.profile, a.attempt, a.wheel_dir, a.parent_netns)
     elif a.action == "infer":
-        require(a.attempt and a.wheel_dir and a.install_authorize and a.authorize
-                and a.parent_netns and a.stage is None,
-                "infer arguments")
-        result = infer(a.profile, a.attempt, a.wheel_dir, a.request, a.request_pin,
-                       a.install_authorize, a.authorize, a.parent_netns)
+        require(a.attempt and a.wheel_dir and a.parent_netns and a.stage is None
+                and ((a.request is None and a.request_pin is None) if a.profile == "numpy-reference"
+                     else bool(a.request and a.request_pin)), "infer arguments")
+        result = infer(a.profile, a.attempt, a.wheel_dir, a.request, a.request_pin, a.parent_netns)
     else:
-        require(a.attempt and a.authorize and a.profile != "numpy-reference"
-                and not any((a.stage, a.wheel_dir, a.install_authorize, a.parent_netns, a.request, a.request_pin)), "inspect arguments")
-        pf = policy.preflight(a.profile, "inspect-model", current_environment())
-        admit(pf, a.attempt, a.authorize)
-        local_attempt(a.attempt, False)
-        result = dict(profile=a.profile, actual_model_files=verify_model(a.profile, pf),
-                      actual_model_bytes_verified=True, operator_acknowledgement_checked=True, **FLAGS)
+        require(a.attempt and a.profile != "numpy-reference"
+                and not any((a.stage, a.wheel_dir, a.parent_netns, a.request, a.request_pin)), "inspect arguments")
+        result = inspect_model(a.profile, a.attempt)
     print(json.dumps(result, sort_keys=True))
 
 

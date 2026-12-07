@@ -556,10 +556,10 @@ jobs:
       - name: Selected-asset practical rights and NumPy negative tests
         run: |
           set -euo pipefail
-          printf '%s\n' '3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7  tools/g0_selected_rights_v3.py' '497929bdef861cccc5c1b7bd486a6e4bd7f5e7229737d1f4d824e2cbad54bbcd  tools/test_g0_selected_rights_v3.py' '35eafb64574a6fc4339f97da739e268eef5793245c0adf1878c8b5158da34309  tools/g0_numpy_reference_wheel_v3.py' 'c9d26f37663c9a8486c535e74bd485fc9e1f46c5fbeb0b2dff047d5ec696e4bd  tools/test_g0_numpy_reference_wheel_v3.py' 'f4c54a92d68737fc1f81e686cf2297731b99a52b2235a7f039df51a512391b19  docs/evidence/g0-numpy-reference-wheel-v3-20261208.json' | sha256sum -c -
+          printf '%s\n' '3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7  tools/g0_selected_rights_v3.py' '497929bdef861cccc5c1b7bd486a6e4bd7f5e7229737d1f4d824e2cbad54bbcd  tools/test_g0_selected_rights_v3.py' 'b24178c39c6ce1f376cd99187e9661b7819975862579efde9504b77844d7d702  tools/g0_numpy_reference_wheel_v3.py' '6456d62b1a03ca4b11d8fec13a68cac19a5ef1a2a4c8d46af06d486595f8cfc7  tools/test_g0_numpy_reference_wheel_v3.py' 'f4c54a92d68737fc1f81e686cf2297731b99a52b2235a7f039df51a512391b19  docs/evidence/g0-numpy-reference-wheel-v3-20261208.json' | sha256sum -c -
           python3 -B -S tools/test_g0_selected_rights_v3.py
-          python3 -B -S tools/test_g0_numpy_reference_wheel_v3.py
-          printf '%s\n' '41cd9490f7628b1619c4b5587fa4017b1630192ea723963f213925f0d225ae82  tools/g0_practical_selection_v3.py' 'f55074506391de79e914c37e3b1801d41dca8510546aa4bc7806e9c866b38f81  tools/native_runtime_selected_v3.py' '59d1a4927b2f2aa9f27207f675a540a5652049784d093c6aa2cca0c0e1287496  tools/g0_selected_dictionary_v3.py' '0505d66194a0f2f290b3dc7062df3a2d86510e3ef6d6a77893622285a599473d  tools/verify_g0_admission_ledger_v3.py' '9a8797312c89ec62886824c382a513586f52d5f74be8891e72a180a2176b427b  tools/product_g0_input_preflight_v4.py' '5ce92d73271b141c1eb68eecbb86224a8aa460fc9b59fd45ca4ecf42492700f4  tools/run_product_managed_entry_v12.py' '15f5168fd1785ea8f8b253cc957db213ddc36bf5a5cbe012b89dfcfefd6b3e3c  tools/test_g0_practical_v3.py' '8ad3beb28aa444ae3753044e1da82a7055a91290c366dc8c0a17daced9336cf4  docs/evidence/g0-admission-ledger-v3-20261208.json' '41a60b02359e64166d628e6c67b09e838679fa34c2de3467596b8781ee2bf5af  docs/evidence/g0-practical-selected-sources-v3-20261208.json' | sha256sum -c -
+          python3 -I -B -S tools/test_g0_numpy_reference_wheel_v3.py
+          printf '%s\n' '41cd9490f7628b1619c4b5587fa4017b1630192ea723963f213925f0d225ae82  tools/g0_practical_selection_v3.py' '8e01e334f999e30695bfc0e9e7ceac062e6487b3a208bde8c871d222ee6376dd  tools/native_runtime_selected_v3.py' 'd59ad4cef7ef5fad8548761e8d7cc852d5d9191aeaf3976b3c3b2a54ca78a456  tools/g0_selected_dictionary_v3.py' '5a1480f57422ac7c78d4d7b1aba80e30ab772c119224084e9a98071c68d9ed14  tools/verify_g0_admission_ledger_v3.py' '1bae508db1f5d2ff8075b7e90ef22b3d61545edeacd67b1f4f4fec0d5910d4eb  tools/product_g0_input_preflight_v4.py' 'd8aec9d4503888f0a689d524fc16fb79e5f20c281eb685b0c519fd5e5231bb9e  tools/run_product_managed_entry_v12.py' '9e2648f0dfdc7aab3136a9725fa3e047bf6ca9f47ceb8adde33fdcc8d4229e24  tools/test_g0_practical_v3.py' '8ad3beb28aa444ae3753044e1da82a7055a91290c366dc8c0a17daced9336cf4  docs/evidence/g0-admission-ledger-v3-20261208.json' '41a60b02359e64166d628e6c67b09e838679fa34c2de3467596b8781ee2bf5af  docs/evidence/g0-practical-selected-sources-v3-20261208.json' | sha256sum -c -
           python3 -I -B -S tools/test_g0_practical_v3.py
           python3 -I -B -S tools/verify_g0_admission_ledger_v3.py
       - name: NumPy reference self-tests (selected public license, offline execution)
@@ -574,7 +574,7 @@ jobs:
           awk '/^MemAvailable:/ {ok=($2>=3145728)} END {exit !ok}' /proc/meminfo
           work="$(mktemp -d "$RUNNER_TEMP/numpy-reference-v3.XXXXXXXX")"
           trap 'rm -rf -- "$work"' EXIT
-          "$NUMPY_REFERENCE_PYTHON" -B -S tools/g0_numpy_reference_wheel_v3.py prepare "$work/wheel" --authorize numpy-2.3.5-fetch-inspect-only
+          "$NUMPY_REFERENCE_PYTHON" -I -B -S tools/g0_numpy_reference_wheel_v3.py prepare "$work/wheel"
           parent_netns="$(readlink /proc/self/ns/net)"
           sudo unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
             env -i PATH=/usr/bin:/bin LANG=C.UTF-8 HOME="$HOME" /bin/bash -c '
@@ -585,7 +585,5 @@ jobs:
               parent_netns="$3"
               python="$4"
               attempt=.local-practical-runtime-ci-numpy
-              install_ack=$("$python" -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage install --attempt "$attempt" --wheel-dir "$work/wheel" | "$python" -I -B -S -c "import json,sys; print(json.load(sys.stdin)[\"acknowledgement_token\"])")
-              infer_ack=$("$python" -I -B -S tools/run_product_managed_entry_v12.py runtime preflight numpy-reference --stage infer --attempt "$attempt" --wheel-dir "$work/wheel" | "$python" -I -B -S -c "import json,sys; print(json.load(sys.stdin)[\"acknowledgement_token\"])")
-              "$python" -I -B -S tools/run_product_managed_entry_v12.py runtime infer numpy-reference --attempt "$attempt" --wheel-dir "$work/wheel" --install-authorize "$install_ack" --authorize "$infer_ack" --parent-netns "$parent_netns"
+              "$python" -I -B -S tools/run_product_managed_entry_v12.py runtime infer numpy-reference --attempt "$attempt" --wheel-dir "$work/wheel" --parent-netns "$parent_netns"
             ' bash "$PWD" "$work" "$parent_netns" "$NUMPY_REFERENCE_PYTHON"
