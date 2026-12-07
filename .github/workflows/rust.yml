@@ -523,6 +523,13 @@ jobs:
           set -euo pipefail
           printf '%s\n' 'd0d0b811b9e3b336520c2a47a9ba4c92b5532db930b017e48fc26afe3a51601f  tools/test_product_external_dispatch_cross_operation_v1.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_external_dispatch_cross_operation_v1.py
+      - name: Fixed owner-scoped witness leases and managed lifecycle v11
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'f908d226b1d8201ef2e76074378856c8bea758b6b860d167e540bdf2bbc40a86  tools/product_synthetic_owner_scoped_lease_v1.py' '680a3ae05f4912c1ebff2295a8bbb1f616ec43ae395da17a917606b40ef498ce  tools/run_product_synthetic_operation_boundary_v8.py' '94da34dd04936cae26f9b9a0ff1e94d12f6d1c4367930f9c81f206a5997e88b0  tools/run_product_managed_entry_v11.py' '969c3e79e7f1fbbdfa192f459903cc4eb4d59bff44da977254e0b78a1960b86b  tools/test_product_synthetic_owner_scoped_lease_v1.py' '883efd3c731b16938feef16259d66069a41b05bff5ceb2fb4a5039bc2ae13cc0  tools/test_product_managed_owner_lifecycle_v1.py' 'ca9dd50359fd88943b3e5a70d22e86be2eddffb47111452aa828fd1aa3428b97  tools/test_product_owner_lease_failure_boundary_v1.py' '9798bd50853d2c334e2576a648a057703a39c27cc4ef67a5554ccd2015f3c3a5  docs/evidence/product-owner-scoped-lease-v1-20261207.md' | sha256sum -c -
+          python3 -I -B -S tools/test_product_synthetic_owner_scoped_lease_v1.py
+          python3 -I -B -S tools/test_product_managed_owner_lifecycle_v1.py
+          python3 -I -B -S tools/test_product_owner_lease_failure_boundary_v1.py
       - name: NumPy reference self-tests (G0 wheel-rights gate)
         # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
         if: ${{ false }}
