@@ -18,10 +18,12 @@ The standalone Rust module provides a typed, one-shot review decision:
   bind the decision. A new search, selection, cancel, DB change, invalid
   request or use of the decision must invalidate the prior state.
 
-`ReviewGate` is deliberately independent of I/O. The future trusted
-adapter must supply fresh session randomness, verify view/DB digests and
-the actual census and evidence classification, and call `invalidate()`
-on selection, cancellation and other invalidations. The decision only
+`ReviewGate` is deliberately independent of I/O. The CI-only v2 native
+session adapter supplies fresh session randomness, verifies view/DB digests
+and the lexical census, and invalidates its own one-use review token on
+selection, cancellation, failed commands and other state changes. Its Rust
+helper is a one-shot subprocess, so cross-request freshness is enforced by
+the session, not by a persistent helper process. The decision only
 permits proceeding to morphological review; it is not a grant to execute
 models, compose against an unauthorized dictionary, or modify a DB. The
 existing separate operation consent, live admission, morphology checks,
@@ -31,13 +33,27 @@ dismissal or pagination policy is introduced here.
 Local synthetic verification, with no Cargo dependency or real assets:
 
 ```sh
-rustc --edition=2021 -D warnings --test experiments/rust-lexical-review/review_gate.rs -o review_gate_test
+rustc --edition=2021 -D warnings --test experiments/rust-lexical-review/review_gate_cli.rs -o review_gate_test
 ./review_gate_test
+rustc --edition=2021 -D warnings experiments/rust-lexical-review/review_gate_cli.rs -o review_gate_cli
+python3 -I -B -S tools/test_product_ja_native_session_v2.py --review-gate ./review_gate_cli
 ```
 
-The standalone Windows/Linux workflow uses the same tests. This is an
-isolated, unselected candidate under ADR 0005. The current Python session,
-product source pins, Cargo manifest/lock, historical evidence and G0
-admission rules are unchanged. Integration with a real native corpus and
-the typed product entrypoint, production authorization, quality, latency,
-and distribution remain unverified.
+The standalone Windows/Linux workflow uses the same Rust tests. The
+existing Rust baseline CI also invokes the v2 session against its already
+built native CLI and public test-only morphology bridge. A separate reviewed
+composition command checks every supplied row against actual SQLite rows,
+rejects raw exact matches, independently checks all native FTS hits up to
+21 (rejecting truncation), and rejects existing generated-word collisions.
+The original no-hit-only command is unchanged. The v2 adapter requires a
+complete Japanese lexical scan, blocks normalized exact matches and omitted
+rows, binds reviewed generation to the separate adoption packet, and
+preserves the existing per-operation G0 synthetic assessment and consent.
+
+This is a disposable synthetic integration under ADR 0005, not a production
+entrypoint or a real user database. The ordinary v13 entry is unchanged;
+the v2 test-only bridge cannot be selected through it. The product Rust
+source, Cargo manifest/lock, historical evidence and G0 admission rules
+remain unchanged. Native full lifecycle is a required CI test, not a local
+test claim. Formal quality, actual corpus/model rights, performance and
+distribution remain unverified.

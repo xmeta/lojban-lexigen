@@ -17,5 +17,5 @@ jobs:
         shell: bash
         run: |
           rustc --version
-          rustc --edition=2021 -D warnings --test experiments/rust-lexical-review/review_gate.rs -o review_gate_test.exe
+          rustc --edition=2021 -D warnings --test experiments/rust-lexical-review/review_gate_cli.rs -o review_gate_test.exe
           ./review_gate_test.exe
