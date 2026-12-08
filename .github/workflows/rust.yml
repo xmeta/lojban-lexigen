@@ -93,7 +93,7 @@ jobs:
               "tools/run_product_v2_service.py": "72121e59ef087d4a82ff76b8bf109381c90c56cd4c4a70e427206d7f65f2dc2a",
               "tools/product_synthetic_recovery_probe_v2.py": "14fb06c4d081137a622f01c8f89a462c8bebd38da30024e18e0e3c8cf363e80f",
               "tools/test_product_synthetic_recovery_probe_v2.py": "446b9562bf11cd655d886d03d3f0f1e599fd1142731613f80f3de3385d21ac65",
-              "tools/run_product_v2_joint_admission.py": "f0607ed23a6ac15bfe30ee1674d1ef337d5ff85867049da2651b85fdf4cbca21",
+              "tools/run_product_v2_joint_admission.py": "ce70570144497a4818748b3fb696ff0be11406cdcbdc46487c235fc4bdc17479",
               "tools/test_product_v2_joint_admission.py": "3d74f3183a363e00f7965f487cffb8b78ba6031770027819eb3d43540fc341db",
               "tools/product_synthetic_durable_restart_probe_v3.py": "309aebf3638ae010b6d92dcc065744aaa70999d575d68ca02d752be9fdea0490",
               "tools/test_product_synthetic_durable_restart_probe_v3.py": "604acc74552d3caec9b504356700f8a70a329e7c920d8776f2e67d63746bfe5c",
