@@ -15,8 +15,7 @@ import types
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-GUARD_PIN = ("16db20d4ab25bbdff2392c1d029705aeac17a1f3",
-             "12bfd8099b1dc2262fe7327e8a5a4c82a0d5b2e9190218e43143a637bf633b1f")
+GUARD_PIN=("0f0318512f96251996e564bcb3bfa87d41334652","86f65d309ec77726b30592546a98c9ddcec4b739916962a803573f124d45ac24")
 NEW = {
     "product_runtime_admission_v2": ("a5df3586a0d577d22a0e27b4d766e6326708e6e6","6a951423f993063213c620281f5e4f0964db1b09f77fe4560e9d7e8ba8a547bc"),
     "test_product_runtime_admission_v2": ("eeb5a5650738e673a32ea3fabed3bf4c330a821f","2a8f7af0a81a80fb2a01286d42f97fd65b5ac3b9b646b0f372d6651be25fe9bb"),
