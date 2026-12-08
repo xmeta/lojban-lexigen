@@ -56,7 +56,7 @@ cargo run --locked --offline --release -- concept DB GISMU RAFSI QUERY [ROOT...]
 
 ## 固定 source pin の更新
 
-`concept.rs` は製品バイナリのソース集合に含まれるため、`tools/native_product_build.py` の Q source manifest を 16 ファイルから 17 ファイルへ更新した。新 manifest `tools/native_product_q_source.sha256` の SHA256 は `82ad17cc1476f8c5befb4d6df1318d41f94f61e659ca0f972044d0f53a5eb9b8`（commit 済み LF blob から生成）。レビュー後の `src/concept.rs` 差分に合わせて再固定し、現在は `6f219f4592a6072610f91c1688af129623db9e8b59aa088b38dfcb60f7fef199`。旧 16 ファイル manifest（`4a03adc6…`、main `3b3bdb5`）と R/V/W/X の既存外部 pin は履歴として保持し、変更しない。これは source-pin の再固定であり、実 build・lookup・receipt・性能の証明ではない。
+`concept.rs` は製品バイナリのソース集合に含まれるため、`tools/native_product_build.py` の Q source manifest を 16 ファイルから 17 ファイルへ更新した。新 manifest `tools/native_product_q_source.sha256` の SHA256 は `82ad17cc1476f8c5befb4d6df1318d41f94f61e659ca0f972044d0f53a5eb9b8`（commit 済み LF blob から生成）。旧 16 ファイル manifest（`4a03adc6…`、main `3b3bdb5`）と R/V/W/X の既存外部 pin は履歴として保持し、変更しない。これは source-pin の再固定であり、実 build・lookup・receipt・性能の証明ではない。
 
 新しい source module の追加と `src/lib.rs` の変更に伴い、J→Q の source差分を検証する `product_native_decision_replay.source_delta` の期待集合（changed に `src/lib.rs`、added に `src/concept.rs`）を更新し、その runner blob を固定している CI 対象層（`product_user_query` / `product_native_user_adoption` / `product_user_query_adoption` / `product_native_user_lifecycle` / `product_user_query_lifecycle`）の pin を現在の LF blob へ更新した。`product_user_adoption_v2` / `product_user_query_resolve_v2` / `product_user_query_dismissal_v2` と `docs/evidence/` の記録済み receipt pin は過去 bundle の証拠であり、書き換えない。self-test を持たない層の pin は CI では検証されない。
 
@@ -70,8 +70,6 @@ cargo test --locked --offline
 
 - `src/concept.rs` の 4 テスト: 既存優先・1 文字一致の非候補化・連続部分一致・保留、決定論と一意逆分解・未知 gismu 拒否・辞書衝突除外、読み取り専用と入力拒否、`local_approved` 層と承認証拠。
 - 既存 suite を含め全 46 テスト成功（lib 25〔うち concept 4〕、CLI 2、product_public_fixture 15、resident 4）。fmt/clippy 成功。
-- レビュー整理: トップレベルの `morphology_scope` / `gismu_sha256` / `rafsi_sha256` は `dictionary_layers.base_morphology` と同一だったため削除し、`source_hashes()` の二重呼出しも解消。`new_candidate_count`（`new_candidates.len()` と同値）を削除。`round_trip` の分岐内二重代入を1箇所に統合し、exact 一致行の探索を1回にまとめた。CJK の弱一致除外は `HashSet` 化。JSON の `outcome` / `existing_candidates` / `existing_evidence` / `new_candidates` / `validation` などの契約キーは変更しない。
-- `src/store.rs` の `search_substring` は `search_scoped` と同じ行マッピングを持つが、共通化は `src/store.rs` の digest を埋め込む合成系ツール群（`native_lexical_resident.py`、`product_synthetic_indexed_core_v5.py`、`run_product_synthetic_*`、`run_product_managed_entry_v1.py`）の一斉再ピンを要求するため、本スライスでは見送り。同様に `compose-multi` の既存優先フローとの統合は `compose` の出力契約を変えるため対象外。
 - 実データ確認は上記ローカル手順のみ。CI・独立査読・正式評価は本スライス作成時点で未実施。
 
 ## 限界と残存条件
