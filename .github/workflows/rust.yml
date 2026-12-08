@@ -68,7 +68,7 @@ jobs:
               "tools/g0_selected_answer_preflight.py": "f13117658e8efddc86ca7b4e0a1fd0acef54304d56434fcf0513cd0162a94368",
               "tools/test_g0_selected_answer_preflight.py": "d315627daa98731bf47d4afd9081f53b788cfdc674e6d9948307672ba09688bb",
               "tools/test_full_receipt_approval_trust_v2.py": "01259b74c212c767e379a8ff55725a0681b4710f014c90d435c38ef3ab6abdac",
-              "tools/verify_product_user_trusted_chain_v2.py": "bf366e31bb188b0ec83f02fdb1ad18e7f69b874fb20d98527bbf7ce6befd81d4",
+              "tools/verify_product_user_trusted_chain_v2.py": "8ccc36ebbc5f424d0cefdb4da5380c1786d8919ad5752b4ad11c511b5f1fa46f",
               "tools/test_verify_product_user_trusted_chain_v2.py": "223b02919870ae2fbcecb12f8e991b9cd63bd59bd6c1f7337962a9d7124473f8",
               "tools/verify_product_quality_chain_v2.py": "1dbe3658799e580679efe0e718ff748349baac0a72f7d3af7531908dc105dde3",
               "tools/test_verify_product_quality_chain_v2.py": "0741b6d80bcb081d11e5d1a8bd18b93f2a944613b8af69653c9582b4291746c0",
