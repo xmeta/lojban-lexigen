@@ -10,6 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Provision isolated NumPy reference interpreter
+        id: numpy-reference-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b # v5.6.0
+        with:
+          python-version: '3.12'
+          update-environment: false
+      - name: Check NumPy reference interpreter before baseline tests
+        env:
+          NUMPY_REFERENCE_PYTHON: ${{ steps.numpy-reference-python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test -x "$NUMPY_REFERENCE_PYTHON"
+          "$NUMPY_REFERENCE_PYTHON" -I -B -S -c 'import ensurepip, platform, sys, venv; assert sys.platform == "linux" and sys.implementation.name == "cpython" and sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64"'
       - name: Fetch fixed main source revision for G0 source pins
         run: git fetch --no-tags --depth=1 origin e3570bf2991884792cea2e0818e702121c6193b7
       - name: Pin G0 acceptance validator and independent test sources
@@ -540,11 +553,37 @@ jobs:
           printf '%s\n' '0a73bcd038bdb753eb123a0d17cca1a070007094598718722cb6bf71ef49e1eb  tools/dev_review_form.py' 'f107bc51e217402e65e4a4668c07fd64f3db635e41fcb9c7351d18cd3e112029  tools/dev_review_form.js' 'df04debf3cc15398a5cd2a4d0820b5cfe08e9696d829f33373804c957a676c17  tools/test_dev_review_form.py' 'b4b522c47f5485e2d53dded05da0a70612ae8713e1c473add9d57a8e742f872f  docs/DEV_REVIEW_FORM.md' | sha256sum -c -
           node --check tools/dev_review_form.js
           python3 -I -B -S tools/test_dev_review_form.py
-      - name: NumPy reference self-tests (G0 wheel-rights gate)
-        # G0: keep fail-closed until exact per-wheel execution rights and explicit per-attempt authorization are recorded.
-        if: ${{ false }}
+      - name: Selected-asset practical rights and NumPy negative tests
         run: |
-          python3 -m venv "$RUNNER_TEMP/bekko-test"
-          "$RUNNER_TEMP/bekko-test/bin/python" -m pip install numpy==2.3.5
-          "$RUNNER_TEMP/bekko-test/bin/python" tools/bekko_reference.py self-test
-          "$RUNNER_TEMP/bekko-test/bin/python" tools/openvino_reference.py self-test
+          set -euo pipefail
+          printf '%s\n' '3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7  tools/g0_selected_rights_v3.py' '497929bdef861cccc5c1b7bd486a6e4bd7f5e7229737d1f4d824e2cbad54bbcd  tools/test_g0_selected_rights_v3.py' 'b24178c39c6ce1f376cd99187e9661b7819975862579efde9504b77844d7d702  tools/g0_numpy_reference_wheel_v3.py' '6456d62b1a03ca4b11d8fec13a68cac19a5ef1a2a4c8d46af06d486595f8cfc7  tools/test_g0_numpy_reference_wheel_v3.py' 'f4c54a92d68737fc1f81e686cf2297731b99a52b2235a7f039df51a512391b19  docs/evidence/g0-numpy-reference-wheel-v3-20261208.json' | sha256sum -c -
+          python3 -B -S tools/test_g0_selected_rights_v3.py
+          python3 -I -B -S tools/test_g0_numpy_reference_wheel_v3.py
+          printf '%s\n' '41cd9490f7628b1619c4b5587fa4017b1630192ea723963f213925f0d225ae82  tools/g0_practical_selection_v3.py' '8e01e334f999e30695bfc0e9e7ceac062e6487b3a208bde8c871d222ee6376dd  tools/native_runtime_selected_v3.py' 'd59ad4cef7ef5fad8548761e8d7cc852d5d9191aeaf3976b3c3b2a54ca78a456  tools/g0_selected_dictionary_v3.py' '5a1480f57422ac7c78d4d7b1aba80e30ab772c119224084e9a98071c68d9ed14  tools/verify_g0_admission_ledger_v3.py' '1bae508db1f5d2ff8075b7e90ef22b3d61545edeacd67b1f4f4fec0d5910d4eb  tools/product_g0_input_preflight_v4.py' 'd8aec9d4503888f0a689d524fc16fb79e5f20c281eb685b0c519fd5e5231bb9e  tools/run_product_managed_entry_v12.py' '9e2648f0dfdc7aab3136a9725fa3e047bf6ca9f47ceb8adde33fdcc8d4229e24  tools/test_g0_practical_v3.py' '8ad3beb28aa444ae3753044e1da82a7055a91290c366dc8c0a17daced9336cf4  docs/evidence/g0-admission-ledger-v3-20261208.json' '41a60b02359e64166d628e6c67b09e838679fa34c2de3467596b8781ee2bf5af  docs/evidence/g0-practical-selected-sources-v3-20261208.json' | sha256sum -c -
+          python3 -I -B -S tools/test_g0_practical_v3.py
+          python3 -I -B -S tools/verify_g0_admission_ledger_v3.py
+      - name: NumPy reference self-tests (selected public license, offline execution)
+        # ADR 0003: only the fixed NumPy CPython 3.12 Linux wheel, no model or redistribution.
+        env:
+          NUMPY_REFERENCE_PYTHON: ${{ steps.numpy-reference-python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(uname -m)" = x86_64
+          test -x "$NUMPY_REFERENCE_PYTHON"
+          awk '/^MemAvailable:/ {ok=($2>=3145728)} END {exit !ok}' /proc/meminfo
+          work="$(mktemp -d "$RUNNER_TEMP/numpy-reference-v3.XXXXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          "$NUMPY_REFERENCE_PYTHON" -I -B -S tools/g0_numpy_reference_wheel_v3.py prepare "$work/wheel"
+          parent_netns="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+            env -i PATH=/usr/bin:/bin LANG=C.UTF-8 HOME="$HOME" /bin/bash -c '
+              set -euo pipefail
+              umask 077
+              cd "$1"
+              work="$2"
+              parent_netns="$3"
+              python="$4"
+              attempt=.local-practical-runtime-ci-numpy
+              "$python" -I -B -S tools/run_product_managed_entry_v12.py runtime infer numpy-reference --attempt "$attempt" --wheel-dir "$work/wheel" --parent-netns "$parent_netns"
+            ' bash "$PWD" "$work" "$parent_netns" "$NUMPY_REFERENCE_PYTHON"
