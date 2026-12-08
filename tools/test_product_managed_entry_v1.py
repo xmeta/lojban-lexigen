@@ -22,7 +22,7 @@ def module(name,expected):
 M=types.ModuleType('_managed_test');M.__file__=str(ENTRY)
 exec(compile(ENTRY.read_bytes(),str(ENTRY),'exec',dont_inherit=True),M.__dict__)
 A=module('product_g0_asset_intake_v1.py',M.ASSET_PIN[1])
-E=module('test_product_external_operation_authorization_intake_v1.py','b4c8505a12d520dbb24c411677c1db0b0d4e0fe188f57151dbddefdda0e1bc7e')
+E=module('test_product_external_operation_authorization_intake_v1.py','05e2331afeb60d939e0122c930a0669e64911fadc9b7786db2f1b1f6a6c16206')
 G=A.load()
 QUERY='美しい男性'
 PREFIX=[QUERY,'除外 s0 s1','選択 melnau']

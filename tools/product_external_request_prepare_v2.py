@@ -20,7 +20,7 @@ import types
 ROOT=Path(__file__).absolute().parents[1]
 NAME='product_external_request_prepare_v2.py'
 PRIOR='product_external_request_prepare_v1.py'
-PIN=('6aad36e6a8fcc93c435848012c36a6ece20d380a','4368b3a1c6622aa3cd66164f1498b999d40d6b5e8fab915d549a129b150734fa')
+PIN=('3200476e936c331392b2e61511e07b2c4ccad1ea','fc06228c37d283c6fda7fb5c4d6658c9dabfedb58c32c7effee00e84fe64dfd1')
 SCOPE='owned synthetic edit/revoke external request preparation v2; denied'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,
     user_identity_authenticated=False,external_authorization_verified=False,

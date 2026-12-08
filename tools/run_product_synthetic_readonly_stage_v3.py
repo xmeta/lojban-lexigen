@@ -24,13 +24,13 @@ BASE = 'be2141ff1011a3704ff5845e60236447ec6466f9'
 LEXICAL_HEAD = '4f618fe08aeaa2923d6e47d0cd6b90073ea8788a'
 ROUTES = ('verify', 'review')
 SOURCES = {
-    LAUNCHER: ('tools/product_synthetic_readonly_stage_launcher_v3.py', 'ceea823dc4a8103842708854da995cc3bf1d961b', '375a56a3ec1e053e416b5cd05ef8a9c0010639bf16de26512579325c92cb7c38'),
+    LAUNCHER: ('tools/product_synthetic_readonly_stage_launcher_v3.py', '64490916bb46ee4e5461fb9c75299b3bd3de7f40', 'd51731af83375e6f8362e897682d3619365322c86151eba8b0807acbf38dfe15'),
     'lexicon.bin': ('tools/product_synthetic_lexicon_v3.py', '4ad14b2fd2b83168fcbbb092e794a6d8bb4a0bee', '486caaea114a73e67fec67accc5a9a62f115085c7107f94c9c3168fefd179799'),
     'dismissal.bin': ('tools/product_user_query_dismissal_v2.py', 'a4278d62097d66b0d3e1285f339f5bd6e0871367', 'a113216f750d905cd6a4d896aef9d0c859c606133d8b294df1b35f73997808a3'),
     'review.bin': ('tools/product_user_review_view_v2.py', '69aed7502baf2c9481e4e8e0a064e1d81e58a696', '54dd2a1953a2e880319c1f97faf540a38a8952ffacd707c8b542197c5c76d321'),
     'morphology.bin': ('src/morph.rs', 'decec385c4c86ccbc52792fda3e3d510ae2af99b', '81d2fdcfbb24d4ff518922a6c396813d86b9ffc21df2cd32fe812da26f6e3bc6'),
-    'search.bin': ('tools/product_synthetic_fts_snapshot_v4.py', '5df6a26d611daf9cb3648622ac4b9f460d43b5aa', '860d9a7d205f0d6a431d3c7e7feeb0443f4396e81963ae5dc894996e38b70287'),
-    'store.bin': ('src/store.rs', '30c27039c2b355726fb66e9bc4e9cd1e65d55d15', 'da12afd6f1787939b396929c0efd426a5a75557e857ce8d7034eae33d7ef1270'),
+    'search.bin': ('tools/product_synthetic_fts_snapshot_v4.py', '93fb7b78f898b92c32a4e97a602e0461fedda252', 'dfabaa1f9d3a14b9b8e4576acc7cd33a85ad86ce551d5033d3cbea1358583fc7'),
+    'store.bin': ('src/store.rs', '53a26e3c0c6725d5ef09c6fe3ccf8c6e227e7237', '29b11cf2585996c270c262d37ce31b7cb076516b62f09131f4392939b86c0850'),
 }
 FILES = frozenset((*SOURCES, 'manifest.json'))
 FLAGS = dict(production_authorized=False, execution_authorized=False,

@@ -10,8 +10,8 @@ ROOT=Path(__file__).absolute().parent
 PINS={
  'test_product_managed_entry_v8.py':('d86e950894977ebdc8b132c9afba1887eede0060','e3f6ba5b78d3b7f40ea14707d3c0b772e13222d3549023992f37b45d0b093683'),
  'test_product_wheel_claim_subject_v1.py':('3acf75c0e3bb2b84b3020774e2089b6adaec055e','24b3595645f21369f8d65f712dfef4f133346bb613b22e77fdbdc37baad627b0'),
- 'product_wheel_claim_subject_v1.py':('840195de73334cf67d25776ec5fa02692a1c3142','7cfd9dc0208fa45a21817058bf740d2223b314892ccf629bff14625b7e165d1b'),
- 'run_product_managed_entry_v8.py':('f9185019035f386843c402d64e4b08a5443b2662','281a492b5c3db25f7cd0faefb55c4ee93e9fabebd0ac9b67212b039e67dde1fc'),
+ 'product_wheel_claim_subject_v1.py':('dd4dfeb5e02ec6b01fd691bb9562a31d4369206d','707c0521581c1fe306bca34daa56683cc44132bae8213d8af24d32634bf977da'),
+ 'run_product_managed_entry_v8.py':('1167ce19269b9c49b586cbaf829a9706d0f91153','727617f667218fc3300be08d2683b8cf212c64e2909827940cde84bdaa490b0d'),
  'test_product_complete_external_request_v1.py':('706bd2a40e44e3e337b3007e1724cae1411029b8','171b5a3c027df3f0d928201161b7d8c5027f1d25f2df6304909d3d316c7f3daa'),
 }
 def load():

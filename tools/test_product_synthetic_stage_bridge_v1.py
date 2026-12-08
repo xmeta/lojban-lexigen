@@ -14,7 +14,7 @@ from unittest.mock import patch
 ENTRY=Path(__file__).with_name('run_product_synthetic_stage_bridge_v1.py')
 M=types.ModuleType('bridge');M.__file__=str(ENTRY)
 raw=ENTRY.read_bytes()
-if hashlib.sha256(raw).hexdigest()!='abde77315cb8e23f3bff331d8f9afd84a126867bcb97519de0f2c67b109846be':
+if hashlib.sha256(raw).hexdigest()!='02d97c6c149136ac776bd25f363bc7d7291cee2fd4116083ceea7f6ab9bb301e':
     raise ValueError('test bridge source pin')
 exec(compile(raw,str(ENTRY),'exec'),M.__dict__)
 PREFIX=['美しい男性','除外 s0 s1','選択 melnau']

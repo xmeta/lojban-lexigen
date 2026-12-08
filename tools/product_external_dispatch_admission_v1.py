@@ -18,8 +18,8 @@ import types
 ROOT=Path(__file__).absolute().parents[1]
 NAME='tools/product_external_dispatch_admission_v1.py'
 DIAGNOSTIC='tools/product_onnx_operation_diagnostic_v1.py'
-PINS={DIAGNOSTIC:('b07a57568a8d743e6f7c546001184afe28af5111',
-    '1835d5b60418ede169f9ae7045ba7d215112073dbd9d5e21b43f9a41f68951c5')}
+PINS={DIAGNOSTIC:('d37794ec3bb7294fecb5b62459086030bc63cbb7',
+    '1df9423d79630e0083f10c10664987916151ba0b61ded14f7e177bec9018c9f3')}
 SCOPE='external operation pre-dispatch admission v1; no authority'
 DOMAIN='org.lojban-lexigen.external-dispatch-admission.v1'
 AUDIENCE='lojban-lexigen:external-dispatch-admission:v1'

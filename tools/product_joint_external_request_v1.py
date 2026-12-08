@@ -23,7 +23,7 @@ MODEL='product_external_model_claim_intake_v1.py'
 DICTIONARY='product_external_dictionary_claim_intake_v1.py'
 DEPENDENCY='product_external_dependency_claim_intake_v1.py'
 PINS={
- AUTH:('6e93b22c035622e901f8198b7f506e8e667b5abd','2038059eca7d1aa2b3aba1e5724e7081403f2abc624f60ccde05c7d2f5aa4070'),
+ AUTH:('68e0120f5c11aa33cfb6f44e494247c2ace5a21a','2558b1c8fc577be668eabf34bf5d35484613d5b0cbfbace4449338a66c37ac35'),
  MODEL:('439a51956b85b31ea0b150a01938a2b9a394e05f','0a0bd0162cfceb00c75c3d8ea3d5d2a2cce780fbe92eeb9c73eff5c0f2f6390a'),
  DICTIONARY:('57f412cabd7996eed9a75d1f1e3b6f832df336bc','019f4ab6cd57a06f61f7508b2798f1c096f304508b3cde926fb21a61e148c137'),
  DEPENDENCY:('54a959c3b6f7944b3125a716030231ab4a4ed4b7','4f5caf5f37d90d0cc1858277daa7af7828334c0d467e0c5c73aafd6f74fb2dd1')}

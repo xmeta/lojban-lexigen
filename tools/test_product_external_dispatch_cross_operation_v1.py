@@ -6,7 +6,7 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 HELPER=ROOT/'tools/test_product_external_dispatch_admission_v1.py'
-PIN=('de23c840c47f7c7ae56db569fe251dc905eed9e0','c6e01af5775c75b8da634243c6a3af060dd596d1216cbb2e694b19b5b1e20ec3')
+PIN=('2448bc3d91b8ede1f206cbf10b08904625a970e0','55dbe99c47fe1917a66a63acdf90710cda1fb1e318a931a8fe319d90dac273c1')
 raw=HELPER.read_bytes()
 assert (hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),hashlib.sha256(raw).hexdigest())==PIN
 T=types.ModuleType('_fixed_final_dispatch_test');T.__file__=str(HELPER)

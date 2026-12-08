@@ -21,11 +21,11 @@ import types
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-PRIOR=('89519f278eba2377cae9abbe3f4fe27c4d061f7b','dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae')
+PRIOR=('ac51e97b7f542f122dc32969b3d9a5db27f36a50','10880be73f162bc3ab90f9d059e41ca0a532e33ef04cd64c410a19af84ad420b')
 LEX=('4ad14b2fd2b83168fcbbb092e794a6d8bb4a0bee','486caaea114a73e67fec67accc5a9a62f115085c7107f94c9c3168fefd179799')
 MORPH=('decec385c4c86ccbc52792fda3e3d510ae2af99b','81d2fdcfbb24d4ff518922a6c396813d86b9ffc21df2cd32fe812da26f6e3bc6')
-FTS=('5df6a26d611daf9cb3648622ac4b9f460d43b5aa','860d9a7d205f0d6a431d3c7e7feeb0443f4396e81963ae5dc894996e38b70287')
-STORE=('30c27039c2b355726fb66e9bc4e9cd1e65d55d15','da12afd6f1787939b396929c0efd426a5a75557e857ce8d7034eae33d7ef1270')
+FTS=('93fb7b78f898b92c32a4e97a602e0461fedda252','dfabaa1f9d3a14b9b8e4576acc7cd33a85ad86ce551d5033d3cbea1358583fc7')
+STORE=('53a26e3c0c6725d5ef09c6fe3ccf8c6e227e7237','29b11cf2585996c270c262d37ce31b7cb076516b62f09131f4392939b86c0850')
 TEST=('09090a04a1017d5e351764ebae8c24f9d001d168','73aa27cdd22f0f90139200a9f17ea4d720f05e128719c64733a8ff21bcfa78e2')
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,
     user_identity_authenticated=False,actual_morphology_verified=False,actual_runtime_use_verified=False,

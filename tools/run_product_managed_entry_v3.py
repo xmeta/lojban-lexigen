@@ -19,8 +19,8 @@ NAME='tools/run_product_managed_entry_v3.py'
 V2='tools/run_product_managed_entry_v2.py'
 PREPARE='tools/product_external_request_prepare_v2.py'
 PINS={
- V2:('2c8f47f4fca85adc72f5682a80ae30a990abdeef','c67b107f313051d1735cabab8323919aeaa5d401aec0214d18851b1f49c30cff'),
- PREPARE:('6b4ba71f849ff9d607ee471ef0ac9bc374452841','6119a9e9863355c8ec97438f2977205496755df3ce09b0e0dabbd54f422c02e0')}
+ V2:('66c485651757d4dda59246418ad08e63c4ae5d34','9ecca68e5b0f7e04dc189af2acf8abea7b8005ceaa608ea497f9cab02bc2c45e'),
+ PREPARE:('ea69ad2517c7ed7e42c4d6beabc122871c7877bd','2e49ea2f6e62422b6424746e2464f97c0f7fb19029cde051518b5c0893aad178')}
 ROUTES={'prepare-external-edit':'edit','prepare-external-revoke':'revoke'}
 SCOPE='managed public synthetic entry v3; external edit/revoke requests denied'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,

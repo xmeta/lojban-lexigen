@@ -22,9 +22,9 @@ JOINT='tools/product_joint_external_request_v1.py'
 QUALITY='tools/product_external_quality_plan_claim_intake_v1.py'
 SBOM='tools/product_external_sbom_runtime_claim_intake_v1.py'
 PINS={
- JOINT:('23c0a76d1a4347bb4a126ea8e4092a2a1b1d4b7b','1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac'),
- QUALITY:('31399e7ee238f5b84ae11b439ea27b6d8794a563','9ea7e4c85674de3dcf0b9e92bbb48efe84bda3f526d29236ab72596f55413aba'),
- SBOM:('2208f6176eccf439327a6d2b970ea66a7b261762','d4a52ee7a9bcb29a52765f9d910f7f49dd19bda029792a130d87df1fffa58759')}
+ JOINT:('ecba32c4af3977ec8062ef2ff60641ae8641a157','af2d7c4e4ef1a16712cd1a20c90c1f47bb3ea4c7aeca3e4180d19155371ee525'),
+ QUALITY:('59d14bef3940250319a90c7b90d016c1bd2e7a8b','9dc2c65d6c7b2f5900513e681dd98792c12781f9513cb787acbe09d1aee77cab'),
+ SBOM:('2aa00eaf6a624a55c925d2eaf8bcc50c48eccd18','d62b7787fc14998da4a990ee51f355ccb10405f7c97191fccb188e6d6d89c7b9')}
 SCOPE='complete prospective operation and asset authorization request v1; denied'
 DOMAIN='org.lojban-lexigen.complete-external-operation.v1'
 AUDIENCE='lojban-lexigen:complete-external-operation:v1'

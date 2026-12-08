@@ -18,8 +18,8 @@ NAME='tools/run_product_managed_entry_v7.py'
 V6='tools/run_product_managed_entry_v6.py'
 COMPLETE='tools/product_complete_external_request_v1.py'
 PINS={
- V6:('1a5f4dabb7e33d8f94aa11444c02ea1b44cdeebb','0f5d4b7f1779ebbda7f6b3ce6e4fe65cbc6c3594153d2638856695f050215b39'),
- COMPLETE:('651efdf6f34755111bb1db7937638b3539dfdf2e','77a01b3e3290aa5a230509d62f1167eb7abcd568f0a50961e80a2849827d718a')}
+ V6:('219b265b15464772b565d11769c359989d1d7459','d30c3c30586f270adc267c0e146a1467941ded1d1d39bd42e8a070d5dcf31ab2'),
+ COMPLETE:('1da3a7bb91908609cb48be2845bdaf4f1d8fded7','d922b7da73f1c20584d3a13a8b131d396908535665c4b745cea85905552fc433')}
 ROUTES={'prepare-complete-external':7,'complete-external-authorization':8}
 SCOPE='managed public synthetic entry v7; complete prospective external authorization denied'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,

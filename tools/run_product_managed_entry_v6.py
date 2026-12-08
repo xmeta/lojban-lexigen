@@ -20,9 +20,9 @@ QUALITY='tools/product_external_quality_plan_claim_intake_v1.py'
 SBOM='tools/product_external_sbom_runtime_claim_intake_v1.py'
 PROTOCOL='docs/EVALUATION_PROTOCOL.md'
 PINS={
- V5:('ff8f3ef6decd8cb549cc58c1ad8ec8828dccfc7a','e10f4efa9c3b730f0a4c235bcb0cfa63e0e79228b4839399cae13eb294432037'),
- QUALITY:('31399e7ee238f5b84ae11b439ea27b6d8794a563','9ea7e4c85674de3dcf0b9e92bbb48efe84bda3f526d29236ab72596f55413aba'),
- SBOM:('2208f6176eccf439327a6d2b970ea66a7b261762','d4a52ee7a9bcb29a52765f9d910f7f49dd19bda029792a130d87df1fffa58759'),
+ V5:('9532e65832d2f48e9041fb44e40eb33279368f7a','60c1c431ff2b2146e077fbc261e1a2141b6aae6b4bc58987395480337ed9b9af'),
+ QUALITY:('59d14bef3940250319a90c7b90d016c1bd2e7a8b','9dc2c65d6c7b2f5900513e681dd98792c12781f9513cb787acbe09d1aee77cab'),
+ SBOM:('2aa00eaf6a624a55c925d2eaf8bcc50c48eccd18','d62b7787fc14998da4a990ee51f355ccb10405f7c97191fccb188e6d6d89c7b9'),
  PROTOCOL:('ae45e8d7a15e2777f080ec990630d5af355e1236','17d2cd2ba10c8f6571d26e37f94d97598bce95a3a3a070cde05859d32f45b50e')}
 ROUTES={'quality-plan-claim':QUALITY,'sbom-runtime-claim':SBOM}
 SCOPE='managed public synthetic entry v6; prospective quality and sbom runtime claims denied'

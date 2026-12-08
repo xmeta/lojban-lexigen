@@ -8,7 +8,7 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 ENTRY=ROOT/'tools/run_product_managed_entry_v9.py'
-PIN=('a617b316586c718d0636ea49af4fa873aede709b','d2614432ce70ff6e2b7f15be8239375cfa880832d59482c94f457cab37e05243')
+PIN=('6288b6997e23284d8b4297774130f28fa8521521','6ba97d9cfd93f34fb617282f0d348bff0671782b68dfd16a8b0ea7d223aba13d')
 def cli(route,raw=b''):
     b=ENTRY.read_bytes()
     assert (hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),hashlib.sha256(b).hexdigest())==PIN

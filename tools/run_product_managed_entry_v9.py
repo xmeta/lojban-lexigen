@@ -14,8 +14,8 @@ NAME='tools/run_product_managed_entry_v9.py'
 V8='tools/run_product_managed_entry_v8.py'
 D='tools/product_onnx_operation_diagnostic_v1.py'
 PINS={
- V8:('f9185019035f386843c402d64e4b08a5443b2662','281a492b5c3db25f7cd0faefb55c4ee93e9fabebd0ac9b67212b039e67dde1fc'),
- D:('b07a57568a8d743e6f7c546001184afe28af5111','1835d5b60418ede169f9ae7045ba7d215112073dbd9d5e21b43f9a41f68951c5'),
+ V8:('1167ce19269b9c49b586cbaf829a9706d0f91153','727617f667218fc3300be08d2683b8cf212c64e2909827940cde84bdaa490b0d'),
+ D:('d37794ec3bb7294fecb5b62459086030bc63cbb7','1df9423d79630e0083f10c10664987916151ba0b61ded14f7e177bec9018c9f3'),
  'tools/g0_onnx_candidate_declared_graph_v1.py':('11a52db8f026a74bfcd12d940f626c58fbbf009a','266f5edea1d003fa3bf08e94b0f6943c6c7752b3f7bf66a8e5b22544d44a440b'),
  'tools/g0_onnx_candidate_metadata_delta_v1.py':('74bc5b0d0d2e0dc9b8d78c0df3cb47988b371dc6','f9c05c09db43401dfaec706306c2e6964b16f155e9dc79004b03fae989f9ecb7'),
  'docs/evidence/g0-onnx-candidate-metadata-delta-20261207.json':('de5255ac70e4f224652bf4a1cb48cae06b9efcb3','439550c45be4a7731d861f47d88ddbeea650cdc44c5780a9ac3cec7018845a26'),

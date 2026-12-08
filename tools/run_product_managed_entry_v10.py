@@ -14,8 +14,8 @@ NAME='tools/run_product_managed_entry_v10.py'
 V9='tools/run_product_managed_entry_v9.py'
 A='tools/product_external_dispatch_admission_v1.py'
 PINS={
- V9:('a617b316586c718d0636ea49af4fa873aede709b','d2614432ce70ff6e2b7f15be8239375cfa880832d59482c94f457cab37e05243'),
- A:('5e1a06f4e54b88321c65441c7e9a075f8e2bd187','525ef38efd062455b2fc01643f5292dd95ff7641c81ea6960a04313ba94ca263')}
+ V9:('6288b6997e23284d8b4297774130f28fa8521521','6ba97d9cfd93f34fb617282f0d348bff0671782b68dfd16a8b0ea7d223aba13d'),
+ A:('f35b97c5c5c3b5fd3450b13c0ed2acd82da87a80','dc400cb54dd6c590afe4b60f426a5d83d422b4d9f61913a0cdf4b150debbe7e0')}
 PRIOR_ROUTES=('inspect','review','recover','g0','dictionary-claim','prepare-external',
  'external-authorization','asset-intake','model-claim','prepare-external-edit','prepare-external-revoke',
  'dictionary-product-claim','dependency-claim','prepare-joint-external','joint-external-authorization',

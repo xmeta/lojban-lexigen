@@ -17,7 +17,7 @@ from unittest.mock import patch
 ENTRY=Path(__file__).with_name('run_product_synthetic_operation_boundary_v5.py')
 M=types.ModuleType('_operation_test');M.__file__=str(ENTRY)
 raw=ENTRY.read_bytes()
-if hashlib.sha256(raw).hexdigest()!='ad0ee4652427c8350e56ef22af7f8804ece0f677e74b9ee598f83f1ef91e5f1d':
+if hashlib.sha256(raw).hexdigest()!='06c40ef92645f7a295ed7ad99941526ed77d2a2e3bc559ebd7926a5a4238c9ec':
     raise ValueError('test source pin')
 exec(compile(raw,str(ENTRY),'exec',dont_inherit=True),M.__dict__)
 

@@ -10,7 +10,7 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 PINS={
- 'tools/product_onnx_operation_diagnostic_v1.py':('b07a57568a8d743e6f7c546001184afe28af5111','1835d5b60418ede169f9ae7045ba7d215112073dbd9d5e21b43f9a41f68951c5'),
+ 'tools/product_onnx_operation_diagnostic_v1.py':('d37794ec3bb7294fecb5b62459086030bc63cbb7','1df9423d79630e0083f10c10664987916151ba0b61ded14f7e177bec9018c9f3'),
  'tools/test_product_managed_entry_v8.py':('d86e950894977ebdc8b132c9afba1887eede0060','e3f6ba5b78d3b7f40ea14707d3c0b772e13222d3549023992f37b45d0b093683')}
 def load(n):
     p=ROOT/n;b=p.read_bytes()

@@ -25,13 +25,13 @@ CONTRACT='docs/evidence/g0-performance-acceptance-contract-20261206.json'
 V7='tools/run_product_synthetic_operation_boundary_v7.py'
 V5='tools/run_product_managed_entry_v5.py'
 PINS={
- JOINT:('23c0a76d1a4347bb4a126ea8e4092a2a1b1d4b7b','1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac'),
+ JOINT:('ecba32c4af3977ec8062ef2ff60641ae8641a157','af2d7c4e4ef1a16712cd1a20c90c1f47bb3ea4c7aeca3e4180d19155371ee525'),
  PLAN:('38c76d4164038dee40b35ec54a2a1464d6bb81db','365b49f2bc469fbb8dbb83b26f4c07f5d0b4063ba34ad0306eab6c7e4f7950a2'),
  PRE:('adddff21e0f45918c19bf6a1a1ccaa22c6d06a9b','3320e0c432f3b08bdd0dc2848346f7e92269acc7c93e905c89a1e4aea5e9ae6e'),
  PROTOCOL:('ae45e8d7a15e2777f080ec990630d5af355e1236','17d2cd2ba10c8f6571d26e37f94d97598bce95a3a3a070cde05859d32f45b50e'),
  CONTRACT:('e4be53c1983bb8d207344cfdb0475ee39f8b06c5','023a68d87164e8ccfba0e6d602e7797d9dcf1eed551f122847102b61b9995474'),
- V7:('609dcca73509fd4cc89993a2976d67ec900749d9','90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9'),
- V5:('ff8f3ef6decd8cb549cc58c1ad8ec8828dccfc7a','e10f4efa9c3b730f0a4c235bcb0cfa63e0e79228b4839399cae13eb294432037')}
+ V7:('4e5216949e2963766faf9def3befa5bf054b3703','bd867ddb6c2858a39087d6b944d6957d38f2f179be05d167568ee5d3ac15c358'),
+ V5:('9532e65832d2f48e9041fb44e40eb33279368f7a','60c1c431ff2b2146e077fbc261e1a2141b6aae6b4bc58987395480337ed9b9af')}
 SCOPE='joint operation prospective external quality plan claim v1; denied'
 CONFIG_SCOPE='prospective lexigen configuration commitment v1; metadata only'
 LIMIT=2**20

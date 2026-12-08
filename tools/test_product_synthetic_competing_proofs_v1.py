@@ -18,10 +18,10 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).absolute().parent
 PINS={
- 'test_product_synthetic_service_witness_v2.py':('e0999876a7fb1f4dead923b491701f8f86e7c975','e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d'),
- 'run_product_synthetic_operation_boundary_v7.py':('609dcca73509fd4cc89993a2976d67ec900749d9','90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9'),
- 'product_synthetic_service_witness_v2.py':('78abf44d2452ea8a86249f166575d3daab84cc2c','5e0de8b18c58f43570bf315ac0cddacd0ba331eb73d1c0dc4b1d3a05761d9bb6'),
- 'product_synthetic_operation_witness_v1.py':('f733be74aacb37a4c4726775fa384c1bc3c981d1','39e20bc6e51d928b4c2a5b96485988150ed6523ac1e081251394dc5b89a390e0'),
+ 'test_product_synthetic_service_witness_v2.py':('998602c2dc44beb24a66a2bcf8884b699fbf3c74','2803dd3b39dbca6b3c0643e153567f2b424b837d15cc7b1d5b9bde044a39cd2f'),
+ 'run_product_synthetic_operation_boundary_v7.py':('4e5216949e2963766faf9def3befa5bf054b3703','bd867ddb6c2858a39087d6b944d6957d38f2f179be05d167568ee5d3ac15c358'),
+ 'product_synthetic_service_witness_v2.py':('75bb5d7a4cab41c7386d8a3db5a45a67eda3ae9c','edc0ac02c49f43a31a48ebfcdf765fab534e30d6a016fac5c655658554e8986d'),
+ 'product_synthetic_operation_witness_v1.py':('3b4cd14b1ce54f17bf8e2efb5996b7c7f08aefaf','7c65bdc142b11d9f156a182b7f2a51d3677040f36a0244cee4f455d698555920'),
 }
 def load_fixture():
     raw={}

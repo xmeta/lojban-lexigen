@@ -15,9 +15,9 @@ V10='tools/run_product_managed_entry_v10.py'
 LIFE='tools/run_product_synthetic_operation_boundary_v8.py'
 LEASE='tools/product_synthetic_owner_scoped_lease_v1.py'
 PINS={
- V10:('9d2f998e91cd78d4b3cfcde3a24538beb0bcafd4','12983e50b6c036b03783004ade88ce830eeffcd24c0117fce8f693463ef574da'),
- LIFE:('c0cab3003f94fc27bc7d4f0e8d29408b97f617ca','680a3ae05f4912c1ebff2295a8bbb1f616ec43ae395da17a917606b40ef498ce'),
- LEASE:('3cba1c0f3bd58679739bfc4441d644a50575fe26','f908d226b1d8201ef2e76074378856c8bea758b6b860d167e540bdf2bbc40a86')}
+ V10:('33d17ace67f42d2d5b0134b929180ee26be3558d','1205fe4a0f175c22170d004d21e014465ebb24261d29140e1a584f18086567fe'),
+ LIFE:('c55e53519780a5ddc42f8a4b7b7a22dd942c1d19','cee444d53128f470948824f02f88eb1a9ad55f8530abd877350dbab910ab01bf'),
+ LEASE:('113e45e134ab7df3190ec8b5139280532f82c968','6863a67c4968de3e1fa89dbb2488c5591c782940421490e0a73f8be8c8be089d')}
 SCOPE='managed public synthetic entry v11; owner-local lease only'
 ROUTE='review-owner-scoped'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,

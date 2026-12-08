@@ -11,11 +11,11 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 ENTRY=ROOT/'tools/run_product_managed_entry_v10.py'
-ENTRY_PIN=('9d2f998e91cd78d4b3cfcde3a24538beb0bcafd4','12983e50b6c036b03783004ade88ce830eeffcd24c0117fce8f693463ef574da')
+ENTRY_PIN=('33d17ace67f42d2d5b0134b929180ee26be3558d','1205fe4a0f175c22170d004d21e014465ebb24261d29140e1a584f18086567fe')
 FIXTURE=ROOT/'tools/test_product_onnx_operation_diagnostic_v1.py'
-FIXTURE_PIN=('f6cbb61aa40b1e0e2388eac608cd3031f1e24cdf','dd1ed9550170e8a333e02ad8ac250fb160d64eb8eb4e639915a2a2b4a10865fc')
+FIXTURE_PIN=('733c09dd52a86585ed06fac6f0f734f3fc3f60a1','f32a7c31a3bac42421fe0dbf21f27afd345e01c635cb349fdd334e3e9e5b755d')
 ADMISSION=ROOT/'tools/product_external_dispatch_admission_v1.py'
-ADMISSION_PIN=('5e1a06f4e54b88321c65441c7e9a075f8e2bd187','525ef38efd062455b2fc01643f5292dd95ff7641c81ea6960a04313ba94ca263')
+ADMISSION_PIN=('f35b97c5c5c3b5fd3450b13c0ed2acd82da87a80','dc400cb54dd6c590afe4b60f426a5d83d422b4d9f61913a0cdf4b150debbe7e0')
 def pins(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),hashlib.sha256(b).hexdigest()
 def load(p,pin):
     b=p.read_bytes();assert pins(b)==pin

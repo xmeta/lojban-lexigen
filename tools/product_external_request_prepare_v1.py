@@ -18,8 +18,8 @@ NAME='product_external_request_prepare_v1.py'
 V7='run_product_synthetic_operation_boundary_v7.py'
 AUTH='product_external_operation_authorization_intake_v1.py'
 PINS={
- V7:('609dcca73509fd4cc89993a2976d67ec900749d9','90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9'),
- AUTH:('6e93b22c035622e901f8198b7f506e8e667b5abd','2038059eca7d1aa2b3aba1e5724e7081403f2abc624f60ccde05c7d2f5aa4070')}
+ V7:('4e5216949e2963766faf9def3befa5bf054b3703','bd867ddb6c2858a39087d6b944d6957d38f2f179be05d167568ee5d3ac15c358'),
+ AUTH:('68e0120f5c11aa33cfb6f44e494247c2ace5a21a','2558b1c8fc577be668eabf34bf5d35484613d5b0cbfbace4449338a66c37ac35')}
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,
  user_identity_authenticated=False,external_authorization_verified=False,
  service_invoked=False,service_db_created=False,service_db_opened=False,

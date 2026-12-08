@@ -18,7 +18,7 @@ import types
 ROOT=Path(__file__).absolute().parents[1]
 NAME='tools/product_external_sbom_runtime_claim_intake_v1.py'
 JOINT='tools/product_joint_external_request_v1.py'
-PIN=('23c0a76d1a4347bb4a126ea8e4092a2a1b1d4b7b','1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac')
+PIN=('ecba32c4af3977ec8062ef2ff60641ae8641a157','af2d7c4e4ef1a16712cd1a20c90c1f47bb3ea4c7aeca3e4180d19155371ee525')
 SCOPE='joint operation external selected wheel sbom and runtime claim intake v1; denied'
 SBOM_SCOPE='fixed selected wheel metadata graph projection; not installed sbom'
 NATIVE_SCOPE='unverified per-selected-wheel native evidence commitments'

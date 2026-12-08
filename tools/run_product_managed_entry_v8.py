@@ -14,8 +14,8 @@ NAME='tools/run_product_managed_entry_v8.py'
 V7='tools/run_product_managed_entry_v7.py'
 WHEEL='tools/product_wheel_claim_subject_v1.py'
 PINS={
- V7:('3e5ea0d05cc0dff6ecd05227b466eeb409b5ba52','7d291b7f8a95ccdb2be7de6b507b4c9f36a5c238e9b696d344470724f99e95b7'),
- WHEEL:('840195de73334cf67d25776ec5fa02692a1c3142','7cfd9dc0208fa45a21817058bf740d2223b314892ccf629bff14625b7e165d1b')}
+ V7:('05d3eb6b160760335df74c031d867b77594ba88c','27842b0fd213d0b47c9d3b605609e420ac42187d74da82bf742ec4f4c9f33fcc'),
+ WHEEL:('dd4dfeb5e02ec6b01fd691bb9562a31d4369206d','707c0521581c1fe306bca34daa56683cc44132bae8213d8af24d32634bf977da')}
 ROUTES={'prepare-wheel-claims':9,'wheel-claim-authorization':10}
 SCOPE='managed public synthetic entry v8; wheel-specific prospective authorization denied'
 FLAGS=dict(production_authorized=False,execution_authorized=False,redistribution_authorized=False,mutation_authorized=False,

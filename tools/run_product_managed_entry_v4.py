@@ -18,7 +18,7 @@ NAME='tools/run_product_managed_entry_v4.py'
 V3='tools/run_product_managed_entry_v3.py'
 DICTIONARY='tools/product_external_dictionary_claim_intake_v1.py'
 PINS={
- V3:('28938208a1c210ea16e54aef5009a6cf99c11d6b','cfee55ee4a38924729289fbe0c6f213d43d74a1ab6ccaac27755e057d4fd420a'),
+ V3:('6dcd493dbe98e63cd293021ad5a5ced18a7002e1','52e178ab5e83bfc0baac81f776dfebf617e9bd726a19e00320987791e0a6c21a'),
  DICTIONARY:('57f412cabd7996eed9a75d1f1e3b6f832df336bc','019f4ab6cd57a06f61f7508b2798f1c096f304508b3cde926fb21a61e148c137')}
 ROUTE='dictionary-product-claim'
 SCOPE='managed public synthetic entry v4; dictionary product claims denied'
