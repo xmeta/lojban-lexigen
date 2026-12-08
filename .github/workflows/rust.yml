@@ -70,7 +70,7 @@ jobs:
               "tools/test_full_receipt_approval_trust_v2.py": "01259b74c212c767e379a8ff55725a0681b4710f014c90d435c38ef3ab6abdac",
               "tools/verify_product_user_trusted_chain_v2.py": "8ccc36ebbc5f424d0cefdb4da5380c1786d8919ad5752b4ad11c511b5f1fa46f",
               "tools/test_verify_product_user_trusted_chain_v2.py": "223b02919870ae2fbcecb12f8e991b9cd63bd59bd6c1f7337962a9d7124473f8",
-              "tools/verify_product_quality_chain_v2.py": "1dbe3658799e580679efe0e718ff748349baac0a72f7d3af7531908dc105dde3",
+              "tools/verify_product_quality_chain_v2.py": "16da30498a149aa5b386a555612ed69a173337cfdff03b2263fdc05a551fa79b",
               "tools/test_verify_product_quality_chain_v2.py": "0741b6d80bcb081d11e5d1a8bd18b93f2a944613b8af69653c9582b4291746c0",
               "tools/g0_model_runtime_rights_receipt.py": "efdaaafb80a92b9706ed0222c32484983a16927237565987e0f103cec7f741f7",
               "tools/test_g0_model_runtime_rights_receipt.py": "26c44b4ba1df01fd0c1b81941568e1c50f30177a426f7261d3fc9761c4704e3c",

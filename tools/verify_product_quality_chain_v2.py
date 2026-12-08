@@ -25,7 +25,7 @@ LIMIT=2**20
 FIXED={
     "g0_selected_answer_preflight.py":("d79a3c0c654ac74ceec7060ccc2028d3515b9763","f13117658e8efddc86ca7b4e0a1fd0acef54304d56434fcf0513cd0162a94368"),
     "g0_measurement_plan_preflight.py":("38c76d4164038dee40b35ec54a2a1464d6bb81db","365b49f2bc469fbb8dbb83b26f4c07f5d0b4063ba34ad0306eab6c7e4f7950a2"),
-    "verify_product_user_trusted_chain_v2.py":("4df9b58f7aa8f91fe9842a89baaa654eb100332c","33d18fdb153f04ee7dd0fc3ce1cb468e241147c4e07c2f08add9454ec24c64a5"),
+    "verify_product_user_trusted_chain_v2.py":("0e3e76f0dc84d040b4a1688b14dee97840791735","8ccc36ebbc5f424d0cefdb4da5380c1786d8919ad5752b4ad11c511b5f1fa46f"),
 }
 
 def require(ok,why):
