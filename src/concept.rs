@@ -157,19 +157,25 @@ pub fn propose(
             Vec::new()
         };
         let weak_character_matches = if cjk {
+            let phrases = phrase_hits
+                .iter()
+                .map(|row| (&row.source_id, &row.sense_id))
+                .collect::<std::collections::HashSet<_>>();
             token_hits
                 .iter()
-                .filter(|token| {
-                    !phrase_hits
-                        .iter()
-                        .any(|p| p.source_id == token.source_id && p.sense_id == token.sense_id)
-                })
+                .filter(|token| !phrases.contains(&(&token.source_id, &token.sense_id)))
                 .count()
         } else {
             0
         };
         let existing = if cjk { phrase_hits } else { token_hits };
-        let exact_hits = existing.iter().filter(|row| exact(row, query)).count();
+        // One scan both counts exact rows and picks the single reviewed sense.
+        let exact_rows: Vec<&Row> = existing.iter().filter(|row| exact(row, query)).collect();
+        let selected = if exact_rows.len() == 1 {
+            Some(exact_rows[0].clone())
+        } else {
+            None
+        };
         let mut components = Vec::new();
         let mut proposed = Vec::new();
         let mut generated_total = 0usize;
@@ -178,7 +184,7 @@ pub fn propose(
         let mut morphology = "not_applicable";
         let mut round_trip = "not_applicable";
         let (outcome, reason): (&str, String) = if !existing.is_empty() {
-            if exact_hits == 1 {
+            if selected.is_some() {
                 (
                     "existing",
                     "one exact word or gloss match in the local snapshot; review the sense before use".into(),
@@ -223,12 +229,13 @@ pub fn propose(
                             proposed.push(candidate);
                         }
                     }
+                    round_trip = match (round_trip_rejected > 0, proposed.is_empty()) {
+                        (true, true) => "round_trip_failed",
+                        (false, true) => "not_applicable",
+                        (true, false) => "partial_unique_verified",
+                        (false, false) => "unique_verified",
+                    };
                     if proposed.is_empty() {
-                        round_trip = if round_trip_rejected > 0 {
-                            "round_trip_failed"
-                        } else {
-                            "not_applicable"
-                        };
                         if collisions > 0 {
                             (
                                 "abstain",
@@ -243,11 +250,6 @@ pub fn propose(
                             )
                         }
                     } else {
-                        round_trip = if round_trip_rejected > 0 {
-                            "partial_unique_verified"
-                        } else {
-                            "unique_verified"
-                        };
                         (
                             "proposed",
                             "unverified proposal; existing candidates were absent from this snapshot and human meaning, place and syntax review is required".into(),
@@ -257,11 +259,6 @@ pub fn propose(
             }
         };
 
-        let selected: Option<Row> = if outcome == "existing" {
-            existing.iter().find(|row| exact(row, query)).cloned()
-        } else {
-            None
-        };
         // The head component is the last supplied root, a hypothesis only.
         // Several dictionaries may define that root, so every distinct head
         // sense per candidate is retained and labelled unverified rather than
@@ -302,7 +299,6 @@ pub fn propose(
             .map(|component| component_evidence(db, component))
             .collect::<Result<Vec<_>, _>>()?;
         let layers = dictionary_layers(db, lex)?;
-        let (gismu_sha256, rafsi_sha256) = lex.source_hashes();
 
         Ok(json!({
             "scope": SCOPE,
@@ -318,7 +314,6 @@ pub fn propose(
             "existing_evidence": existing_evidence,
             "selected_existing": selected,
             "new_candidates": new_candidates,
-            "new_candidate_count": proposed.len(),
             "generated_candidate_total": generated_total,
             "candidate_collisions_with_existing": collisions,
             "component_evidence": component_evidence,
@@ -333,9 +328,6 @@ pub fn propose(
                 "approval": "unapproved",
                 "quality": "unmeasured",
             },
-            "morphology_scope": crate::morph::MULTI_MORPHOLOGY_SCOPE,
-            "gismu_sha256": gismu_sha256,
-            "rafsi_sha256": rafsi_sha256,
             "uncertainty": "Exact matches are surface or gloss identity in one snapshot, not semantic equivalence. Generated words are morphology-only candidates; the head hypothesis, place excerpts and example templates are unverified, and an approval is a separate local dictionary action.",
         }))
     })
