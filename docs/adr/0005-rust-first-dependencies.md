@@ -2,7 +2,7 @@
 
 - Date: 2026-12-08 JST
 - Status: owner-directed policy; this PR requires ordinary independent review and CI before integration.
-- Scope: #134, #1, #50, #55, #56, #59, #65?#70.
+- Scope: #134, #1, #50, #55, #56, #59, #65–#70.
 - Extends ADR 0004. Does not change quality, security, approval, offline, D0/D1/R0 or release criteria.
 
 ## Decision
