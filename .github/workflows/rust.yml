@@ -371,7 +371,7 @@ jobs:
       - name: Pin MIT-aware public route inventory v3 sources
         run: |
           set -euo pipefail
-          printf '%s\n' 'ac2b98d7581bd343e350206ea07066f99e8c8f6b1191f2c31c7d12faab8f1f7e  tools/run_product_v3_official.py' '72bdec14858e03c5f3137bfcb63cc96fde4f8ad9de0a049ca2f08309079c509a  tools/test_product_v3_official.py' '1bf1f8f6e55306c55ef2178ae98e2b9920252863944cba12311009170ecd62b4  tools/run_product_v3_official_admission.py' '55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5  tools/test_product_v3_official_admission.py' 'd127d6008a755f4a010960362bc3c786bf9768b49599a3d0127dffaf4eceae55  tools/run_product_v3_synthetic_workflow.py' '0a17691475c8127fe308aa299482b53148f777415224674625b8c5bfebdbd658  tools/test_product_v3_synthetic_workflow.py' | sha256sum -c -
+          printf '%s\n' 'ac2b98d7581bd343e350206ea07066f99e8c8f6b1191f2c31c7d12faab8f1f7e  tools/run_product_v3_official.py' '72bdec14858e03c5f3137bfcb63cc96fde4f8ad9de0a049ca2f08309079c509a  tools/test_product_v3_official.py' '1bf1f8f6e55306c55ef2178ae98e2b9920252863944cba12311009170ecd62b4  tools/run_product_v3_official_admission.py' '55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5  tools/test_product_v3_official_admission.py' '89751f3070b3739a9c25e4565a0ea95a568886b5ad4b121c02e393d5acd68441  tools/run_product_v3_synthetic_workflow.py' '0a17691475c8127fe308aa299482b53148f777415224674625b8c5bfebdbd658  tools/test_product_v3_synthetic_workflow.py' | sha256sum -c -
       - name: Official v3 fixed route inventory and joint admission (public synthetic only)
         run: |
           set -euo pipefail
