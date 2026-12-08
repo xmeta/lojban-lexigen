@@ -1,6 +1,6 @@
 """R: explicit one-shot, isolated offline Q product build (not a test run).
 
-Only the externally pinned 16-file Q source set in the current public
+Only the externally pinned 17-file current Q source set in the current public
 checkout is copied into an exclusive R staging tree and compiled. The
 historical J build-source snapshot, manifest and ELF remain separately pinned;
 the old Q staging tree is not overwritten or reused. A bounded private copy
@@ -31,12 +31,12 @@ ROOT = Path(__file__).resolve().parent.parent
 J = ROOT / ".local-slice-j"
 OUT = ROOT / ".local-slice-r" / "native-product-build-v1"
 Q_MANIFEST = "tools/native_product_q_source.sha256"
-Q_SHA = "4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946"
+Q_SHA = "10adc07c7fc833ef757f01d0a98fac9dee23d6bc2c4da1506401e41226931d72"
 J_SHA = "797d9ebcdcf1da80c92790831629cad82e76447a9f13d2150c355b92c9b2f6ed"
 J_ELF = "5c1eeef62c269720e6e63c31af7d8c7792dbd802925ed938645c2cd0c3f19726"
 J_NAMES = {"Cargo.toml", "Cargo.lock", "tests/cli.rs"} | {"src/"+x+".rs" for x in (
     "context_search", "dev_retrieval", "eval", "lib", "main", "model_retrieval", "morph", "retrieval", "semantic", "semantic_detail", "sqlite_vectors", "store")}
-Q_NAMES = J_NAMES | {"tests/resident_lookup.rs"}
+Q_NAMES = J_NAMES | {"src/embedding_pool.rs", "tests/resident_lookup.rs"}
 GIB = 1024**3
 MIN_DISK = 4*GIB  # J's 3 GiB floor + at most 1 GiB registry copy
 MAX_CACHE = GIB

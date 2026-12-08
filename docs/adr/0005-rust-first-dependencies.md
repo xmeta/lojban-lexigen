@@ -2,7 +2,7 @@
 
 - Date: 2026-12-08 JST
 - Status: owner-directed policy; this PR requires ordinary independent review and CI before integration.
-- Scope: #134, #1, #50, #55, #56, #59, #65–#70.
+- Scope: #134, #1, #50, #55, #56, #59, #65?#70.
 - Extends ADR 0004. Does not change quality, security, approval, offline, D0/D1/R0 or release criteria.
 
 ## Decision
@@ -27,3 +27,7 @@ Public candidate sources (not pinned or accepted): https://github.com/huggingfac
 Inventory release/build/reference dependencies separately for Windows/Linux and check actual features, native libraries, build scripts and network access. Lock only selected dependencies and verify applicable rights under ADR 0004. Require synthetic positive/negative/boundary tests and independent reference comparisons, then authorized real model measurements and existing independent quality gates. No test144 exposure, unauthorized asset acquisition or distribution. Preserve SQLite operations, user consent, offline behavior and all formal thresholds. Implement as xmeta, independently review as metasquare-jp, require exact-head CI and main regression before formal integration. See #134.
 
 The first primitive uses no new Cargo dependency. Standalone synthetic Rust tests do not establish actual model compatibility, complete runtime migration, formal quality, G0 or release acceptance.
+
+## Source pin migration
+
+The historical 16-file Q manifest SHA256 4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946 remains evidence for its original source revision only (see Slice R). The current build-source manifest includes the new embedding module and updated lib.rs, 17 files, SHA256 10adc07c7fc833ef757f01d0a98fac9dee23d6bc2c4da1506401e41226931d72. J pins and the historical evidence are unchanged; prior build/lookup receipts are not evidence for this new source set. A new authorized build and new receipt are required. The existing exclusive output directory must not be overwritten.
