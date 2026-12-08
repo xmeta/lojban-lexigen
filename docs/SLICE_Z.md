@@ -54,6 +54,10 @@ cargo run --locked --offline --release -- concept DB GISMU RAFSI QUERY [ROOT...]
 - 単発レイテンシ（プロセス起動・15,685 語義の層集計・SHA 計算を含む、n=20、同一機・同一 build）: 既存語経路 median 78.714 ms / p95 100.790 ms、提案経路 median 89.525 ms / p95 111.904 ms。実行間のばらつきがあり、正式性能・cold/warm 分離・競合条件の測定ではない。
 - ローカル証拠 `.local-runtime/concept-demo/evidence.json`、SHA256 `5a45be550ffa9111e2b996688ea46f6d5036be898260d529d2fdefd9f3ce87bd`。辞書・証拠は非公開のローカル資産で、リポジトリに同梱しない。
 
+## 固定 source pin の更新
+
+`concept.rs` は製品バイナリのソース集合に含まれるため、`tools/native_product_build.py` の Q source manifest を 16 ファイルから 17 ファイルへ更新した。新 manifest `tools/native_product_q_source.sha256` の SHA256 は `82ad17cc1476f8c5befb4d6df1318d41f94f61e659ca0f972044d0f53a5eb9b8`（commit 済み LF blob から生成）。旧 16 ファイル manifest（`4a03adc6…`、main `3b3bdb5`）と R/V/W/X の既存外部 pin は履歴として保持し、変更しない。これは source-pin の再固定であり、実 build・lookup・receipt・性能の証明ではない。
+
 ## 検証
 
 ```sh
