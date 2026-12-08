@@ -88,7 +88,7 @@ PINS = {
     "test_verify_product_quality_chain_v2": ("93b284527d86822dca50f415966f7a97c80293ed", "0741b6d80bcb081d11e5d1a8bd18b93f2a944613b8af69653c9582b4291746c0"),
     "test_verify_product_user_chain_v2": ("d2465d7e0387f07702c1d616e6fb8f1f8b5d599b", "337b66865bb2994b341556b0b790554d6babcd8f6888500532b33aa9a3ffda43"),
     "test_verify_product_user_trusted_chain_v2": ("a523b97c4ad820258ee58a31209f89381149cabc", "223b02919870ae2fbcecb12f8e991b9cd63bd59bd6c1f7337962a9d7124473f8"),
-    "verify_product_quality_chain_v2": ("d506fec99f2cb69955c59adb3ec1f2749a27aeb6", "1dbe3658799e580679efe0e718ff748349baac0a72f7d3af7531908dc105dde3"),
+    "verify_product_quality_chain_v2": ("cb16a75129aee4cab7db57d0b1a79745d76cf648", "16da30498a149aa5b386a555612ed69a173337cfdff03b2263fdc05a551fa79b"),
     "verify_product_user_chain_v2": ("e6cbfbaef550b72df5b661a54cfc10f50c759276", "0511c82e534ee2750962702a2ae49c9fd817733c9fad757c363a454fe761d89c"),
     "verify_product_user_trusted_chain_v2": ("0e3e76f0dc84d040b4a1688b14dee97840791735", "8ccc36ebbc5f424d0cefdb4da5380c1786d8919ad5752b4ad11c511b5f1fa46f"),
 }
