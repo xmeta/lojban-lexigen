@@ -74,7 +74,7 @@ jobs:
               "tools/test_verify_product_quality_chain_v2.py": "0741b6d80bcb081d11e5d1a8bd18b93f2a944613b8af69653c9582b4291746c0",
               "tools/g0_model_runtime_rights_receipt.py": "efdaaafb80a92b9706ed0222c32484983a16927237565987e0f103cec7f741f7",
               "tools/test_g0_model_runtime_rights_receipt.py": "26c44b4ba1df01fd0c1b81941568e1c50f30177a426f7261d3fc9761c4704e3c",
-              "tools/run_pinned_public_quality_v2.py": "12bfd8099b1dc2262fe7327e8a5a4c82a0d5b2e9190218e43143a637bf633b1f",
+              "tools/run_pinned_public_quality_v2.py": "a391b87d4a9f23c11d9fb67896855bb1f3925155d1a63c8a0193a845036878a1",
               "tools/product_user_review_view_v2.py": "54dd2a1953a2e880319c1f97faf540a38a8952ffacd707c8b542197c5c76d321",
               "tools/test_product_user_review_view_v2.py": "d34be77db619678ce26d7baddf058ff313832faa9a688ac9a8fe71439d75bb2f",
               "tools/product_runtime_admission_v2.py": "6a951423f993063213c620281f5e4f0964db1b09f77fe4560e9d7e8ba8a547bc",
