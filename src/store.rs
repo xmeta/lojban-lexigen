@@ -393,6 +393,36 @@ impl Store {
             .collect::<Result<Vec<_>, _>>()?;
         Ok(results)
     }
+    /// Whole-query substring match, used for CJK concept queries where FTS
+    /// tokenization is per character. A contiguous query phrase in a word or
+    /// gloss is a candidate; a single shared character is not.
+    pub fn search_substring(&self, query: &str, limit: usize) -> Result<Vec<Row>, StoreError> {
+        if !valid(query) || limit == 0 {
+            return Ok(Vec::new());
+        }
+        let mut stmt = self.db.prepare(
+            "SELECT source_id,sense_id,word,language,kind,gloss FROM senses
+          WHERE instr(gloss,?1)>0 OR instr(word,?1)>0
+          ORDER BY CASE WHEN word=?1 THEN 0 WHEN gloss=?1 THEN 1 ELSE 2 END,
+          source_id, sense_id LIMIT ?2",
+        )?;
+        let results = stmt
+            .query_map(
+                params![query, i64::try_from(limit).unwrap_or(i64::MAX)],
+                |r| {
+                    Ok(Row {
+                        source_id: r.get(0)?,
+                        sense_id: r.get(1)?,
+                        word: r.get(2)?,
+                        language: r.get(3)?,
+                        kind: r.get(4)?,
+                        gloss: r.get(5)?,
+                    })
+                },
+            )?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(results)
+    }
     pub fn exact_word_exists(&self, word: &str) -> Result<bool, StoreError> {
         Ok(self.db.query_row(
             "SELECT EXISTS(SELECT 1 FROM senses WHERE word=?1)",
