@@ -27,6 +27,34 @@ def legacy():
 
 
 class RankTests(unittest.TestCase):
+    def test_operation_identity_never_reissued(self):
+        # Isolate the consent state machine; real DB lifecycle is tested below.
+        def stub():
+            s = Session.__new__(Session)
+            s._init_consent()
+            s._assert_current = lambda: None
+            s._admit = lambda _: None
+            s.rank = V
+            s.view = {"query": "synthetic"}
+            s.db_pin = "a" * 64
+            return s
+        s, other = stub(), stub()
+        payload = {"sense_id": "fixture-test"}
+        first = s._prepare("revoke", payload)
+        s.dispatch({"op": "cancel"})
+        s.view = {"query": "synthetic"}
+        second = s._prepare("revoke", payload)
+        third = s._prepare("revoke", payload)
+        cross = other._prepare("revoke", payload)
+        pins = [x["operation_sha256"] for x in (first, second, third, cross)]
+        self.assertEqual(len(set(pins)), 4)
+        for owner, old in ((s, first), (s, second), (other, third)):
+            owner._prepare("revoke", payload)
+            pin = old["operation_sha256"]
+            with self.assertRaisesRegex(ValueError, "separate synthetic consent"):
+                owner.confirm(pin, "APPROVE SYNTHETIC " + pin)
+            self.assertIsNone(owner.pending)
+
     def test_cargo_fixture_path_contract(self):
         check = S["ci_harness_path"]
         base = ROOT / "target/debug"
@@ -184,6 +212,28 @@ def native_test(binary, harness, ci):
                    confirmation="APPROVE SYNTHETIC " + pending["operation_sha256"])
             pending = prepare()
             reject(s, "confirm", operation_sha256="f"*64, confirmation="APPROVE SYNTHETIC " + "f"*64)
+            cancelled = prepare()
+            command(s, "cancel")
+            fresh = prepare()
+            assert fresh["operation_sha256"] != cancelled["operation_sha256"]
+            reject(s, "confirm", operation_sha256=cancelled["operation_sha256"],
+                   confirmation="APPROVE SYNTHETIC " + cancelled["operation_sha256"])
+            replaced = prepare()
+            fresh = prepare()
+            assert fresh["operation_sha256"] != replaced["operation_sha256"]
+            reject(s, "confirm", operation_sha256=replaced["operation_sha256"],
+                   confirmation="APPROVE SYNTHETIC " + replaced["operation_sha256"])
+            foreign = prepare()
+            with Session(binary, test_harness=harness, ci_test=ci) as other:
+                absent = command(other, "search", query="zzsyntheticunmatched")
+                generated = command(other, "compose", roots=["melbi", "nanmu"],
+                                    view_sha256=absent["view_sha256"])
+                local = command(other, "prepare-adopt", word="melnau",
+                                definition="合成試験専用", sense_id="fixture-new",
+                                generated_sha256=generated["generated_sha256"])
+                assert foreign["operation_sha256"] != local["operation_sha256"]
+                reject(other, "confirm", operation_sha256=foreign["operation_sha256"],
+                       confirmation="APPROVE SYNTHETIC " + foreign["operation_sha256"])
             adopted = consent(prepare())
             assert adopted["history"][-1]["action"] == "approved"
             assert adopted["actual_user_operation_authorized"] is False

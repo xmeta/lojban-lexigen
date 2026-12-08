@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import subprocess
 import tempfile
 
@@ -143,6 +144,12 @@ class Session:
         self.closed = False
         self.root = None
         self.db_pin = None
+        self._init_consent()
+
+    def _init_consent(self):
+        # Session-local freshness, not an authentication or production grant.
+        self._session_id = secrets.token_hex(32)
+        self._operation_sequence = 0
 
     def _json(self, raw):
         return self.v1["decode"](raw)
@@ -333,7 +340,9 @@ class Session:
         self.pending = None
         self._admit("modify")
         require(self.view is not None, "search first")
+        self._operation_sequence += 1
         packet = dict(action=action, payload=payload, db_sha256=self.db_pin,
+                      session_id=self._session_id, operation_sequence=self._operation_sequence,
                       view_sha256=self._digest(self.view), scope=FLAGS["scope"])
         self.pending = packet
         return dict(operation=packet, operation_sha256=self._digest(packet),
@@ -375,6 +384,8 @@ class Session:
         self._assert_current()
         require(packet is not None and self._digest(packet) == operation_sha256
                 and confirmation == "APPROVE SYNTHETIC " + operation_sha256
+                and packet["session_id"] == self._session_id
+                and packet["operation_sequence"] == self._operation_sequence
                 and self.view is not None and self._digest(self.view) == packet["view_sha256"]
                 and self.db_pin == packet["db_sha256"], "separate synthetic consent required")
         self._admit("modify")

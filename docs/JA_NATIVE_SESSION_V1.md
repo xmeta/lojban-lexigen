@@ -51,7 +51,9 @@ the same session dispatch API. An explicit compose request is accepted only
 after a no-hit review; existing hits (including weak hits) block composition.
 Selection of a generated candidate creates a pending synthetic operation,
 not consent. A separate confirmation binds the exact operation and current
-DB/view. Cancel, a new query, invalid command, session loss or changed DB
+DB/view, a random session identity, and a monotonically increasing operation
+sequence. Identical preparations cannot reissue a previous confirmation.
+Cancel, a new query, invalid command, session loss or changed DB
 invalidates the pending operation. Native approval/edit/revoke/history and
 re-search are exercised only on the temporary synthetic DB; the test
 confirmation is not actual user approval. The ordinary local entry cannot
@@ -60,10 +62,14 @@ production route remain future integration work.
 
 ## Observed development results
 
-- Seven local regression groups: candidate omission/draft echo, kana and
+- Eight local regression groups: candidate omission/draft echo, kana and
   bounded inflection, grammatical noise, deterministic ties and legacy order,
   invalid/unselected/duplicate rows, selection/tampering, and CI harness path
-  contract.
+  contract, plus cancellation/repreparation/cross-session consent freshness.
+  Independent review identified that the original packet could reissue an
+  identical hash. The added regression reproduced 1 distinct hash instead
+  of 4; session identity and operation sequence fixed it (8/8 local).
+  CI additionally exercises rejection on the actual disposable native DB.
 - Fixed local native executable: 59 synthetic rows. The separate
   `水生動物` counterexample recovered the expected sense absent from
   the native top 20 and placed it first, with native manifest evidence.
