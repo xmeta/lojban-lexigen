@@ -68,6 +68,25 @@ def regular_hash(path, limit=256 * 1024 * 1024):
     return h.hexdigest()
 
 
+def ci_harness_path(path):
+    """Accept only the Cargo-selected public test executable layouts.
+
+    The existing CI obtains the unique executable from a compiler-artifact
+    record. Observed runner paths also include build/lexigen/<hash>/out.
+    This check applies only to the explicit CI-test constructor.
+    """
+    try:
+        parts = path.relative_to(ROOT / "target/debug").parts
+    except ValueError:
+        return False
+    match = re.fullmatch(r"product_public_fixture-([0-9a-f]+)(?:\.exe)?", path.name)
+    if match is None:
+        return False
+    return ((len(parts) == 2 and parts[0] == "deps")
+            or (len(parts) == 5 and parts[:2] == ("build", "lexigen")
+                and parts[2] == match[1] and parts[3] == "out"))
+
+
 def fixture():
     def row(source, sense, word, gloss):
         return dict(source_id=source, sense_id=sense, word=word,
@@ -112,9 +131,7 @@ class Session:
         require(test_harness is None or ci_test is True, "test-only morphology")
         self.harness = Path(test_harness).resolve(strict=True) if test_harness else None
         if self.harness is not None:
-            require(self.harness.parent == ROOT / "target/debug/deps"
-                    and re.fullmatch(r"product_public_fixture-[0-9a-f]+(?:\.exe)?", self.harness.name),
-                    "CI morphology fixture path")
+            require(ci_harness_path(self.harness), "CI morphology fixture path")
         self.harness_pin = regular_hash(self.harness) if self.harness else None
         require(self.harness != self.binary, "separate fixture harness")
         self.v1 = load_fixed("product_ja_ranking_v1.py", V1_PIN)

@@ -60,21 +60,29 @@ production route remain future integration work.
 
 ## Observed development results
 
-- Six local regression groups: candidate omission/draft echo, kana and
+- Seven local regression groups: candidate omission/draft echo, kana and
   bounded inflection, grammatical noise, deterministic ties and legacy order,
-  invalid/unselected/duplicate rows, selection/tampering.
+  invalid/unselected/duplicate rows, selection/tampering, and CI harness path
+  contract.
 - Fixed local native executable: 59 synthetic rows. The separate
   `水生動物` counterexample recovered the expected sense absent from
   the native top 20 and placed it first, with native manifest evidence.
   Legacy candidates 20, combined matching rows 21, returned 20,
   omitted 1, newly recovered 1. The tree query also ranked its expected word
   first despite an unreviewed draft echo.
-- Final local observed run: tree lookup + full scan + proof 118.538 ms;
-  recovery query 114.712 ms. These include subprocess/hash overhead on a
+- Final local observed run: tree lookup + full scan + proof 102.107 ms;
+  recovery query 105.956 ms. These include subprocess/hash overhead on a
   small synthetic corpus; they are not formal offline/performance results.
 - Managed v13 subprocess: actual native lookup, empty and production command
   rejection; native selection preserves DB bytes. Unselected source,
   manifest alteration and DB tampering rejected on disposable fixtures.
+- Initial stacked PR CI run 47979370048: inherited v1 tests and native
+  lifecycle passed; new tests 6/6 passed, then the new session refused the
+  test harness path. The actual Cargo log identified the
+  `target/debug/build/lexigen/<hash>/out/product_public_fixture-<hash>`
+  layout. Accept this exact layout as well as `target/debug/deps` only
+  for the existing Cargo-selected public test executable; negative layout
+  tests reject other paths. No CI test is disabled.
 - Existing D0 LLG morphology read-only development probe: the fixed license,
   gismu and rafsi sources and 14 pinned source files matched. For explicitly
   chosen 2–6 roots, 378/378 returned candidates uniquely round-tripped

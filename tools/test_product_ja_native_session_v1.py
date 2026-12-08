@@ -27,6 +27,18 @@ def legacy():
 
 
 class RankTests(unittest.TestCase):
+    def test_cargo_fixture_path_contract(self):
+        check = S["ci_harness_path"]
+        base = ROOT / "target/debug"
+        tag = "95065b6a2ffb9f0e"
+        exe = "product_public_fixture-" + tag
+        self.assertTrue(check(base / "deps" / exe))
+        self.assertTrue(check(base / "build" / "lexigen" / tag / "out" / exe))
+        for path in (base / exe, base / "build" / "other" / tag / "out" / exe,
+                     base / "build" / "lexigen" / "abc" / "out" / exe,
+                     base / "deps" / "lexigen", ROOT / exe):
+            self.assertFalse(check(path))
+
     def test_candidate_missing_from_legacy_limit_and_draft_echo(self):
         view = V["search"]("木が生えている", ROWS, STATES, legacy())
         self.assertEqual(words(view)[0], "tricu")
