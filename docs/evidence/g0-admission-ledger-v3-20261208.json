@@ -1,0 +1,283 @@
+{
+  "acceptance": {
+    "formal_g0_accepted": false,
+    "formal_gate": false,
+    "freeze_allowed": false,
+    "gold_set_count": 0,
+    "production_authorized": false,
+    "redistribution_authorized": false
+  },
+  "blocked_gate_count": 6,
+  "deferred_additional_assurance": {
+    "issue": 130,
+    "items": [
+      "complete cryptographic provenance",
+      "all-candidate audit",
+      "detailed SBOM completeness"
+    ],
+    "selected_basic_rights_and_closure_still_required": true,
+    "version": "v0.2+"
+  },
+  "g0_status": "BLOCKED",
+  "gate_count": 8,
+  "gates": {
+    "common_snapshot_diff": {
+      "evidence": {
+        "actual_comparison": null,
+        "synthetic_fixture_counted": false
+      },
+      "remaining": [
+        "Obtain one applicable common authorized snapshot and compare real independent projections."
+      ],
+      "status": "blocked"
+    },
+    "dependency_closure": {
+      "evidence": {
+        "bekko/a8m": {
+          "actual_installed_closure_verified": false,
+          "inference_rights_assessment_allows": false,
+          "metadata_closure_complete": true,
+          "selected_model_files": 2,
+          "selected_wheels": 28,
+          "selection_sha256": "8b88707c88a149bae0c1f07e5926b91ad2f1b08a1b37a380ff10e2d26e50278d"
+        },
+        "numpy-reference": {
+          "actual_installed_closure_verified": false,
+          "inference_rights_assessment_allows": true,
+          "metadata_closure_complete": true,
+          "selected_model_files": 0,
+          "selected_wheels": 1,
+          "selection_sha256": "42fda822f1d8d6a4b6719f7358f899d85fc3bb2300d46efd2880ba98634018bd"
+        },
+        "qwen/0.6b": {
+          "actual_installed_closure_verified": false,
+          "inference_rights_assessment_allows": false,
+          "metadata_closure_complete": true,
+          "selected_model_files": 8,
+          "selected_wheels": 34,
+          "selection_sha256": "4e0ec0069254d0a6194ca71606bf8c46e6eae7b3dc030f84cf9f9f2be0d1b37c"
+        }
+      },
+      "remaining": [
+        "Verify installed selected closure and actual native components; public declarations alone are insufficient."
+      ],
+      "status": "blocked"
+    },
+    "dictionary_rights": {
+      "evidence": {
+        "actual_comparison": null,
+        "actual_fixed_sources_rehashed": true,
+        "attribution": "Derived from preliminary language definition materials of The Logical Language Group, Inc.; retained declaration includes the requested contact attribution.",
+        "gismu_bytes": 368403,
+        "gismu_sha256": "f2fc4cff4f265ad02717d56733b4627ffa78c616db78dcaa44caab694e1dd5b7",
+        "license_sha256": "9fb2ae1345252ba30999523a0980e1ae69795f5940d2fd9cea8a56c67be18a55",
+        "license_url": "https://www.lojban.org/publications/wordlists/public_domain.txt",
+        "limitations": "English gismu only; not a sufficient Japanese brivla corpus. Community source and field rights remain unresolved. No redistribution authorized.",
+        "normalized_rows": 1342,
+        "normalized_sha256": "8ed9bb118efc9a632acfa9428614f57e1e53f17818b325ccf16638559f4eadb9",
+        "normalizer": "tools/normalize_llg.py",
+        "not_adopted_for_this_scope": [
+          "LS-JA",
+          "LL-EN"
+        ],
+        "rafsi_bytes": 30883,
+        "rafsi_sha256": "31b90a8551cb3cb9f4d0c6873867af1906e9210c398bf49f20e5c21aa02d0d24",
+        "rejected": {
+          "header": 1,
+          "non_five_letter_entry": 94
+        },
+        "scope_index": "https://mw.lojban.org/papri/lojban_Wordlists",
+        "scope_observation": "Official public-domain wordlists index expressly includes gismu and rafsi and links the declaration. Local retained declaration bytes match the historical fixed SHA; the direct HTTP re-fetch returned 403.",
+        "selected": [
+          "LLG-G",
+          "LLG-R"
+        ],
+        "sqlite_import_performed": false
+      },
+      "remaining": [
+        "Confirm a Japanese brivla corpus and field-level scope; independently authorize SQLite import."
+      ],
+      "status": "blocked"
+    },
+    "model_artifact_rights": {
+      "evidence": {
+        "profiles": {
+          "bekko/a8m": {
+            "actual_installed_closure_verified": false,
+            "inference_rights_assessment_allows": false,
+            "metadata_closure_complete": true,
+            "selected_model_files": 2,
+            "selected_wheels": 28,
+            "selection_sha256": "8b88707c88a149bae0c1f07e5926b91ad2f1b08a1b37a380ff10e2d26e50278d"
+          },
+          "numpy-reference": {
+            "actual_installed_closure_verified": false,
+            "inference_rights_assessment_allows": true,
+            "metadata_closure_complete": true,
+            "selected_model_files": 0,
+            "selected_wheels": 1,
+            "selection_sha256": "42fda822f1d8d6a4b6719f7358f899d85fc3bb2300d46efd2880ba98634018bd"
+          },
+          "qwen/0.6b": {
+            "actual_installed_closure_verified": false,
+            "inference_rights_assessment_allows": false,
+            "metadata_closure_complete": true,
+            "selected_model_files": 8,
+            "selected_wheels": 34,
+            "selection_sha256": "4e0ec0069254d0a6194ca71606bf8c46e6eae7b3dc030f84cf9f9f2be0d1b37c"
+          }
+        },
+        "selected_public_sources": {
+          "bekko/a8m": {
+            "actual_payload_verified": false,
+            "assessment": "Four fixed model cards consistently declare MIT; actual ONNX conversion and tokenizer license applicability and notices not established by declarations alone.",
+            "card_bytes": 37112,
+            "card_git_blob": "b31be96b14ed71c9a1ecfbe1bbfecaa3021f1109",
+            "card_sha256": "4509853d1e2d544701fc4b22c85fa7128bce5436308cbdfac686788675b12b42",
+            "declared_license": "MIT",
+            "repository": "hotchpotch/bekko-embedding-v1-a8m",
+            "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+            "selection": "First low-resource embedding comparison, not release adoption",
+            "upstream_cards": [
+              {
+                "declared_license": "MIT",
+                "git_blob": "e752f57fa2f11ff83c3b638839925c78dd860c84",
+                "repository": "hotchpotch/bekko-embedding-v1-a8m-pt",
+                "revision": "bc16cdeee5aa19d8e297cfece5965d1fed1e60bb",
+                "sha256": "00ad44c2026fbc0a6905cba9d8a3d09281f3affdd7bb31560638b7a3bcb13eda"
+              },
+              {
+                "declared_license": "MIT",
+                "git_blob": "8af151d201c658e0816ba996186f2ba1c9ec832b",
+                "repository": "hotchpotch/mmBERT-L4H384-pruned",
+                "revision": "e1fb6ee0dc28ad4e57c87692b1d9e94d9c9f2945",
+                "sha256": "168d4eee77159a31a57c25e104aa1d3cb221d72a94d53116a9e1ddedf2a6ccee"
+              },
+              {
+                "declared_license": "MIT",
+                "git_blob": "acfc4ee66f54e9144dae5b529d7053d2a936ba18",
+                "repository": "jhu-clsp/mmBERT-small",
+                "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+                "sha256": "a56c26f251c188a1c0b783fcddb461e78f754b61ee948975fafbb2b77c863353"
+              }
+            ]
+          },
+          "qwen/0.6b": {
+            "actual_payload_verified": false,
+            "assessment": "Exact release tree has root Apache-2.0 LICENSE, matching card declaration and named base repository with observed Apache-2.0 license. Copyright basis supports bounded unmodified private use of the publisher's release; actual payload and any conflicting per-file notices must still be verified. Base observation is not consumed checkpoint provenance.",
+            "base_card_sha256": "910d9be25c648ab1cb5a7b1d20d67ca6d43d43559a705010198886f9af68e8f1",
+            "base_consumed_revision_verified": false,
+            "base_license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "base_observed_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "base_repository": "Qwen/Qwen3-0.6B-Base",
+            "card_bytes": 13965,
+            "card_git_blob": "a50b19e76f5274f9ec99f5a5d99873dca5bff25e",
+            "card_sha256": "1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9",
+            "license": "Apache-2.0",
+            "license_bytes": 11343,
+            "license_git_blob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+            "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "repository": "Qwen/Qwen3-0.6B",
+            "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+            "selection": "First low-resource generation comparison, not release adoption"
+          }
+        },
+        "unselected": [
+          "qwen/1.7b",
+          "qwen/4b",
+          "bekko/a25m"
+        ]
+      },
+      "remaining": [
+        "Verify actual chosen model artifacts, notices and applicable conditions; Bekko conversion/tokenizer scope unresolved."
+      ],
+      "status": "blocked"
+    },
+    "private_rust_assets": {
+      "evidence": {
+        "alternative": "Project-owned Rust lexical/morphology/SQLite implementation with public Cargo registry dependencies",
+        "private_payload_accessed": false,
+        "project_packages": 1,
+        "public_registry_packages": 48
+      },
+      "remaining": [
+        "Verify public Rust dependency rights and product behavior in the applicable gates."
+      ],
+      "status": "not-adopted"
+    },
+    "project_license": {
+      "evidence": {
+        "license_sha256": "31ac8b78b67bd9f77ce5d1644dc1a01ca76853ddbbf06831dcf24ef4d6c89e57",
+        "scope": "project-owned code only"
+      },
+      "remaining": [
+        "Does not license any third-party asset."
+      ],
+      "status": "met"
+    },
+    "runtime_resources": {
+      "evidence": {
+        "formal_performance_verified": false,
+        "formal_quality_verified": false,
+        "independent_evaluation_completed": false,
+        "model_inference_observed": false
+      },
+      "remaining": [
+        "Measure actual selected offline runtime and conduct independent dev96/test144 evaluation."
+      ],
+      "status": "blocked"
+    },
+    "wheel_rights": {
+      "evidence": {
+        "profiles": {
+          "bekko/a8m": {
+            "actual_installed_closure_verified": false,
+            "inference_rights_assessment_allows": false,
+            "metadata_closure_complete": true,
+            "selected_model_files": 2,
+            "selected_wheels": 28,
+            "selection_sha256": "8b88707c88a149bae0c1f07e5926b91ad2f1b08a1b37a380ff10e2d26e50278d"
+          },
+          "numpy-reference": {
+            "actual_installed_closure_verified": false,
+            "inference_rights_assessment_allows": true,
+            "metadata_closure_complete": true,
+            "selected_model_files": 0,
+            "selected_wheels": 1,
+            "selection_sha256": "42fda822f1d8d6a4b6719f7358f899d85fc3bb2300d46efd2880ba98634018bd"
+          },
+          "qwen/0.6b": {
+            "actual_installed_closure_verified": false,
+            "inference_rights_assessment_allows": false,
+            "metadata_closure_complete": true,
+            "selected_model_files": 8,
+            "selected_wheels": 34,
+            "selection_sha256": "4e0ec0069254d0a6194ca71606bf8c46e6eae7b3dc030f84cf9f9f2be0d1b37c"
+          }
+        },
+        "redistribution_authorized": false,
+        "reference_archive_verified": 1,
+        "reference_only": true
+      },
+      "remaining": [
+        "Review actual selected wheel-specific licenses and notices; no blanket all-candidate receipt."
+      ],
+      "status": "blocked"
+    }
+  },
+  "met_gate_count": 1,
+  "not_adopted_gate_count": 1,
+  "schema": 3,
+  "scope": "development comparison, not release adoption",
+  "source_pins": {
+    "Cargo.lock": "07be4169a10fbdd164830f199e17913786130b7800a7626ca08e9b5bc6c42dde",
+    "Cargo.toml": "eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61",
+    "LICENSE": "31ac8b78b67bd9f77ce5d1644dc1a01ca76853ddbbf06831dcf24ef4d6c89e57",
+    "docs/evidence/g0-admission-ledger-v2-20261207.json": "ac8d038939f904c3a3fb0577c7b09df1d719d893610f5ed999d75602c468e965",
+    "docs/evidence/g0-numpy-reference-wheel-v3-20261208.json": "f4c54a92d68737fc1f81e686cf2297731b99a52b2235a7f039df51a512391b19",
+    "docs/evidence/g0-practical-selected-sources-v3-20261208.json": "41a60b02359e64166d628e6c67b09e838679fa34c2de3467596b8781ee2bf5af",
+    "tools/g0_bekko_known_root_projection_v1.py": "1b110cfebbc70dd0ded293b608dc9ae44d598596204897c41f90edfa069c5005",
+    "tools/g0_model_runtime_rights_receipt.py": "efdaaafb80a92b9706ed0222c32484983a16927237565987e0f103cec7f741f7",
+    "tools/g0_selected_rights_v3.py": "3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7"
+  }
+}

@@ -1,0 +1,9 @@
+[package]
+name = "lexigen-rten-text-probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rten = { version = "=0.28.0", default-features = false, features = ["onnx_format"] }
+rten-text = { version = "=0.28.0", default-features = false }

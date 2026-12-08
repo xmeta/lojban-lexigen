@@ -1,4 +1,8 @@
 # ロードマップ
+
+**2026-12-08 製品開発優先（r31）:** [ADR 0004](adr/0004-product-first-minimal-rights.md) を現行の工程・運用承認方針とする。D0（資産・用途単位の開発利用）→ D1（製品開発・実測）とR0（正式配布）を分離し、G0全体の未成立をG1〜G4の着手条件としない。実辞書・形態検証・日本語BM25/FTS5・Bekko/Qwen比較・承認付きSQLite統合を優先。工数目標は製品70%/実測20%/権利10%。追加監査は #130、品質・性能・独立評価・配布条件は維持。旧記録は履歴として保持し、未確認資産の権利を付与しない。
+
+**2026-12-07 権利方針改定（r30）:** G0は [ADR 0003](adr/0003-practical-g0-rights-and-release.md) に従い、採用・比較構成の選定 → 公開ライセンスによる段階別判断 → 限定取得・実行入口の移行 → 実比較・実測 → 配布条件確認の順で進める。高度な追加保証はv0.2以降の改善候補とし、既存の監査・失敗記録を維持する。旧権利receipt必須条件とNumPy CI skipは移行実装・独立査読後に置換する。以下のr29記録のうち権利監査手続きに関する従前条件はADR 0003に従って読み替え、機能・品質・性能・独立評価の条件は維持する。
 基準日 2026-12-05。計画改訂 r29（実装スライスA〜Y・戦略C・管理ゲートを反映）。親Epic #1。全子Issueは未完了。初期CPU参照計測を実施済み、正式品質・性能受入は未検証。[実装実績](IMPLEMENTATION_STATUS.md)・[Bekko参照計測](BEKKO_REFERENCE.md)・[スライスC](SLICE_C.md)・[スライスD](SLICE_D.md)・[スライスE](SLICE_E.md)・[スライスF](SLICE_F.md)・[スライスG](SLICE_G.md)・[スライスH](SLICE_H.md)・[スライスI](SLICE_I.md)・[スライスJ](SLICE_J.md)・[スライスK](SLICE_K.md)・[スライスL](SLICE_L.md)・[スライスM](SLICE_M.md)・[スライスN](SLICE_N.md)・[スライスO](SLICE_O.md)・[スライスP](SLICE_P.md)・[スライスQ](SLICE_Q.md)・[スライスR](SLICE_R.md)・[スライスS](SLICE_S.md)・[スライスT](SLICE_T.md)・[スライスU](SLICE_U.md)・[スライスV](SLICE_V.md)・[スライスW](SLICE_W.md)・[スライスX](SLICE_X.md)・[スライスY](SLICE_Y.md)を参照。上位ゴールとv0.1の完了判定は [PROJECT_GOAL.md](PROJECT_GOAL.md) を参照。
 
 | 段階 | Issue | 依存 | 成果物 |

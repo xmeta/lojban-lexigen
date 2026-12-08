@@ -1,0 +1,9 @@
+[package]
+name = "lexigen-rten-comparison-probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rten = { version = "=0.28.0", default-features = false, features = ["onnx_format"] }
+tokenizers = { version = "=0.23.2", default-features = false, features = ["fancy-regex"] }
