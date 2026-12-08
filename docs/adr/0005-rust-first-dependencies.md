@@ -13,7 +13,7 @@ The target is a Rust-native offline product with no required Python or external 
 
 ## Initial migration
 
-- NumPy: standard Rust for small vector operations and attention-mask mean/L2 pooling; ndarray only if larger tensor operations actually require it (no external BLAS). The new embedding_pool module is a candidate primitive, not a selected provider.
+- NumPy: standard Rust for small vector operations and attention-mask mean/L2 pooling; ndarray only if larger tensor operations actually require it (no external BLAS). The standalone experiments/rust-embedding/pooling.rs module is a candidate primitive, not a selected provider.
 - Bekko a8m: compare tract and RTen with minimal CPU features; verify real ONNX operator/opset, dtype, dynamic shape and external-data support and numerical/retrieval parity when authorized. If needed, implement only missing model-specific operations.
 - Qwen3-0.6B: evaluate Candle CPU/quantized GGUF; verify local-only assets, exact model/tokenizer/chat template, constrained output, memory, latency and quality. No automatic model acquisition.
 - Tokenizers/safetensors: prefer direct Rust APIs, disable unnecessary training, C/C++ regex, network and native acceleration features; verify actual selected versions and model-specific behavior.
@@ -28,6 +28,12 @@ Inventory release/build/reference dependencies separately for Windows/Linux and 
 
 The first primitive uses no new Cargo dependency. Standalone synthetic Rust tests do not establish actual model compatibility, complete runtime migration, formal quality, G0 or release acceptance.
 
-## Source pin migration
+## Candidate isolation
 
-The historical 16-file Q manifest SHA256 4a03adc6267b30e37478c4fb87ed2ef702af1759407337e28adcdfacd6ae4946 remains evidence for its original source revision only (see Slice R). The current build-source manifest includes the new embedding module and updated lib.rs, 17 files, SHA256 10adc07c7fc833ef757f01d0a98fac9dee23d6bc2c4da1506401e41226931d72. J pins and the historical evidence are unchanged; prior build/lookup receipts are not evidence for this new source set. A new authorized build and new receipt are required. The existing exclusive output directory must not be overwritten.
+Keep unselected inference candidates in experiments/rust-embedding. The existing
+product source, Cargo manifest/lock, historical Q manifest, replay/adoption
+source pins and historical quality evidence remain byte-identical. The candidate
+has its own Windows/Linux rustc test workflow, not a dependency of the product.
+When a native provider is selected and integrated, migrate current source pins
+and dependent evidence deliberately with new version-matched tests and receipts;
+never treat historical receipts as evidence for the new product.
