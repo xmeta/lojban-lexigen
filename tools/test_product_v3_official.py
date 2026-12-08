@@ -65,7 +65,7 @@ class Tests(unittest.TestCase):
     def test_census_matches_actual_prior_launcher(self):
         # Parse verified public Python bytes as data, never import them.
         checked = official.inventory()['fixed_route_sources']
-        self.assertEqual(checked[official.SERVICE_ENTRYPOINT]['git_blob'], 'c5f127ca9803c676f2842acb8b2aa782d25b5621')
+        self.assertEqual(checked[official.SERVICE_ENTRYPOINT]['git_blob'], '79015cfb9571509f819ac6d9ccd3f8c86b439ab2')
         raw = official._bounded_read(official.ROOT / official.SERVICE_ENTRYPOINT)
         import hashlib
         self.assertEqual(hashlib.sha256(raw).hexdigest(), checked[official.SERVICE_ENTRYPOINT]['sha256'])

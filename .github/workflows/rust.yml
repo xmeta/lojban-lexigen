@@ -97,9 +97,9 @@ jobs:
               "tools/test_product_v2_joint_admission.py": "3d74f3183a363e00f7965f487cffb8b78ba6031770027819eb3d43540fc341db",
               "tools/product_synthetic_durable_restart_probe_v3.py": "309aebf3638ae010b6d92dcc065744aaa70999d575d68ca02d752be9fdea0490",
               "tools/test_product_synthetic_durable_restart_probe_v3.py": "604acc74552d3caec9b504356700f8a70a329e7c920d8776f2e67d63746bfe5c",
-              "tools/run_product_v2_official.py": "1a632fb20b2cb3cc578c58b407e077771b8d7eb53c05a08f7cc35a876c391344",
-              "tools/test_product_v2_official.py": "2946799a9f40346e3d7b4984b79b8706d1e4adc9b5586b2e0d40f7bc88a44bd2",
-              "tools/run_product_v2_official_admission.py": "a3fe13780186187fb5eac2a7c62fed1526263433f87db3d25397684ebee0ae20",
+              "tools/run_product_v2_official.py": "5c3a2b430b3499c04ef025fc3720e59bb9c5b78dbf4a9ad822f9c7e3988b2125",
+              "tools/test_product_v2_official.py": "15dcf48bfb9f3a21edcde8ebff7bbee1ed762c31837b4df9d224eaf56a53c2ca",
+              "tools/run_product_v2_official_admission.py": "db26c9fd945937a3d82852e3c62271f0c8c8ea62d0134bc3c1e22874206836c9",
               "tools/test_product_v2_official_admission.py": "699e2d153d333ffe333b7cd4fd415abab5eeb79c0047c5b8e2c95fb534339468",
               "tools/run_product_v2_synthetic_workflow.py": "dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae",
               "tools/test_product_v2_synthetic_workflow.py": "043e030f1a0864652f78b9e9a02ef02acd22e03967ccda38286685ef455540d3",
@@ -371,7 +371,7 @@ jobs:
       - name: Pin MIT-aware public route inventory v3 sources
         run: |
           set -euo pipefail
-          printf '%s\n' '130bf557f780ba1239b5fb9d2f519d00602180c080cc1bd6f8cd385b3904fbfb  tools/run_product_v3_official.py' '34d47204a502b51c8a544f159d5ffb87bb84354f991838e199e50118637345d4  tools/test_product_v3_official.py' '0d6c8e94f0801530755c9980236600e41fe6319a21a9873bbf9d96edf81359f1  tools/run_product_v3_official_admission.py' '55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5  tools/test_product_v3_official_admission.py' 'd127d6008a755f4a010960362bc3c786bf9768b49599a3d0127dffaf4eceae55  tools/run_product_v3_synthetic_workflow.py' '0a17691475c8127fe308aa299482b53148f777415224674625b8c5bfebdbd658  tools/test_product_v3_synthetic_workflow.py' | sha256sum -c -
+          printf '%s\n' 'ac2b98d7581bd343e350206ea07066f99e8c8f6b1191f2c31c7d12faab8f1f7e  tools/run_product_v3_official.py' '72bdec14858e03c5f3137bfcb63cc96fde4f8ad9de0a049ca2f08309079c509a  tools/test_product_v3_official.py' '1bf1f8f6e55306c55ef2178ae98e2b9920252863944cba12311009170ecd62b4  tools/run_product_v3_official_admission.py' '55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5  tools/test_product_v3_official_admission.py' 'd127d6008a755f4a010960362bc3c786bf9768b49599a3d0127dffaf4eceae55  tools/run_product_v3_synthetic_workflow.py' '0a17691475c8127fe308aa299482b53148f777415224674625b8c5bfebdbd658  tools/test_product_v3_synthetic_workflow.py' | sha256sum -c -
       - name: Official v3 fixed route inventory and joint admission (public synthetic only)
         run: |
           set -euo pipefail

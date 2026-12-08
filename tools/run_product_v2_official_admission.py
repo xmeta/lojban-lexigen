@@ -16,9 +16,9 @@ import types
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-JOINT_PIN=('1a416975c1b80a69e9e1750e42ed8871bd215718','f0607ed23a6ac15bfe30ee1674d1ef337d5ff85867049da2651b85fdf4cbca21')
-NEW={'run_product_v2_official':('7ad6e1c04e74f02caeaeed9416dc84eaffe44893','1a632fb20b2cb3cc578c58b407e077771b8d7eb53c05a08f7cc35a876c391344'),
-    'test_product_v2_official':('5d7c574386764bdca5568fa3cc7c4d9dcc2258c3','2946799a9f40346e3d7b4984b79b8706d1e4adc9b5586b2e0d40f7bc88a44bd2'),
+JOINT_PIN=("e624e5397319820603e884f504ef34dc211ea643","ce70570144497a4818748b3fb696ff0be11406cdcbdc46487c235fc4bdc17479")
+NEW={"run_product_v2_official": ("f5fc05a0e80604c5f51e8655f047cc29204b3573", "5c3a2b430b3499c04ef025fc3720e59bb9c5b78dbf4a9ad822f9c7e3988b2125"),
+    "test_product_v2_official": ("b2946e038ea1c94238b5580db4b8b278ea2a2319", "15dcf48bfb9f3a21edcde8ebff7bbee1ed762c31837b4df9d224eaf56a53c2ca"),
     'test_product_v2_official_admission':('d5e38b4313da2dc6bf5f8a6f54877ef22928ef5c','699e2d153d333ffe333b7cd4fd415abab5eeb79c0047c5b8e2c95fb534339468')}
 SCOPE='official v2 dual-role route census and candidate admission; no operation capability'
 LIMIT=16*2**20
