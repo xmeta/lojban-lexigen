@@ -26,9 +26,9 @@ BASE=ROOT/".local-user-query-adoption"
 SCOPE="current-Q explicit user query adoption v1; unpublished candidate snapshot"
 QUERY_PINS={"request_sha256","r_build_sha256","baseline_evidence_sha256","selection_sha256"}
 PINS=QUERY_PINS|{"resolve_evidence_sha256"}
-UQ_FIXED={"product_user_query.py":"8d65d8b8d985f033740450f0870f2dfc981b337aa94694ea480822c214f5cad3",
+UQ_FIXED={"product_user_query.py":"2f6d94d8891e0351fe5e88f3043319df4cc797e72aabfa676a41d4888d8e3fd8",
     "product_user_query.sh":"1eeda5fff63e35857189329d346139c78dea2ef6c5d48d1f6e428a9cffc20c44"}
-X_FIXED={"product_native_user_adoption.py":"4fadc953ae4a435d27e7bb1bd4f6f6f6e43299943856bdb7889f2efa3c4880c9",
+X_FIXED={"product_native_user_adoption.py":"f009c97142064f459da40c499d24a5f56fcde8c4e9389f9982a2fd23a88e20c3",
     "product_native_user_adoption.sh":"34625812d4116eba77dac09b02e0924807cd6ec79910ed370da74c2f66a34549"}
 FLAGS={k:v for k,v in uq.FLAGS.items() if k!="approval"}
 FLAGS.update(user_identity_authenticated=False,auto_published=False,semantic_certified=False,place_certified=False,syntax_certified=False)

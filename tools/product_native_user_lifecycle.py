@@ -25,7 +25,7 @@ BASE=ROOT/".local-slice-user-lifecycle"
 SCOPE="current-Q X bounded lifecycle v1; unpublished snapshot"
 V_SCOPE="admitted-native-worker-raw-v2-current-q"
 # SHA256 of the exact public PR46 blobs fetched at the fixed HEAD.
-X_FIXED={"product_native_user_adoption.py":"4fadc953ae4a435d27e7bb1bd4f6f6f6e43299943856bdb7889f2efa3c4880c9",
+X_FIXED={"product_native_user_adoption.py":"f009c97142064f459da40c499d24a5f56fcde8c4e9389f9982a2fd23a88e20c3",
          "product_native_user_adoption.sh":"34625812d4116eba77dac09b02e0924807cd6ec79910ed370da74c2f66a34549"}
 FLAGS=dict(x.FLAGS)
 STAGES=("mutation","lookup","history","export")

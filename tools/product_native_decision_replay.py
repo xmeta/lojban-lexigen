@@ -58,7 +58,7 @@ def source_delta(j,q):
     # unexplained semantic/morphology/dependency change or a new test-only ELF.
     require(set(j)==b.J_NAMES and set(q)==b.Q_NAMES and all(raw.hash_ok(x) for x in (*j.values(),*q.values())),"J_Q_source_census")
     changed={n for n in j if j[n]!=q[n]}
-    require(changed=={"src/main.rs","src/store.rs","tests/cli.rs"} and set(q)-set(j)=={"tests/resident_lookup.rs"},"J_Q_unexpected_source_delta")
+    require(changed=={"src/lib.rs","src/main.rs","src/store.rs","tests/cli.rs"} and set(q)-set(j)=={"src/concept.rs","tests/resident_lookup.rs"},"J_Q_unexpected_source_delta")
     return dict(changed=sorted(changed),added=sorted(set(q)-set(j)),shared_unchanged=len(j)-len(changed))
 
 
@@ -341,7 +341,7 @@ class Tests(unittest.TestCase):
         p={k:raw.sha(k.encode()) for k in PINS};f={"identity":{"fixture":True}}
         checkpoints={k:raw.sha(k.encode()) for k in ("initial","approve","edit","revoke")}
         wf=dict(steps=21,evidence_sha256=p["u_sha256"],r_evidence_sha256=p["r_lookup_sha256"],checkpoint_sha256=checkpoints,final_db_sha256=checkpoints["revoke"])
-        j={n:raw.sha(n.encode()) for n in b.J_NAMES};q=dict(j,**{"src/main.rs":"a"*64,"src/store.rs":"b"*64,"tests/cli.rs":"d"*64,"tests/resident_lookup.rs":"c"*64})
+        j={n:raw.sha(n.encode()) for n in b.J_NAMES};q=dict(j,**{"src/main.rs":"a"*64,"src/store.rs":"b"*64,"src/lib.rs":"e"*64,"tests/cli.rs":"d"*64,"tests/resident_lookup.rs":"c"*64,"src/concept.rs":"f"*64})
         build=dict(evidence_sha256=p["r_build_sha256"],elf_path=Q_PATH,elf_sha256="a"*64,source_sha256=q)
         with ExitStack() as st:
             st.enter_context(patch.object(u,"verify_completed",return_value=wf))
@@ -353,7 +353,7 @@ class Tests(unittest.TestCase):
             bv.reset_mock();br.return_value=dict(build,elf_sha256="c"*64)
             with self.assertRaisesRegex(ValueError,"R_build_lookup_binding"):prerequisites(1,p)
             bv.assert_not_called()
-        self.assertEqual(source_delta(j,q)["shared_unchanged"],12)
+        self.assertEqual(source_delta(j,q)["shared_unchanged"],11)
         without_cli=dict(q);without_cli["tests/cli.rs"]=j["tests/cli.rs"]
         with self.assertRaisesRegex(ValueError,"J_Q_unexpected_source_delta"):source_delta(j,without_cli)
         with self.assertRaisesRegex(ValueError,"J_Q_unexpected_source_delta"):source_delta(j,dict(q,**{"src/semantic.rs":"e"*64}))

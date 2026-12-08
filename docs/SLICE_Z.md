@@ -58,6 +58,8 @@ cargo run --locked --offline --release -- concept DB GISMU RAFSI QUERY [ROOT...]
 
 `concept.rs` は製品バイナリのソース集合に含まれるため、`tools/native_product_build.py` の Q source manifest を 16 ファイルから 17 ファイルへ更新した。新 manifest `tools/native_product_q_source.sha256` の SHA256 は `82ad17cc1476f8c5befb4d6df1318d41f94f61e659ca0f972044d0f53a5eb9b8`（commit 済み LF blob から生成）。旧 16 ファイル manifest（`4a03adc6…`、main `3b3bdb5`）と R/V/W/X の既存外部 pin は履歴として保持し、変更しない。これは source-pin の再固定であり、実 build・lookup・receipt・性能の証明ではない。
 
+新しい source module の追加と `src/lib.rs` の変更に伴い、J→Q の source差分を検証する `product_native_decision_replay.source_delta` の期待集合（changed に `src/lib.rs`、added に `src/concept.rs`）を更新し、その runner blob を固定している CI 対象層（`product_user_query` / `product_native_user_adoption` / `product_user_query_adoption` / `product_native_user_lifecycle` / `product_user_query_lifecycle`）の pin を現在の LF blob へ更新した。`product_user_adoption_v2` / `product_user_query_resolve_v2` / `product_user_query_dismissal_v2` と `docs/evidence/` の記録済み receipt pin は過去 bundle の証拠であり、書き換えない。self-test を持たない層の pin は CI では検証されない。
+
 ## 検証
 
 ```sh

@@ -25,7 +25,7 @@ import product_native_decision_replay as w
 ROOT=w.ROOT; raw=w.raw; b=w.b; o=w.o; u=w.u; require=w.require; equal=raw.equal
 BASE=ROOT/".local-slice-x"
 PINS=w.PINS|{"w_sha256"}
-W_FIXED={"product_native_decision_replay.py":"daa9936fe88bbc318343c7cf852796f64fe2ded065dbee4f8b409073539669c0",
+W_FIXED={"product_native_decision_replay.py":"2b263751e5498c773ab2297218ec0082389f6a1ba7bf2e1fe224f3fad7cd2689",
     "product_native_decision_replay.sh":"a164a0175cd12f57fe0feab9b638d78a2fa95c70e0c0cb2c6498f70b284341fb"}
 SCOPE="X local user-directed proposal adoption; unpublished candidate snapshot"
 FLAGS={k:v for k,v in w.FLAGS.items() if k!="approval"}

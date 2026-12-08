@@ -35,8 +35,8 @@ Q_SHA = "82ad17cc1476f8c5befb4d6df1318d41f94f61e659ca0f972044d0f53a5eb9b8"
 J_SHA = "797d9ebcdcf1da80c92790831629cad82e76447a9f13d2150c355b92c9b2f6ed"
 J_ELF = "5c1eeef62c269720e6e63c31af7d8c7792dbd802925ed938645c2cd0c3f19726"
 J_NAMES = {"Cargo.toml", "Cargo.lock", "tests/cli.rs"} | {"src/"+x+".rs" for x in (
-    "concept", "context_search", "dev_retrieval", "eval", "lib", "main", "model_retrieval", "morph", "retrieval", "semantic", "semantic_detail", "sqlite_vectors", "store")}
-Q_NAMES = J_NAMES | {"tests/resident_lookup.rs"}
+    "context_search", "dev_retrieval", "eval", "lib", "main", "model_retrieval", "morph", "retrieval", "semantic", "semantic_detail", "sqlite_vectors", "store")}
+Q_NAMES = J_NAMES | {"src/concept.rs", "tests/resident_lookup.rs"}
 GIB = 1024**3
 MIN_DISK = 4*GIB  # J's 3 GiB floor + at most 1 GiB registry copy
 MAX_CACHE = GIB
