@@ -1,0 +1,26 @@
+name: Rust embedding candidate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pooling:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency-free synthetic pooling checks
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          rustc --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $test = Join-Path $env:RUNNER_TEMP 'lexigen-pooling-test.exe'
+          rustc --edition=2021 -D warnings --test experiments/rust-embedding/pooling.rs -o $test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
