@@ -181,6 +181,16 @@ impl Store {
         Self::open_connection(db)
     }
 
+    /// Managed mutation entry: never create or migrate a store before the
+    /// caller's operation snapshot is checked in the write transaction.
+    pub fn open_guarded_existing(path: impl AsRef<Path>) -> Result<Self, StoreError> {
+        let db = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+        db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF;")?;
+        let store = Self { db };
+        store.read_snapshot(|s| s.validate_lookup_store())?;
+        Ok(store)
+    }
+
     fn open_connection(mut db: Connection) -> Result<Self, StoreError> {
         db.execute_batch("PRAGMA foreign_keys=ON;")?;
         let initial_version: u32 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
@@ -469,6 +479,70 @@ impl Store {
         }
         Ok(format!("{:x}", h.finalize()))
     }
+
+    /// Logical database-state fingerprint for an individual operation. Unlike
+    /// the retrieval digest, it includes retired history and FTS storage.
+    /// It is NOT a file identity, authorization, or proof of FTS integrity.
+    pub fn operation_snapshot_sha256(&self) -> Result<String, StoreError> {
+        self.read_snapshot(|s| Self::operation_snapshot_on(&s.db))
+    }
+
+    fn operation_snapshot_on(db: &Connection) -> Result<String, StoreError> {
+        let version: u32 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+        if version != 1 {
+            return Err(invalid("operation requires version 1 store"));
+        }
+        Self::validate_provenance(db)?;
+        Self::validate_approval_history(db)?;
+        // Explicit column order and deterministic row order. Stream rows to
+        // avoid collecting the entire dictionary or FTS index in memory.
+        const QUERIES: &[(&str, &str)] = &[
+            ("schema", "SELECT type,name,tbl_name,coalesce(sql,'') FROM sqlite_schema ORDER BY type,name"),
+            ("senses", "SELECT CAST(id AS TEXT),source_id,sense_id,word,language,kind,gloss,CAST(approved AS TEXT) FROM senses ORDER BY id"),
+            ("snapshots", "SELECT sha256,CAST(row_count AS TEXT),manifest FROM snapshots ORDER BY sha256"),
+            ("members", "SELECT sha256,CAST(sense_row AS TEXT) FROM snapshot_senses ORDER BY sha256,sense_row"),
+            ("evidence", "SELECT CAST(sense_row AS TEXT),evidence FROM approval_evidence ORDER BY sense_row"),
+            ("history", "SELECT sense_id,CAST(revision AS TEXT),action,word,definition,evidence FROM approval_history ORDER BY sense_id,revision"),
+            ("fts-content", "SELECT CAST(id AS TEXT),c0 FROM search_fts_content ORDER BY id"),
+            ("fts-data", "SELECT CAST(id AS TEXT),hex(block) FROM search_fts_data ORDER BY id"),
+            ("fts-index", "SELECT CAST(segid AS TEXT),hex(term),CAST(pgno AS TEXT) FROM search_fts_idx ORDER BY segid,term"),
+            ("fts-docsize", "SELECT CAST(id AS TEXT),hex(sz) FROM search_fts_docsize ORDER BY id"),
+            ("fts-config", "SELECT k,typeof(v),hex(CAST(v AS BLOB)) FROM search_fts_config ORDER BY k"),
+        ];
+        let mut h = Sha256::new();
+        h.update(b"lexigen-operation-snapshot-v1\n");
+        for &(label, sql) in QUERIES {
+            h.update(serde_json::to_vec(&label)?);
+            h.update(b"\n");
+            let mut stmt = db.prepare(sql)?;
+            let count = stmt.column_count();
+            let mut rows = stmt.query([])?;
+            while let Some(row) = rows.next()? {
+                let fields = (0..count)
+                    .map(|i| row.get::<_, String>(i))
+                    .collect::<Result<Vec<_>, _>>()?;
+                h.update(serde_json::to_vec(&fields)?);
+                h.update(b"\n");
+            }
+        }
+        Ok(format!("{:x}", h.finalize()))
+    }
+
+    fn check_operation_snapshot(db: &Connection, expected: &str) -> Result<(), StoreError> {
+        if expected.len() != 64
+            || !expected
+                .bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+            || Self::operation_snapshot_on(db)? != expected
+        {
+            return Err(invalid("operation snapshot mismatch"));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn verify_operation_snapshot(&self, expected: &str) -> Result<(), StoreError> {
+        Self::check_operation_snapshot(&self.db, expected)
+    }
     pub fn all_rows(&self) -> Result<Vec<Row>, StoreError> {
         let mut stmt = self.db.prepare("SELECT source_id,sense_id,word,language,kind,gloss FROM senses ORDER BY source_id,sense_id")?;
         let rows = stmt
@@ -543,20 +617,46 @@ impl Store {
         if !valid(definition) {
             return Err(invalid("invalid definition"));
         }
-        self.change_approved(sense_id, expected, Some(definition))
+        self.change_approved(sense_id, expected, Some(definition), None)
     }
     pub fn revoke_approved(&mut self, sense_id: &str, expected: u64) -> Result<u64, StoreError> {
-        self.change_approved(sense_id, expected, None)
+        self.change_approved(sense_id, expected, None, None)
+    }
+    /// Snapshot-conditional variants for an already authorized managed
+    /// operation. A digest is not an operation authorization or consent.
+    pub fn edit_approved_at_snapshot(
+        &mut self,
+        sense_id: &str,
+        expected: u64,
+        definition: &str,
+        snapshot: &str,
+    ) -> Result<u64, StoreError> {
+        if !valid(definition) {
+            return Err(invalid("invalid definition"));
+        }
+        self.change_approved(sense_id, expected, Some(definition), Some(snapshot))
+    }
+    pub fn revoke_approved_at_snapshot(
+        &mut self,
+        sense_id: &str,
+        expected: u64,
+        snapshot: &str,
+    ) -> Result<u64, StoreError> {
+        self.change_approved(sense_id, expected, None, Some(snapshot))
     }
     fn change_approved(
         &mut self,
         sense_id: &str,
         expected: u64,
         definition: Option<&str>,
+        snapshot: Option<&str>,
     ) -> Result<u64, StoreError> {
         let tx = self
             .db
             .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        if let Some(snapshot) = snapshot {
+            Self::check_operation_snapshot(&tx, snapshot)?;
+        }
         let (id,word,old,evidence,revision):(i64,String,String,String,u64)=tx.query_row(
             "SELECT s.id,s.word,s.gloss,e.evidence,(SELECT MAX(revision) FROM approval_history h WHERE h.sense_id=s.sense_id)
              FROM senses s JOIN approval_evidence e ON e.sense_row=s.id WHERE s.source_id='approved' AND s.approved=1 AND s.sense_id=?1",
@@ -565,6 +665,9 @@ impl Store {
             return Err(invalid("approval revision mismatch"));
         }
         if definition == Some(old.as_str()) {
+            if snapshot.is_some() {
+                return Err(invalid("guarded edit must change definition"));
+            }
             return Ok(revision);
         }
         let next = revision
@@ -643,6 +746,24 @@ impl Store {
         lexicon: &crate::morph::Lexicon,
         components: &[&str],
     ) -> Result<(), StoreError> {
+        self.approve_multi_checked(proposal, lexicon, components, None)
+    }
+    pub fn approve_multi_at_snapshot(
+        &mut self,
+        proposal: &Proposal,
+        lexicon: &crate::morph::Lexicon,
+        components: &[&str],
+        snapshot: &str,
+    ) -> Result<(), StoreError> {
+        self.approve_multi_checked(proposal, lexicon, components, Some(snapshot))
+    }
+    fn approve_multi_checked(
+        &mut self,
+        proposal: &Proposal,
+        lexicon: &crate::morph::Lexicon,
+        components: &[&str],
+        snapshot: Option<&str>,
+    ) -> Result<(), StoreError> {
         let candidates = lexicon.decompose_multi(&proposal.word)?;
         if candidates.len() != 1
             || !candidates[0]
@@ -662,12 +783,13 @@ impl Store {
             semantic_status: "unknown".into(),
             place_status: "unknown".into(),
         };
-        self.approve(proposal, &evidence)
+        self.approve(proposal, &evidence, snapshot)
     }
     fn approve(
         &mut self,
         proposal: &Proposal,
         evidence: &ApprovalEvidence,
+        snapshot: Option<&str>,
     ) -> Result<(), StoreError> {
         if proposal.source_id != "approved"
             || ![
@@ -684,9 +806,13 @@ impl Store {
         let tx = self
             .db
             .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        if let Some(snapshot) = snapshot {
+            Self::check_operation_snapshot(&tx, snapshot)?;
+        }
         let existing=tx.query_row("SELECT s.word,s.gloss,a.evidence FROM senses s JOIN approval_evidence a ON s.id=a.sense_row WHERE s.source_id='approved' AND s.sense_id=?1", [&proposal.sense_id], |r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?,r.get::<_,String>(2)?))).optional()?;
         if let Some((word, gloss, json)) = existing {
-            if word == proposal.word
+            if snapshot.is_none()
+                && word == proposal.word
                 && gloss == proposal.definition
                 && serde_json::from_str::<ApprovalEvidence>(&json)? == *evidence
             {
@@ -895,6 +1021,102 @@ mod tests {
         drop(store);
         std::fs::remove_dir_all(dir).unwrap();
     }
+    #[test]
+    fn guarded_operation_snapshot_rejects_stale_cross_connection_changes() {
+        let dir = std::env::temp_dir().join(format!(
+            "lexigen-guarded-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join("db.sqlite");
+        assert!(Store::open_guarded_existing(&path).is_err());
+        assert!(!path.exists());
+        let mut first = Store::open(&path).unwrap();
+        let mut other = Store::open_guarded_existing(&path).unwrap();
+        let lex = crate::morph::Lexicon::synthetic_fixture();
+        let p = Proposal {
+            word: "melnau".into(),
+            definition: "fixture".into(),
+            source_id: "approved".into(),
+            sense_id: "guarded".into(),
+        };
+        let before = first.operation_snapshot_sha256().unwrap();
+        assert_eq!(before, other.operation_snapshot_sha256().unwrap());
+        assert!(first
+            .approve_multi_at_snapshot(&p, &lex, &["melbi", "namcu"], &before)
+            .is_err());
+        assert!(first
+            .approve_multi_at_snapshot(&p, &lex, &["melbi", "nanmu"], &"0".repeat(64))
+            .is_err());
+        assert_eq!(first.operation_snapshot_sha256().unwrap(), before);
+        other
+            .approve_multi_at_snapshot(&p, &lex, &["melbi", "nanmu"], &before)
+            .unwrap();
+        let adopted = first.operation_snapshot_sha256().unwrap();
+        assert_ne!(adopted, before);
+        assert!(first
+            .approve_multi_at_snapshot(&p, &lex, &["melbi", "nanmu"], &before)
+            .is_err());
+        assert!(first
+            .approve_multi_at_snapshot(&p, &lex, &["melbi", "nanmu"], &adopted)
+            .is_err());
+        assert!(first
+            .edit_approved_at_snapshot("guarded", 1, "fixture", &adopted)
+            .is_err());
+        assert!(first
+            .edit_approved_at_snapshot("guarded", 1, "changed", &before)
+            .is_err());
+        assert_eq!(first.operation_snapshot_sha256().unwrap(), adopted);
+        assert_eq!(
+            other
+                .edit_approved_at_snapshot("guarded", 1, "changed", &adopted)
+                .unwrap(),
+            2
+        );
+        let edited = first.operation_snapshot_sha256().unwrap();
+        assert_ne!(edited, adopted);
+        // Revision alone is insufficient: a stale global snapshot must fail
+        // even when the current row revision is supplied.
+        assert!(first
+            .revoke_approved_at_snapshot("guarded", 2, &adopted)
+            .is_err());
+        assert_eq!(
+            first
+                .revoke_approved_at_snapshot("guarded", 2, &edited)
+                .unwrap(),
+            3
+        );
+        let revoked = other.operation_snapshot_sha256().unwrap();
+        assert_ne!(revoked, before, "retired history must affect snapshot");
+        assert!(other
+            .approve_multi_at_snapshot(&p, &lex, &["melbi", "nanmu"], &revoked)
+            .is_err());
+        assert!(other.search("melnau", 20).unwrap().is_empty());
+        assert_eq!(other.approval_history("guarded").unwrap().len(), 3);
+        // Alter FTS storage only, without touching the senses/history rows.
+        other
+            .db
+            .execute(
+                "INSERT INTO search_fts(rowid,tokens) VALUES(12345,'fixture')",
+                [],
+            )
+            .unwrap();
+        assert_ne!(other.operation_snapshot_sha256().unwrap(), revoked);
+        let mut fresh = p.clone();
+        fresh.sense_id = "new-guarded".into();
+        assert!(other
+            .approve_multi_at_snapshot(&fresh, &lex, &["melbi", "nanmu"], &revoked)
+            .is_err());
+        assert!(other.approval_history("new-guarded").unwrap().is_empty());
+        drop(first);
+        drop(other);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
     #[test]
     fn migrate_legacy_approval_without_fabricating_event() {
         let dir = std::env::temp_dir().join(format!(

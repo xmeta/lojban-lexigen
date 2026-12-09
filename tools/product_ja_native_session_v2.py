@@ -71,13 +71,21 @@ class Session(V1["Session"]):
         self.gate_pin = V1["regular_hash"](self.gate)
         self._review_sequence = 0
         self._review_token = None
+        self._active_snapshot = None
 
     def _reset(self):
         self._review_token = None
         super()._reset()
 
     def search(self, query):
+        self._assert_current()
+        snapshot = self._native("operation-snapshot", self.db)["snapshot_sha256"]
         out = super().search(query)
+        require(self._native("operation-snapshot", self.db)["snapshot_sha256"] == snapshot,
+                "native snapshot changed during search")
+        self._assert_current()
+        self.view = dict(out["view"], native_operation_snapshot_sha256=snapshot)
+        out = dict(view=self.view, view_sha256=self._digest(self.view))
         self._review_sequence += 1
         self._review_token = self._digest(dict(session=self._session_id,
             sequence=self._review_sequence, view=out["view_sha256"], db=self.db_pin))
@@ -114,7 +122,8 @@ class Session(V1["Session"]):
         # hit (including a possible 21st hit) is among these reviewed rows.
         reviewed = [item["row"] for item in self.view["candidates"]]
         out = self._morph("compose-reviewed-multi", self.db, self.g, self.rf,
-                          self.view["query"], self._canonical(reviewed).decode("utf-8"), *roots)
+                          self.view["query"], self._canonical(reviewed).decode("utf-8"),
+                          self.view["native_operation_snapshot_sha256"], *roots)
         require(out["outcome"] == "proposed" and out["approval_status"] == "unapproved"
                 and bool(out["candidates"]), "no proposed candidates")
         for c in out["candidates"]:
@@ -130,17 +139,46 @@ class Session(V1["Session"]):
                     approval_status="unapproved", **FLAGS)
 
     def _prepare(self, action, payload):
+        self.pending = None
+        require(self.view is not None, "search first")
+        snapshot = self.view["native_operation_snapshot_sha256"]
+        require(self._native("operation-snapshot", self.db)["snapshot_sha256"] == snapshot,
+                "native snapshot changed before prepare")
+        payload = dict(payload, native_operation_snapshot_sha256=snapshot)
         if action == "adopt":
             require(self.generated is not None, "reviewed generation required")
             payload = dict(payload, reviewed_generation_sha256=self._digest(self.generated))
         return super()._prepare(action, payload)
 
     def confirm(self, operation_sha256, confirmation):
-        if self.pending is not None and self.pending["action"] == "adopt":
-            require(self.generated is not None and
-                    self.pending["payload"]["reviewed_generation_sha256"] == self._digest(self.generated),
-                    "reviewed generation changed")
-        return super().confirm(operation_sha256, confirmation)
+        try:
+            if self.pending is not None:
+                payload = self.pending["payload"]
+                require(self.view is not None and payload["native_operation_snapshot_sha256"] ==
+                        self.view["native_operation_snapshot_sha256"], "operation snapshot changed")
+                if self.pending["action"] == "adopt":
+                    require(self.generated is not None and
+                            payload["reviewed_generation_sha256"] == self._digest(self.generated),
+                            "reviewed generation changed")
+                self._active_snapshot = payload["native_operation_snapshot_sha256"]
+            return super().confirm(operation_sha256, confirmation)
+        except BaseException:
+            self._reset()
+            raise
+        finally:
+            self._active_snapshot = None
+
+    def _native(self, *args):
+        if args[0] in ("edit-approved", "revoke-approved"):
+            require(self._active_snapshot is not None, "native mutation requires active consent")
+            return super()._morph(args[0] + "-at-snapshot", *args[1:-1], self._active_snapshot, args[-1])
+        return super()._native(*args)
+
+    def _morph(self, *args):
+        if args[0] == "approve-multi":
+            require(self._active_snapshot is not None, "native adoption requires active consent")
+            return super()._morph("approve-multi-at-snapshot", *args[1:7], self._active_snapshot, *args[7:])
+        return super()._morph(*args)
 
     def _dispatch(self, request):
         if type(request) is dict and request.get("op") == "compose-reviewed":

@@ -86,6 +86,7 @@ def native_tests(binary, harness, gate):
         op = command(s, "prepare-adopt", word="melnau", definition="合成試験専用",
                      sense_id="fixture-reviewed", generated_sha256=out["generated_sha256"])
         assert op["operation"]["payload"]["reviewed_generation_sha256"] == out["generated_sha256"]
+        assert op["operation"]["payload"]["native_operation_snapshot_sha256"] == s.view["native_operation_snapshot_sha256"]
         return op
 
     def consent(s, op):
@@ -126,9 +127,18 @@ def native_tests(binary, harness, gate):
         reject(s, "compose-reviewed", **bad)
         # Independently exercise the native bridge's omission and exact-row checks.
         v = search(s)
+        rows = [item["row"] for item in v["view"]["candidates"]]
+        try:
+            s._morph("compose-reviewed-multi", s.db, s.g, s.rf, "猫",
+                     s._canonical(rows).decode(), "0" * 64, "melbi", "nanmu")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("stale native snapshot accepted")
         for rows in ([], [dict(v["view"]["candidates"][0]["row"], gloss="改竄")]):
             try:
-                s._morph("compose-reviewed-multi", s.db, s.g, s.rf, "猫", s._canonical(rows).decode(), "melbi", "nanmu")
+                s._morph("compose-reviewed-multi", s.db, s.g, s.rf, "猫", s._canonical(rows).decode(),
+                         v["view"]["native_operation_snapshot_sha256"], "melbi", "nanmu")
             except ValueError:
                 pass
             else:
@@ -138,7 +148,7 @@ def native_tests(binary, harness, gate):
             rows = [item["row"] for item in v["view"]["candidates"]]
             try:
                 s._morph("compose-reviewed-multi", s.db, s.g, s.rf, q,
-                         s._canonical(rows).decode(), "melbi", "nanmu")
+                         s._canonical(rows).decode(), v["view"]["native_operation_snapshot_sha256"], "melbi", "nanmu")
             except ValueError:
                 pass
             else:
@@ -159,7 +169,7 @@ def native_tests(binary, harness, gate):
         v = search(s)
         rows = [item["row"] for item in v["view"]["candidates"]]
         collision = s._morph("compose-reviewed-multi", s.db, s.g, s.rf, "猫",
-                             s._canonical(rows).decode(), "melbi", "nanmu")
+                             s._canonical(rows).decode(), v["view"]["native_operation_snapshot_sha256"], "melbi", "nanmu")
         assert all(c["word"] != "melnau" for c in collision["candidates"])
 
         def choose():

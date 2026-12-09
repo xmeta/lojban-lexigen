@@ -4,6 +4,7 @@ pub mod eval;
 pub mod model_retrieval;
 pub mod morph;
 pub mod retrieval;
+pub mod reviewed_compose;
 pub mod semantic;
 pub mod semantic_detail;
 pub mod sqlite_vectors;
