@@ -145,6 +145,10 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  Some("lookup"|"propose") if a.len()==3=>{
  Store::open_lookup_readonly(&a[1])?.lookup(&a[2])
  }
+ Some("operation-snapshot") if a.len()==2=>{
+ let db=Store::open_lookup_readonly(&a[1])?;
+ Ok(json!({"snapshot_sha256":db.operation_snapshot_sha256()?,"scope":"logical store state only; not authorization"}))
+ }
  Some("context-candidates") if a.len()==4=>{
  if !Path::new(&a[1]).is_file(){return Err("dictionary not found".into())}
  lexigen::context_search::compare(&Store::open_lookup_readonly(&a[1])?,&a[2],&a[3])
@@ -179,12 +183,10 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  let db=Store::open_lookup_readonly(&a[1])?;
  let lex=Lexicon::open(Path::new(&a[2]),Path::new(&a[3]))?;
  let roots=a[5..].iter().map(String::as_str).collect::<Vec<_>>();
- let existing=db.search(&a[4],20)?;
- if !existing.is_empty(){return Ok(json!({"outcome":"ambiguous","candidates":existing,"semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":"existing candidates take priority; review before composing"}))}
- let mut choices=Vec::new();
- for c in lex.generate_multi(&roots)? {
- if !db.search(&c.word,20)?.iter().any(|r|r.word==c.word){choices.push(c)}
- }
+ let choices=match lexigen::reviewed_compose::without_review(&db,&lex,&a[4],&roots)? {
+ lexigen::reviewed_compose::Composition::Existing(existing)=>return Ok(json!({"outcome":"ambiguous","candidates":existing,"semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":"existing candidates take priority; review before composing"})),
+ lexigen::reviewed_compose::Composition::Proposed(choices)=>choices,
+ };
  Ok(json!({"outcome":if choices.is_empty(){"abstain"}else{"proposed"},"query":a[4],"candidates":choices,"source":"LLG-G/LLG-R pinned SHA256","morphology_scope":lexigen::morph::MULTI_MORPHOLOGY_SCOPE,"semantic_status":"unknown","place_status":"unknown","syntax_status":"unknown","approval_status":"unapproved","reason":"components supplied by user; snapshot coverage incomplete"}))
  }
  Some("decompose-multi") if a.len()==4=>{
@@ -251,7 +253,7 @@ fn execute(a: &[String]) -> Result<Value, ErrBox> {
  Some("build-index") if a.len()==3=>Ok(json!(model_retrieval::build_index(&Store::open_lookup_readonly(&a[1])?,Path::new(&a[2]))?)),
  Some("hybrid") if a.len()==5=>model_retrieval::hybrid(&Store::open_lookup_readonly(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
  Some("hybrid-sqlite") if a.len()==5=>sqlite_vectors::hybrid(&Store::open_lookup_readonly(&a[1])?,&a[2],Path::new(&a[3]),Path::new(&a[4])),
- _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | lookup-resident DB (JSONL stdin/stdout) | context-candidates DB QUERY CONTEXT | compose[-multi] DB GISMU RAFSI QUERY ROOT... | decompose[-multi] GISMU RAFSI WORD | approve[-multi] DB GISMU RAFSI WORD DEFINITION ID ROOT... --approve | history DB ID | edit-approved DB ID REVISION DEFINITION --approve | revoke-approved DB ID REVISION --revoke | export-approved DB --local-export | validate-eval MANIFEST CASES CORPUS | validate-eval-db DB MANIFEST CASES EXPOSURES | analyze DB GISMU RAFSI QUERY --baseline|DECISION_JSON [HINT...] | analyze-index DB GISMU RAFSI QUERY INDEX QUERY_EMBEDDING --baseline|DECISION_JSON [HINT...] | index-input DB | build-index DB EMBEDDINGS | hybrid/hybrid-sqlite DB QUERY INDEX QUERY_EMBEDDING".into())
+ _=>Err("usage: import DB MANIFEST ROWS | lookup/propose DB QUERY | lookup-resident DB (JSONL stdin/stdout) | operation-snapshot DB | context-candidates DB QUERY CONTEXT | compose[-multi] DB GISMU RAFSI QUERY ROOT... | decompose[-multi] GISMU RAFSI WORD | approve[-multi] DB GISMU RAFSI WORD DEFINITION ID ROOT... --approve | history DB ID | edit-approved DB ID REVISION DEFINITION --approve | revoke-approved DB ID REVISION --revoke | export-approved DB --local-export | validate-eval MANIFEST CASES CORPUS | validate-eval-db DB MANIFEST CASES EXPOSURES | analyze DB GISMU RAFSI QUERY --baseline|DECISION_JSON [HINT...] | analyze-index DB GISMU RAFSI QUERY INDEX QUERY_EMBEDDING --baseline|DECISION_JSON [HINT...] | index-input DB | build-index DB EMBEDDINGS | hybrid/hybrid-sqlite DB QUERY INDEX QUERY_EMBEDDING".into())
  }
 }
 fn main() {

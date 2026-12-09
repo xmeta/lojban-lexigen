@@ -7,6 +7,8 @@ mod model_retrieval;
 mod morph;
 #[path = "../src/retrieval.rs"]
 mod retrieval;
+#[path = "../src/reviewed_compose.rs"]
+mod reviewed_compose;
 #[path = "../src/semantic.rs"]
 mod semantic;
 #[path = "../src/semantic_detail.rs"]
@@ -76,20 +78,16 @@ fn execute(args: &[String]) -> Result<Value, Error> {
             Ok(result)
         }
         Some("compose-multi") if (7..=11).contains(&args.len()) => {
-            let db = Store::open(&args[1])?;
-            let existing = db.search(&args[4], 20)?;
-            if !existing.is_empty() {
-                return Ok(
-                    json!({"outcome":"ambiguous","candidates":existing,"approval_status":"unapproved"}),
-                );
-            }
+            let db = Store::open_lookup_readonly(&args[1])?;
             let roots = args[5..].iter().map(String::as_str).collect::<Vec<_>>();
-            let mut choices = Vec::new();
-            for candidate in lex.generate_multi(&roots)? {
-                if !db.exact_word_exists(&candidate.word)? {
-                    choices.push(candidate);
+            let choices = match reviewed_compose::without_review(&db, &lex, &args[4], &roots)? {
+                reviewed_compose::Composition::Existing(existing) => {
+                    return Ok(
+                        json!({"outcome":"ambiguous","candidates":existing,"approval_status":"unapproved"}),
+                    )
                 }
-            }
+                reviewed_compose::Composition::Proposed(choices) => choices,
+            };
             Ok(
                 json!({"outcome":if choices.is_empty() {"abstain"} else {"proposed"},
                       "candidates":choices,"approval_status":"unapproved"}),
@@ -98,35 +96,12 @@ fn execute(args: &[String]) -> Result<Value, Error> {
         // Explicitly separate from the historical no-hit-only command.
         // The reviewed session must have validated a complete lexical census
         // and explicit nonexact dismissal before calling this test-only arm.
-        Some("compose-reviewed-multi") if (8..=12).contains(&args.len()) => {
-            let db = Store::open(&args[1])?;
+        Some("compose-reviewed-multi") if (9..=13).contains(&args.len()) => {
+            let db = Store::open_lookup_readonly(&args[1])?;
             let reviewed: Vec<Row> = serde_json::from_str(&args[5])?;
-            if reviewed.len() > 20 {
-                return Err("reviewed census exceeds limit".into());
-            }
-            let mut seen = std::collections::BTreeSet::new();
-            for row in &reviewed {
-                if !seen.insert((&row.source_id, &row.sense_id))
-                    || row.word == args[4]
-                    || row.gloss == args[4]
-                    || db.row_by_key(&row.source_id, &row.sense_id)?.as_ref() != Some(row)
-                {
-                    return Err("invalid reviewed row".into());
-                }
-            }
-            // Independently detect hits outside the old top-20 boundary.
-            // All native lexical matches must be among the reviewed rows.
-            let existing = db.search(&args[4], 21)?;
-            if existing.len() > 20 || existing.iter().any(|r| !reviewed.contains(r)) {
-                return Err("incomplete native lexical review".into());
-            }
-            let roots = args[6..].iter().map(String::as_str).collect::<Vec<_>>();
-            let mut choices = Vec::new();
-            for candidate in lex.generate_multi(&roots)? {
-                if !db.exact_word_exists(&candidate.word)? {
-                    choices.push(candidate);
-                }
-            }
+            let roots = args[7..].iter().map(String::as_str).collect::<Vec<_>>();
+            let choices =
+                reviewed_compose::after_review(&db, &lex, &args[4], &roots, &reviewed, &args[6])?;
             Ok(
                 json!({"outcome":if choices.is_empty() {"abstain"} else {"proposed"},
                       "candidates":choices,"approval_status":"unapproved"}),
@@ -158,6 +133,38 @@ fn execute(args: &[String]) -> Result<Value, Error> {
                 json!({"approval_status":"approved_local_only","semantic_status":"unknown","place_status":"unknown",
                       "word":p.word,"sense_id":p.sense_id,"evidence":db.approval_evidence(&p.sense_id)?}),
             )
+        }
+        Some("approve-multi-at-snapshot")
+            if (11..=15).contains(&args.len()) && args.last().is_some_and(|x| x == "--approve") =>
+        {
+            let mut db = Store::open_guarded_existing(&args[1])?;
+            let p = Proposal {
+                word: args[4].clone(),
+                definition: args[5].clone(),
+                source_id: "approved".into(),
+                sense_id: args[6].clone(),
+            };
+            let roots = args[8..args.len() - 1]
+                .iter()
+                .map(String::as_str)
+                .collect::<Vec<_>>();
+            db.approve_multi_at_snapshot(&p, &lex, &roots, &args[7])?;
+            Ok(
+                json!({"approval_status":"approved_local_only","semantic_status":"unknown","place_status":"unknown","word":p.word,"sense_id":p.sense_id,"evidence":db.approval_evidence(&p.sense_id)?}),
+            )
+        }
+        Some("edit-approved-at-snapshot") if args.len() == 7 && args[6] == "--approve" => {
+            let mut db = Store::open_guarded_existing(&args[1])?;
+            let revision =
+                db.edit_approved_at_snapshot(&args[2], args[3].parse()?, &args[4], &args[5])?;
+            Ok(
+                json!({"revision":revision,"sense_id":args[2],"semantic_status":"unknown","place_status":"unknown"}),
+            )
+        }
+        Some("revoke-approved-at-snapshot") if args.len() == 6 && args[5] == "--revoke" => {
+            let mut db = Store::open_guarded_existing(&args[1])?;
+            let revision = db.revoke_approved_at_snapshot(&args[2], args[3].parse()?, &args[4])?;
+            Ok(json!({"revision":revision,"sense_id":args[2],"approval_status":"revoked"}))
         }
         _ => Err("unsupported test-only fixture operation".into()),
     }
