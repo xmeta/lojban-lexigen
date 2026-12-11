@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "scope": "single-host Windows x86_64 public Rust core offline build/test observation; internal evidence only, not release or G0 acceptance",
+  "observed_at": "2026-12-07T13:16:21.5169208+09:00",
+  "source_main_commit": "e9778238bf806df22afa3917e4dac3e3b6f1caca",
+  "source_main_tree": "a20278d86d37963747964715403453eb5a52ca40",
+  "source": {
+    "count": 17,
+    "total_bytes": 202916,
+    "deterministic_archive_bytes": 204790,
+    "deterministic_archive_sha256": "acf43f26a421b9e342ca048605f2fd51805affa15065651a587d4c8af49ed35f",
+    "cargo_toml_sha256": "eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61",
+    "cargo_lock_sha256": "07be4169a10fbdd164830f199e17913786130b7800a7626ca08e9b5bc6c42dde",
+    "files": [
+      {
+        "path": "Cargo.lock",
+        "git_blob_sha1": "c1ddd32565162b2d52720429fbcf7e47bf6c24e2",
+        "sha256": "07be4169a10fbdd164830f199e17913786130b7800a7626ca08e9b5bc6c42dde",
+        "bytes": 11144,
+        "main_blob_verified": true
+      },
+      {
+        "path": "Cargo.toml",
+        "git_blob_sha1": "4bf15c62c23ea84860e426ceee0dcd840c8962bd",
+        "sha256": "eebe4900a43915fd6d9bc393d5e2549eea89928db54fc38b21e532c2da4dbc61",
+        "bytes": 230,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/context_search.rs",
+        "git_blob_sha1": "3e145b83168348f82fee7f66bfae9ed21fce074a",
+        "sha256": "c85f7f5648cc6dfb7d2aa3a43aa8dfab33e87ac54d91a7821673a4888f46d483",
+        "bytes": 4684,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/dev_retrieval.rs",
+        "git_blob_sha1": "5b29d0d411a75f2963538ad9b3de5a9954495169",
+        "sha256": "d4f362c0c3427c18da2c4c1c531f54d13fc0acf051995569ee85ce3a471a96b8",
+        "bytes": 5704,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/eval.rs",
+        "git_blob_sha1": "5856866f80cd4c84c9f6a96f38790dbd9a7ee85b",
+        "sha256": "aca6116a127948b78ea89b49c636e64e5a8ba7dfb10fb8a1df0019122bd94723",
+        "bytes": 20931,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/lib.rs",
+        "git_blob_sha1": "997901c939f240bafa87beb4c83c922bb8f4012f",
+        "sha256": "744d07b0ce61fedcb73bf932ff1d29aab4e3b0559a18939801cdbc1a50978b44",
+        "bytes": 202,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/main.rs",
+        "git_blob_sha1": "ccb712890825dc85cee9052e051d326dad41300d",
+        "sha256": "56b4ba887090a1dbd170e27d67382f9385bfcac2b97bfbd1ed55e227bf2b82e0",
+        "bytes": 13916,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/model_retrieval.rs",
+        "git_blob_sha1": "d6eceea2271bb82307130c70d90fafb59e600d47",
+        "sha256": "161ded6d9bf95c73649c84c0ec0489207283891e572cad3a46be68743ae7c0dd",
+        "bytes": 10394,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/morph.rs",
+        "git_blob_sha1": "decec385c4c86ccbc52792fda3e3d510ae2af99b",
+        "sha256": "81d2fdcfbb24d4ff518922a6c396813d86b9ffc21df2cd32fe812da26f6e3bc6",
+        "bytes": 17327,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/retrieval.rs",
+        "git_blob_sha1": "9c4a08ec955be49c1180dedea653dd4732aa762c",
+        "sha256": "8ac159085ce24c50ecac086da171c293717ad4f4b18b4516cd589ff5ca7b2e1e",
+        "bytes": 5634,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/semantic.rs",
+        "git_blob_sha1": "c5c5db7c7353decd4655d6c88eff9ebbf6486136",
+        "sha256": "fda3283c958a92c066f4e22fd25e76d0069e2dcca41229d0fc4c5e0cb190f52e",
+        "bytes": 25806,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/semantic_detail.rs",
+        "git_blob_sha1": "61969ec136326d7b2a4d7c464a9e52e6b62b2950",
+        "sha256": "07d0f51064104e295c087247f129acf863ae5a95a9f360f62d54603757723d8d",
+        "bytes": 5224,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/sqlite_vectors.rs",
+        "git_blob_sha1": "15ec026d25d63813d6f6b5b84f4bb193eef5d344",
+        "sha256": "8c05132bc1b4053dd204aa2ee66f03b78ad69158ab47d157d3036cb02c603c39",
+        "bytes": 9292,
+        "main_blob_verified": true
+      },
+      {
+        "path": "src/store.rs",
+        "git_blob_sha1": "30c27039c2b355726fb66e9bc4e9cd1e65d55d15",
+        "sha256": "da12afd6f1787939b396929c0efd426a5a75557e857ce8d7034eae33d7ef1270",
+        "bytes": 40813,
+        "main_blob_verified": true
+      },
+      {
+        "path": "tests/cli.rs",
+        "git_blob_sha1": "b83a80c3beb0953c73e5fc91db58cfb8b00df0c5",
+        "sha256": "23b80135b6791fbe7935f0dd4539a7a8dee0fbe412e31a2b2850dfa02913ecda",
+        "bytes": 13417,
+        "main_blob_verified": true
+      },
+      {
+        "path": "tests/product_public_fixture.rs",
+        "git_blob_sha1": "3714bfb3fdf7acb00ced939e935db3f4d8603e3f",
+        "sha256": "b930553ac541a9354b67ba5a673589ea5f7adfcafdf6b84d54f510d50141d7e0",
+        "bytes": 6424,
+        "main_blob_verified": true
+      },
+      {
+        "path": "tests/resident_lookup.rs",
+        "git_blob_sha1": "79d1003410cc28e5f5fd9aefde0007360bbabc02",
+        "sha256": "903dff620193ac49e5c2c87a7131c24444f28f33bb45a6876c414276e7560d92",
+        "bytes": 11774,
+        "main_blob_verified": true
+      }
+    ]
+  },
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "target": "x86_64-pc-windows-msvc",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "llvm": "23.1.5",
+    "cargo_build_jobs": 1,
+    "network_mode": "all Cargo commands used --offline; no dependency downloads",
+    "reproducible_link_flags": {
+      "RUSTFLAGS": "-C link-arg=/Brepro",
+      "SOURCE_DATE_EPOCH": "0"
+    }
+  },
+  "commands": [
+    {
+      "command": "cargo test --locked --offline --jobs 1",
+      "exit_code": 0,
+      "compile_profile_seconds": 98,
+      "tests": {
+        "unit": 21,
+        "cli": 2,
+        "public_fixture": 15,
+        "resident_lookup": 4,
+        "total": 42,
+        "failed": 0
+      }
+    },
+    {
+      "command": "cargo clippy --locked --offline --all-targets --jobs 1 -- -D warnings",
+      "exit_code": 0,
+      "elapsed_seconds": 15.52
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1",
+      "exit_code": 0,
+      "release_profile_seconds": 103
+    },
+    {
+      "command": "cargo test --release --locked --offline --jobs 1",
+      "exit_code": 0,
+      "compile_profile_seconds": 60,
+      "tests": {
+        "unit": 21,
+        "cli": 2,
+        "public_fixture": 15,
+        "resident_lookup": 4,
+        "total": 42,
+        "failed": 0
+      }
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1 (default linker flags; independent target-rebuild)",
+      "exit_code": 0,
+      "release_profile_seconds": 124,
+      "binary_bytes": 3225600,
+      "binary_sha256": "2f7c30b451fb25f854e2d6e1a2c0aa449647fb3ae580c4def771c03ec71b5f0b"
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1 (RUSTFLAGS='-C link-arg=/Brepro', SOURCE_DATE_EPOCH=0; target-repro-a)",
+      "exit_code": 0,
+      "release_profile_seconds": 114,
+      "binary_bytes": 3225600,
+      "binary_sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a"
+    },
+    {
+      "command": "cargo build --release --locked --offline --jobs 1 (RUSTFLAGS='-C link-arg=/Brepro', SOURCE_DATE_EPOCH=0; target-repro-b)",
+      "exit_code": 0,
+      "release_profile_seconds": 91,
+      "binary_bytes": 3225600,
+      "binary_sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a"
+    },
+    {
+      "command": "cargo test --release --locked --offline --jobs 1 (RUSTFLAGS='-C link-arg=/Brepro', SOURCE_DATE_EPOCH=0; target-repro-a)",
+      "exit_code": 0,
+      "compile_profile_seconds": 63,
+      "tests": {
+        "unit": 21,
+        "cli": 2,
+        "public_fixture": 15,
+        "resident_lookup": 4,
+        "total": 42,
+        "failed": 0
+      },
+      "binary_sha256_after_test": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a"
+    }
+  ],
+  "binary": {
+    "path": "target-repro-a/release/lexigen.exe",
+    "bytes": 3225600,
+    "sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a",
+    "distribution_authorized": false
+  },
+  "additional_observation": {
+    "command": "cargo metadata --locked --offline --format-version 1",
+    "exit_code": 101,
+    "error": "failed to download bumpalo v3.20.4; attempting to make an HTTP request, but --offline was specified",
+    "interpretation": "all-lock metadata enumeration remains incomplete; host Windows build/test graph succeeded without fetching this package"
+  },
+  "limitations": {
+    "actual_dictionary_used": false,
+    "actual_model_or_tokenizer_used": false,
+    "private_rust_assets_used": false,
+    "real_japanese_product_e2e": false,
+    "model_inference": false,
+    "formal_performance_benchmark": false,
+    "linux_build_or_install": false,
+    "bit_reproducibility_compared_across_independent_builds": true,
+    "full_dependency_closure_verified": false,
+    "native_link_sbom_verified": false,
+    "third_party_notice_audit_verified": false,
+    "project_license_owner_approved": false,
+    "formal_g0_accepted": false,
+    "formal_quality_evaluation": false,
+    "test144_accessed": false,
+    "release_authorized": false,
+    "cross_host_bit_reproducibility_verified": false
+  },
+  "acceptance": {
+    "gold_set_count": 0,
+    "freeze": false,
+    "freeze_allowed": false,
+    "formal_gate": false,
+    "formal_g0_accepted": false,
+    "g0_gates": "all blocked"
+  },
+  "reproducibility": {
+    "same_host_bit_identical": true,
+    "independent_target_directories": true,
+    "cross_host_verified": false,
+    "flags": {
+      "RUSTFLAGS": "-C link-arg=/Brepro",
+      "SOURCE_DATE_EPOCH": "0"
+    },
+    "default_linker_builds": [
+      {
+        "target_directory": "target",
+        "bytes": 3225600,
+        "sha256": "48c71bf21941bb955fa6b4b4381fe9ef41e61ddd5cfcc3aa7bfd91b7a9b043e4"
+      },
+      {
+        "target_directory": "target-rebuild",
+        "bytes": 3225600,
+        "sha256": "2f7c30b451fb25f854e2d6e1a2c0aa449647fb3ae580c4def771c03ec71b5f0b"
+      }
+    ],
+    "default_binary_diff": {
+      "differing_bytes": 24,
+      "ranges": [
+        [
+          248,
+          249
+        ],
+        [
+          2821172,
+          2821173
+        ],
+        [
+          2821200,
+          2821201
+        ],
+        [
+          2821228,
+          2821229
+        ],
+        [
+          2822348,
+          2822363
+        ]
+      ],
+      "interpretation": "MSVC PE COFF/debug timestamps and PDB GUID"
+    },
+    "deterministic_builds": [
+      {
+        "target_directory": "target-repro-a",
+        "bytes": 3225600,
+        "sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a",
+        "elapsed_seconds": 114
+      },
+      {
+        "target_directory": "target-repro-b",
+        "bytes": 3225600,
+        "sha256": "62bb983087590f0870b34ed80a621c71904680ac17a6b0da56f56d3a42a7736a",
+        "elapsed_seconds": 91
+      }
+    ],
+    "release_test": {
+      "target_directory": "target-repro-a",
+      "tests": 42,
+      "failed": 0,
+      "elapsed_test_seconds": 10.69
+    },
+    "scope": "same Windows 11 host, same rustc/cargo/LLVM, same exact source path and cached dependencies; does not establish cross-host or Linux reproducibility"
+  }
+}
