@@ -6,9 +6,10 @@
 日本語1語を入力すると、オフラインのローカルCLI 1回で「既存語（出典付き）／検証済み形態の lujvo 候補／保留」のいずれかが、軸別の検証状態付きで返る。承認語は完全一致で再検索できる。
 
 ## 直近ゴール（次の2〜3 PR 単位）
-1. **#138 を main に入れる。** 凍結 source capsule（161ファイル）を無改変に保つ隔離実装（`experiments/concept`）で CI 全成功、metasquare-jp の最新 HEAD 査読を得る。
-2. **#139 の原子的 snapshot 保護を同じ pin 方針で完成させ、#137/#136 と衝突を調停する。** 凍結ファイルは変更しない。
-3. **製品統合の道筋を ADR 化する。** capsule を版管理した新しい live closure に concept を統合する案と、隔離継続案を比較する（G4/#69）。
+状況は 2026-12-12 時点（#138 は main に統合済み、#142 で ADR 0006 を採択）。
+1. **ADR 0006 の移行ステップ2を実装する。** FREEZE_REF、凍結 workflow、live workflow、live closure v2、ガード、ステップ分類表、CODEOWNERS とレビューテンプレートを、src 変更なしの1 PRで入れる。
+2. **#139 の原子的 snapshot 保護を上記の上に載せ替える。** #137/#136 との衝突を調停する。
+3. **concept（experiments/concept）を製品CLIに統合する。** live ジョブの下で行う。
 
 ## 完了判定
 - 各PR: 最新HEADで CI 全成功、metasquare-jp の独立査読、受入証拠の紐付け。
