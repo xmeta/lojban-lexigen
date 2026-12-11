@@ -10,6 +10,11 @@ the guard regenerates it and fails on any difference.
 
 156 live, 29 frozen-only, 185 in the original.
 
+Other workflows: `g0-policy-v2.yml` is frozen as a whole (`frozen-policy.yml`): 6 of its steps failed under the
+same perturbation (source Git blob / ledger source pin mismatch on Cargo.toml); it is not split. `g0-manifest-census.yml`
+had no failing step and is path-filtered to frozen files; it stays as it is. Frozen-only steps are not re-run on
+PR heads that change only src/Cargo; the live closure and the live steps are what gate those PRs.
+
 | # | class | first line of the step |
 |--:|:--|:--|
 | 0 | live | `- uses: actions/checkout@v4 ` |

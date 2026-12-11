@@ -59,6 +59,7 @@ class Base(unittest.TestCase):
         self.repo = Path(self.tmp.name)
         git(self.repo, "init", "-q", "-b", "main")
         write(self.repo, ".github/workflows/rust.yml", WORKFLOW)
+        write(self.repo, ".github/workflows/g0-policy-v2.yml", WORKFLOW.replace("Example", "policy"))
         write(self.repo, "docs/evidence/a.json", '{"a":1}\n')
         write(self.repo, "docs/evidence/product-managed-source-capsule-v1-20261207.json", '{"capsule":1}\n')
         write(self.repo, "tools/native_product_q_source.sha256", "00  src/lib.rs\n")
@@ -77,6 +78,7 @@ class Base(unittest.TestCase):
         self.assertEqual(rc, 0, out)
         # the originals are retired in the migration commit
         (self.repo / ".github/workflows/rust.yml").unlink()
+        (self.repo / ".github/workflows/g0-policy-v2.yml").unlink()
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-q", "-m", "mechanism")
         rc, out = tool(self.repo, "verify_live_closure.py", "--update")
@@ -155,19 +157,51 @@ class GuardTests(Base):
         self.assertIn("verify_live_closure.py", live)
         self.assertIn("  live:\n", live)
 
-    def test_live_workflow_edit_fails(self):
+    def test_live_workflow_may_gain_a_step(self):
         p = self.repo / ".github/workflows/live.yml"
-        p.write_bytes(p.read_bytes().replace(b"echo historical", b"echo weakened"))
+        p.write_bytes(p.read_bytes() + b"      - run: echo new live step\n")
+        self.commit()
+        self.assertEqual(self.guard()[0], 0)
+
+    def test_live_workflow_without_closure_step_fails(self):
+        p = self.repo / ".github/workflows/live.yml"
+        p.write_bytes(p.read_bytes().replace(b"verify_live_closure.py", b"true"))
         self.commit()
         rc, out = self.guard()
         self.assertEqual(rc, 1)
-        self.assertIn("live.yml", out)
+        self.assertIn("closure step", out)
 
-    def test_live_workflow_with_step_removed_fails(self):
+    def test_live_workflow_with_frozen_only_step_fails(self):
         p = self.repo / ".github/workflows/live.yml"
-        p.write_bytes(p.read_bytes().replace(b"      - run: echo historical\n", b""))
+        p.write_bytes(p.read_bytes() + b"      - run: echo pin-bound\n")
+        self.commit()
+        rc, out = self.guard()
+        self.assertEqual(rc, 1)
+        self.assertIn("frozen-only step", out)
+
+    def test_live_workflow_with_continue_on_error_fails(self):
+        p = self.repo / ".github/workflows/live.yml"
+        p.write_bytes(p.read_bytes().replace(b"      - run: echo historical", b"      - continue-on-error: true\n        run: echo historical"))
         self.commit()
         self.assertEqual(self.guard()[0], 1)
+
+    def test_reanchoring_freeze_ref_against_base_fails(self):
+        base = head(self.repo)
+        write(self.repo, "docs/evidence/a.json", '{"a":2}\n')
+        self.commit("tamper")
+        tampered = head(self.repo)
+        (self.repo / fl.MANIFEST).unlink()
+        self.commit("drop manifest")
+        steps = self.repo / "steps.json"
+        steps.write_text("[2]")
+        rc, out = tool(self.repo, "frozen_lineage.py", "generate", "--freeze-ref", head(self.repo), "--frozen-only-steps", str(steps))
+        steps.unlink()
+        self.assertEqual(rc, 0, out)
+        self.commit("re-anchor")
+        self.assertEqual(self.guard()[0], 0)
+        rc, out = tool(self.repo, "frozen_lineage.py", "guard", "--base", base)
+        self.assertEqual(rc, 1)
+        self.assertIn("re-anchoring", out)
 
     def test_coverage_table_edit_fails(self):
         p = self.repo / "docs/FROZEN_LIVE_COVERAGE.md"

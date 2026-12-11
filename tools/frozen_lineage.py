@@ -28,6 +28,8 @@ EVIDENCE_PREFIX = "docs/evidence/"
 # frozen workflow file -> original workflow path at FREEZE_REF
 FROZEN_WORKFLOWS = {
     ".github/workflows/frozen-rust.yml": ".github/workflows/rust.yml",
+    # whole workflow frozen: 6 of its steps hash src/Cargo.toml (canary runs 48857328227, 48858284323)
+    ".github/workflows/frozen-policy.yml": ".github/workflows/g0-policy-v2.yml",
 }
 LIVE_WORKFLOW = ".github/workflows/live.yml"
 COVERAGE_DOC = "docs/FROZEN_LIVE_COVERAGE.md"
@@ -164,6 +166,11 @@ def coverage_doc(original, frozen_only, freeze_ref):
         "",
         f"{len(steps) - len(drop)} live, {len(drop)} frozen-only, {len(steps)} in the original.",
         "",
+        "Other workflows: `g0-policy-v2.yml` is frozen as a whole (`frozen-policy.yml`): 6 of its steps failed under the",
+        "same perturbation (source Git blob / ledger source pin mismatch on Cargo.toml); it is not split. `g0-manifest-census.yml`",
+        "had no failing step and is path-filtered to frozen files; it stays as it is. Frozen-only steps are not re-run on",
+        "PR heads that change only src/Cargo; the live closure and the live steps are what gate those PRs.",
+        "",
         "| # | class | first line of the step |",
         "|--:|:--|:--|",
     ]
@@ -228,7 +235,7 @@ def current_freeze_ref(repo):
     return json.loads(raw)["freeze_ref"], raw
 
 
-def guard(repo):
+def guard(repo, base=None):
     problems = []
     try:
         freeze_ref, committed = current_freeze_ref(repo)
@@ -246,6 +253,11 @@ def guard(repo):
                 problems.append(f"frozen file deleted: {row['path']}")
             elif got != row["git_blob"]:
                 problems.append(f"frozen file modified: {row['path']}")
+        problems += check_live(repo, freeze_ref, doc["frozen_only_steps"])
+        if base:
+            old = run_git(repo, "show", f"{base}:{MANIFEST}", check=False)
+            if old.returncode == 0 and old.stdout != committed:
+                problems.append("manifest differs from the PR base: re-anchoring FREEZE_REF needs an owner-reviewed ADR change")
         for path, want in sorted(derived(repo, freeze_ref, doc["frozen_only_steps"]).items()):
             have = read_head_blob(repo, path)
             if have is None:
@@ -265,7 +277,6 @@ def needed(repo, base):
 def derived(repo, freeze_ref, frozen_only):
     out = {w: transform(show(repo, freeze_ref, o), freeze_ref) for w, o in FROZEN_WORKFLOWS.items()}
     original = show(repo, freeze_ref, ORIGINAL_RUST)
-    out[LIVE_WORKFLOW] = build_live(original, frozen_only)
     out[COVERAGE_DOC] = coverage_doc(original, frozen_only, freeze_ref)
     return out
 
@@ -273,6 +284,33 @@ def derived(repo, freeze_ref, frozen_only):
 def write_derived(repo, freeze_ref, frozen_only):
     for path, raw in derived(repo, freeze_ref, frozen_only).items():
         (repo / path).write_bytes(raw)
+    original = show(repo, freeze_ref, ORIGINAL_RUST)
+    (repo / LIVE_WORKFLOW).write_bytes(build_live(original, frozen_only))
+
+
+def check_live(repo, freeze_ref, frozen_only):
+    """live.yml may evolve (new live steps, re-pins) but must keep the closure step,
+    the pull_request trigger, the job id `live`, and must not contain a frozen-only step."""
+    problems = []
+    raw = read_head_blob(repo, LIVE_WORKFLOW)
+    if raw is None:
+        return [f"live workflow missing: {LIVE_WORKFLOW}"]
+    text = raw.decode("utf8").replace("\r\n", "\n")
+    if CLOSURE_STEP not in text:
+        problems.append("live.yml lost the live closure step")
+    if "\n  pull_request:" not in text or "\n  live:\n" not in text:
+        problems.append("live.yml must keep the pull_request trigger and job id live")
+    if "continue-on-error" in text or "\n    if:" in text:
+        problems.append("live.yml must not use continue-on-error or a job-level if")
+    try:
+        _, steps = split_steps(text)
+    except Failure as error:
+        return problems + [str(error)]
+    have = {sha256(b.encode("utf8")) for b in steps}
+    for row in frozen_only:
+        if row["sha256"] in have:
+            problems.append(f"live.yml contains frozen-only step {row['index']}")
+    return problems
 
 
 def cmd_generate(args):
@@ -285,7 +323,7 @@ def cmd_generate(args):
 
 
 def cmd_guard(args):
-    problems = guard(Path(args.repo))
+    problems = guard(Path(args.repo), args.base)
     for p in problems:
         print(f"GUARD FAIL: {p}")
     if not problems:
@@ -312,7 +350,9 @@ def main(argv=None):
     g.add_argument("--freeze-ref", required=True)
     g.add_argument("--frozen-only-steps", required=True, help="JSON list of step indices")
     g.set_defaults(fn=cmd_generate)
-    sub.add_parser("guard").set_defaults(fn=cmd_guard)
+    gd = sub.add_parser("guard")
+    gd.add_argument("--base", default=None, help="PR base commit; the manifest must equal the base's")
+    gd.set_defaults(fn=cmd_guard)
     n = sub.add_parser("needed")
     n.add_argument("--base", required=True)
     n.set_defaults(fn=cmd_needed)
