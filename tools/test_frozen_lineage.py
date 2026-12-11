@@ -185,6 +185,35 @@ class GuardTests(Base):
         self.commit()
         self.assertEqual(self.guard()[0], 1)
 
+    def _live_edit(self, old, new):
+        p = self.repo / ".github/workflows/live.yml"
+        raw = p.read_bytes()
+        self.assertIn(old, raw)
+        p.write_bytes(raw.replace(old, new, 1))
+        self.commit()
+        return self.guard()
+
+    def test_live_step_level_if_fails(self):
+        rc, out = self._live_edit(b"      - run: echo historical", b"      - if: false\n        run: echo historical")
+        self.assertEqual(rc, 1)
+
+    def test_live_quoted_if_fails(self):
+        rc, out = self._live_edit(b"    runs-on: ubuntu-latest", b"    'if': false\n    runs-on: ubuntu-latest")
+        self.assertEqual(rc, 1)
+
+    def test_live_trigger_filter_fails(self):
+        rc, out = self._live_edit(b"  pull_request:\n", b"  pull_request:\n    paths: ['x']\n")
+        self.assertEqual(rc, 1)
+        self.assertIn("filters", out)
+
+    def test_frozen_only_step_with_whitespace_or_comment_change_fails(self):
+        p = self.repo / ".github/workflows/live.yml"
+        p.write_bytes(p.read_bytes() + b"      - run: echo pin-bound   # sneaky\n")
+        self.commit()
+        rc, out = self.guard()
+        self.assertEqual(rc, 1)
+        self.assertIn("frozen-only step", out)
+
     def test_reanchoring_freeze_ref_against_base_fails(self):
         base = head(self.repo)
         write(self.repo, "docs/evidence/a.json", '{"a":2}\n')
