@@ -1,0 +1,10 @@
+# ADR 0006: the frozen evidence set, the frozen/live workflows and the guard are review-only.
+/docs/evidence/ @xmeta
+/tools/native_product_q_source.sha256 @xmeta
+/tools/frozen_lineage.py @xmeta
+/tools/verify_live_closure.py @xmeta
+/tools/test_frozen_lineage.py @xmeta
+/.github/workflows/ @xmeta
+/.github/CODEOWNERS @xmeta
+/docs/adr/ @xmeta
+/docs/FROZEN_LIVE_COVERAGE.md @xmeta
