@@ -1,0 +1,21 @@
+name: Rust lexical review candidate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  review-gate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency-free synthetic review decision tests
+        shell: bash
+        run: |
+          rustc --version
+          rustc --edition=2021 -D warnings --test experiments/rust-lexical-review/review_gate_cli.rs -o review_gate_test.exe
+          ./review_gate_test.exe

@@ -95,6 +95,43 @@ fn execute(args: &[String]) -> Result<Value, Error> {
                       "candidates":choices,"approval_status":"unapproved"}),
             )
         }
+        // Explicitly separate from the historical no-hit-only command.
+        // The reviewed session must have validated a complete lexical census
+        // and explicit nonexact dismissal before calling this test-only arm.
+        Some("compose-reviewed-multi") if (8..=12).contains(&args.len()) => {
+            let db = Store::open(&args[1])?;
+            let reviewed: Vec<Row> = serde_json::from_str(&args[5])?;
+            if reviewed.len() > 20 {
+                return Err("reviewed census exceeds limit".into());
+            }
+            let mut seen = std::collections::BTreeSet::new();
+            for row in &reviewed {
+                if !seen.insert((&row.source_id, &row.sense_id))
+                    || row.word == args[4]
+                    || row.gloss == args[4]
+                    || db.row_by_key(&row.source_id, &row.sense_id)?.as_ref() != Some(row)
+                {
+                    return Err("invalid reviewed row".into());
+                }
+            }
+            // Independently detect hits outside the old top-20 boundary.
+            // All native lexical matches must be among the reviewed rows.
+            let existing = db.search(&args[4], 21)?;
+            if existing.len() > 20 || existing.iter().any(|r| !reviewed.contains(r)) {
+                return Err("incomplete native lexical review".into());
+            }
+            let roots = args[6..].iter().map(String::as_str).collect::<Vec<_>>();
+            let mut choices = Vec::new();
+            for candidate in lex.generate_multi(&roots)? {
+                if !db.exact_word_exists(&candidate.word)? {
+                    choices.push(candidate);
+                }
+            }
+            Ok(
+                json!({"outcome":if choices.is_empty() {"abstain"} else {"proposed"},
+                      "candidates":choices,"approval_status":"unapproved"}),
+            )
+        }
         Some("decompose-multi") if args.len() == 4 => {
             let choices = lex.decompose_multi(&args[3])?;
             Ok(
