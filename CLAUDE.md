@@ -13,7 +13,7 @@
 日本語の語・句を入力すると、オフラインのローカルCLI 1回で「出典付き既存語／検証済み形態の lujvo 候補／保留」のいずれかが、形態・構文・意味・項構造・承認の軸別状態付きで返る。承認語は完全一致で再検索できる。
 
 ## 不変条件
-- ADR 0006 移行ステップ2の統合前は、凍結 capsule（docs/evidence/product-managed-source-capsule-v1-20261207.json）、tools/native_product_q_source.sha256、tools 内の埋め込みハッシュおよび rust.yml が固定する src/・Cargo.*・tools/ を変更せず、必要なら experiments/ に隔離する（先例: #135、#138）。統合後は docs/adr/0006 に従う: 凍結証拠集合（FREEZE_REF 時点の docs/evidence/ 配下、tools/native_product_q_source.sha256、frozen-lineage-v1.json、frozen-lineage.yml）を変更・削除しない。src/Cargo.*/live 対象 tools の変更は同一 PR で live closure v2 を更新し live 全ステップを通す。native_product_build.py と product_native_decision_replay.py の編集は系譜変更として扱う。固定証拠の無断 repin、テスト緩和はしない。
+- ADR 0006 移行ステップ2の統合前は、凍結 capsule（docs/evidence/product-managed-source-capsule-v1-20261207.json）、tools/native_product_q_source.sha256、tools 内の埋め込みハッシュおよび rust.yml が固定する src/・Cargo.*・tools/ を変更せず、必要なら experiments/ に隔離する（先例: #135、#138）。統合後は docs/adr/0006 に従う: 凍結証拠集合（FREEZE_REF 時点の docs/evidence/ 配下、tools/native_product_q_source.sha256、frozen-lineage-v1.json、frozen-*.yml（#144 での実名は frozen-rust.yml と frozen-policy.yml））を変更・削除しない。src/Cargo.*/live 対象 tools の変更は同一 PR で live closure v2 を更新し live 全ステップを通す。native_product_build.py と product_native_decision_replay.py の編集は系譜変更として扱う。固定証拠の無断 repin、テスト緩和はしない。
 - 未実施の測定・CI・査読を成功と書かない。目標値は実測値ではない。
 - 権利未確認の辞書・モデル・個人入力を公開リポジトリに入れない。
 - LLM 入力は不信データとして扱い、自動承認・外部送信をしない。
