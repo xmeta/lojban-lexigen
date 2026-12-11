@@ -21,15 +21,15 @@ BASE='5be864bb79df73789e7846c09f62c2f1ff1af990'
 MANIFEST='docs/evidence/product-managed-source-capsule-v1-20261207.json'
 MANIFEST_PIN=('25ba72e431d3038472320ebc4a20f5df4be2778c','56fa669dd2c793a773057e656e7490c24dc46b9e1e1e2e072c4c6cb2fb611b71')
 ENTRY='tools/run_product_synthetic_operation_boundary_v7.py'
-ENTRY_PIN=('4e5216949e2963766faf9def3befa5bf054b3703','bd867ddb6c2858a39087d6b944d6957d38f2f179be05d167568ee5d3ac15c358')
+ENTRY_PIN=('609dcca73509fd4cc89993a2976d67ec900749d9','90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9')
 G0='tools/product_g0_input_preflight_v3.py'
 G0_PIN=('0b22def3eac674657c5176d8bc7fce531314d038','8fa11bcef31b0e3072e1e9bb0ee4ae1e701964953118b1926b5076837ee63bab')
 AUTH='tools/product_external_operation_authorization_intake_v1.py'
-AUTH_PIN=('68e0120f5c11aa33cfb6f44e494247c2ace5a21a','2558b1c8fc577be668eabf34bf5d35484613d5b0cbfbace4449338a66c37ac35')
+AUTH_PIN=('6e93b22c035622e901f8198b7f506e8e667b5abd','2038059eca7d1aa2b3aba1e5724e7081403f2abc624f60ccde05c7d2f5aa4070')
 ASSET='tools/product_g0_asset_intake_v1.py'
 ASSET_PIN=('4db826258cff434dda0684f1eabd7d05193d98e1','dfc2208e4cb492bcadd563c91298926353a5696f29cfe3c7ed2114fdaff9c8b1')
 PREPARE='tools/product_external_request_prepare_v1.py'
-PREPARE_PIN=('3200476e936c331392b2e61511e07b2c4ccad1ea','fc06228c37d283c6fda7fb5c4d6658c9dabfedb58c32c7effee00e84fe64dfd1')
+PREPARE_PIN=('6aad36e6a8fcc93c435848012c36a6ece20d380a','4368b3a1c6622aa3cd66164f1498b999d40d6b5e8fab915d549a129b150734fa')
 SCOPE='fixed public synthetic source-only execution capsule; no distribution authority'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,
  user_identity_authenticated=False,external_authorization_authenticated=False,

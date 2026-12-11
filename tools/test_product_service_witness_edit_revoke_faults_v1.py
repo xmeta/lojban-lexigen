@@ -7,7 +7,7 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 HELPER=ROOT/'tools/test_product_synthetic_service_witness_v2.py'
-PIN=('998602c2dc44beb24a66a2bcf8884b699fbf3c74','2803dd3b39dbca6b3c0643e153567f2b424b837d15cc7b1d5b9bde044a39cd2f')
+PIN=('e0999876a7fb1f4dead923b491701f8f86e7c975','e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d')
 raw=HELPER.read_bytes()
 assert (hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),hashlib.sha256(raw).hexdigest())==PIN
 T=types.ModuleType('_fixed_service_witness_test');T.__file__=str(HELPER)

@@ -17,7 +17,7 @@ NAME='tools/product_onnx_operation_diagnostic_v1.py'
 WHEEL='tools/product_wheel_claim_subject_v1.py'
 GRAPH='tools/g0_onnx_candidate_declared_graph_v1.py'
 PINS={
- WHEEL:('dd4dfeb5e02ec6b01fd691bb9562a31d4369206d','707c0521581c1fe306bca34daa56683cc44132bae8213d8af24d32634bf977da'),
+ WHEEL:('840195de73334cf67d25776ec5fa02692a1c3142','7cfd9dc0208fa45a21817058bf740d2223b314892ccf629bff14625b7e165d1b'),
  GRAPH:('11a52db8f026a74bfcd12d940f626c58fbbf009a','266f5edea1d003fa3bf08e94b0f6943c6c7752b3f7bf66a8e5b22544d44a440b')}
 SCOPE='operation-bound unselected ONNX candidate diagnostic v1; denied'
 LIMIT=2**20

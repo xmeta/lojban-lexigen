@@ -1,7 +1,7 @@
 # v0.1 実装実績 A〜Z（#2〜#9）
 状態: 部分実装。全Issueは未完了。固定評価や専門家による意味評価を実施したとは主張しない。
 
-[スライスZ](SLICE_Z.md): `concept DB GISMU RAFSI QUERY [ROOT...]` を追加。読み取り専用の1要求で、既存語優先（CJKは連続部分一致、1文字一致は非候補）→辞書衝突除外→固定gismu/rafsiによる決定論的生成と一意逆分解→既存語の語義・出典または候補の項/例文未検証草案を返す。基礎形態・取込snapshot・ローカル承認・生成候補の層、および形態/逆分解/構文/意味/項/承認の軸別状態を同時に出力。実固定辞書15,685語義で走る→bajra、イケメン melbi nanmu→6候補、承認→local_approved再検索・履歴を確認。全46テスト/fmt/clippy成功。正式評価・独立査読・CI・性能受入・配布は未達。
+[スライスZ](SLICE_Z.md): `experiments/concept`（独立 crate、実行ファイル `concept DB GISMU RAFSI QUERY [ROOT...]`）を追加。読み取り専用の1要求で、既存語優先（CJKは連続部分一致、1文字一致は非候補）→辞書衝突除外→固定gismu/rafsiによる決定論的生成と一意逆分解→既存語の語義・出典または候補の項/例文未検証草案を返す。基礎形態・取込snapshot・ローカル承認・生成候補の層、および形態/逆分解/構文/意味/項/承認の軸別状態を同時に出力。実固定辞書15,685語義で走る→bajra、イケメン melbi nanmu→6候補、承認→local_approved再検索・履歴を確認。全46テスト/fmt/clippy成功。正式評価・独立査読・CI・性能受入・配布は未達。
 
 [スライスY](SLICE_Y.md): 明示importだけが新規DBを作成するよう製品CLIのopen modeを分離。読取は既存version 1のreadonly、承認/編集/取消は既存DBのREAD_WRITE no-CREATE、評価検証はevaluation-readonly。missing path全コマンドmatrixとschema0 readonly byte-preservationを公開CIで回帰。実辞書/実Q/実モデル/権利/正式品質/性能/配布未達。
 

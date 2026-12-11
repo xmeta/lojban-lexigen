@@ -21,9 +21,9 @@ import product_native_user_lifecycle as legacy
 ROOT=x.ROOT;w=x.w;raw=x.raw;b=x.b;o=x.o;u=x.u;require=x.require;equal=x.equal
 BASE=ROOT/".local-user-query-lifecycle"
 SCOPE="current-Q general user query bounded lifecycle v1; unpublished snapshot"
-ADOPTION_FIXED={"product_user_query_adoption.py":"fbf08f012b4e4fbd7f3d5bf9f88533a39d74f54e3e0391290b2888369f699ad7",
+ADOPTION_FIXED={"product_user_query_adoption.py":"1f1f8789f6bf8adde803b310d44b40f1b9662b265c8e7a32cc7f5c71559d1d01",
     "product_user_query_adoption.sh":"be67b565fd4eff73edc90f1297906b2f2a16c62672eda6457bfcbe63381d63c6"}
-LEGACY_FIXED="bbc7eca4e24f53f1982b004f3e70116564d2a982074f7622fed01dc1691e1bd4"
+LEGACY_FIXED="21275818c90b9d1a67149060ab0380c92d9d0fd49c81323f64d0e6aaa8969d1f"
 FLAGS=dict(x.FLAGS)
 STAGES=legacy.STAGES
 EXTRA={"adoption_packet_sha256","adoption_approval_sha256","adoption_evidence_sha256"}

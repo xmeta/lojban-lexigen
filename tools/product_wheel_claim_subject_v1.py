@@ -20,7 +20,7 @@ NAME='tools/product_wheel_claim_subject_v1.py'
 COMPLETE='tools/product_complete_external_request_v1.py'
 LEDGER='tools/g0_model_runtime_rights_receipt.py'
 PINS={
- COMPLETE:('1da3a7bb91908609cb48be2845bdaf4f1d8fded7','d922b7da73f1c20584d3a13a8b131d396908535665c4b745cea85905552fc433'),
+ COMPLETE:('651efdf6f34755111bb1db7937638b3539dfdf2e','77a01b3e3290aa5a230509d62f1167eb7abcd568f0a50961e80a2849827d718a'),
  LEDGER:('2a081e971ef58e4fdac055461c4d6659e152be65','efdaaafb80a92b9706ed0222c32484983a16927237565987e0f103cec7f741f7')}
 SCOPE='wheel-specific prospective external operation subject v1; denied'
 DOMAIN='org.lojban-lexigen.wheel-claim-operation.v1'

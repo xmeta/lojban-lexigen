@@ -17,7 +17,7 @@ from unittest.mock import patch
 ENTRY=Path(__file__).with_name('run_product_synthetic_operation_boundary_v7.py')
 M=types.ModuleType('_operation_v7_test');M.__file__=str(ENTRY)
 raw=ENTRY.read_bytes()
-if hashlib.sha256(raw).hexdigest()!='bd867ddb6c2858a39087d6b944d6957d38f2f179be05d167568ee5d3ac15c358':
+if hashlib.sha256(raw).hexdigest()!='90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9':
     raise ValueError('test entry source pin')
 exec(compile(raw,str(ENTRY),'exec',dont_inherit=True),M.__dict__)
 QUERY='美しい男性'

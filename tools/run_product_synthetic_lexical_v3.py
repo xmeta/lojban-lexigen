@@ -20,7 +20,7 @@ import types
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-PRIOR=('ac51e97b7f542f122dc32969b3d9a5db27f36a50','10880be73f162bc3ab90f9d059e41ca0a532e33ef04cd64c410a19af84ad420b')
+PRIOR=('89519f278eba2377cae9abbe3f4fe27c4d061f7b','dcaf4ffdeb77ccfafb5a28c6dccfa7b9702144fb7d1ff221d54571727c4269ae')
 LEX=('4ad14b2fd2b83168fcbbb092e794a6d8bb4a0bee','486caaea114a73e67fec67accc5a9a62f115085c7107f94c9c3168fefd179799')
 MORPH=('decec385c4c86ccbc52792fda3e3d510ae2af99b','81d2fdcfbb24d4ff518922a6c396813d86b9ffc21df2cd32fe812da26f6e3bc6')
 TEST=('66c2bfff96d02f59cdc24daebb3e787c3aea161b','68131e43836d5144d62083b2659f47614411d92adb28b629b4d8db56152f2a50')

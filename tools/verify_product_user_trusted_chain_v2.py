@@ -26,8 +26,8 @@ SCOPE="accepted v2 historical chain and external approval consistency; nonoperat
 ROOT=chain.ROOT
 EXTERNAL={"policy","context","subject","result"}
 MAX_BUNDLE=12*2**20
-FIXED={"verify_product_user_chain_v2.py":"0511c82e534ee2750962702a2ae49c9fd817733c9fad757c363a454fe761d89c",
-       "preflight_approval_trust_v2.py":"e7b7aa2bc8a13c2d6e417b122bfb72098ee18099c88ef32e28932f06ef1e4e20"}
+FIXED={"verify_product_user_chain_v2.py":"6e84f0ed0ba2c8df7e95bcda2bf947aad81763db16501b11e89934c026c3b98e",
+       "preflight_approval_trust_v2.py":"ef03ef5ce23d5d190e7320365797da375e62a92b94c7cabc385ef742e4ce0e96"}
 FALSE_FLAGS=("operational","mutation_authorized","user_identity_authenticated",
     "signature_cryptographically_verified","trust_anchor_authenticated","independent_pin_origin_verified",
     "synthetic_origin_excluded","wall_clock_authenticated","revocation_live_verified","nonce_consumed",

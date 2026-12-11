@@ -18,8 +18,8 @@ import types
 ROOT = Path(__file__).absolute().parents[1]
 NAME = 'product_synthetic_operation_witness_v1.py'
 ENTRY = 'run_product_synthetic_operation_boundary_v5.py'
-ENTRY_PIN = ('e1f451a9dfe9a7fc42710020fd717e7fcb8c0c8d',
-             '06c40ef92645f7a295ed7ad99941526ed77d2a2e3bc559ebd7926a5a4238c9ec')
+ENTRY_PIN = ('f43ff4e52df034b720af6481320001fc8e875cfb',
+             'ad0ee4652427c8350e56ef22af7f8804ece0f677e74b9ee598f83f1ef91e5f1d')
 SCOPE = 'v5 synthetic operation evidence recomputation v1; no authority'
 LIMIT = 262144
 FIELDS = {'scope','receipt','stage','packet','approval','review','history','current',

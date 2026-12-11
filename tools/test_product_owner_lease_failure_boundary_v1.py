@@ -7,8 +7,8 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 PINS={
- 'tools/product_synthetic_owner_scoped_lease_v1.py':('113e45e134ab7df3190ec8b5139280532f82c968','6863a67c4968de3e1fa89dbb2488c5591c782940421490e0a73f8be8c8be089d'),
- 'tools/test_product_synthetic_service_witness_v2.py':('998602c2dc44beb24a66a2bcf8884b699fbf3c74','2803dd3b39dbca6b3c0643e153567f2b424b837d15cc7b1d5b9bde044a39cd2f')}
+ 'tools/product_synthetic_owner_scoped_lease_v1.py':('3cba1c0f3bd58679739bfc4441d644a50575fe26','f908d226b1d8201ef2e76074378856c8bea758b6b860d167e540bdf2bbc40a86'),
+ 'tools/test_product_synthetic_service_witness_v2.py':('e0999876a7fb1f4dead923b491701f8f86e7c975','e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d')}
 def load(n):
     p=ROOT/n;b=p.read_bytes()
     assert (hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),hashlib.sha256(b).hexdigest())==PINS[n]

@@ -22,9 +22,9 @@ NAMES={"policy","context","subject","result","packet","approval"}
 MAX_BYTES=2**20
 MAX_TIME=253402300799  # representable UTC Unix seconds, not a clock policy
 FIXED={
-    "product_user_adoption_v2.py":"b61023fde37461be5027c0a8554aa272ea16ea795d2897e19ab92526969b1cf6",
+    "product_user_adoption_v2.py":"974ec54e38dae59bf4d36159ad237f8f8e7169d1529c64e5b4259da038ca231b",
     "product_user_adoption_v2.sh":"7226afa8f78c4ecd2559f4f7022aaa2ddd33e22701c21b8eb889e266915ce6eb",
-    "product_user_lifecycle_v2.py":"22b3b0582c3aad47432e2929072f0d8499695dc08a4eb5c6a18479bbb90ea479",
+    "product_user_lifecycle_v2.py":"dd814258ffd832bc6f3c5b8397f7390377fb07e90fea4dd91324390165329656",
     "product_user_lifecycle_v2.sh":"f61ae2c8a828fc9802ff5a79739f1e79e308e96c8ee040d95f0efaaa64d35b2d",
 }
 raw=a.raw

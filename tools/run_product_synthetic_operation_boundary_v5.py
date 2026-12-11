@@ -24,11 +24,11 @@ CORE='product_synthetic_indexed_core_v5.py'
 G0='product_g0_input_preflight_v3.py'
 STAGE='run_product_synthetic_readonly_stage_v3.py'
 PINS={
- V4:('8640911e0cef7b65cdcda4e330a6f294f2fa90fb','1375f4207f42b6630988246393b9a13145f018722df92c06da29dfd9bb7128b8'),
- BRIDGE:('a7adfbdb9e801536b230a8b80d1c59bd85731eb5','02d97c6c149136ac776bd25f363bc7d7291cee2fd4116083ceea7f6ab9bb301e'),
- CORE:('51cbe5424038dff2380652ba477828e911e5884b','59a791ee848858f0282a3a7079e34af78a8d9780d6eefd93023e5c0f5b525d9c'),
+ V4:('2a862781bf4998c3558d792a8b6cbcd0b26ab666','fa7dd4a2e15449c405bc8febc9a84effbc98fd564b4e57a195f624f1ec933c3d'),
+ BRIDGE:('694c3437a958abbc4991908d824e7464d2e5c14d','abde77315cb8e23f3bff331d8f9afd84a126867bcb97519de0f2c67b109846be'),
+ CORE:('85fd724160e66da468a70642c53901f29c30b112','a5f5f8ba75b44a7a77bfad6a7a4eb1500cb7838d1ea45e61a8741d5d5c874f02'),
  G0:('0b22def3eac674657c5176d8bc7fce531314d038','8fa11bcef31b0e3072e1e9bb0ee4ae1e701964953118b1926b5076837ee63bab'),
- STAGE:('b9ae11c6697a4eea327eefd94351ddbc2520ad68','98801ead5ef02fe0d1b020ec952ce5ef8de5d8bac357674c6979b41414a08876'),
+ STAGE:('9ae76746f3f594db93ab7fbaeb64dcfa5cd1e140','ab5b3fa7b5b97b096f91e0b7963a9857e20918da3f4847fc6d48a11b35f5f957'),
 }
 SCOPE='synthetic operation boundary v5; no production authority'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,

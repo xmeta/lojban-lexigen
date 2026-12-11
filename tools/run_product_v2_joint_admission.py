@@ -16,7 +16,7 @@ import types
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-PRIOR=("79015cfb9571509f819ac6d9ccd3f8c86b439ab2","72121e59ef087d4a82ff76b8bf109381c90c56cd4c4a70e427206d7f65f2dc2a")
+PRIOR=('c5f127ca9803c676f2842acb8b2aa782d25b5621','b6b763413dea03919ff8880681aeb2dbff771866103132f0e0c3825b48a1ff21')
 TEST=('49b88899473b846816ceb642d625743bc9ee1f02','3d74f3183a363e00f7965f487cffb8b78ba6031770027819eb3d43540fc341db')
 SCOPE='v2 generation and embedding joint candidate admission; production denied'
 OPERATIONS=('resolve','adopt','edit','revoke')

@@ -21,8 +21,8 @@ NAME='product_external_operation_authorization_intake_v1.py'
 WITNESS='product_synthetic_operation_witness_v1.py'
 V7='run_product_synthetic_operation_boundary_v7.py'
 PINS={
- WITNESS:('3b4cd14b1ce54f17bf8e2efb5996b7c7f08aefaf','7c65bdc142b11d9f156a182b7f2a51d3677040f36a0244cee4f455d698555920'),
- V7:('4e5216949e2963766faf9def3befa5bf054b3703','bd867ddb6c2858a39087d6b944d6957d38f2f179be05d167568ee5d3ac15c358'),
+ WITNESS:('f733be74aacb37a4c4726775fa384c1bc3c981d1','39e20bc6e51d928b4c2a5b96485988150ed6523ac1e081251394dc5b89a390e0'),
+ V7:('609dcca73509fd4cc89993a2976d67ec900749d9','90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9'),
 }
 SCOPE='lexigen external operation authorization intake v1; denied'
 DOMAIN='org.lojban-lexigen.external-operation-authorization.v1'

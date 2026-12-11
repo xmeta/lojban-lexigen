@@ -435,7 +435,7 @@ PR #108/#109 merged and main CI SUCCESS (159/160 success respectively; one inten
 
 ## スライスZ — 2026-12-08 オフライン概念提案と日本語連続一致
 
-- `concept DB GISMU RAFSI QUERY [ROOT...]` を追加。1要求で既存語優先→固定gismu/rafsiによる決定論的生成と一意逆分解→層（基礎形態/取込snapshot/ローカル承認/生成候補）と軸別状態（形態・逆分解・構文・意味・項・承認）→出典を返す。日本語の1文字FTS一致は候補扱いせず、連続部分一致のみを候補とする。
+- `experiments/concept`（独立 crate、実行ファイル `concept DB GISMU RAFSI QUERY [ROOT...]`）を追加。1要求で既存語優先→固定gismu/rafsiによる決定論的生成と一意逆分解→層（基礎形態/取込snapshot/ローカル承認/生成候補）と軸別状態（形態・逆分解・構文・意味・項・承認）→出典を返す。日本語の1文字FTS一致は候補扱いせず、連続部分一致のみを候補とする。
 - 実固定辞書15,685語義で 走る→bajra（連続一致1・1文字一致19は非候補）、イケメン melbi nanmu→6候補（全件一意逆分解、項/例文の未検証草案18）、未知gismuは形態拒否、承認後はlocal_approved層・履歴revision 1・再提案除外。読み取り専用呼出し前後でDB bytes不変。
 - ローカル単発レイテンシ median 78.714ms（既存語）/89.525ms（提案）、p95 100.790/111.904ms、n=20。プロセス起動と層集計を含む探索値で、正式性能・cold/warm分離ではない。
 - 全46テスト・fmt・clippy成功。CI・独立査読・正式評価は未実施。gold_set_count=0、freeze_allowed=false、formal_g0_accepted=false、G0 8ゲート・独立dev96/test144・専門家評価・配布受入は未達。#1はOPENのまま。

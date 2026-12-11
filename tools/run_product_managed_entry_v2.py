@@ -20,7 +20,7 @@ NAME='tools/run_product_managed_entry_v2.py'
 V1='tools/run_product_managed_entry_v1.py'
 MODEL='tools/product_external_model_claim_intake_v1.py'
 PINS={
- V1:('26d6e096b4b0d56de589fdc000a9046a9350b4ad','7553becec6d8bad303647edc00d16d9c81bc0b2b8a213127f1c3bd22c113d1b4'),
+ V1:('1d483ecf7540d54c1d680de5bed0b8ed80f71a0a','6921776f225dfb49c5aeef19c06f44b7393b884be7b9f02d6abdd442b762c653'),
  MODEL:('439a51956b85b31ea0b150a01938a2b9a394e05f','0a0bd0162cfceb00c75c3d8ea3d5d2a2cce780fbe92eeb9c73eff5c0f2f6390a')}
 SCOPE='managed public synthetic entry v2; model claims denied'
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,

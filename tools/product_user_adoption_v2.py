@@ -26,22 +26,22 @@ FLAGS={k:v for k,v in v2.FLAGS.items() if k not in ("approval","adoption_eligibl
 FLAGS.update(user_identity_authenticated=False,semantic_certified=False,place_certified=False,syntax_certified=False)
 STAGES=x.STAGES
 FIXED={
-    "product_user_query.py":"2f6d94d8891e0351fe5e88f3043319df4cc797e72aabfa676a41d4888d8e3fd8",
+    "product_user_query.py":"8d65d8b8d985f033740450f0870f2dfc981b337aa94694ea480822c214f5cad3",
     "product_user_query.sh":"1eeda5fff63e35857189329d346139c78dea2ef6c5d48d1f6e428a9cffc20c44",
     "native_worker_raw.py":"d6065e540f68e1fcf9e8b4437c9ca63335d1d52970757674e4fd0f8d4afa1933",
-    "product_native_decision_replay.py":"2b263751e5498c773ab2297218ec0082389f6a1ba7bf2e1fe224f3fad7cd2689",
+    "product_native_decision_replay.py":"daa9936fe88bbc318343c7cf852796f64fe2ded065dbee4f8b409073539669c0",
     "native_product_lookup_measure.py":"43b563153a11ffb3dfa1c14c3f08eabe3c6e8747d95b3795811592638d09e473",
-    "native_product_build.py":"42d3b7bf67fe7b376ef9941bb697ea71ec94d5470b5ebf18b97270df3664840f",
+    "native_product_build.py":"e1ac46e9cd5ceac1fc813ce114da213dd0f8f5cd9289b4a701355da0a1a929da",
     "native_product_build.sh":"0867bb7384965795421ebba95f2784207ef3a0e652ce5a590a1b69388ce3146e",
     "local_semantic.py":"3020bb26132370b5ee7e391810ea8eff2693c971282d5bfba83e818f1bc97da1",
-    "product_user_query_resolve_v2.py":"605c118f645836cd2822d3d10404e60a860dbcdf810fc83493003daa66c6c3fb",
+    "product_user_query_resolve_v2.py":"cf78a8f016a8929917beb231311e4b2dc604669ae783610b51fe840c191f5e5d",
     "product_user_query_resolve_v2.sh":"9b6e4a7f046631a2fd370a7bc0fb492549fda45067d18625fe175369a03e225d",
     "product_user_query_dismissal_v2.py":"a113216f750d905cd6a4d896aef9d0c859c606133d8b294df1b35f73997808a3",
 }
 # Exact public helpers at the merged PR82 commit; independent X SQL and
 # checkpoint functions run unchanged. No historical W adoption is invoked.
 ADOPTION_FIXED={
-    "product_native_user_adoption.py":"f009c97142064f459da40c499d24a5f56fcde8c4e9389f9982a2fd23a88e20c3",
+    "product_native_user_adoption.py":"4fadc953ae4a435d27e7bb1bd4f6f6f6e43299943856bdb7889f2efa3c4880c9",
     "product_native_user_adoption.sh":"34625812d4116eba77dac09b02e0924807cd6ec79910ed370da74c2f66a34549",
     "product_workflow_checkpointed.py":"c259ec41e6789d1e56a2e6f14b737bc10e01da24ba3839b7b1cc50a532cabdcb",
     "product_workflow_checkpoints.py":"dd8b08d4abfca277776cc740b9dcd2833cbcca8ddd4b89df3c21d9ce47fc40af",

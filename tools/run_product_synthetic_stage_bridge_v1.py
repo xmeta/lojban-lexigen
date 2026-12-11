@@ -22,8 +22,8 @@ NAME='run_product_synthetic_stage_bridge_v1.py'
 STAGE='run_product_synthetic_readonly_stage_v3.py'
 WORK='run_product_synthetic_indexed_workflow_v4.py'
 PINS={
-    STAGE:('b9ae11c6697a4eea327eefd94351ddbc2520ad68','98801ead5ef02fe0d1b020ec952ce5ef8de5d8bac357674c6979b41414a08876'),
-    WORK:('8640911e0cef7b65cdcda4e330a6f294f2fa90fb','1375f4207f42b6630988246393b9a13145f018722df92c06da29dfd9bb7128b8'),
+    STAGE:('9ae76746f3f594db93ab7fbaeb64dcfa5cd1e140','ab5b3fa7b5b97b096f91e0b7963a9857e20918da3f4847fc6d48a11b35f5f957'),
+    WORK:('2a862781bf4998c3558d792a8b6cbcd0b26ab666','fa7dd4a2e15449c405bc8febc9a84effbc98fd564b4e57a195f624f1ec933c3d'),
 }
 COMMON='actual_dictionary_used actual_morphology_verified actual_native_search_verified dictionary_rights_verified execution_authorized formal_g0_accepted formal_gate freeze freeze_allowed global_execution_enforcement historical_v2_receipt_authenticated mutation_authorized production_authorized redistribution_authorized'.split()
 EXTRA={STAGE:'actual_model_used adoption_eligible identity_authenticated official_admission_executed'.split(),

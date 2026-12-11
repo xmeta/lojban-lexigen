@@ -19,8 +19,8 @@ import types
 ROOT=Path(__file__).absolute().parents[1]
 NAME='tools/product_synthetic_owner_scoped_lease_v1.py'
 SERVICE='tools/product_synthetic_service_witness_v2.py'
-PINS={SERVICE:('75bb5d7a4cab41c7386d8a3db5a45a67eda3ae9c',
-    'edc0ac02c49f43a31a48ebfcdf765fab534e30d6a016fac5c655658554e8986d')}
+PINS={SERVICE:('78abf44d2452ea8a86249f166575d3daab84cc2c',
+    '5e0de8b18c58f43570bf315ac0cddacd0ba331eb73d1c0dc4b1d3a05761d9bb6')}
 SCOPE='private owner-local synthetic witness lease v1; no authority'
 LIMIT=262144
 TICKET_LIMIT=8192

@@ -7,3 +7,4 @@
 *.safetensors
 __pycache__/
 *.pyc
+/experiments/concept/target/

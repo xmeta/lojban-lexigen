@@ -9,7 +9,7 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 ENTRY='tools/run_product_managed_entry_v11.py'
-PIN=('ea1df7b1c3e3f4197e620f4395628b3eb4393c03','fc68516e1e6c5a7af1f6f1f25f247cdd3643e18bd8bb5e95de5bbc61282c37e9')
+PIN=('0edb53789d9a6b41822657d735a6e2b86a9613e9','94da34dd04936cae26f9b9a0ff1e94d12f6d1c4367930f9c81f206a5997e88b0')
 SOURCES=('tools/run_product_managed_entry_v10.py','tools/run_product_synthetic_operation_boundary_v8.py',
          'tools/product_synthetic_owner_scoped_lease_v1.py')
 def cli(args,lines=(),root=ROOT):

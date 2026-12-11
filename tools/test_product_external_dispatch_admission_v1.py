@@ -11,8 +11,8 @@ import unittest
 
 ROOT=Path(__file__).absolute().parents[1]
 PINS={
- 'tools/product_external_dispatch_admission_v1.py':('f35b97c5c5c3b5fd3450b13c0ed2acd82da87a80','dc400cb54dd6c590afe4b60f426a5d83d422b4d9f61913a0cdf4b150debbe7e0'),
- 'tools/test_product_onnx_operation_diagnostic_v1.py':('733c09dd52a86585ed06fac6f0f734f3fc3f60a1','f32a7c31a3bac42421fe0dbf21f27afd345e01c635cb349fdd334e3e9e5b755d')}
+ 'tools/product_external_dispatch_admission_v1.py':('5e1a06f4e54b88321c65441c7e9a075f8e2bd187','525ef38efd062455b2fc01643f5292dd95ff7641c81ea6960a04313ba94ca263'),
+ 'tools/test_product_onnx_operation_diagnostic_v1.py':('f6cbb61aa40b1e0e2388eac608cd3031f1e24cdf','dd1ed9550170e8a333e02ad8ac250fb160d64eb8eb4e639915a2a2b4a10865fc')}
 def load(n):
     p=ROOT/n;b=p.read_bytes()
     assert (hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),hashlib.sha256(b).hexdigest())==PINS[n]

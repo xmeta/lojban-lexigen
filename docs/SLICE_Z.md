@@ -14,7 +14,7 @@ Epic #1 の製品目標は「日本語の概念を入力し、既存語優先で
 ## 契約
 
 ```sh
-cargo run --locked --offline --release -- concept DB GISMU RAFSI QUERY [ROOT...]
+cargo run --locked --offline --release --manifest-path experiments/concept/Cargo.toml -- DB GISMU RAFSI QUERY [ROOT...]
 ```
 
 - 辞書は `open_lookup_readonly`（既存 version 1 のみ、作成・移行なし）。`concept` は読み取り専用で、DB bytes を変更しない。
@@ -54,22 +54,25 @@ cargo run --locked --offline --release -- concept DB GISMU RAFSI QUERY [ROOT...]
 - 単発レイテンシ（プロセス起動・15,685 語義の層集計・SHA 計算を含む、n=20、同一機・同一 build）: 既存語経路 median 78.714 ms / p95 100.790 ms、提案経路 median 89.525 ms / p95 111.904 ms。実行間のばらつきがあり、正式性能・cold/warm 分離・競合条件の測定ではない。
 - ローカル証拠 `.local-runtime/concept-demo/evidence.json`、SHA256 `5a45be550ffa9111e2b996688ea46f6d5036be898260d529d2fdefd9f3ce87bd`。辞書・証拠は非公開のローカル資産で、リポジトリに同梱しない。
 
-## 固定 source pin の更新
+## 固定 source pin の維持（隔離実装）
 
-`concept.rs` は製品バイナリのソース集合に含まれるため、`tools/native_product_build.py` の Q source manifest を 16 ファイルから 17 ファイルへ更新した。新 manifest `tools/native_product_q_source.sha256` の SHA256 は `82ad17cc1476f8c5befb4d6df1318d41f94f61e659ca0f972044d0f53a5eb9b8`（commit 済み LF blob から生成）。旧 16 ファイル manifest（`4a03adc6…`、main `3b3bdb5`）と R/V/W/X の既存外部 pin は履歴として保持し、変更しない。これは source-pin の再固定であり、実 build・lookup・receipt・性能の証明ではない。
+旧版は `src/lib.rs`・`src/main.rs`・`src/store.rs` を直接変更したため、固定 managed source capsule（161ファイル、BASE blob で固定）と34ファイルが不一致になり CI の `test_product_managed_entry_v1` が失敗した（run 48129761506）。固定証拠の無断 repin やテスト緩和は行わず、先例（#135）に倣って独立 crate `experiments/concept` に隔離した。
 
-新しい source module の追加と `src/lib.rs` の変更に伴い、J→Q の source差分を検証する `product_native_decision_replay.source_delta` の期待集合（changed に `src/lib.rs`、added に `src/concept.rs`）を更新し、その runner blob を固定している CI 対象層（`product_user_query` / `product_native_user_adoption` / `product_user_query_adoption` / `product_native_user_lifecycle` / `product_user_query_lifecycle`）の pin を現在の LF blob へ更新した。`product_user_adoption_v2` / `product_user_query_resolve_v2` / `product_user_query_dismissal_v2` と `docs/evidence/` の記録済み receipt pin は過去 bundle の証拠であり、書き換えない。self-test を持たない層の pin は CI では検証されない。
+- `src/`・`tools/`・`Cargo.toml`・`Cargo.lock`・既存 workflow は main と byte 同一（旧版の repin 変更はすべて撤回）。
+- `experiments/concept` は `src/morph.rs`・`src/semantic_detail.rs`・`src/store.rs` を無改変のまま取り込み（`#[path]`／`include!`）、`Store::search_substring` のみを追加する。製品 CLI `lexigen` には `concept` サブコマンドを追加しない（実行ファイル名 `concept`）。
+- 製品への統合は、固定 capsule を版管理して新しい live closure を別に作る後続課題とする。旧 capsule は歴史的証拠として維持する。
 
 ## 検証
 
 ```sh
-cargo fmt --all -- --check
+cd experiments/concept
+cargo fmt --check
 cargo clippy --locked --offline --all-targets -- -D warnings
 cargo test --locked --offline
 ```
 
-- `src/concept.rs` の 4 テスト: 既存優先・1 文字一致の非候補化・連続部分一致・保留、決定論と一意逆分解・未知 gismu 拒否・辞書衝突除外、読み取り専用と入力拒否、`local_approved` 層と承認証拠。
-- 既存 suite を含め全 46 テスト成功（lib 25〔うち concept 4〕、CLI 2、product_public_fixture 15、resident 4）。fmt/clippy 成功。
+- `experiments/concept/src/concept.rs` の 4 テスト: 既存優先・1 文字一致の非候補化・連続部分一致・保留、決定論と一意逆分解・未知 gismu 拒否・辞書衝突除外、読み取り専用と入力拒否、`local_approved` 層と承認証拠。
+- 隔離 crate は 11 テスト成功（concept 4、取り込んだ morph/semantic_detail/store の既存単体 7）。fmt・clippy 成功。製品 crate の既存 suite は無変更で、今回ローカル再実行していない（CI で確認）。実辞書の数値（15,685語義等）は旧 CLI 経路での測定で、この隔離実装では再測定していない。
 - 実データ確認は上記ローカル手順のみ。CI・独立査読・正式評価は本スライス作成時点で未実施。
 
 ## 限界と残存条件

@@ -9,8 +9,8 @@ import json
 import sqlite3
 
 SCOPE = 'public synthetic SQLite lexical snapshot v4; no production authority'
-STORE_BLOB = '53a26e3c0c6725d5ef09c6fe3ccf8c6e227e7237'
-STORE_SHA = '29b11cf2585996c270c262d37ce31b7cb076516b62f09131f4392939b86c0850'
+STORE_BLOB = '30c27039c2b355726fb66e9bc4e9cd1e65d55d15'
+STORE_SHA = 'da12afd6f1787939b396929c0efd426a5a75557e857ce8d7034eae33d7ef1270'
 FIXTURE_SHA = '1af0896b9a45119981c6abc97b6abb536557c32f474b6993ab32610000edded1'
 ROWS_SHA = '9dd9ea65a50f1895d621f7b1e23f4344f4fee0608c66beda75993f26164d6af5'
 WORDS = ('bangu','girzu','logji','lojbaugri','melbi','namcu','nanmu','zbasu')

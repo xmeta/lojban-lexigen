@@ -28,7 +28,7 @@ BASE=ROOT/".local-user-query-dismissal-v2"
 SCOPE="current-Q nonexact dismissal resolve v2; non-LLM; no adoption"
 FLAGS=dict(v1.FLAGS, adoption_eligible=False, auto_published=False)
 STAGES=("baseline","replay")
-V1_FIXED={"product_user_query.py":"2f6d94d8891e0351fe5e88f3043319df4cc797e72aabfa676a41d4888d8e3fd8",
+V1_FIXED={"product_user_query.py":"8d65d8b8d985f033740450f0870f2dfc981b337aa94694ea480822c214f5cad3",
           "product_user_query.sh":"1eeda5fff63e35857189329d346139c78dea2ef6c5d48d1f6e428a9cffc20c44"}
 POLICY_FIXED="a113216f750d905cd6a4d896aef9d0c859c606133d8b294df1b35f73997808a3"
 NEW=("product_user_query_dismissal_v2.py","product_user_query_resolve_v2.py","product_user_query_resolve_v2.sh")

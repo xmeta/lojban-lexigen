@@ -15,7 +15,7 @@ import types
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-PRIOR=("78445db13c06f8e7eab7fd0ab8b4fa8328372852","c0d3491312aca86028c989f1cd2e92d4443b43725cd0d4504a764704bbf51863")
+PRIOR=("12f558c4fabdb4548509eff01a802851048c1d42","a86f8f00a0a57bb769bfdb6958dabfb5ecf55bb480ef2d9cd1656512191e10c3")
 NEW={
     "product_synthetic_transaction_v2":("cae6d54e822d07426e1c0f2cee98ccdf06263717","722f824f02cc12905d4218ef7eb9d5d0c352527a85e9932b2e2a42f25abf1856"),
     "test_product_synthetic_transaction_v2":("dd78bf171cfdeab8274fece5e91520e5b74fa623","7ddcd852e573d36266bdf9835115ac5cbd0e1ffba3d345b98103e23529b82e9f"),

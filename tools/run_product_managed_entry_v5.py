@@ -19,9 +19,9 @@ V4='tools/run_product_managed_entry_v4.py'
 DEP='tools/product_external_dependency_claim_intake_v1.py'
 JOINT='tools/product_joint_external_request_v1.py'
 PINS={
- V4:('8dabb6c192936ff038f242b2e51d9ce99bfd84d8','55d3c6eaa3d2cb6a37969e1457958a707b4cc0cb79891db8a2c75cf3821e632b'),
+ V4:('0da188122a60de16ad14d4a8228cae9494469dc9','6b567f8a3efa90f274fa994f4663275683d39f4e0de12516bfa437ce9c4c8175'),
  DEP:('54a959c3b6f7944b3125a716030231ab4a4ed4b7','4f5caf5f37d90d0cc1858277daa7af7828334c0d467e0c5c73aafd6f74fb2dd1'),
- JOINT:('ecba32c4af3977ec8062ef2ff60641ae8641a157','af2d7c4e4ef1a16712cd1a20c90c1f47bb3ea4c7aeca3e4180d19155371ee525')}
+ JOINT:('23c0a76d1a4347bb4a126ea8e4092a2a1b1d4b7b','1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac')}
 SCOPE='managed public synthetic entry v5; dependency and joint external requests denied'
 ROUTES={'dependency-claim':3,'prepare-joint-external':4,'joint-external-authorization':5}
 FLAGS=dict(production_authorized=False,execution_authorized=False,mutation_authorized=False,

@@ -95,7 +95,7 @@ def sources():
         "native_product_build.py","native_product_build.sh","local_semantic.py")
     actual={n:b.digest(b.safe_under(ROOT,"tools/"+n),2**20) for n in names}
     fixed={"native_worker_raw.py":"d6065e540f68e1fcf9e8b4437c9ca63335d1d52970757674e4fd0f8d4afa1933",
-        "product_native_decision_replay.py":"2b263751e5498c773ab2297218ec0082389f6a1ba7bf2e1fe224f3fad7cd2689",
+        "product_native_decision_replay.py":"daa9936fe88bbc318343c7cf852796f64fe2ded065dbee4f8b409073539669c0",
         "local_semantic.py":"3020bb26132370b5ee7e391810ea8eff2693c971282d5bfba83e818f1bc97da1"}
     require(all(actual[k]==v for k,v in fixed.items()),"user_fixed_runner_source")
     return actual
