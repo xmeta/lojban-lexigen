@@ -1,0 +1,85 @@
+name: gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    # Required check. Frozen evidence set, frozen workflows and the live closure
+    # (ADR 0006). Always runs; no path filter.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the freeze ref named by the manifest
+        run: |
+          set -euo pipefail
+          ref=$(python3 -I -B -S -c 'import json; print(json.load(open("docs/evidence/frozen-lineage-v1.json"))["freeze_ref"])')
+          git fetch --no-tags --depth=1 origin "$ref"
+      - name: Negative tests for the guard and the closure verifier
+        run: python3 -I -B -S tools/test_frozen_lineage.py
+      - name: Frozen evidence set and frozen workflows unchanged
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+            python3 -I -B -S tools/frozen_lineage.py guard --base "${{ github.event.pull_request.base.sha }}"
+          else
+            python3 -I -B -S tools/frozen_lineage.py guard
+          fi
+      - name: Live closure matches the checked-out sources
+        run: python3 -I -B -S tools/verify_live_closure.py
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.needed.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: needed
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 -I -B -S tools/frozen_lineage.py needed --base "${{ github.event.pull_request.base.sha }}"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "needed=false (push events run the frozen workflows on their own trigger)"
+          fi
+  frozen-rust:
+    needs: changes
+    if: needs.changes.outputs.needed == 'true'
+    uses: ./.github/workflows/frozen-rust.yml
+  frozen-policy:
+    needs: changes
+    if: needs.changes.outputs.needed == 'true'
+    uses: ./.github/workflows/frozen-policy.yml
+  frozen-gate:
+    # Required check. Always runs. A skipped frozen job is never reported as a pass.
+    needs: [changes, frozen-rust, frozen-policy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          NEEDED: ${{ needs.changes.outputs.needed }}
+          RUST: ${{ needs.frozen-rust.result }}
+          POLICY: ${{ needs.frozen-policy.result }}
+        run: |
+          set -euo pipefail
+          if [ "$CHANGES" != "success" ]; then
+            echo "FAIL: change detection result is $CHANGES"; exit 1
+          fi
+          if [ "$NEEDED" != "true" ]; then
+            echo "not required: no frozen-lineage path changed in this PR" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "frozen-lineage was required: rust=$RUST policy=$POLICY" | tee -a "$GITHUB_STEP_SUMMARY"
+          for r in "$RUST" "$POLICY"; do
+            if [ "$r" != "success" ]; then
+              echo "FAIL: a required frozen job ended as $r (skipped, cancelled and failed are not a pass)"; exit 1
+            fi
+          done
+          echo "frozen-lineage passed (historical evidence; not evidence for this PR head)" | tee -a "$GITHUB_STEP_SUMMARY"

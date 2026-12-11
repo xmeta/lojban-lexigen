@@ -1,8 +1,11 @@
-name: G0 rights policy v2
+name: frozen-lineage (historical evidence, not evidence for this PR head) / G0 rights policy v2
 on:
-  pull_request:
+  workflow_call:
+  workflow_dispatch:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'
 permissions:
   contents: read
 jobs:
@@ -10,6 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 477993d92b365d25bddf81b6dc109705efa94b98
+      - name: Assert frozen checkout and record toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = "477993d92b365d25bddf81b6dc109705efa94b98"
+          rustc -vV
+          cargo -V
       - name: Validate owner-directed G0 policy decisions
         run: python3 -I -B -S tools/g0_model_rights_policy_v2.py
       - name: Run synthetic model-rights policy tests

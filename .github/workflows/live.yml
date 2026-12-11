@@ -1,4 +1,4 @@
-name: Rust baseline
+name: live
 on:
   pull_request:
   push:
@@ -6,10 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  live:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Live closure matches the checked-out sources
+        run: python3 -I -B -S tools/verify_live_closure.py
       - name: Provision isolated NumPy reference interpreter
         id: numpy-reference-python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b # v5.6.0
@@ -227,7 +229,6 @@ jobs:
       - run: python3 -B -S tools/native_runtime_audit_success_ci.py
       - run: python3 -B -S tools/public_auxiliary_bundle.py --self-test
       - run: python3 -B -S tools/public_auxiliary_bundle.py --pipeline-test
-      - run: python3 -B -S tools/native_product_build.py --self-test
       - run: python3 -B -S tools/native_product_lookup_measure.py --self-test
       - run: bash -n tools/native_product_build.sh
       - run: bash -n tools/native_product_lookup_measure.sh
@@ -247,7 +248,6 @@ jobs:
       - run: python3 -B -S tools/native_runtime_inference_acceptance.py --self-test
       - run: python3 -B -S tools/native_worker_raw.py --self-test
       - run: python3 -B -S tools/native_worker_raw.py --linux-capture-test
-      - run: python3 -B -S tools/native_runtime_current_q_install.py --self-test
       - run: bash -n tools/native_runtime_current_q_install.sh
       - run: python3 -B -S tools/native_runtime_raw_inference.py --self-test
       - run: bash -n tools/native_runtime_raw_inference.sh
@@ -261,7 +261,6 @@ jobs:
       - run: bash -n tools/product_user_query_adoption.sh
       - run: python3 -B -S tools/product_user_query_lifecycle.py --self-test
       - run: bash -n tools/product_user_query_lifecycle.sh
-      - run: python3 -B -S tools/product_native_user_lifecycle.py --self-test
       - run: bash -n tools/product_native_user_lifecycle.sh
       - run: |
           set -euo pipefail
@@ -372,37 +371,14 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s\n' '130bf557f780ba1239b5fb9d2f519d00602180c080cc1bd6f8cd385b3904fbfb  tools/run_product_v3_official.py' '34d47204a502b51c8a544f159d5ffb87bb84354f991838e199e50118637345d4  tools/test_product_v3_official.py' '0d6c8e94f0801530755c9980236600e41fe6319a21a9873bbf9d96edf81359f1  tools/run_product_v3_official_admission.py' '55114460a5274907ba7a8aefec054e32b68b055daa0969d075380f399265b7a5  tools/test_product_v3_official_admission.py' 'd127d6008a755f4a010960362bc3c786bf9768b49599a3d0127dffaf4eceae55  tools/run_product_v3_synthetic_workflow.py' '0a17691475c8127fe308aa299482b53148f777415224674625b8c5bfebdbd658  tools/test_product_v3_synthetic_workflow.py' | sha256sum -c -
-      - name: Official v3 fixed route inventory and joint admission (public synthetic only)
-        run: |
-          set -euo pipefail
-          python3 -I -B -S tools/run_product_v3_official_admission.py --self-test
-          python3 -I -B -S tools/run_product_v3_official_admission.py --help
-      - name: Fixed Japanese synthetic workflow v3 and partial admission self-tests
-        run: |
-          python3 -I -B -S tools/run_product_v3_synthetic_workflow.py self-test
-          python3 -I -B -S tools/run_product_v3_synthetic_workflow.py --help
       - name: Synthetic independent custodian restart v4
         run: python3 -B -S tools/test_product_synthetic_custodian_restart_probe_v4.py -v
       - name: Isolated synthetic three-file stage
         run: python3 -I -B -S tools/test_product_synthetic_stage_v2.py -v
       - name: G0 partial selected closure semantics
         run: python3 -B -S tools/test_g0_partial_selected_closure_semantics.py -v
-      - name: Dynamic Japanese synthetic lexical v3 workflow
-        run: |
-          set -euo pipefail
-          python3 -I -B -S tools/run_product_synthetic_lexical_v3.py self-test
-          python3 -I -B -S tools/run_product_synthetic_lexical_v3.py --help
       - name: Synthetic custodian process loss denial v5
         run: python3 -I -B -S tools/test_product_synthetic_custodian_loss_v5.py -v
-      - name: Fixed public synthetic FTS5 snapshot v4
-        run: python3 -I -B -S tools/test_product_synthetic_fts_snapshot_v4.py
-      - name: Isolated public synthetic lexical read-only stage
-        run: python3 -I -B -S tools/test_product_synthetic_readonly_stage_v3.py
-      - name: Fixed public synthetic indexed lexical workflow v4
-        run: |
-          set -euo pipefail
-          python3 -I -B -S tools/run_product_synthetic_indexed_workflow_v4.py self-test
-          python3 -I -B -S tools/run_product_synthetic_indexed_workflow_v4.py --help
       - name: G0 fixed synthetic projection content lineage v2
         run: |
           set -euo pipefail
@@ -422,11 +398,6 @@ jobs:
           printf '%s\n' 'c3fff30150170b24a25c4d746cf339bf460b7b387aabad7aca3409789f0fda3b  tools/g0_synthetic_joint_lineage_v3.py' '34fdb0c5a25dc86abbf038df462273c3adcd870ff88b47e5c31561356e4f490f  tools/test_g0_synthetic_joint_lineage_v3.py' | sha256sum -c -
           python3 -I -B -S tools/test_g0_synthetic_joint_lineage_v3.py
           python3 -I -B -S tools/g0_synthetic_joint_lineage_v3.py --fixture
-      - name: Fixed synthetic stage to indexed workflow lifecycle bridge v1
-        run: |
-          set -euo pipefail
-          printf '%s\n' 'abde77315cb8e23f3bff331d8f9afd84a126867bcb97519de0f2c67b109846be  tools/run_product_synthetic_stage_bridge_v1.py' 'cae25580a45439536e1220f57079c4cb5d438dd71b9fdb2ef841309e2a9127b8  tools/test_product_synthetic_stage_bridge_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_synthetic_stage_bridge_v1.py
       - name: Fixed Bekko known-root partial metadata projection v1
         run: |
           set -euo pipefail
@@ -437,134 +408,17 @@ jobs:
           set -euo pipefail
           printf '%s\n' '8fa11bcef31b0e3072e1e9bb0ee4ae1e701964953118b1926b5076837ee63bab  tools/product_g0_input_preflight_v3.py' 'e43507531ad872ead0612be83a921e457a816788b7b8ddcb2ca792707a764716  tools/test_product_g0_input_preflight_v3.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_g0_input_preflight_v3.py
-      - name: Fixed synthetic operation boundary v5 with G0 preflight
-        run: |
-          set -euo pipefail
-          printf '%s\n' 'a5f5f8ba75b44a7a77bfad6a7a4eb1500cb7838d1ea45e61a8741d5d5c874f02  tools/product_synthetic_indexed_core_v5.py' 'ad0ee4652427c8350e56ef22af7f8804ece0f677e74b9ee598f83f1ef91e5f1d  tools/run_product_synthetic_operation_boundary_v5.py' '55e6f4ea9e25f4d0e8d24590e77446dbf744d904e2ed0b9fa1a2659ceef645d6  tools/test_product_synthetic_operation_boundary_v5.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_synthetic_operation_boundary_v5.py
-      - name: Fixed synthetic independent operation witness v1
-        run: |
-          set -euo pipefail
-          printf '%s\n' '39e20bc6e51d928b4c2a5b96485988150ed6523ac1e081251394dc5b89a390e0  tools/product_synthetic_operation_witness_v1.py' '6e1cecf1cc41ac288dc8c7a3ad760c5e6ee117992a60ee268fa2fbfd28434cae  tools/run_product_synthetic_operation_boundary_v6.py' '381cdac279441482c107af109a4fe2e70fa9d9c20cd66a6d03777d77ad69a7d9  tools/test_product_synthetic_operation_witness_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_synthetic_operation_witness_v1.py
-      - name: Fixed synthetic service-internal witness v2
-        run: |
-          set -euo pipefail
-          printf '%s\n' '5e0de8b18c58f43570bf315ac0cddacd0ba331eb73d1c0dc4b1d3a05761d9bb6  tools/product_synthetic_service_witness_v2.py' '90f78447315801eaecf78465c91cce0e82d6bb1c6deb5f91adc459d505592de9  tools/run_product_synthetic_operation_boundary_v7.py' 'e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d  tools/test_product_synthetic_service_witness_v2.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_synthetic_service_witness_v2.py
-      - name: Fixed managed entry and external authorization intake v1
-        run: |
-          set -euo pipefail
-          printf '%s\n' '2038059eca7d1aa2b3aba1e5724e7081403f2abc624f60ccde05c7d2f5aa4070  tools/product_external_operation_authorization_intake_v1.py' 'b4c8505a12d520dbb24c411677c1db0b0d4e0fe188f57151dbddefdda0e1bc7e  tools/test_product_external_operation_authorization_intake_v1.py' 'dfc2208e4cb492bcadd563c91298926353a5696f29cfe3c7ed2114fdaff9c8b1  tools/product_g0_asset_intake_v1.py' '4368b3a1c6622aa3cd66164f1498b999d40d6b5e8fab915d549a129b150734fa  tools/product_external_request_prepare_v1.py' '6921776f225dfb49c5aeef19c06f44b7393b884be7b9f02d6abdd442b762c653  tools/run_product_managed_entry_v1.py' '26d5f4386a1a7a965a413eb4875f859ae11132f6fd8f22a5401d76c49751487b  tools/test_product_managed_entry_v1.py' '56fa669dd2c793a773057e656e7490c24dc46b9e1e1e2e072c4c6cb2fb611b71  docs/evidence/product-managed-source-capsule-v1-20261207.json' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_operation_authorization_intake_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v1.py
-      - name: Fixed managed model claims and competing synthetic proofs
-        run: |
-          set -euo pipefail
-          printf '%s\n' '0a0bd0162cfceb00c75c3d8ea3d5d2a2cce780fbe92eeb9c73eff5c0f2f6390a  tools/product_external_model_claim_intake_v1.py' 'b814eb194f441d3f7a6587d9b5f81ad0d9839fec38131ee487c145aa6d19d4cf  tools/test_product_external_model_claim_intake_v1.py' 'c67b107f313051d1735cabab8323919aeaa5d401aec0214d18851b1f49c30cff  tools/run_product_managed_entry_v2.py' 'b4280914b44c3397ca1a560d5df19c649067f40f208ead13d02f05bd4d2b30cf  tools/test_product_managed_entry_v2.py' 'a63cc3d0614bbbb1ecfaac5c856719bb1413d87f0cf057d67ccfc7c8b3e45db7  tools/test_product_synthetic_competing_proofs_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_model_claim_intake_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v2.py
-          python3 -I -B -S tools/test_product_synthetic_competing_proofs_v1.py
-      - name: Fixed owned edit/revoke request preparation and managed entry v3
-        run: |
-          set -euo pipefail
-          printf '%s\n' '6119a9e9863355c8ec97438f2977205496755df3ce09b0e0dabbd54f422c02e0  tools/product_external_request_prepare_v2.py' '4e64cc7a7aef6d4bd175b963c38be0debcc15f0c4cfe1bf385470ee5a2581c96  tools/test_product_external_request_prepare_v2.py' 'cfee55ee4a38924729289fbe0c6f213d43d74a1ab6ccaac27755e057d4fd420a  tools/run_product_managed_entry_v3.py' 'e0aafa748f3e5df6458151afb1e7e970c1f2c909128b0f2b1630f21c91f548c5  tools/test_product_managed_entry_v3.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_request_prepare_v2.py
-          python3 -I -B -S tools/test_product_managed_entry_v3.py
-      - name: Fixed external dictionary product claims and managed entry v4
-        run: |
-          set -euo pipefail
-          printf '%s\n' '019f4ab6cd57a06f61f7508b2798f1c096f304508b3cde926fb21a61e148c137  tools/product_external_dictionary_claim_intake_v1.py' 'df9e4307036b90dc8c1fa67c8b741632c08de116e8857160de28e0ae2ffd1def  tools/test_product_external_dictionary_claim_intake_v1.py' '6b567f8a3efa90f274fa994f4663275683d39f4e0de12516bfa437ce9c4c8175  tools/run_product_managed_entry_v4.py' 'ee28b06a231a4f60b1c2b8d9e5e9491f9bc353cfed6ccecae56b860abcdce7a8  tools/test_product_managed_entry_v4.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_dictionary_claim_intake_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v4.py
-      - name: Fixed external dependency claims and joint operation asset authorization
-        run: |
-          set -euo pipefail
-          printf '%s\n' '4f5caf5f37d90d0cc1858277daa7af7828334c0d467e0c5c73aafd6f74fb2dd1  tools/product_external_dependency_claim_intake_v1.py' 'e20e424fac0ca6f8e3af964f37323d98d2ce884abef44d21d3c41bd626fafdda  tools/test_product_external_dependency_claim_intake_v1.py' '1402c760b1671df6e4933dabef361614df40d4df5fd578e2ed9efe32829c22ac  tools/product_joint_external_request_v1.py' 'e10f4efa9c3b730f0a4c235bcb0cfa63e0e79228b4839399cae13eb294432037  tools/run_product_managed_entry_v5.py' '3f1e185c19eb5cb0ff5e6fd81f530559e0f20417bad355c2ad5096535b73c6f3  tools/test_product_joint_external_request_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_dependency_claim_intake_v1.py
-          python3 -I -B -S tools/test_product_joint_external_request_v1.py
-      - name: Fixed prospective quality and selected wheel SBOM runtime claims
-        run: |
-          set -euo pipefail
-          printf '%s\n' '9ea7e4c85674de3dcf0b9e92bbb48efe84bda3f526d29236ab72596f55413aba  tools/product_external_quality_plan_claim_intake_v1.py' 'df7d171091078fc8a217e23e6274c8fd4b07c94c00b8ae4a799c5b564291e059  tools/test_product_external_quality_plan_claim_intake_v1.py' 'd4a52ee7a9bcb29a52765f9d910f7f49dd19bda029792a130d87df1fffa58759  tools/product_external_sbom_runtime_claim_intake_v1.py' 'b010955251f154e0ea7c5c4bd80b72f0bd78c008f57ff9c9ca51a339233096e4  tools/test_product_external_sbom_runtime_claim_intake_v1.py' '0f5d4b7f1779ebbda7f6b3ce6e4fe65cbc6c3594153d2638856695f050215b39  tools/run_product_managed_entry_v6.py' '9c62306ab09b19a3a93a20a9d0d1b05929b43b0ce6e1e14f4fc8446be25283f3  tools/test_product_managed_entry_v6.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_quality_plan_claim_intake_v1.py
-          python3 -I -B -S tools/test_product_external_sbom_runtime_claim_intake_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v6.py
-      - name: Fixed complete external authorization subject and SQLite statement rollback
-        run: |
-          set -euo pipefail
-          printf '%s\n' '77a01b3e3290aa5a230509d62f1167eb7abcd568f0a50961e80a2849827d718a  tools/product_complete_external_request_v1.py' '7d291b7f8a95ccdb2be7de6b507b4c9f36a5c238e9b696d344470724f99e95b7  tools/run_product_managed_entry_v7.py' '171b5a3c027df3f0d928201161b7d8c5027f1d25f2df6304909d3d316c7f3daa  tools/test_product_complete_external_request_v1.py' '43a3b76a1420e3f2d269fa71c70214691c9b2c007c276382be284fff330b67f7  tools/test_product_complete_external_operations_v1.py' '9128297581d47b53f59efc5ede804a28aee8e7a9b957ee401d5486a4fb2d3ef2  tools/test_product_sqlite_statement_abort_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_complete_external_request_v1.py
-          python3 -I -B -S tools/test_product_complete_external_operations_v1.py
-          python3 -I -B -S tools/test_product_sqlite_statement_abort_v1.py
-      - name: Fixed prospective wheel claims, managed entry v8 and OS SQLite lock contention
-        run: |
-          set -euo pipefail
-          printf '%s\n' '7cfd9dc0208fa45a21817058bf740d2223b314892ccf629bff14625b7e165d1b  tools/product_wheel_claim_subject_v1.py' '24b3595645f21369f8d65f712dfef4f133346bb613b22e77fdbdc37baad627b0  tools/test_product_wheel_claim_subject_v1.py' '281a492b5c3db25f7cd0faefb55c4ee93e9fabebd0ac9b67212b039e67dde1fc  tools/run_product_managed_entry_v8.py' 'e3f6ba5b78d3b7f40ea14707d3c0b772e13222d3549023992f37b45d0b093683  tools/test_product_managed_entry_v8.py' '707493b7fe15e09eb37242d331b0641d38f0339fd5ae8a03e367e2eac5d8255a  tools/test_product_synthetic_os_lock_contention_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_wheel_claim_subject_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v8.py
-          python3 -I -B -S tools/test_product_synthetic_os_lock_contention_v1.py
-      - name: Fixed actual wheel cross-operation subject separation
-        run: |
-          set -euo pipefail
-          printf '%s\n' 'ff7f8135d498cfa0ba28a5eefe5a78cb673df94c44e0a4c1d73819c5043abd2f  tools/test_product_wheel_cross_operation_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_wheel_cross_operation_v1.py
-      - name: Fixed unselected ONNX candidate graphs and operation diagnostic v9
-        run: |
-          set -euo pipefail
-          printf '%s\n' '439550c45be4a7731d861f47d88ddbeea650cdc44c5780a9ac3cec7018845a26  docs/evidence/g0-onnx-candidate-metadata-delta-20261207.json' 'b3bae46c47eed4375a0501ee1e2922f40dcaf577195d2660634abaf87e96b02c  docs/evidence/g0-onnx-candidate-metadata-delta-20261207.md' 'b5abf8a9ff0388f3d53d2d668a62b438402d4d1657ebee65fc1b793bf24e27e5  docs/evidence/g0-onnx-missing-leaf-candidates-20261207.json' '3acd602e3fbb6dd2d843b218e87540336498ea82fbcc64c823eb38381a77f1fe  docs/evidence/g0-onnx-unselected-declared-graph-20261207.md' '266f5edea1d003fa3bf08e94b0f6943c6c7752b3f7bf66a8e5b22544d44a440b  tools/g0_onnx_candidate_declared_graph_v1.py' 'f9c05c09db43401dfaec706306c2e6964b16f155e9dc79004b03fae989f9ecb7  tools/g0_onnx_candidate_metadata_delta_v1.py' 'b809ee7314d382de53c801914a892e89f11ec5699af41a3a54681ef1fba73b94  tools/test_g0_onnx_candidate_declared_graph_v1.py' 'ca16066ceea7dac072be249ad0eb3f927157723bbeffdf11eeebfa7ec28e371a  tools/test_g0_onnx_candidate_metadata_delta_v1.py' '1835d5b60418ede169f9ae7045ba7d215112073dbd9d5e21b43f9a41f68951c5  tools/product_onnx_operation_diagnostic_v1.py' 'dd1ed9550170e8a333e02ad8ac250fb160d64eb8eb4e639915a2a2b4a10865fc  tools/test_product_onnx_operation_diagnostic_v1.py' 'd2614432ce70ff6e2b7f15be8239375cfa880832d59482c94f457cab37e05243  tools/run_product_managed_entry_v9.py' '34f239218ecb062a488ae252b967898b3b06abbed4018b5a9a8fb943b49d3bc1  tools/test_product_managed_entry_v9.py' | sha256sum -c -
-          python3 -I -B -S tools/test_g0_onnx_candidate_metadata_delta_v1.py
-          python3 -I -B -S tools/test_g0_onnx_candidate_declared_graph_v1.py
-          python3 -I -B -S tools/test_product_onnx_operation_diagnostic_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v9.py
       - name: Fixed distinct live synthetic custodian OS process separation
         run: |
           set -euo pipefail
           printf '%s\n' 'c77f29de8a8d58cb450a4fc10176917cc67f16489e86559f1b6bc645c0d57799  tools/test_product_distinct_custodian_processes_v1.py' | sha256sum -c -
           python3 -I -B -S tools/test_product_distinct_custodian_processes_v1.py
-      - name: Fixed managed v9 delegated actual synthetic lifecycle
-        run: |
-          set -euo pipefail
-          printf '%s\n' 'e974589af16817bf9c502b99221d84c855b535460c36cba88ceccd3f7bb02aba  tools/test_product_managed_v9_lifecycle_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_managed_v9_lifecycle_v1.py
-      - name: Fixed final external dispatch admission and managed entry v10
-        run: |
-          set -euo pipefail
-          printf '%s\n' '525ef38efd062455b2fc01643f5292dd95ff7641c81ea6960a04313ba94ca263  tools/product_external_dispatch_admission_v1.py' 'c6e01af5775c75b8da634243c6a3af060dd596d1216cbb2e694b19b5b1e20ec3  tools/test_product_external_dispatch_admission_v1.py' '12983e50b6c036b03783004ade88ce830eeffcd24c0117fce8f693463ef574da  tools/run_product_managed_entry_v10.py' '3162d78b8edfdcc4e383b63396350e1bb8220135be0013493ed3ce73eaa1a93b  tools/test_product_managed_entry_v10.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_dispatch_admission_v1.py
-          python3 -I -B -S tools/test_product_managed_entry_v10.py
-      - name: Fixed actual service witness edit revoke fault recovery
-        run: |
-          set -euo pipefail
-          printf '%s\n' '93f54a008c418b230965ffcc4ff06e58c8ef20c4c31ff98971a6ccc7ae873b5c  tools/test_product_service_witness_edit_revoke_faults_v1.py' 'e145ce4c2380504fdf36fd11813326c5af08ea459109e7dabdfc0edddae1037d  tools/test_product_synthetic_service_witness_v2.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_service_witness_edit_revoke_faults_v1.py
-      - name: Fixed final external dispatch cross-operation separation
-        run: |
-          set -euo pipefail
-          printf '%s\n' 'd0d0b811b9e3b336520c2a47a9ba4c92b5532db930b017e48fc26afe3a51601f  tools/test_product_external_dispatch_cross_operation_v1.py' | sha256sum -c -
-          python3 -I -B -S tools/test_product_external_dispatch_cross_operation_v1.py
-      - name: Fixed owner-scoped witness leases and managed lifecycle v11
-        run: |
-          set -euo pipefail
-          printf '%s\n' 'f908d226b1d8201ef2e76074378856c8bea758b6b860d167e540bdf2bbc40a86  tools/product_synthetic_owner_scoped_lease_v1.py' '680a3ae05f4912c1ebff2295a8bbb1f616ec43ae395da17a917606b40ef498ce  tools/run_product_synthetic_operation_boundary_v8.py' '94da34dd04936cae26f9b9a0ff1e94d12f6d1c4367930f9c81f206a5997e88b0  tools/run_product_managed_entry_v11.py' '969c3e79e7f1fbbdfa192f459903cc4eb4d59bff44da977254e0b78a1960b86b  tools/test_product_synthetic_owner_scoped_lease_v1.py' '883efd3c731b16938feef16259d66069a41b05bff5ceb2fb4a5039bc2ae13cc0  tools/test_product_managed_owner_lifecycle_v1.py' 'ca9dd50359fd88943b3e5a70d22e86be2eddffb47111452aa828fd1aa3428b97  tools/test_product_owner_lease_failure_boundary_v1.py' '9798bd50853d2c334e2576a648a057703a39c27cc4ef67a5554ccd2015f3c3a5  docs/evidence/product-owner-scoped-lease-v1-20261207.md' | sha256sum -c -
-          python3 -I -B -S tools/test_product_synthetic_owner_scoped_lease_v1.py
-          python3 -I -B -S tools/test_product_managed_owner_lifecycle_v1.py
-          python3 -I -B -S tools/test_product_owner_lease_failure_boundary_v1.py
       - name: Offline dev96 reviewer form and existing submission consumer
         run: |
           set -euo pipefail
           printf '%s\n' '0a73bcd038bdb753eb123a0d17cca1a070007094598718722cb6bf71ef49e1eb  tools/dev_review_form.py' 'f107bc51e217402e65e4a4668c07fd64f3db635e41fcb9c7351d18cd3e112029  tools/dev_review_form.js' 'df04debf3cc15398a5cd2a4d0820b5cfe08e9696d829f33373804c957a676c17  tools/test_dev_review_form.py' 'b4b522c47f5485e2d53dded05da0a70612ae8713e1c473add9d57a8e742f872f  docs/DEV_REVIEW_FORM.md' | sha256sum -c -
           node --check tools/dev_review_form.js
           python3 -I -B -S tools/test_dev_review_form.py
-      - name: Selected-asset practical rights and NumPy negative tests
-        run: |
-          set -euo pipefail
-          printf '%s\n' '3156176a48abb52c48612f82e22ec17fe6970bd52781d5615e47467601bafae7  tools/g0_selected_rights_v3.py' '497929bdef861cccc5c1b7bd486a6e4bd7f5e7229737d1f4d824e2cbad54bbcd  tools/test_g0_selected_rights_v3.py' 'b24178c39c6ce1f376cd99187e9661b7819975862579efde9504b77844d7d702  tools/g0_numpy_reference_wheel_v3.py' '6456d62b1a03ca4b11d8fec13a68cac19a5ef1a2a4c8d46af06d486595f8cfc7  tools/test_g0_numpy_reference_wheel_v3.py' 'f4c54a92d68737fc1f81e686cf2297731b99a52b2235a7f039df51a512391b19  docs/evidence/g0-numpy-reference-wheel-v3-20261208.json' | sha256sum -c -
-          python3 -B -S tools/test_g0_selected_rights_v3.py
-          python3 -I -B -S tools/test_g0_numpy_reference_wheel_v3.py
-          printf '%s\n' '41cd9490f7628b1619c4b5587fa4017b1630192ea723963f213925f0d225ae82  tools/g0_practical_selection_v3.py' '8e01e334f999e30695bfc0e9e7ceac062e6487b3a208bde8c871d222ee6376dd  tools/native_runtime_selected_v3.py' 'd59ad4cef7ef5fad8548761e8d7cc852d5d9191aeaf3976b3c3b2a54ca78a456  tools/g0_selected_dictionary_v3.py' '5a1480f57422ac7c78d4d7b1aba80e30ab772c119224084e9a98071c68d9ed14  tools/verify_g0_admission_ledger_v3.py' '1bae508db1f5d2ff8075b7e90ef22b3d61545edeacd67b1f4f4fec0d5910d4eb  tools/product_g0_input_preflight_v4.py' 'd8aec9d4503888f0a689d524fc16fb79e5f20c281eb685b0c519fd5e5231bb9e  tools/run_product_managed_entry_v12.py' '9e2648f0dfdc7aab3136a9725fa3e047bf6ca9f47ceb8adde33fdcc8d4229e24  tools/test_g0_practical_v3.py' '8ad3beb28aa444ae3753044e1da82a7055a91290c366dc8c0a17daced9336cf4  docs/evidence/g0-admission-ledger-v3-20261208.json' '41a60b02359e64166d628e6c67b09e838679fa34c2de3467596b8781ee2bf5af  docs/evidence/g0-practical-selected-sources-v3-20261208.json' | sha256sum -c -
-          python3 -I -B -S tools/test_g0_practical_v3.py
-          python3 -I -B -S tools/verify_g0_admission_ledger_v3.py
       - name: NumPy reference self-tests (selected public license, offline execution)
         # ADR 0003: only the fixed NumPy CPython 3.12 Linux wheel, no model or redistribution.
         env:
