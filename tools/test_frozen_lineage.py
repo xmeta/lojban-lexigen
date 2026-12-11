@@ -188,10 +188,10 @@ class GuardTests(Base):
     def test_reanchoring_freeze_ref_against_base_fails(self):
         base = head(self.repo)
         write(self.repo, "docs/evidence/a.json", '{"a":2}\n')
-        self.commit("tamper")
-        tampered = head(self.repo)
+        write(self.repo, ".github/workflows/rust.yml", WORKFLOW)
+        write(self.repo, ".github/workflows/g0-policy-v2.yml", WORKFLOW)
         (self.repo / fl.MANIFEST).unlink()
-        self.commit("drop manifest")
+        self.commit("tamper, drop manifest, restore originals")
         steps = self.repo / "steps.json"
         steps.write_text("[2]")
         rc, out = tool(self.repo, "frozen_lineage.py", "generate", "--freeze-ref", head(self.repo), "--frozen-only-steps", str(steps))
