@@ -1,3 +1,4 @@
+// canary
 use lexigen::{
     eval, model_retrieval,
     morph::Lexicon,
