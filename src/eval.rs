@@ -1,3 +1,4 @@
+// canary
 //! Structural evaluation checks. Synthetic fixtures are not empirical evidence.
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

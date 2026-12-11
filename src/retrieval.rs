@@ -1,3 +1,4 @@
+// canary
 //! Deterministic exact dense retrieval and reciprocal rank fusion. No model runtime.
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};

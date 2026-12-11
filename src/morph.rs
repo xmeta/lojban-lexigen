@@ -1,3 +1,4 @@
+// canary
 //! Bounded gismu-only CLL 4.11/4.12 baseline; not a general brivla parser.
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

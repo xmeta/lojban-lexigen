@@ -1,3 +1,4 @@
+// canary
 //! Conservative source-grounded detail proposals. A textual xN marker
 //! is evidence of a mention, not proof of predicate valency or role mapping.
 use crate::store::Row;

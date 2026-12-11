@@ -1,3 +1,4 @@
+// canary
 //! Test-only bridge to the unmodified production modules.
 //! This is not the product executable and never accepts real morphology data.
 #![allow(dead_code)]

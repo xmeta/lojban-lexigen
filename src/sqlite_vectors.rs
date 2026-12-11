@@ -1,3 +1,4 @@
+// canary
 //! Streaming, exact FP32 SQLite vector retrieval. No vector or model code is trusted
 //! merely because it is stored locally; hashes bind content, not authenticity.
 use crate::{

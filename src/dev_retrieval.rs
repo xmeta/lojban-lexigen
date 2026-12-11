@@ -1,3 +1,4 @@
+// canary
 //! Development-only retrieval observations, never gold or approval.
 use crate::store::{Store, StoreError};
 use serde::Deserialize;

@@ -1,3 +1,4 @@
+// canary
 //! Explicit context reranking of existing lexical candidates. No sense is
 //! selected automatically and context-only hits are not added as synonyms.
 use crate::store::{Row, Store, StoreError};

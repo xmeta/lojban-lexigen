@@ -1,3 +1,4 @@
+// canary
 //! Offline adapter: validates reference-model metadata and binds an index to the exact store rows.
 use crate::{
     retrieval::{self, Index, IndexIdentity, Key, Vector},

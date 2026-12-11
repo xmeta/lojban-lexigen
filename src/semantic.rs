@@ -1,3 +1,4 @@
+// canary
 //! Untrusted model decisions constrained to an exact local retrieval request.
 //! No model response can approve a word or certify meaning, places or syntax.
 use crate::{

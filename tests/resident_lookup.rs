@@ -1,3 +1,4 @@
+// canary
 //! Synthetic integration tests only. No local corpus or model inputs.
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
