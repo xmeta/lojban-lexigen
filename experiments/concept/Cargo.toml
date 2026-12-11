@@ -1,0 +1,17 @@
+[package]
+name = "lexigen-concept"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Isolated from the product crate on purpose: the frozen product source
+# capsule pins src/lib.rs, src/main.rs and src/store.rs byte for byte.
+[[bin]]
+name = "concept"
+path = "src/main.rs"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
