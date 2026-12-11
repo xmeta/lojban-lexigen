@@ -2,13 +2,13 @@
 
 上位ゴールは [PROJECT_GOAL.md](PROJECT_GOAL.md)、工程は [MILESTONES.md](MILESTONES.md) を正本とする。本書は直近の実行目標のみを定め、受入基準や gate を緩和しない。
 
-## 北極星（D1）
+## D1 期間の直近到達点（v0.1 の部分集合。正式範囲と達成基準は PROJECT_GOAL.md）
 日本語1語を入力すると、オフラインのローカルCLI 1回で「既存語（出典付き）／検証済み形態の lujvo 候補／保留」のいずれかが、軸別の検証状態付きで返る。承認語は完全一致で再検索できる。
 
 ## 直近ゴール（次の2〜3 PR 単位）
-状況は 2026-12-12 時点（#138 は main に統合済み、#142 で ADR 0006 を採択）。
-1. **ADR 0006 の移行ステップ2を実装する。** FREEZE_REF、凍結 workflow、live workflow、live closure v2、ガード、ステップ分類表、CODEOWNERS とレビューテンプレートを、src 変更なしの1 PRで入れる。
-2. **#139 の原子的 snapshot 保護を上記の上に載せ替える。** #137/#136 との衝突を調停する。
+状況は 2026-12-12 時点（#138 は main に統合済み、#142 で ADR 0006 を main に統合（移行ステップ1。ADR 本文の Status は proposal のまま））。
+1. **ADR 0006 の移行ステップ2を実装する。** FREEZE_REF、凍結 workflow、live workflow、live closure v2、ガード、ステップ分類表、CODEOWNERS とレビューテンプレート、各要素の否定テスト、frozen/live の実行時間・flake 実測を、src 変更なしの1 PRで入れる。その後、所有者が branch protection（live, guard, frozen-gate）を有効化する（ADR 0006 移行ステップ3、設定変更は所有者操作）。
+2. **#139 の原子的 snapshot 保護を上記の上に載せ替える。** #137 との衝突（3ファイル重複）を調停する。
 3. **concept（experiments/concept）を製品CLIに統合する。** live ジョブの下で行う。
 
 ## 完了判定
