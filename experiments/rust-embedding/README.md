@@ -56,3 +56,59 @@ dependency checks, exact backend API/ONNX operator compatibility, tokenizer
 and real vector/retrieval parity, resources, offline execution and product
 integration under ADR 0004/0005. No D0, G0, quality or release acceptance
 is asserted.
+
+## RTen adapter and synthetic graph (next candidate)
+
+The dependency-free contract in contract.rs validates single-sequence input
+shape (1..512 tokens), binary nonempty masks, nonnegative checked i64-to-i32
+conversion, optional token type cardinality, and exact output [1,N,384].
+It rejects nonfinite/zero-norm pooled values. The bridge in rten_adapter.rs
+uses the RTen 0.28.0 buffer-loading API, not a file path or downloader.
+It requires the input census input_ids + attention_mask, with optional
+token_type_ids, and a unique rank-3 384-dimensional float output. The
+ONNX loader maps INT64 and BOOL to its internal Int32 type, so metadata
+validation here is not a proof of the original ONNX element types. A caller
+must independently admit model bytes, validate the original graph and bind
+the exact tokenizer/model identity. Model size cap 128 MiB is not a complete
+memory or execution sandbox. No production binding or automatic model
+acquisition is included.
+
+The hand-constructed synthetic_onnx.rs fixture describes a tiny Gather model
+with deterministic 384-dimensional rows, a dynamic sequence axis, int64 inputs,
+and no third-party weights. It supplies tests for padded pooling, out-of-range
+token IDs, wrong output dimensions, extra inputs, unmapped external data and
+optional type IDs. RTen-specific compilation and all these runtime tests remain
+unexecuted until the selected crate acquisition/execution conditions are met.
+The dependency-free contract/pooling tests pass 13/13 locally with rustc 1.100.1.
+
+Candidate manifest rten-probe/Cargo.toml is deliberately outside the root
+product. rten-tensor =0.28.0 is already in the engine closure and is declared
+directly for tensor layout traits; no new external package is introduced.
+Offline Cargo index resolution yielded exactly the same 32 name/version/
+registry-SHA256 triples as the engine-only snapshot. New candidate lock SHA256:
+5d2a3259cd62b0268a6a90ebc41dd786753ce8607ad23c246ab149490d88d981.
+metadata/engine-only-registry-declarations.json records exact version license,
+checksum, upstream repository and yanked state from crates.io: 32/32 match,
+0 yanked, 31 MIT/Apache-2.0 alternatives and one combined Unicode-3.0
+condition (unicode-ident). These are registry declarations, not verification
+of actual crate archive license/notice contents or release redistribution rights.
+No package archive was acquired or executed for this candidate.
+
+Public RTen API source fixed at tag v0.28.0 commit
+96147920a58fd84057826dfd358a227c06d4447b:
+https://github.com/robertknight/rten/blob/96147920a58fd84057826dfd358a227c06d4447b/src/model.rs
+https://github.com/robertknight/rten/blob/96147920a58fd84057826dfd358a227c06d4447b/src/value.rs
+https://github.com/robertknight/rten/blob/96147920a58fd84057826dfd358a227c06d4447b/src/model/onnx_loader.rs
+
+Run the dependency-free gate from the repository root:
+
+    rustc --edition=2021 -D warnings --test experiments/rust-embedding/contract.rs -o contract-test
+    ./contract-test
+
+After selected dependencies have been admitted and are available in an
+isolated cache, the intended actual engine-only synthetic test is:
+
+    cargo test --locked --offline --manifest-path experiments/rust-embedding/rten-probe/Cargo.toml
+
+The latter is an unexecuted verification step, not a claim of actual RTen
+compatibility. Preserve the current product and historical reference tooling.

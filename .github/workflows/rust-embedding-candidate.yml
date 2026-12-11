@@ -24,3 +24,25 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Dependency-free token and output contract checks
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $test = Join-Path $env:RUNNER_TEMP 'lexigen-encoder-contract-test.exe'
+          rustc --edition=2021 -D warnings --test experiments/rust-embedding/contract.rs -o $test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check locked RTen candidate metadata bytes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'experiments/rust-embedding'
+          $pins = @{
+            'rten-probe/Cargo.lock' = '5d2a3259cd62b0268a6a90ebc41dd786753ce8607ad23c246ab149490d88d981'
+            'metadata/engine-only-registry-declarations.json' = '43ee2796be9111e9dc3ab139049533027ae10e5eaf49f8286e32a400d817a900'
+          }
+          foreach ($entry in $pins.GetEnumerator()) {
+            $actual = (Get-FileHash -Algorithm SHA256 (Join-Path $root $entry.Key)).Hash
+            if ($actual -ne $entry.Value) { throw "Candidate metadata hash mismatch: $($entry.Key)" }
+          }

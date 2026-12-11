@@ -1,0 +1,5 @@
+metadata/*.lock -text
+metadata/*.toml -text
+metadata/*.json -text
+rten-probe/Cargo.lock -text
+rten-probe/Cargo.toml -text

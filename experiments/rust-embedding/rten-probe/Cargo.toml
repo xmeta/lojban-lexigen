@@ -1,0 +1,12 @@
+[package]
+name = "lexigen-rten-comparison-probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "../rten_adapter.rs"
+
+[dependencies]
+rten = { version = "=0.28.0", default-features = false, features = ["onnx_format"] }
+rten-tensor = { version = "=0.28.0", default-features = false }
